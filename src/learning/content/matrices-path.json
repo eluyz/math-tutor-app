@@ -124,12 +124,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -197,18 +194,6 @@
           "familyId": "matrix-entry",
           "difficulty": "easy",
           "category": "matrices"
-        },
-        {
-          "subject": "mathematics",
-          "familyId": "matrix-scale",
-          "difficulty": "easy",
-          "category": "matrices"
-        },
-        {
-          "subject": "mathematics",
-          "familyId": "matrix-transpose",
-          "difficulty": "easy",
-          "category": "matrices"
         }
       ],
       "stages": [
@@ -224,8 +209,8 @@
             ]
           },
           "explanation": {
-            "pl": "Macierze są równe tylko wtedy, gdy mają taki sam wymiar i równe elementy w każdej odpowiadającej pozycji. Macierz kwadratowa n×n ma przekątną główną od lewego górnego rogu: a₁₁,…,aₙₙ. Macierz zerowa 0ₘₓₙ ma same zera (może być prostokątna). Iₙ ma jedynki na głównej przekątnej i zera poza nią. Macierz diagonalna jest kwadratowa i ma zera poza przekątną; na przekątnej mogą wystąpić zera. Górnotrójkątna ma zera poniżej przekątnej, dolnotrójkątna — powyżej. Symetryczna spełnia Aᵀ=A, więc jest kwadratowa. Te klasy mogą się pokrywać, np. Iₙ jest diagonalna i trójkątna.",
-            "en": "Matrices are equal only when they have the same dimensions and equal entries in every corresponding position. A square n×n matrix has a main diagonal from the top left: a₁₁,…,aₙₙ. A zero matrix 0ₘₓₙ has only zeros (it may be rectangular). Iₙ has ones on its main diagonal and zeros elsewhere. A diagonal matrix is square and has zeros off the diagonal; diagonal entries may be zero. Upper triangular matrices have zeros below the diagonal, lower triangular above it. A symmetric matrix satisfies Aᵀ=A, so is square. These classes can overlap: Iₙ is diagonal and triangular."
+            "pl": "Macierze są równe tylko wtedy, gdy mają taki sam wymiar i równe elementy w każdej odpowiadającej pozycji. Macierz kwadratowa n×n ma przekątną główną od lewego górnego rogu: a₁₁,…,aₙₙ. Macierz zerowa 0ₘₓₙ ma same zera (może być prostokątna). Iₙ ma jedynki na głównej przekątnej i zera poza nią. Macierz diagonalna jest kwadratowa i ma zera poza przekątną; na przekątnej mogą wystąpić zera. Górnotrójkątna ma zera poniżej przekątnej, dolnotrójkątna — powyżej. Te klasy mogą się pokrywać, np. Iₙ jest diagonalna i trójkątna.",
+            "en": "Matrices are equal only when they have the same dimensions and equal entries in every corresponding position. A square n×n matrix has a main diagonal from the top left: a₁₁,…,aₙₙ. A zero matrix 0ₘₓₙ has only zeros (it may be rectangular). Iₙ has ones on its main diagonal and zeros elsewhere. A diagonal matrix is square and has zeros off the diagonal; diagonal entries may be zero. Upper triangular matrices have zeros below the diagonal, lower triangular above it. These classes can overlap: Iₙ is diagonal and triangular."
           },
           "typicalError": {
             "reference": {
@@ -239,8 +224,8 @@
               ]
             },
             "correction": {
-              "pl": "Nie utożsamiaj macierzy zerowej z jednostkową: 0A=0, lecz IₘA=A dla A wymiaru m×n.",
-              "en": "Do not confuse zero and identity: 0A=0, but IₘA=A for an m×n matrix A."
+              "pl": "Nie utożsamiaj macierzy zerowej z jednostkową: Iₙ ma jedynki na przekątnej, a 0ₘₓₙ ma tylko zera.",
+              "en": "Do not confuse zero and identity: Iₙ has ones on its diagonal; 0ₘₓₙ has only zeros."
             }
           }
         },
@@ -302,12 +287,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -465,12 +447,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -632,12 +611,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -786,12 +762,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -941,12 +914,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -1102,12 +1072,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -1204,8 +1171,8 @@
             ]
           },
           "explanation": {
-            "pl": "Dla zgodnych wymiarów A+B=B+A, (A+B)+C=A+(B+C), (AB)C=A(BC), A(B+C)=AB+AC i (A+B)C=AC+BC. Rozdzielność wynika z rozdzielenia sumy iloczynów w każdym polu. Dla skalarów α,β: α(A+B)=αA+αB, (α+β)A=αA+βA, α(βA)=(αβ)A. Transpozycja zachowuje dodawanie i skalar: (A±B)ᵀ=Aᵀ±Bᵀ, (αA)ᵀ=αAᵀ, (Aᵀ)ᵀ=A. W iloczynie kolejność się odwraca: (AB)ᵀ=BᵀAᵀ, bo element (i,j) po transpozycji jest sumą aⱼₖbₖᵢ. Łączność pozwala zmieniać nawiasy, lecz nie kolejność czynników.",
-            "en": "For compatible dimensions A+B=B+A, (A+B)+C=A+(B+C), (AB)C=A(BC), A(B+C)=AB+AC and (A+B)C=AC+BC. Distributivity follows by splitting the sum of products for each entry. For scalars α,β: α(A+B)=αA+αB, (α+β)A=αA+βA, α(βA)=(αβ)A. Transpose preserves sums and scalars: (A±B)ᵀ=Aᵀ±Bᵀ, (αA)ᵀ=αAᵀ, (Aᵀ)ᵀ=A. A product reverses order: (AB)ᵀ=BᵀAᵀ because entry (i,j) after transposing is a sum of aⱼₖbₖᵢ. Associativity changes parentheses, not factor order."
+            "pl": "Dla zgodnych wymiarów A+B=B+A, (A+B)+C=A+(B+C), (AB)C=A(BC), A(B+C)=AB+AC i (A+B)C=AC+BC. Rozdzielność wynika z rozdzielenia sumy iloczynów w każdym polu. Dla skalarów α,β: α(A+B)=αA+αB, (α+β)A=αA+βA, α(βA)=(αβ)A. Transpozycja zachowuje dodawanie i skalar: (A±B)ᵀ=Aᵀ±Bᵀ, (αA)ᵀ=αAᵀ, (Aᵀ)ᵀ=A. W iloczynie kolejność się odwraca: (AB)ᵀ=BᵀAᵀ, bo element (i,j) po transpozycji jest sumą aⱼₖbₖᵢ. Łączność pozwala zmieniać nawiasy, lecz nie kolejność czynników. Macierz symetryczna spełnia Aᵀ=A; musi być kwadratowa.",
+            "en": "For compatible dimensions A+B=B+A, (A+B)+C=A+(B+C), (AB)C=A(BC), A(B+C)=AB+AC and (A+B)C=AC+BC. Distributivity follows by splitting the sum of products for each entry. For scalars α,β: α(A+B)=αA+αB, (α+β)A=αA+βA, α(βA)=(αβ)A. Transpose preserves sums and scalars: (A±B)ᵀ=Aᵀ±Bᵀ, (αA)ᵀ=αAᵀ, (Aᵀ)ᵀ=A. A product reverses order: (AB)ᵀ=BᵀAᵀ because entry (i,j) after transposing is a sum of aⱼₖbₖᵢ. Associativity changes parentheses, not factor order. A symmetric matrix satisfies Aᵀ=A; it must be square."
           },
           "typicalError": {
             "reference": {
@@ -1278,12 +1245,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -1451,12 +1415,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -1614,12 +1575,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -1773,12 +1731,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -1933,12 +1888,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -2087,12 +2039,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -2256,12 +2205,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -2426,12 +2372,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -2596,12 +2539,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -2757,12 +2697,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -2923,12 +2860,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -2967,7 +2901,11 @@
           "M11"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Klasyfikacja metody nie sprawdza rachunku. Oprócz zadania wyboru metody wymagaj zadania obliczeniowego i uzasadnienia.",
+          "en": "Method classification does not assess calculation. Require a calculation task and justification in addition to a method-choice task."
+        }
       }
     },
     {
@@ -3114,12 +3052,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -3293,12 +3228,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -3459,12 +3391,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -3618,12 +3547,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -3792,12 +3718,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -3967,12 +3890,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -4147,12 +4067,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -4324,12 +4241,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -4492,12 +4406,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -4658,12 +4569,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -4818,12 +4726,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -4976,12 +4881,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -5146,12 +5048,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -5305,12 +5204,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -5466,12 +5362,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -5666,12 +5559,9 @@
               "matrices",
               "answerSpec",
               "solution.steps",
-              "diagnostics"
+              "diagnostics",
+              "method-justification-paper"
             ]
-          },
-          "methodPrompt": {
-            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
-            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
           }
         },
         {
@@ -5720,7 +5610,11 @@
           "M14"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Zadania mieszane sprawdzają istniejące rodziny; nie potwierdzają metod bez dedykowanej oceny. Nie przyznawaj jednego wyniku opanowania dla M01–M14.",
+          "en": "Mixed exercises assess existing families; they do not establish methods without dedicated assessment. Do not assign a single mastery result for M01–M14."
+        }
       }
     }
   ]
