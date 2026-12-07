@@ -162,7 +162,8 @@
           "M03"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -206,7 +207,8 @@
             "parts": [
               "solution.action",
               "solution.reason"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           },
           "explanation": {
             "pl": "Macierze są równe tylko wtedy, gdy mają taki sam wymiar i równe elementy w każdej odpowiadającej pozycji. Macierz kwadratowa n×n ma przekątną główną od lewego górnego rogu: a₁₁,…,aₙₙ. Macierz zerowa 0ₘₓₙ ma same zera (może być prostokątna). Iₙ ma jedynki na głównej przekątnej i zera poza nią. Macierz diagonalna jest kwadratowa i ma zera poza przekątną; na przekątnej mogą wystąpić zera. Górnotrójkątna ma zera poniżej przekątnej, dolnotrójkątna — powyżej. Te klasy mogą się pokrywać, np. Iₙ jest diagonalna i trójkątna.",
@@ -238,7 +240,8 @@
             "parts": [
               "question",
               "matrices"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           },
           "prompt": {
             "pl": "W wyświetlonej macierzy wskaż przekątną, jeśli jest kwadratowa. Czy może należeć do kilku klas? Uzasadnij.",
@@ -256,7 +259,8 @@
               "matrices",
               "solution.steps",
               "solution.answer"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -273,7 +277,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -289,7 +294,8 @@
               "solution.steps",
               "diagnostics",
               "method-justification-paper"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -304,7 +310,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         }
       ],
@@ -333,7 +340,8 @@
         "missingAssessment": {
           "pl": "Rozpoznawanie wszystkich rodzajów macierzy i równości nie ma potwierdzonego dedykowanego zadania.",
           "en": "Dedicated assessment of all special types and equality is not verified."
-        }
+        },
+        "practiceScope": "related-only"
       }
     },
     {
@@ -485,7 +493,8 @@
           "M01"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -649,7 +658,8 @@
           "M01"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -800,7 +810,8 @@
           "M02"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -952,7 +963,8 @@
           "M03"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -1111,7 +1123,8 @@
           "M04"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -1290,7 +1303,8 @@
         "missingAssessment": {
           "pl": "Pełne uzasadnianie tożsamości symbolicznych nie jest potwierdzone jako osobny typ oceniania.",
           "en": "Full justification of symbolic identities is not verified as a separate assessment."
-        }
+        },
+        "practiceScope": "supported-subset"
       }
     },
     {
@@ -1454,7 +1468,8 @@
           "M04"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -1613,7 +1628,8 @@
           "M04"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -1773,7 +1789,8 @@
         "missingAssessment": {
           "pl": "Osobne ocenianie przypadku 1×1 i orientacji niepotwierdzone.",
           "en": "Dedicated assessment of the 1×1 case and orientation is not verified."
-        }
+        },
+        "practiceScope": "supported-subset"
       }
     },
     {
@@ -1926,7 +1943,8 @@
           "M06"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -2077,7 +2095,8 @@
           "M07"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -2244,7 +2263,8 @@
           "M09"
         ],
         "decision": "EXTEND",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -2415,7 +2435,8 @@
         "missingAssessment": {
           "pl": "Nie potwierdzono osobnego oceniania wszystkich tożsamości det(AB), det(Aᵀ), det(kA).",
           "en": "Separate assessment of all det(AB), det(Aᵀ), det(kA) identities is not verified."
-        }
+        },
+        "practiceScope": "supported-subset"
       }
     },
     {
@@ -2577,7 +2598,8 @@
           "M09"
         ],
         "decision": "EXTEND",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -2735,7 +2757,8 @@
           "M10"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -2804,6 +2827,10 @@
                 "diagnostics"
               ]
             }
+          },
+          "explanation": {
+            "pl": "Przed obliczeniem wyznacznika sprawdź strukturę macierzy: zerowy lub proporcjonalny wiersz daje szybki wynik, macierz trójkątna wymaga tylko przekątnej. Jeśli jest wiele zer w jednym wierszu lub kolumnie, rozważ Laplace. Dla gęstych macierzy rozważ eliminację i prowadź osobny zapis korekty wyznacznika. Więcej niż jedna metoda może być poprawna; uzasadnij wybór liczbą potrzebnych działań. Rodzina z planowaną redukcją ćwiczy rachunek, nie samodzielny wybór metody.",
+            "en": "Before calculating a determinant inspect the structure: a zero or proportional row gives a quick result, a triangular matrix requires only the diagonal. If one row or column has many zeros, consider Laplace. For dense matrices consider elimination and keep a separate determinant correction factor. More than one method may be valid; justify the choice by the required operations. A planned-reduction family practices calculation, not independent method selection."
           }
         },
         {
@@ -2816,6 +2843,10 @@
               "question",
               "matrices"
             ]
+          },
+          "prompt": {
+            "pl": "Zanim zobaczysz podpowiedź, na kartce wybierz metodę dla wyświetlonej macierzy i uzasadnij wybór.",
+            "en": "Before viewing a hint, choose a method for the displayed matrix on paper and justify it."
           }
         },
         {
@@ -2900,12 +2931,13 @@
           "M10",
           "M11"
         ],
-        "decision": "REUSE",
+        "decision": "EXTEND",
         "assessment": "partial",
         "missingAssessment": {
-          "pl": "Klasyfikacja metody nie sprawdza rachunku. Oprócz zadania wyboru metody wymagaj zadania obliczeniowego i uzasadnienia.",
-          "en": "Method classification does not assess calculation. Require a calculation task and justification in addition to a method-choice task."
-        }
+          "pl": "Istniejące rodziny strategy-four/five obliczają wyznacznik przez planowaną redukcję; nie potwierdzono osobnego oceniania samodzielnego wyboru metody przed rachunkiem.",
+          "en": "Existing strategy-four/five families calculate determinants through planned reduction; separate assessment of an independent method choice before calculation is unverified."
+        },
+        "practiceScope": "supported-subset"
       }
     },
     {
@@ -2982,8 +3014,8 @@
             ]
           },
           "explanation": {
-            "pl": "Rząd r(A) to liczba niezależnych wierszy (również niezależnych kolumn). W postaci schodkowej zerowe wiersze są na dole, a pierwszy niezerowy element kolejnego niezerowego wiersza leży na prawo od poprzedniego. Rząd jest wtedy liczbą niezerowych wierszy/pivotów. Odwracalne operacje elementarne nie zmieniają rzędu: zmieniają zapis zależności, ale nie liczbę niezależnych informacji. Jeśli w kolumnie nie ma pivota w pozostałych wierszach, pomiń kolumnę i szukaj w następnej. Dla m×n: 0≤r(A)≤min(m,n); rząd zero ma tylko macierz zerowa. Rząd nie zależy od liczby wszystkich niezerowych elementów.",
-            "en": "Rank r(A) is the number of independent rows (also independent columns). In echelon form zero rows are at the bottom, and the leading nonzero entry in each nonzero row lies to the right of the preceding one. Rank is then the number of nonzero rows/pivots. Reversible elementary operations preserve rank: they change how dependencies are written, not the number of independent pieces of information. If a column has no pivot in the remaining rows, skip it and search the next column. For m×n: 0≤r(A)≤min(m,n); only the zero matrix has rank zero. Rank is not the number of all nonzero entries."
+            "pl": "Niezależne wiersze to takie, z których żadnego nie da się uzyskać jako kombinacji liniowej pozostałych (sumy ich wielokrotności). Analogicznie dla kolumn. Odwracalne operacje elementarne zmieniają zapis zależności, ale nie liczbę niezależnych informacji. W postaci schodkowej zerowe wiersze są na dole, a pierwszy niezerowy element kolejnego niezerowego wiersza leży na prawo od poprzedniego. Dla m×n obowiązuje 0≤r(A)≤min(m,n); rząd zero ma tylko macierz zerowa. Rząd nie zależy od liczby wszystkich niezerowych elementów. Wykorzystaj istniejące kroki eliminacji do wyznaczenia pivotów.",
+            "en": "Independent rows are rows of which none can be expressed as a linear combination of the others (a sum of their scalar multiples). Similarly for columns. Reversible elementary operations change the expression of dependencies, not the number of independent pieces of information. In echelon form zero rows are at the bottom, and the leading nonzero entry of each successive nonzero row lies farther right than the preceding one. For m×n, 0≤r(A)≤min(m,n); only the zero matrix has rank zero. Rank is not the number of all nonzero entries. Use existing elimination steps to find the pivots."
           },
           "typicalError": {
             "reference": {
@@ -3090,7 +3122,8 @@
           "M14"
         ],
         "decision": "EXTEND",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -3147,7 +3180,8 @@
             "parts": [
               "solution.action",
               "solution.reason"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           },
           "explanation": {
             "pl": "Minor rzędu k to wyznacznik dowolnej kwadratowej podmacierzy k×k wybranej z A (nie tylko skreślenie jednego wiersza i kolumny). Rząd jest największym k, dla którego istnieje niezerowy minor; jeśli brak niezerowego elementu, rząd=0. Niezerowy minor k×k dowodzi r(A)≥k. Aby dowieść r(A)=k, trzeba dodatkowo wykazać r(A)≤k: np. k=min(m,n), albo wszystkie minory (k+1)×(k+1) są zerowe, albo eliminacja daje k pivotów. Jeden zerowy minor nie wystarcza do wykluczenia rzędu k. Przy dużych macierzach eliminacja jest często krótsza; metoda minorów może dostarczyć sprawdzalnego certyfikatu rzędu.",
@@ -3179,7 +3213,8 @@
             "parts": [
               "question",
               "matrices"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           },
           "prompt": {
             "pl": "Na macierzy z generatora znajdź kandydat na niezerowy minor. Ustal, czy jego rozmiar daje już górne ograniczenie.",
@@ -3197,7 +3232,8 @@
               "matrices",
               "solution.steps",
               "solution.answer"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -3214,7 +3250,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -3230,7 +3267,8 @@
               "solution.steps",
               "diagnostics",
               "method-justification-paper"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -3245,7 +3283,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         }
       ],
@@ -3270,7 +3309,8 @@
         "missingAssessment": {
           "pl": "Silnik ocenia rząd, ale nie potwierdzono oceny certyfikatu minorowego ani gotowego rozwiązania tą metodą.",
           "en": "The engine checks rank, but a minor certificate assessment or existing worked solution by this method was not verified."
-        }
+        },
+        "practiceScope": "related-only"
       }
     },
     {
@@ -3429,7 +3469,8 @@
           "M12"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -3585,7 +3626,8 @@
           "M12"
         ],
         "decision": "EXTEND",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -3637,7 +3679,8 @@
             "parts": [
               "solution.action",
               "solution.reason"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           },
           "explanation": {
             "pl": "Dla odwracalnej macierzy kwadratowej n≥2 najpierw oblicz det A≠0. Dla każdej pozycji (i,j) wyznacz Cᵢⱼ=(−1)^(i+j)det Aᵢⱼ. Zbierz te liczby w macierz C dopełnień. Następnie transponuj ją: adj(A)=Cᵀ. Macierz odwrotna A⁻¹=adj(A)/det A: skalar 1/det A mnoży każdy element. Dlaczego? (A·Cᵀ)ᵢⱼ jest sumą elementów i-tego wiersza A razy dopełnienia j-tego wiersza. Gdy i=j, to rozwinięcie Laplace'a daje det A; gdy i≠j, to rozwinięcie wyznacznika z dwoma równymi wierszami daje 0. Zatem A·Cᵀ=det(A)Iₙ. Ponieważ det A≠0, podzielenie przez det A daje odwrotność. Dla 2×2 odzyskujesz znany wzór, a dla 1×1 odwrotność [1/a] przy a≠0.",
@@ -3669,7 +3712,8 @@
             "parts": [
               "question",
               "matrices"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           },
           "prompt": {
             "pl": "Na macierzy z istniejącego zadania wypisz macierz dopełnień C, następnie Cᵀ. Wynik porównaj z obliczoną przez silnik odwrotnością.",
@@ -3687,7 +3731,8 @@
               "matrices",
               "solution.steps",
               "solution.answer"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -3704,7 +3749,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -3720,7 +3766,8 @@
               "solution.steps",
               "diagnostics",
               "method-justification-paper"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -3735,7 +3782,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         }
       ],
@@ -3760,7 +3808,8 @@
         "missingAssessment": {
           "pl": "Odpowiedź końcowa jest dostępna, ale rozwiązanie krokowe metodą dopełnień dla n≥3 i jego ocenianie niepotwierdzone. Nie przyznawaj opanowania metody na podstawie samego wyniku.",
           "en": "The final answer is available, but a worked n≥3 adjugate solution and assessment of the method are unverified. Do not grant method mastery from the final answer alone."
-        }
+        },
+        "practiceScope": "related-only"
       }
     },
     {
@@ -3933,7 +3982,8 @@
         "missingAssessment": {
           "pl": "Osobna ocena wszystkich symbolicznych własności odwrotności niepotwierdzona.",
           "en": "Dedicated assessment of all symbolic inverse identities is not verified."
-        }
+        },
+        "practiceScope": "supported-subset"
       }
     },
     {
@@ -3990,7 +4040,8 @@
             "parts": [
               "solution.action",
               "solution.reason"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           },
           "explanation": {
             "pl": "Równanie macierzowe oznacza równość wymiarów i wszystkich odpowiadających pól. Jeśli obie strony mają zgodny wymiar, wolno dodać lub odjąć tę samą macierz, a także pomnożyć obie strony przez ten sam niezerowy skalar. Dla X+A=k(X−B) rozwiń prawą stronę: X+A=kX−kB. Odejmij X i dodaj kB do obu stron: A+kB=(k−1)X. Jeśli k≠1, pomnóż obie strony przez 1/(k−1): X=(A+kB)/(k−1). Jeśli k=1, warunek sprowadza się do A+B=0: gdy prawdziwy, każdy X właściwego wymiaru jest rozwiązaniem; w przeciwnym razie brak rozwiązań. Sprawdź podstawiając do pierwotnego równania.",
@@ -4022,7 +4073,8 @@
             "parts": [
               "question",
               "matrices"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -4036,7 +4088,8 @@
               "matrices",
               "solution.steps",
               "solution.answer"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -4053,7 +4106,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -4069,7 +4123,8 @@
               "solution.steps",
               "diagnostics",
               "method-justification-paper"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -4084,7 +4139,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         }
       ],
@@ -4109,7 +4165,8 @@
         "missingAssessment": {
           "pl": "Powiązane ćwiczenia sprawdzają działania na macierzach, nie rozwiązanie X+A=k(X−B). Dedykowana rodzina i rozwiązania dla tego typu niepotwierdzone.",
           "en": "Related tasks check matrix operations, not solving X+A=k(X−B). A dedicated family and worked solutions for this form are unverified."
-        }
+        },
+        "practiceScope": "related-only"
       }
     },
     {
@@ -4280,7 +4337,8 @@
           "M13"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -4445,7 +4503,8 @@
           "M13"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -4496,7 +4555,8 @@
             "parts": [
               "solution.action",
               "solution.reason"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           },
           "explanation": {
             "pl": "Jeżeli kXA=B+XC, to odejmij XC od obu stron: kXA−XC=B. Gdy wymiary są zgodne, kXA=X(kA), więc wspólny czynnik X jest z lewej: X(kA−C)=B. Oznacz D=kA−C. Jeśli D jest kwadratowa i odwracalna, pomnóż z prawej przez D⁻¹: XD D⁻¹=BD⁻¹, więc X=BD⁻¹. Nie wolno zamienić kolejności na D⁻¹B. Jeśli D jest osobliwa, ta metoda nie rozstrzyga istnienia ani liczby rozwiązań; użyj układu równań dla wierszy X. Sprawdź oba pierwotne iloczyny po podstawieniu.",
@@ -4524,7 +4584,8 @@
             "parts": [
               "question",
               "matrices"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -4538,7 +4599,8 @@
               "matrices",
               "solution.steps",
               "solution.answer"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -4555,7 +4617,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -4571,7 +4634,8 @@
               "solution.steps",
               "diagnostics",
               "method-justification-paper"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         },
         {
@@ -4586,7 +4650,8 @@
               "answerSpec",
               "solution.steps",
               "diagnostics"
-            ]
+            ],
+            "scope": "related-practice-not-method-assessment"
           }
         }
       ],
@@ -4612,7 +4677,8 @@
         "missingAssessment": {
           "pl": "Brak potwierdzonej oceny pełnego równania kXA=B+XC; istniejące zadania XA=B ćwiczą ostatni krok.",
           "en": "Full assessment of kXA=B+XC is unverified; existing XA=B tasks exercise the last step."
-        }
+        },
+        "practiceScope": "related-only"
       }
     },
     {
@@ -4765,7 +4831,8 @@
           "M13"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -4924,7 +4991,8 @@
         "missingAssessment": {
           "pl": "Osobna rodzina A⁻¹+kX=B niepotwierdzona; istniejąca rodzina obejmuje odwrotność sumy.",
           "en": "A separate A⁻¹+kX=B family is unverified; the existing family covers inverse of a sum."
-        }
+        },
+        "practiceScope": "supported-subset"
       }
     },
     {
@@ -4978,8 +5046,8 @@
             ]
           },
           "explanation": {
-            "pl": "Dla aX+bY=P i cX+dY=Q przy wszystkich macierzach tego samego wymiaru każda pozycja tworzy taki sam układ dwóch współczynników z innymi prawymi stronami. Pomnóż pierwsze równanie przez d, drugie przez b i odejmij: (ad−bc)X=dP−bQ. Analogicznie c razy pierwsze odjęte od a razy drugiego daje (ad−bc)Y=aQ−cP. Jeśli ad−bc≠0, dzielimy każdy element przez ten skalar. Metoda działa dla dowolnego wspólnego wymiaru, nie tylko 2×2. Jeśli ad−bc=0, nie dzielimy; trzeba rozstrzygnąć zgodność układów komórkowych.",
-            "en": "For aX+bY=P and cX+dY=Q with all matrices of the same shape, every entry forms the same coefficient system with different right-hand sides. Multiply the first equation by d and the second by b and subtract: (ad−bc)X=dP−bQ. Similarly subtract c times the first equation from a times the second to get (ad−bc)Y=aQ−cP. If ad−bc≠0 divide each entry by that scalar. This works for any common dimensions, not only 2×2. If ad−bc=0 do not divide; check consistency of the entrywise systems."
+            "pl": "Istniejące rozwiązanie usuwa Y i X osobno, korzystając z wyznacznika skalarnego układu współczynników ad−bc. Zwróć uwagę, że ten sam rachunek stosuje się do każdej pozycji macierzy: rozmiar 2×2 nie jest warunkiem metody. Macierze X,Y,P,Q mogą mieć dowolny wspólny wymiar, także prostokątny. Gdy ad−bc=0, nie wolno dzielić przez ten wyznacznik; rozstrzygnij zgodność każdego układu komórkowego. Jeśli wszystkie są zgodne, istnieje nieskończenie wiele rozwiązań, a jeśli choć jeden jest sprzeczny, nie ma rozwiązania całego układu.",
+            "en": "The existing solution eliminates Y and X separately using the scalar coefficient determinant ad−bc. Note that the same calculation applies to every matrix entry: the 2×2 size is not a condition of the method. Matrices X,Y,P,Q may have any common shape, including rectangular. If ad−bc=0, do not divide by that determinant; check the consistency of each entrywise system. If all are consistent, infinitely many solutions exist; if any is inconsistent, the whole system has no solution."
           },
           "typicalError": {
             "reference": {
@@ -5090,7 +5158,8 @@
         "missingAssessment": {
           "pl": "Katalogowa rodzina ma X,Y wymiaru 2×2 i jednoznaczne rozwiązanie; 3×3 oraz osobliwe układy niepotwierdzone.",
           "en": "The catalog family has 2×2 X,Y and a unique solution; 3×3 and singular coupled cases are unverified."
-        }
+        },
+        "practiceScope": "supported-subset"
       }
     },
     {
@@ -5242,7 +5311,8 @@
           "M05"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -5400,7 +5470,8 @@
           "M14"
         ],
         "decision": "REUSE",
-        "assessment": "candidate"
+        "assessment": "candidate",
+        "practiceScope": "direct-candidate"
       }
     },
     {
@@ -5614,7 +5685,8 @@
         "missingAssessment": {
           "pl": "Zadania mieszane sprawdzają istniejące rodziny; nie potwierdzają metod bez dedykowanej oceny. Nie przyznawaj jednego wyniku opanowania dla M01–M14.",
           "en": "Mixed exercises assess existing families; they do not establish methods without dedicated assessment. Do not assign a single mastery result for M01–M14."
-        }
+        },
+        "practiceScope": "supported-subset"
       }
     }
   ]
