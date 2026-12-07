@@ -75,7 +75,10 @@ export function validateRegistry(registry: LearningRegistry): RegistryIssue[] {
   for (const skill of registry.skills) {
     checkOwner(skill.id, skill.subject, skill.title);
     checkSkills(skill.prerequisites, `${skill.id}/prerequisites`);
-    checkUnique(skill.practice.map(target => target.subject === "mathematics" ? target.familyId : target.lessonId),
+    checkUnique(skill.practice.map(target => {
+      const id = target.subject === "mathematics" ? target.familyId : target.lessonId;
+      return target.difficulty ? `${id}/${target.difficulty}` : id;
+    }),
       `${skill.id}/practice`);
     for (const target of skill.practice) checkPractice(target, skill.subject, `${skill.id}/practice`);
   }

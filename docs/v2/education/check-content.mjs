@@ -21,7 +21,7 @@ function audit(d){
   localized(i.prompt,l.id+" intuition");localized(e.prompt,l.id+" example");assert(e.steps.length>=2,l.id+" steps");
   for(const x of e.steps){assert(x.calculation.trim().length>0,l.id+" calculation");localized(x.reason,l.id+" reason");steps++;}
   assert(g.question.hints.length===2,l.id+" hints");for(const h of g.question.hints){localized(h,l.id+" hint");hints++;}
-  assert(s.questions.length===2,l.id+" independent count");localized(s.methodPrompt,l.id+" method");
+  assert(s.questions.length+(s.replacedQuestionId?1:0)===2,l.id+" independent count");if(s.replacedQuestionId){assert(!ids.has(s.replacedQuestionId)&&s.replacedQuestionId.endsWith("-i1"),l.id+" replacement identity");ids.add(s.replacedQuestionId);};localized(s.methodPrompt,l.id+" method");
   for(const q of [g.question,...s.questions,t.question]){assert(!ids.has(q.id),q.id+" duplicate");ids.add(q.id);questions++;for(const k of ["prompt","answer","solution"])localized(q[k],q.id+" "+k);assert(q.assessment==="paper-review",q.id+" mode");}
   assert(l.mastery.minimumDistinctUnseenFirstAttemptUnaided===2&&l.mastery.requiresJustifiedMethod&&l.mastery.requiresDelayedUnaidedTransfer&&l.mastery.evidenceStatus==="proposal-paper-review-only",l.id+" evidence");
   assert(l.mastery.reviewOffsetsDays.join(",")==="1,3,7,14",l.id+" schedule");
@@ -73,7 +73,7 @@ function oracle(d){
  };
  let answerChecks=0,identityChecks=0,limitChecks=0;
  const check=(v,m)=>{if(!v)throw Error(m)};
- for(const l of d.lessons){const k=l.id.slice("mathematics.beginner-".length),a=keys[k];check(a?.length===4,k+" missing oracle");const qs=l.stages.flatMap(s=>s.questions??(s.question?[s.question]:[]));for(let i=0;i<4;i++){const p=a[i];const expected=Array.isArray(p)?p:[minus(p),minus(p)];for(const [j,lang] of ["pl","en"].entries()){check(qs[i].answer[lang]===expected[j],`${qs[i].id}/${lang}: ${qs[i].answer[lang]} vs ${expected[j]}`);answerChecks++;}}}
+ for(const l of d.lessons){const k=l.id.slice("mathematics.beginner-".length),a=keys[k];check(a?.length===4,k+" missing oracle");const qs=l.stages.flatMap(s=>s.questions??(s.question?[s.question]:[]));for(const q of qs){const i=["g","i1","i2","r"].indexOf(q.id.split("-").at(-1));check(i>=0,q.id+" oracle slot");const p=a[i];const expected=Array.isArray(p)?p:[minus(p),minus(p)];for(const [j,lang] of ["pl","en"].entries()){check(q.answer[lang]===expected[j],`${q.id}/${lang}: ${q.answer[lang]} vs ${expected[j]}`);answerChecks++;}}}
  // Independent algebra identity probes, evaluating both original and target.
  const identities=[
  [x=>(x+2)*(x-2),x=>x*x-4],

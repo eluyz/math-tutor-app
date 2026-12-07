@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from "react";
+import { MatrixDisplay } from "../MatrixDisplay";
 import { AnswerFields } from "../AnswerFields";
 import { emptyAnswer } from "../answers";
 import { checkAnswer, getAnswerSpec, type CheckResult } from "../exercises";
@@ -9,10 +10,11 @@ import { hasUnsubmittedAnswer } from "../navigation/unsavedWork";
 import { SolutionPanel } from "../solutions/SolutionPanel";
 import { MathematicsLab } from "./labs";
 import { MathNotation } from "./MathNotation";
-import { beginnerByContentId, beginnerByLessonId, type AuthoredStage, type PaperQuestion } from "./content/beginner";
+import { type AuthoredStage, type PaperQuestion } from "./content/beginner";
 import { stageIds, type ResumePoint, type StageId } from "./contracts";
 import { learningRegistry } from "./registry";
-import { lessonPractice, lessonTask } from "./lessonPractice";
+import { courseByContent, courseByLesson, type CourseLesson } from "./content/adapter";
+import { lessonPractice, lessonTask, variantsFor } from "./lessonPractice";
 import "./lesson.css";
 
 export const lessonCopy = {
@@ -77,6 +79,49 @@ function WorkedExample({ stage }: { stage: Extract<AuthoredStage, { id: "example
   </>;
 }
 
+function TaskPrompt({ task }: { task: GeneratedTask }) {
+  return <>
+    <div className="lesson-prompt">{task.question.split("\n").map((line, index) =>
+      <div key={index}><MathNotation text={line} /></div>)}</div>
+    {"matrices" in task && task.matrices && <div className="given-matrices">
+      {task.matrices.map(matrix => <MatrixDisplay key={matrix.label} {...matrix} />)}
+    </div>}
+  </>;
+}
+
+function ReferenceStage({ lesson, stageId, onDraftChange }: {
+  lesson: Extract<CourseLesson, { mode: "reference" }>;
+  stageId: StageId;
+  onDraftChange: (dirty: boolean) => void;
+}) {
+  const { locale } = useLocale();
+  const en = locale === "en";
+  const stage = lesson.stages.find(item => item.id === stageId)!;
+  const related = lesson.coverage.practiceScope === "related-only";
+  const [index, setIndex] = useState(0);
+  const reference = lesson.practice[index];
+  const options = variantsFor(reference);
+  const task = options[(stageIds.indexOf(stageId) + index) % options.length];
+  const exercise = stageId === "guided" || stageId === "independent" || stageId === "retention";
+  return <>
+    <p>{lesson.objective[locale]}</p>
+    {stage.explanation && <p>{stage.explanation[locale]}</p>}
+    {stage.prompt && <p>{stage.prompt[locale]}</p>}
+    <p>{related
+      ? en ? "Related practice. This lesson’s method is checked on paper." : "Powiązane ćwiczenie. Metodę z tej lekcji sprawdź na kartce."
+      : en ? "The app checks the result. Justify your method on paper." : "Aplikacja sprawdza wynik. Uzasadnij metodę na kartce."}</p>
+    {task && (exercise && !related
+      ? <GeneratedPractice key={task.id} task={task} onDraftChange={onDraftChange} />
+      : <section className="lesson-question">
+        <TaskPrompt task={localizeTask(task, locale)} />
+        {stageId !== "intuition" && <SolutionPanel key={task.id} task={localizeTask(task, locale)} inSession={false} onReveal={() => {}} />}
+      </section>)}
+    {!exercise && lesson.practice.length > 1 && <button type="button" onClick={() => setIndex((index + 1) % lesson.practice.length)}>
+      {en ? "Another example" : "Inny przykład"}
+    </button>}
+  </>;
+}
+
 function GeneratedPractice({ task, onDraftChange }: { task: GeneratedTask; onDraftChange: (dirty: boolean) => void }) {
   const { locale, copy } = useLocale();
   const c = lessonCopy[locale];
@@ -94,8 +139,7 @@ function GeneratedPractice({ task, onDraftChange }: { task: GeneratedTask; onDra
   const message = result === "correct" ? c.correct : result === "incorrect" ? c.wrong : result === "invalid" ? checkAnswer(localized, answer, copy.feedback).message : "";
   return <section className="lesson-question lesson-generated">
     <h3>{c.exact}</h3>
-    <div className="lesson-prompt">{localized.question.split("\n").map((line, index) =>
-      <div key={index}><MathNotation text={line} /></div>)}</div>
+    <TaskPrompt task={localized} />
     <form onSubmit={event => {
       event.preventDefault();
       const checked = checkAnswer(localized, answer, copy.feedback);
@@ -125,11 +169,11 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
 }) {
   const { locale } = useLocale();
   const c = lessonCopy[locale];
-  const lesson = beginnerByLessonId.get(point.lessonId)!;
+  const lesson = courseByLesson.get(point.lessonId)!;
   const definition = learningRegistry.lessons.find(item => item.id === point.lessonId)!;
-  const stage = lesson.stages.find(item => item.id === point.stageId)!;
-  const stageDefinition = definition.stages.find(item => item.id === stage.id)!;
-  const order = stageIds.indexOf(stage.id);
+  const stage = lesson.mode === "authored" ? lesson.stages.find(item => item.id === point.stageId)! : undefined;
+  const stageDefinition = definition.stages.find(item => item.id === point.stageId)!;
+  const order = stageIds.indexOf(point.stageId);
   const binding = stageDefinition.practice ? lessonPractice[lesson.registryLessonId] : undefined;
   const task = binding ? lessonTask(binding) : undefined;
   const changeStage = (stageId: StageId) => onNavigate({ lessonId: point.lessonId, stageId });
@@ -141,11 +185,12 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
     </div>
     <div className="lesson-stage">
       <label htmlFor="lesson-stage">{c.stage} {order + 1}/{stageIds.length}</label>
-      <select id="lesson-stage" aria-label={c.stage} value={stage.id} onChange={event => changeStage(event.currentTarget.value as StageId)}>
+      <select id="lesson-stage" aria-label={c.stage} value={point.stageId} onChange={event => changeStage(event.currentTarget.value as StageId)}>
         {definition.stages.map(item => <option value={item.id} key={item.id}>{item.title[locale]}</option>)}
       </select>
     </div>
-    {stage.id === "foundations" && <>
+    {lesson.mode === "reference" && <ReferenceStage lesson={lesson} stageId={point.stageId} onDraftChange={onDraftChange} />}
+    {stage?.id === "foundations" && <>
       <p>{lesson.objective[locale]}</p>
       <p>{stage.explanation[locale]}</p>
       <details>
@@ -156,24 +201,23 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
       {lesson.prerequisites.length > 0 && <details>
         <summary>{c.prereq}</summary>
         <ul>{lesson.prerequisites.map(id => {
-          const prerequisite = beginnerByContentId.get(id)!;
+          const prerequisite = courseByContent.get(id)!;
           return <li key={id}><button type="button" onClick={() => onNavigate({ lessonId: prerequisite.registryLessonId, stageId: "foundations" })}>
             {prerequisite.title[locale]}
           </button></li>;
         })}</ul>
       </details>}
     </>}
-    {stage.id === "intuition" && <>
+    {stage?.id === "intuition" && <>
       <p>{stage.prompt[locale]}</p>
       {stageDefinition.labPresetId && <MathematicsLab preset={stageDefinition.labPresetId} locale={locale} />}
     </>}
-    {stage.id === "example" && <WorkedExample stage={stage} />}
-    {(stage.id === "guided" || stage.id === "retention") && <PaperReview question={stage.question} />}
-    {stage.id === "independent" && <>
+    {stage?.id === "example" && <WorkedExample stage={stage} />}
+    {(stage?.id === "guided" || stage?.id === "retention") && <PaperReview question={stage.question} />}
+    {stage?.id === "independent" && <>
       {task && <GeneratedPractice task={task} onDraftChange={onDraftChange} />}
       <p>{stage.methodPrompt[locale]}</p>
-      {/* Retain a paper transfer check and use the registered task for the overlapping drill. */}
-      {stage.questions.filter((_, index) => !task || index === 1).map(question => <PaperReview key={question.id} question={question} />)}
+      {stage.questions.map(question => <PaperReview key={question.id} question={question} />)}
     </>}
     <div className="studio-actions lesson-next">
       {order > 0 && <button type="button" onClick={() => changeStage(stageIds[order - 1])}>{c.previous}</button>}

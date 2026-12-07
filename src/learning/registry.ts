@@ -1,5 +1,4 @@
-import { lessonPractice } from "./lessonPractice";
-import { beginnerByContentId, beginnerLessons, type BeginnerLesson } from "./content/beginner";
+import { course, courseByContent, type CourseLesson } from "./content/adapter";
 import { competencyIndex } from "../competencyIndex";
 import { legacyDifficulties, type Difficulty } from "../difficulty";
 import type { CategoryId } from "../exercises";
@@ -71,24 +70,21 @@ const mathCategorySkills = (Object.keys(mathPrerequisites) as CategoryId[]).map(
   }),
 );
 
-function prerequisitesFor(lesson: BeginnerLesson): SkillId[] {
+function prerequisitesFor(lesson: CourseLesson): SkillId[] {
   return lesson.prerequisites.map(id => {
-    const prerequisite = beginnerByContentId.get(id);
+    const prerequisite = courseByContent.get(id);
     if (!prerequisite) throw new Error(`Unknown prerequisite: ${id}`);
     return prerequisite.skillId;
   });
 }
 
-const beginnerSkills = beginnerLessons.map((lesson): SkillDefinition => {
-  const practice = lessonPractice[lesson.registryLessonId];
-  return {
+const courseSkills = course.map((lesson): SkillDefinition => ({
   id: lesson.skillId,
   subject: lesson.subject,
   title: lesson.title,
   prerequisites: prerequisitesFor(lesson),
-    practice: practice ? [practice] : [],
-  };
-});
+  practice: lesson.mode === "reference" && lesson.coverage.practiceScope === "related-only" ? [] : lesson.practice,
+}));
 
 const statisticsPrerequisites: Partial<Record<StatisticsTopic, readonly SkillId[]>> = {
   "data-tables": ["mathematics.fractions"],
@@ -120,8 +116,8 @@ const sequenceStageTitles = {
 
 export const learningRegistry = {
   subjects: subjectStatus,
-  skills: [...beginnerSkills, ...mathCategorySkills, ...statisticsSkills] as readonly SkillDefinition[],
-  lessons: beginnerLessons.map((lesson): LessonDefinition => ({
+  skills: [...courseSkills, ...mathCategorySkills, ...statisticsSkills] as readonly SkillDefinition[],
+  lessons: course.map((lesson): LessonDefinition => ({
     id: lesson.registryLessonId,
     subject: lesson.subject,
     title: lesson.title,
@@ -133,7 +129,7 @@ export const learningRegistry = {
       title: sequenceStageTitles[id],
       ...(id === "intuition" && ["mathematics.beginner-limit-meaning", "mathematics.first-sequence-limit"].includes(lesson.registryLessonId)
         && { labPresetId: "sequence-approach" }),
-      ...(id === "independent" && { practice: lessonPractice[lesson.registryLessonId] }),
+      ...(id === "independent" && { practice: courseSkills.find(skill => skill.id === lesson.skillId)?.practice[0] as PracticeReference | undefined }),
     })),
   })),
   competencies: competencyIndex,

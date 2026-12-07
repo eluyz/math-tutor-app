@@ -44,7 +44,7 @@ for (const width of widths) for (const locale of ["pl", "en"] as const) {
     await page.keyboard.press("Enter");
     await expect(heading).toBeFocused();
     await expect(page.locator(".studio-panel")).toHaveCSS("animation-name", "none");
-    await expect(page.locator(".studio-lessons button")).toHaveCount(26);
+    await expect(page.locator(".studio-lessons button")).toHaveCount(60);
     await checkLayout();
     await page.locator('[data-mode="lab"]').click();
     const slider = page.getByRole("slider");

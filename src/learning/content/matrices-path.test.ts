@@ -37,8 +37,9 @@ describe("MT-V2-EDU-02 reference-only curriculum", () => {
     expect(path.status).toBe("authored-not-published");
     for (const lesson of path.lessons) {
       expect(proposed.has(lesson.id)).toBe(false);
-      expect(existingSkills.has(lesson.skillId)).toBe(false);
-      expect(existingLessons.has(lesson.registryLessonId)).toBe(false);
+      expect(existingSkills.has(lesson.skillId)).toBe(true);
+      expect(existingLessons.has(lesson.registryLessonId)).toBe(true);
+      expect(learningRegistry.lessons.find(item => item.id === lesson.registryLessonId)?.availability).toBe("published");
       expect(lesson.prerequisites.every(id => seen.has(id))).toBe(true);
       expect(lesson.stages.map(stage => stage.id)).toEqual(stageIds);
       expect(lesson.mastery.evidenceStatus).toBe("proposal-paper-review-only");

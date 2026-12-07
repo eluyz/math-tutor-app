@@ -1,6 +1,8 @@
 import { allTemplates, taskPool } from "../generators";
 import type { LessonId, PracticeReference } from "./contracts";
 
+export type MathPractice = Extract<PracticeReference, { subject: "mathematics" }>;
+
 type Binding = Extract<PracticeReference, { subject: "mathematics" }> & { taskId: string };
 
 function practice(familyId: string, difficulty: Binding["difficulty"], variant: string | number): Binding {
@@ -27,8 +29,12 @@ export const lessonPractice: Readonly<Partial<Record<LessonId, Binding>>> = {
   "mathematics.beginner-euler": practice("analysis-euler-sequence", "medium", 3),
 };
 
-export function lessonTask(binding: Binding) {
+export function variantsFor(binding: MathPractice) {
   const family = allTemplates.find(template => template.id === binding.familyId);
-  if (!family?.supportedDifficulties.includes(binding.difficulty)) return undefined;
-  return taskPool(family.category, binding.difficulty).find(task => task.id === binding.taskId);
+  if (!family?.supportedDifficulties.includes(binding.difficulty)) return [];
+  return taskPool(family.category, binding.difficulty).filter(task => task.templateId === family.id);
+}
+
+export function lessonTask(binding: Binding) {
+  return variantsFor(binding).find(task => task.id === binding.taskId);
 }
