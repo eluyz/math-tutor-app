@@ -35,3 +35,9 @@ node docs/v2/labs/check.mjs
 Override LAB_URL or PLAYWRIGHT_CHROMIUM_EXECUTABLE when necessary. The harness is not wired into the production entry or CI. Run the existing full regression independently before integration. Do not reuse the earlier #350 CI as proof for this branch. Existing CI filters may not schedule checks on this stacked branch; do not change CI here.
 
 Manual QA remains required: actual screenshots at 320/375/390/768/1280 px, 200% zoom, high contrast, physical mobile and screen reader, visual legibility of dense sequence points, tangent/rectangle clipping, no horizontal overflow. Browser assertions alone do not certify accessibility.
+
+## Verification performed in the authoring environment
+
+- Compiled the pure math.ts with TypeScript 5.8.3, strict/noUnusedLocals/noUnusedParameters and ES2022 target. PASS.
+- Node 22 independent oracle sweep: 390 cases PASS (all 120 slider indices, strict epsilon boundary, all 17 tangent positions × eight secant steps, every 32 partitions × three methods, invalid inputs). The local source Git blob f97b6d0eb19448dc9b9dcb31abf87c2bbee79334 matches the remote math.ts blob.
+- Repository checkout is unavailable (GitHub DNS resolution failed in the local execution sandbox); dependency-backed Vitest, full build and Playwright harness are authored but NOT RUN. No full CI or accessibility acceptance is claimed. Verify with the commands above in Codex or a repository checkout before merge.
