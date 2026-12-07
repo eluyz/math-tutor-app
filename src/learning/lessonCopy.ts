@@ -7,6 +7,8 @@ export const lessonCopy = {
     showHint: "Pokaż podpowiedź", correct: "Poprawny wynik.", wrong: "Wynik jest inny. Sprawdź obliczenia.",
     discard: "Przejście dalej usunie niezapisaną odpowiedź w lekcji. Kontynuować?",
     commonError: "Częsty błąd",
+    workedCase: "Przykład lekcji", observation: "Dodatkowa obserwacja",
+    comparePaper: "Sprawdź rozwiązanie z kartki", studyWithHelp: "Przejdź do nauki z pomocą",
   },
   en: {
     catalogue: "Lesson list", stage: "Lesson stage", next: "Next stage", previous: "Previous stage",
@@ -16,5 +18,7 @@ export const lessonCopy = {
     showHint: "Show hint", correct: "Correct answer.", wrong: "The result differs. Check your working.",
     discard: "Leaving this step will discard your unsubmitted lesson answer. Continue?",
     commonError: "Common error",
+    workedCase: "Lesson example", observation: "Additional observation",
+    comparePaper: "Compare my work on paper", studyWithHelp: "Switch to guided study",
   },
 };

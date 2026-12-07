@@ -1,5 +1,5 @@
 const pl = {
-  title: "Moje postępy",
+  title: "Postępy",
   learn: "Ćwiczenia",
   navigation: "Nawigacja aplikacji",
   back: "Wróć do nauki",
@@ -62,7 +62,7 @@ const pl = {
   },
 };
 const en: typeof pl = {
-  title: "My progress",
+  title: "Progress",
   learn: "Exercises",
   navigation: "Application navigation",
   back: "Return to learning",

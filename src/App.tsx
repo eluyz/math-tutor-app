@@ -610,7 +610,7 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
       <div className="studio-toolbar" hidden={view === "home" && !focusMode}>
         <button type="button" disabled={examLocked} onClick={() => navigate(subject, "catalog")}
-          aria-current={view === "catalog" ? "page" : undefined} hidden={focusMode || view === "home" || view === "catalog"}>{studio.catalog}</button>
+          hidden={focusMode || view === "home" || view === "catalog" || Boolean(route.lesson)}>{studio.catalog}</button>
         <button type="button" aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}>{focusMode ? studio.unfocus : studio.focus}</button>
       </div>
       {route.lesson

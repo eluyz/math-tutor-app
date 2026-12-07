@@ -32,22 +32,29 @@ import "./lesson.css";
 
 const MathematicsLab = lazy(() => import("./labs").then(module => ({ default: module.MathematicsLab })));
 
-function PaperReview({ question, onReview }: { question: PaperQuestion; onReview: () => void }) {
+function PaperReview({ question, onReview, independent = false }: { question: PaperQuestion; onReview: () => void; independent?: boolean }) {
   const { locale } = useLocale();
   const c = lessonCopy[locale];
   const [hint, setHint] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [guided, setGuided] = useState(!independent);
+  const toggle = () => { if (!revealed) onReview(); setRevealed(!revealed); };
   return <section className="lesson-question">
     <h3>{c.paper}</h3>
     <p>{question.prompt[locale]}</p>
     <p className="lesson-muted">{c.paperHelp}</p>
     {question.hints?.slice(0, hint).map((text, index) => <p role="status" key={index}>{text[locale]}</p>)}
     <div className="studio-actions">
-      {!revealed && hint < (question.hints?.length ?? 0) &&
+      {guided && !revealed && hint < (question.hints?.length ?? 0) &&
         <button type="button" onClick={() => setHint(hint + 1)}>{c.showHint} {hint + 1}</button>}
-      <button type="button" aria-expanded={revealed} onClick={() => { if (!revealed) onReview(); setRevealed(!revealed); }}>
-        {revealed ? (locale === "pl" ? "Ukryj rozwiązanie" : "Hide solution") : c.reveal}
-      </button>
+      {guided || revealed
+        ? <button type="button" aria-expanded={revealed} onClick={toggle}>
+          {revealed ? (locale === "pl" ? "Ukryj rozwiązanie" : "Hide solution") : c.reveal}
+        </button>
+        : <>
+          <button type="button" onClick={toggle}>{c.comparePaper}</button>
+          <button type="button" onClick={() => setGuided(true)}>{c.studyWithHelp}</button>
+        </>}
     </div>
     {revealed && <div className="lesson-disclosure">
       <strong><MathNotation text={question.answer[locale]} /></strong><p>{question.solution[locale]}</p>
@@ -60,7 +67,6 @@ function WorkedExample({ stage }: { stage: Extract<AuthoredStage, { id: "example
   const c = lessonCopy[locale];
   const [shown, setShown] = useState(0);
   return <>
-    <p>{stage.prompt[locale]}</p>
     {shown > 0 && <ol className="lesson-working">
       {stage.steps.slice(0, shown).map((step, index) => <li key={index}>
         <MathNotation text={step.calculation} /><p>{step.reason[locale]}</p>
@@ -298,7 +304,7 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
     </details>}
     {!helpAvailable && <div className="studio-actions"><button type="button" disabled={saving} onClick={() => {
       markHelp(); setWaived(true);
-    }}>{locale === "pl" ? "Przejdź do nauki z pomocą" : "Switch to guided study"}</button></div>}
+    }}>{c.studyWithHelp}</button></div>}
     {helpAvailable && hints < 2 && <div className="studio-actions"><button type="button" disabled={saving} onClick={() => { markHelp(); setHints(hints + 1); }}>{c.showHint} {hints + 1}</button></div>}
     {helpAvailable && <div inert={saving}><SolutionPanel task={localized} inSession={false} fullReveal onReveal={markHelp} notation={text => <MathNotation text={text} />} /></div>}
   </section>;
@@ -317,6 +323,8 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
   const stageDefinition = definition.stages.find(item => item.id === point.stageId)!;
   const order = stageIds.indexOf(point.stageId);
   const study = order <= stageIds.indexOf("example");
+  const authoredExample = lesson.mode === "authored" ? lesson.stages.find(item => item.id === "example") : undefined;
+  const record = catalogueByLesson.get(lesson.registryLessonId)!;
   const workedCandidates = useMemo(() => {
     const first = lesson.mode === "reference" ? firstWorkedVariant(lesson.practice, lesson.registryLessonId) : undefined;
     return first ? [first] : [];
@@ -368,17 +376,21 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
         })}</ul>
       </details>}
     {stage?.id === "intuition" && <>
-      <p>{stage.prompt[locale]}</p>
+      <details open><summary>{c.observation}</summary><p>{stage.prompt[locale]}</p></details>
       {stageDefinition.labPresetId && <Suspense fallback={null}><MathematicsLab preset={stageDefinition.labPresetId} locale={locale} /></Suspense>}
     </>}
+    {study && authoredExample && <p className="lesson-prompt" data-worked-case>
+      <strong>{c.workedCase}</strong>{" · "}{authoredExample.prompt[locale]}
+    </p>}
     {stage?.id === "example" && <WorkedExample stage={stage} />}
     {(stage?.id === "guided" || stage?.id === "retention") && <PaperReview question={stage.question} onReview={paperReview} />}
     {stage?.id === "independent" && <>
       <ReferencePractice defaults={binding ? [binding] : []} preferredId={binding?.taskId}
-        available={practiceFor(catalogueByLesson.get(lesson.registryLessonId)!.familyRefs)}
-        skillId={lesson.skillId} context="independent" onDraftChange={onDraftChange} lessonId={lesson.registryLessonId} />
+        available={practiceFor(record.familyRefs)}
+        skillId={lesson.skillId} context={record.assessment === "mixed-no-mastery" ? "practice" : "independent"}
+        onDraftChange={onDraftChange} lessonId={lesson.registryLessonId} />
       <p>{stage.methodPrompt[locale]}</p>
-      {stage.questions.map(question => <PaperReview key={question.id} question={question} onReview={paperReview} />)}
+      {stage.questions.map(question => <PaperReview key={question.id} question={question} onReview={paperReview} independent />)}
     </>}
     </Fragment>
     <div className="studio-actions lesson-next">
