@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test";
-import { STUDIO_BOOKMARK_KEY, resolveStudioRoute } from "../../src/navigation/studioRoute";
+import { STUDIO_BOOKMARK_KEY } from "../../src/navigation/studioBookmark";
+import { stageIds } from "../../src/learning/contracts";
 import { HISTORY_KEY } from "../../src/progress/model";
 
 /** Exclude the validated navigation bookmark from learner-data assertions. */
@@ -11,8 +12,15 @@ export async function learnerStorage(page: Page) {
   const bookmark = local[STUDIO_BOOKMARK_KEY];
   if (bookmark !== undefined) {
     const route = JSON.parse(bookmark);
-    expect(route).toEqual(resolveStudioRoute(route.subject, route.view));
-    expect(route.view).not.toMatch(/^(home|exam)$/);
+    expect(route).toEqual({
+      subject: expect.stringMatching(/^(mathematics|statistics)$/),
+      view: expect.stringMatching(/^(learn|practice|lab|review|progress|catalog)$/),
+      ...(route.lesson ? { lesson: {
+        lessonId: expect.stringMatching(/^mathematics\.[a-z-]+$/),
+        stageId: expect.stringMatching(new RegExp(`^(${stageIds.join("|")})$`)),
+      } } : {}),
+    });
+    if (route.lesson) expect([route.subject, route.view]).toEqual(["mathematics", "learn"]);
     delete local[STUDIO_BOOKMARK_KEY];
   }
   return { local, session };

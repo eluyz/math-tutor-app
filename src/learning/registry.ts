@@ -1,3 +1,5 @@
+import { lessonPractice } from "./lessonPractice";
+import { beginnerByContentId, beginnerLessons, type BeginnerLesson } from "./content/beginner";
 import { competencyIndex } from "../competencyIndex";
 import { legacyDifficulties, type Difficulty } from "../difficulty";
 import type { CategoryId } from "../exercises";
@@ -69,29 +71,24 @@ const mathCategorySkills = (Object.keys(mathPrerequisites) as CategoryId[]).map(
   }),
 );
 
-const introductorySkills = [
-  {
-    id: "mathematics.number-sense",
-    subject: "mathematics",
-    title: { pl: "Liczenie i porównywanie liczb", en: "Counting and comparing numbers" },
-    prerequisites: [],
-    practice: [],
-  },
-  {
-    id: "mathematics.sequence-notation",
-    subject: "mathematics",
-    title: { pl: "Numer i wartość wyrazu ciągu", en: "Term index and value" },
-    prerequisites: ["mathematics.number-sense", "mathematics.fractions"],
-    practice: [],
-  },
-  {
-    id: "mathematics.finite-rational-limit",
-    subject: "mathematics",
-    title: { pl: "Skończona granica ilorazu liniowego", en: "Finite limit of a linear ratio" },
-    prerequisites: ["mathematics.sequence-notation", "mathematics.algebra"],
-    practice: [{ subject: "mathematics", familyId: "sequence-rational", difficulty: "easy" }],
-  },
-] as const satisfies readonly SkillDefinition[];
+function prerequisitesFor(lesson: BeginnerLesson): SkillId[] {
+  return lesson.prerequisites.map(id => {
+    const prerequisite = beginnerByContentId.get(id);
+    if (!prerequisite) throw new Error(`Unknown prerequisite: ${id}`);
+    return prerequisite.skillId;
+  });
+}
+
+const beginnerSkills = beginnerLessons.map((lesson): SkillDefinition => {
+  const practice = lessonPractice[lesson.registryLessonId];
+  return {
+  id: lesson.skillId,
+  subject: lesson.subject,
+  title: lesson.title,
+  prerequisites: prerequisitesFor(lesson),
+    practice: practice ? [practice] : [],
+  };
+});
 
 const statisticsPrerequisites: Partial<Record<StatisticsTopic, readonly SkillId[]>> = {
   "data-tables": ["mathematics.fractions"],
@@ -123,43 +120,22 @@ const sequenceStageTitles = {
 
 export const learningRegistry = {
   subjects: subjectStatus,
-  skills: [...introductorySkills, ...mathCategorySkills, ...statisticsSkills] as readonly SkillDefinition[],
-  lessons: [
-    {
-      id: "mathematics.first-numbers",
-      subject: "mathematics",
-      title: { pl: "Pierwsze liczby", en: "First numbers" },
-      availability: "planned",
-      teaches: ["mathematics.number-sense"],
-      prerequisites: [],
-      stages: [],
-    },
-    {
-      id: "mathematics.first-fractions",
-      subject: "mathematics",
-      title: { pl: "Pierwsze ułamki", en: "First fractions" },
-      availability: "planned",
-      teaches: ["mathematics.fractions"],
-      prerequisites: mathPrerequisites.fractions,
-      stages: [],
-    },
-    {
-      id: "mathematics.first-sequence-limit",
-      subject: "mathematics",
-      title: { pl: "Granice ciągów", en: "Sequence limits" },
-      availability: "prototype",
-      teaches: ["mathematics.sequence-notation", "mathematics.finite-rational-limit"],
-      prerequisites: ["mathematics.fractions", "mathematics.algebra"],
-      stages: stageIds.map(id => ({
-        id,
-        title: sequenceStageTitles[id],
-        ...(id === "intuition" && { labPresetId: "sequence-approach" }),
-        ...(id === "independent" && {
-          practice: { subject: "mathematics", familyId: "sequence-rational", difficulty: "easy" },
-        }),
-      })),
-    },
-  ] as readonly LessonDefinition[],
+  skills: [...beginnerSkills, ...mathCategorySkills, ...statisticsSkills] as readonly SkillDefinition[],
+  lessons: beginnerLessons.map((lesson): LessonDefinition => ({
+    id: lesson.registryLessonId,
+    subject: lesson.subject,
+    title: lesson.title,
+    availability: "published",
+    teaches: [lesson.skillId],
+    prerequisites: prerequisitesFor(lesson),
+    stages: stageIds.map(id => ({
+      id,
+      title: sequenceStageTitles[id],
+      ...(id === "intuition" && ["mathematics.beginner-limit-meaning", "mathematics.first-sequence-limit"].includes(lesson.registryLessonId)
+        && { labPresetId: "sequence-approach" }),
+      ...(id === "independent" && { practice: lessonPractice[lesson.registryLessonId] }),
+    })),
+  })),
   competencies: competencyIndex,
   mathematicsPractice,
   statisticsTopics,

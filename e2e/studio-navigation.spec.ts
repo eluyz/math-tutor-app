@@ -24,9 +24,9 @@ for (const width of widths) for (const locale of ["pl", "en"] as const) {
     const heading = page.locator("#studio-title");
     await expect(heading).toHaveText(en ? "Overview" : "Pulpit");
     await expect(page.locator("body")).not.toContainText(/własnym tempie|own pace|odkryj świat|your journey/i);
-    const paragraph = page.locator(".studio-hero p").last();
+    const paragraph = page.locator(".studio-dashboard p").last();
     const [fg, bg] = await paragraph.evaluate(el => [
-      getComputedStyle(el).color, getComputedStyle(el.closest(".studio-hero")!).backgroundColor,
+      getComputedStyle(el).color, getComputedStyle(document.documentElement).backgroundColor,
     ]);
     expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
     async function checkLayout() {
@@ -44,14 +44,14 @@ for (const width of widths) for (const locale of ["pl", "en"] as const) {
     await page.keyboard.press("Enter");
     await expect(heading).toBeFocused();
     await expect(page.locator(".studio-panel")).toHaveCSS("animation-name", "none");
-    await expect(page.locator(".studio-lessons")).toContainText(en ? "Prototype preview" : "Podgląd prototypu");
+    await expect(page.locator(".studio-lessons button")).toHaveCount(26);
     await checkLayout();
     await page.locator('[data-mode="lab"]').click();
     const slider = page.getByRole("slider");
     await slider.focus();
     await page.keyboard.press("End");
-    await expect(slider).toHaveValue("16");
-    await expect(page.locator("output")).toContainText(en ? "2.0625" : "2,0625");
+    await expect(slider).toHaveValue("120");
+    await expect(page.locator(".mt-lab-readings")).toContainText(en ? "2.008333" : "2,008333");
     await checkLayout();
     if (process.env.MT_STUDIO_CAPTURE && width === 1280 && !en)
       await page.screenshot({ path: "docs/v2/screenshots/navigation/lab-1280-pl.png", fullPage: true });
@@ -85,7 +85,7 @@ test("subject, mode, language and history restore the available route", async ({
   await expect(page).toHaveURL(/view=practice/);
   await expect(page.locator("#statistics-title")).toBeVisible();
   await page.goto("?subject=unknown&view=unknown");
-  await expect(page.locator(".studio-hero")).toBeVisible();
+  await expect(page.locator(".studio-dashboard")).toBeVisible();
 });
 
 test("focus, modes and history preserve active session and the unsubmitted math answer", async ({ page }) => {

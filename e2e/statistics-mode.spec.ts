@@ -250,9 +250,11 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
       await expect(panel.locator(".learning-hint,.solution-panel,.feedback")).toHaveCount(0);
       await expect(first).toBeFocused();
 
-      // A forged DOM value exercises the otherwise unreachable invalid-response path.
-      await first.evaluate(element => { (element as HTMLInputElement).value = "invalid-choice"; });
-      await first.click();
+      // Keep the forged choice and activation in the same browser task.
+      await first.evaluate((radio: HTMLInputElement) => {
+        radio.value = "invalid-choice";
+        radio.click();
+      });
       await check.click();
       await expect(group).toHaveAttribute("aria-invalid", "true");
       await expect(panel.locator(".feedback")).toContainText(c.invalid);

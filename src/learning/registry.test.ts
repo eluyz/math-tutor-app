@@ -148,8 +148,8 @@ describe("existing practice inventory", () => {
     expect(registry.statisticsTopics.filter(topic => topic.practice === null)).toHaveLength(10);
     expect(registry.subjects.econometrics).toBe("planned");
     expect(registry.subjects["financial-mathematics"]).toBe("planned");
-    expect(registry.lessons.filter(lesson => lesson.availability !== "planned")).toEqual([pilot]);
-    expect(pilot.availability).toBe("prototype");
+    expect(registry.lessons.filter(lesson => lesson.availability === "published")).toHaveLength(26);
+    expect(pilot.availability).toBe("published");
     expect(pilot).not.toHaveProperty("mastery");
     expect(isPracticeAvailable({ subject: "mathematics", familyId: "absent", difficulty: "easy" })).toBe(false);
   });

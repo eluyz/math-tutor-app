@@ -31,3 +31,7 @@ The mobile shell wraps the modes in a grid and moves quick start above the pract
 ### Interface copy standard
 
 Name views and controls by their function. Use short, specific labels and state what an action does. Use the same standard in Polish and English. Omit marketing slogans, motivational filler, decorative labels and copy that repeats information already visible. Keep complete mathematical explanations, instructions for calculations and feedback that helps learners diagnose an error or choose a method.
+
+## Lesson runner acceptance
+
+A compact home keeps the first learning and practice actions visible. The lesson header shows the current stage and a keyboard-operable selector. At 375×812 a simple exercise presents its prompt, answer and Check together. Complex forms and worked steps can scroll naturally. Use structural MathML for displayed fractions, roots, powers and limit notation, with readable linear wording for authored prose. Check hints and worked solutions appear on explicit action. Offer a whole-solution view along with step-by-step explanation. Keep paper self-check labels explicit in both languages, preserve the current response on language changes and keep focus and reduced motion behavior testable.
