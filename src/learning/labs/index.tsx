@@ -34,7 +34,7 @@ function Frame({ locale, title, formula, prediction, explanation, question, answ
   </section>;
 }
 function Readings({ items }: { items: readonly (readonly [string, string])[] }) {
-  return <dl className="mt-lab-readings">{items.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>;
+  return <dl className="mt-lab-readings" aria-live="polite" aria-atomic="true">{items.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>;
 }
 function Plot({ locale, bounds, xticks, yticks, xLabel, yLabel, children }: Props & {
   bounds: Bounds; xticks: readonly number[]; yticks: readonly number[]; xLabel: string; yLabel: string;
@@ -70,7 +70,7 @@ export function SequenceLab({ locale }: Props) {
     question={t("Jaki najmniejszy n daje odległość ściśle mniejszą niż 0,01? Czy wyraz może być równy 2?", "What is the smallest n with distance strictly below 0.01? Can a term equal 2?")}
     answer={t("n = 101, ponieważ n = 100 daje dokładnie 0,01. Żaden wyraz nie jest równy 2, bo 1/n > 0.", "n = 101, since n = 100 gives exactly 0.01. No term equals 2 because 1/n > 0.")}>
     <Slider locale={locale} label={t("Numer wyrazu n", "Term index n")} range={sequenceRange} value={n} change={setN} />
-    <Plot locale={locale} bounds={[0, 122, 1.8, 3.1]} xticks={[1, 30, 60, 90, 120]} yticks={[2, 2.5, 3]} xLabel="n" yLabel="aₙ">
+    <Plot locale={locale} bounds={[0, 124, 1.8, 3.1]} xticks={[1, 30, 60, 90, 120]} yticks={[2, 2.5, 3]} xLabel="n" yLabel="aₙ">
       {(X, Y) => <><path className="mt-lab-reference" d={`M45 ${Y(2)}H315`} />
         {Array.from({ length: sequenceRange.max }, (_, i) => sequenceAt(i + 1)).map(p => <circle key={p.n} className="mt-lab-point" cx={X(p.n)} cy={Y(p.term)} r="1.7" />)}
         <circle className="mt-lab-halo" cx={X(n)} cy={Y(s.term)} r="6" /><circle className="mt-lab-point" cx={X(n)} cy={Y(s.term)} r="3" /></>}
@@ -97,7 +97,7 @@ export function DerivativeLab({ locale }: Props) {
         {[-1, -0.5, -0.25, -0.125, 0.125, 0.25, 0.5, 1].map(v => <option key={v} value={v}>{f(v)}</option>)}
       </select>
     </label>
-    <Plot locale={locale} bounds={[-3, 3, -1, 9.5]} xticks={[-3,-2,-1,0,1,2,3]} yticks={[0,2,4,6,8]} xLabel="x" yLabel="y">
+    <Plot locale={locale} bounds={[-3.2, 3.2, -1, 9.5]} xticks={[-3,-2,-1,0,1,2,3]} yticks={[0,2,4,6,8]} xLabel="x" yLabel="y">
       {(X, Y) => <><path className="mt-lab-curve" d={curve(X, Y, Array.from({length: 121}, (_, i) => {const a = -3 + i / 20; return [a, a * a] as const;}))} />
         <path className="mt-lab-reference" d={curve(X, Y, [[-3, tangentValue(-3,x)], [3,tangentValue(3,x)]])} />
         <path className="mt-lab-secant" d={curve(X, Y, [[x,d.y],[x+h,(x+h)**2]])} />
