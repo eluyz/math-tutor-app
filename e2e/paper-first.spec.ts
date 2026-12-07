@@ -87,6 +87,7 @@ test("failed IndexedDB reserves offline exposure in the safety journal and recon
   const evidence = await readEvidence(page);
   expect(Object.values(evidence.attempts).at(-1)?.fresh).toBe(false);
   expect(evidence.skills).toEqual({});
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage).filter(key => key.includes(".pending-exposure.v1:")))).toEqual([]);
 });
 
 test("paper-first keeps the v1 histories and existing IndexedDB activity through reload", async ({ page }) => {

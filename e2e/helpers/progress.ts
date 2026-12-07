@@ -27,6 +27,11 @@ export async function learnerStorage(page: Page) {
 }
 
 export async function expectOnlyProgressStorage(page: Page) {
+  // An unassessed prompt can render before IndexedDB reconciles its write-ahead identity.
+  await expect.poll(async () => {
+    const { local } = await learnerStorage(page);
+    return Object.keys(local).filter(key => key !== HISTORY_KEY);
+  }).toEqual([]);
   const { local, session } = await learnerStorage(page);
   expect(Object.keys(session)).toEqual([]);
   expect(Object.keys(local).filter(key => key !== HISTORY_KEY)).toEqual([]);
