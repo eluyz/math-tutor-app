@@ -23,24 +23,8 @@ import {
   type GeneratedTask,
 } from "./generators";
 import { emptyAnswer, describeInput, type AnswerInput } from "./answers";
-import { IntegratedGraphDisplay } from "./IntegratedGraphDisplay";
-import { IntegratedJumpDisplay } from "./IntegratedJumpDisplay";
-import { JumpGapUnboundedDisplay } from "./university/graphJumpGapUnboundedDisplay";
+import { TaskVisuals } from "./TaskVisuals";
 import { AnswerFields } from "./AnswerFields";
-import { MatrixDisplay } from "./MatrixDisplay";
-import { DeterminantDisplay } from "./DeterminantDisplay";
-import { RadicalDeterminantDisplay } from "./RadicalDeterminantDisplay";
-import { FunctionGraphDisplay } from "./FunctionGraphDisplay";
-import { GraphGapDisplay } from "./GraphGapDisplay";
-import { PuncturedSymmetryDisplay } from "./PuncturedSymmetryDisplay";
-import { AsymptoteRangeDisplay } from "./AsymptoteRangeDisplay";
-import { IntegratedAsymptoteDisplay } from "./IntegratedAsymptoteDisplay";
-import { EvenOpenRangeDisplay } from "./university/graphEvenOpenRangeDisplay";
-import { SingleHoleRecoveryDisplay } from "./university/graphSingleHoleRecoveryDisplay";
-import { DerivativeSketchDisplay } from "./DerivativeSketchDisplay";
-import { isUniversityTask } from "./university/catalog";
-import { LinearAlgebraDisplay } from "./LinearAlgebraDisplay";
-import { isLinearAlgebraProblem, isFunctionGraphProblem } from "./university/schema";
 import {
   advanceSession,
   createSession,
@@ -630,7 +614,7 @@ export default function App() {
         <button type="button" aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}>{focusMode ? studio.unfocus : studio.focus}</button>
       </div>
       {route.lesson
-        ? <Suspense fallback={null}><LessonRunner key={`${route.lesson.lessonId}:${route.lesson.stageId}`}
+        ? <Suspense fallback={null}><LessonRunner key={route.lesson.lessonId}
             point={route.lesson} onDraftChange={setLessonDraft}
             onNavigate={point => navigate(subject, "learn", point)} /></Suspense>
         : <StudioPanels route={route} bookmark={bookmark} lastLesson={lastLesson} locale={locale} onNavigate={navigate} onDraftChange={setLessonDraft} />}
@@ -703,64 +687,7 @@ export default function App() {
                   >
                     {active.question}
                   </div>
-                  {isUniversityTask(active) && (isFunctionGraphProblem(active.university)) && (
-                    <FunctionGraphDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-integrated-jump" && (
-                    <IntegratedJumpDisplay problem={active.university} locale={locale}/>
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-jump-gap-unbounded" && (
-                    <JumpGapUnboundedDisplay problem={active.university} locale={locale}/>
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-integrated-properties" && (
-                    <IntegratedGraphDisplay problem={active.university} locale={locale}/>
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-integrated-asymptotes" && (
-                    <IntegratedAsymptoteDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-even-open-range" && (
-                    <EvenOpenRangeDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-single-hole-recovery" && (
-                    <SingleHoleRecoveryDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-asymptote-range" && (
-                    <AsymptoteRangeDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && (active.university.kind === "function-punctured-symmetry" || active.university.kind === "function-integrated-punctures") && (
-                    <PuncturedSymmetryDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-disconnected-injectivity" && (
-                    <GraphGapDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-disconnected-monotonicity" && (
-                    <GraphGapDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-disconnected-range" && (
-                    <GraphGapDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-disconnected-domain" && (
-                    <GraphGapDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "derivative-sign-sketch" && (
-                    <DerivativeSketchDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "determinant" && (
-                    <DeterminantDisplay matrix={active.university.matrix} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "determinant-radical-two" && (
-                    <RadicalDeterminantDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && isLinearAlgebraProblem(active.university) && (
-                    <LinearAlgebraDisplay problem={active.university} />
-                  )}
-                  {"matrices" in active && active.matrices && (
-                    <div className="given-matrices">
-                      {active.matrices.map((matrix) => (
-                        <MatrixDisplay key={matrix.label} {...matrix} />
-                      ))}
-                    </div>
-                  )}
+                  <TaskVisuals task={active} locale={locale} />
                   {"startingHint" in active && (
                     <p className="starting-hint">
                       <strong>{a.starting}</strong> {active.startingHint}

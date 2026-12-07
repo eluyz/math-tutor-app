@@ -10,7 +10,7 @@ export type CourseRecord = {
   title: LocalizedText; prerequisites: readonly LessonId[];
   practice?: readonly MathPractice[]; practiceScope?: string; catalogBacked?: boolean;
   familyRefs: readonly FamilyRef[]; primaryFamilies: readonly string[];
-  boundary?: LocalizedText; labPresetId?: LabPresetId;
+  assessment: string; boundary?: LocalizedText; labPresetId?: LabPresetId;
 };
 export const courseCatalogue = data as readonly CourseRecord[];
 export const catalogueByLesson = new Map(courseCatalogue.map(entry => [entry.registryLessonId, entry]));

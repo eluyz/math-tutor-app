@@ -20,7 +20,7 @@ const result = manifest.routes.map(route => {
     ...lesson, catalogBacked: !prior || undefined,
     familyRefs: route.practice,
     primaryFamilies: route.practice.map(ref => ref.familyId).filter(id => !owners.has(id) || owners.get(id) === route.id),
-    boundary: route.boundary, labPresetId: route.labPresetId,
+    assessment: route.assessment, boundary: route.boundary, labPresetId: route.labPresetId,
   };
 });
 const target = new URL("catalogue.json", dir);

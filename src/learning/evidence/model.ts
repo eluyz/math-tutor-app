@@ -2,7 +2,7 @@ import type { ReviewCycle } from "./calendar";
 import type { LessonId, SkillId, StageId } from "../contracts";
 
 export type Outcome = "correct" | "incorrect" | "invalid";
-export type Context = "worked" | "guided" | "independent" | "review";
+export type Context = "worked" | "guided" | "practice" | "independent" | "review";
 export type Method = "unassessed" | "justified" | "needs-work";
 export type Target = { taskId: string; key: string };
 export type Attempt = {
@@ -82,7 +82,7 @@ export function applyEvidence(state: Snapshot, command: Command, at: number): At
     attempt.method = command.method;
   }
   if (command.outcome === "correct") {
-    if (attempt.first === "correct" && !attempt.help && attempt.fresh && attempt.context !== "guided" && at >= state.lastAt) {
+    if (attempt.first === "correct" && !attempt.help && attempt.fresh && (attempt.context === "independent" || attempt.context === "review") && at >= state.lastAt) {
       attempt.credited = "independent";
       skill.independent++;
     } else {

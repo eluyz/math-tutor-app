@@ -10,7 +10,8 @@
     },
     "prerequisites": [],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-arithmetic",
@@ -25,7 +26,8 @@
       "mathematics.beginner-number-sense"
     ],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-signed",
@@ -54,7 +56,8 @@
       "signed-add",
       "signed-subtract-negative",
       "signed-product"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-order",
@@ -83,7 +86,8 @@
       "order-add-product",
       "order-subtract-product",
       "order-parentheses"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-fraction-meaning",
@@ -98,7 +102,8 @@
       "mathematics.beginner-order"
     ],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-fraction-operations",
@@ -127,7 +132,8 @@
       "fraction-add",
       "fraction-subtract",
       "fraction-product"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-powers",
@@ -142,7 +148,8 @@
       "mathematics.beginner-fraction-operations"
     ],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-roots",
@@ -157,7 +164,8 @@
       "mathematics.beginner-powers"
     ],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-symbols",
@@ -181,7 +189,8 @@
     ],
     "primaryFamilies": [
       "algebra-substitute"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-brackets",
@@ -222,7 +231,8 @@
       "quadratic-square-sum",
       "quadratic-square-difference",
       "quadratic-difference-squares"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-like-terms",
@@ -248,7 +258,8 @@
     "primaryFamilies": [
       "algebra-like-terms",
       "algebra-monomials"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-factor-cancel",
@@ -264,7 +275,8 @@
       "mathematics.beginner-fraction-operations"
     ],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-equations",
@@ -298,7 +310,8 @@
       "equation-subtract",
       "equation-fraction",
       "equation-fraction-balance"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-functions",
@@ -330,7 +343,8 @@
     ],
     "primaryFamilies": [
       "function-value"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-sequence-notation",
@@ -347,7 +361,8 @@
       "mathematics.beginner-fraction-operations"
     ],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-sequence-properties",
@@ -369,7 +384,8 @@
     ],
     "primaryFamilies": [
       "sequence-monotonic-bounded"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-limit-meaning",
@@ -385,7 +401,8 @@
       "mathematics.beginner-equations"
     ],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-linear-ratio",
@@ -407,7 +424,8 @@
     ],
     "primaryFamilies": [
       "sequence-rational"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-polynomial-limits",
@@ -433,7 +451,8 @@
     ],
     "primaryFamilies": [
       "sequence-polynomial-source-shapes"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-radical-ratio",
@@ -463,7 +482,8 @@
       "sequence-radical-ratio",
       "sequence-root-quartic",
       "sequence-negative-root-linear"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-conjugate",
@@ -489,7 +509,8 @@
     "primaryFamilies": [
       "sequence-conjugate",
       "sequence-conjugate-source-shapes"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-geometric-exponential",
@@ -519,7 +540,8 @@
       "sequence-geometric",
       "sequence-exponential-ratio",
       "sequence-power-exponential"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-logarithms",
@@ -541,7 +563,8 @@
     ],
     "primaryFamilies": [
       "analysis-power-law"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-euler",
@@ -573,7 +596,8 @@
       "analysis-euler-sequence",
       "sequence-euler-product",
       "sequence-euler-quadratic"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-convergence-theorems",
@@ -590,7 +614,8 @@
       "mathematics.beginner-geometric-exponential"
     ],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-mixed-limits",
@@ -607,7 +632,8 @@
       "mathematics.beginner-convergence-theorems"
     ],
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "mixed-no-mastery"
   },
   {
     "id": "mathematics.matrix-path-read-matrix",
@@ -654,7 +680,8 @@
     "primaryFamilies": [
       "matrix-dimensions",
       "matrix-entry"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-special-matrices",
@@ -684,7 +711,8 @@
     ],
     "practiceScope": "related-only",
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-scale",
@@ -725,7 +753,8 @@
     ],
     "primaryFamilies": [
       "matrix-scale"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-add-subtract",
@@ -786,7 +815,8 @@
     "primaryFamilies": [
       "matrix-add",
       "matrix-subtract"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-transpose",
@@ -826,7 +856,8 @@
     ],
     "primaryFamilies": [
       "matrix-transpose"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-compatibility",
@@ -872,7 +903,8 @@
     ],
     "primaryFamilies": [
       "matrix-compatibility"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-product",
@@ -920,7 +952,8 @@
     ],
     "primaryFamilies": [
       "matrix-product"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-matrix-laws",
@@ -991,7 +1024,8 @@
     "primaryFamilies": [
       "matrix-worksheet-composites",
       "matrix-composite-operations"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-chains",
@@ -1063,7 +1097,8 @@
       "matrix-transpose-dimensions",
       "matrix-four-factor-dimensions",
       "matrix-rectangular-evaluation"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-powers-commutator",
@@ -1118,7 +1153,8 @@
     "primaryFamilies": [
       "matrix-powers",
       "matrix-commutator-three"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-determinant-two",
@@ -1159,7 +1195,8 @@
     ],
     "primaryFamilies": [
       "determinant-two"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-radical-determinants",
@@ -1207,7 +1244,8 @@
     "primaryFamilies": [
       "determinant-radical-two",
       "determinant-radical-mixed-two"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-sarrus",
@@ -1247,7 +1285,8 @@
     ],
     "primaryFamilies": [
       "determinant-sarrus"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-laplace",
@@ -1307,7 +1346,8 @@
       "determinant-laplace-column-three",
       "determinant-laplace-four",
       "determinant-dense-four"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-determinant-laws",
@@ -1366,7 +1406,8 @@
     "primaryFamilies": [
       "determinant-zero-row",
       "determinant-properties"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-gaussian-four",
@@ -1425,7 +1466,8 @@
     "primaryFamilies": [
       "determinant-gaussian-pivot-four",
       "determinant-row-operations"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-determinant-five",
@@ -1485,7 +1527,8 @@
       "determinant-laplace-five",
       "determinant-dense-five",
       "determinant-gaussian-pivot-five"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-determinant-strategy",
@@ -1555,7 +1598,8 @@
     "primaryFamilies": [
       "determinant-strategy-four",
       "determinant-strategy-five"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-rank-elimination",
@@ -1666,7 +1710,8 @@
       "matrix-rank-four-three",
       "matrix-rank-five-four",
       "matrix-rank-six-three"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-rank-minors",
@@ -1709,7 +1754,8 @@
     ],
     "practiceScope": "related-only",
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-inverse-two",
@@ -1764,7 +1810,8 @@
     "primaryFamilies": [
       "inverse-two",
       "inverse-existence"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-inverse-gauss-jordan",
@@ -1811,7 +1858,8 @@
     "primaryFamilies": [
       "inverse-three",
       "inverse-four-gauss-jordan"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-inverse-adjugate",
@@ -1849,7 +1897,8 @@
     ],
     "practiceScope": "related-only",
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-inverse-laws",
@@ -1922,7 +1971,8 @@
       "matrix-negative-square-three",
       "matrix-conjugation-two",
       "matrix-conjugation-three"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-equation-scalar",
@@ -1965,7 +2015,8 @@
     ],
     "practiceScope": "related-only",
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-equation-left-right",
@@ -2051,7 +2102,8 @@
       "inverse-right-source-three",
       "inverse-four-ax-equation",
       "inverse-four-xa-equation"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-equation-shift",
@@ -2124,7 +2176,8 @@
       "matrix-bx-shift",
       "matrix-ax-shift-three",
       "matrix-ax-shift-four"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-equation-right-factor",
@@ -2161,7 +2214,8 @@
     ],
     "practiceScope": "related-only",
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-equation-two-sided",
@@ -2208,7 +2262,8 @@
     "primaryFamilies": [
       "matrix-axb",
       "matrix-axb-three"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-equation-inverse-expression",
@@ -2242,7 +2297,8 @@
     ],
     "primaryFamilies": [
       "matrix-inverse-plus"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-coupled-scalar",
@@ -2290,7 +2346,8 @@
     ],
     "primaryFamilies": [
       "matrix-coupled-equations"
-    ]
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-coupled-matrix",
@@ -2331,7 +2388,8 @@
     ],
     "primaryFamilies": [
       "matrix-coefficient-coupled-equations"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-rank-capelli",
@@ -2391,7 +2449,8 @@
       "capelli-matrices",
       "capelli-given-ranks",
       "capelli-free-parameters"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-mixed",
@@ -2467,7 +2526,8 @@
     ],
     "practiceScope": "supported-subset",
     "familyRefs": [],
-    "primaryFamilies": []
+    "primaryFamilies": [],
+    "assessment": "mixed-no-mastery"
   },
   {
     "id": "mathematics.integration-quadratic-equations",
@@ -2500,7 +2560,8 @@
       "quadratic-discriminant",
       "quadratic-delta-sign",
       "quadratic-roots"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-system-classification",
@@ -2525,6 +2586,7 @@
     "primaryFamilies": [
       "system-classification"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Klasyfikacja i wartości przy rozwiązaniu jednoznacznym; nie jest to ocena rysunku prostych.",
       "en": "Classification and values for a unique solution; this does not grade a line sketch."
@@ -2551,7 +2613,8 @@
     ],
     "primaryFamilies": [
       "system-substitution"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-system-elimination",
@@ -2564,7 +2627,8 @@
     },
     "prerequisites": [
       "mathematics.integration-system-classification",
-      "mathematics.beginner-brackets"
+      "mathematics.beginner-brackets",
+      "mathematics.integration-system-substitution"
     ],
     "practiceScope": "existing-family-candidate",
     "catalogBacked": true,
@@ -2575,7 +2639,8 @@
     ],
     "primaryFamilies": [
       "system-elimination"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-system-chains",
@@ -2604,39 +2669,10 @@
       "system-chain-five",
       "system-chain-five-unknowns"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Silnik sprawdza wskazaną niewiadomą, a nie automatycznie każdą wartość pośrednią.",
       "en": "The engine checks the requested unknown, not automatically every intermediate value."
-    }
-  },
-  {
-    "id": "mathematics.integration-system-inverse",
-    "registryLessonId": "mathematics.integration-system-inverse",
-    "skillId": "mathematics.integration-system-inverse",
-    "subject": "mathematics",
-    "title": {
-      "pl": "Metoda macierzowa Ax=b",
-      "en": "Inverse-matrix method Ax=b"
-    },
-    "prerequisites": [
-      "mathematics.integration-system-elimination",
-      "mathematics.matrix-path-equation-left-right",
-      "mathematics.matrix-path-inverse-two"
-    ],
-    "practiceScope": "supported-subset",
-    "catalogBacked": true,
-    "familyRefs": [
-      {
-        "familyId": "inverse-applications",
-        "levels": [
-          "medium"
-        ]
-      }
-    ],
-    "primaryFamilies": [],
-    "boundary": {
-      "pl": "Wybierz medium z jedną kolumną b; nie utożsamiaj wielokolumnowych równań AX=B z jednym układem.",
-      "en": "Choose medium with one right-hand-side column; do not equate multi-column AX=B with a single system."
     }
   },
   {
@@ -2666,6 +2702,7 @@
       "cramer-applicability",
       "system-cramer-two"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Istniejąca diagnostyka Cramera używa macierzy kwadratowych. Warunek kwadratowości połącz z lekcjami wymiarów i rzędu; nie zaliczaj oceny prostokątnych przypadków na podstawie tych zadań.",
       "en": "Existing Cramer diagnostics use square matrices. Link the square-matrix condition to dimensions and rank lessons; these tasks do not assess rectangular cases."
@@ -2702,6 +2739,7 @@
       "cramer-determinants-three",
       "cramer-eligibility-solve-three"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Rodzina determinantów sprawdza D i Dᵢ, nie wszystkie xᵢ; do rozwiązania użyj rodziny solve.",
       "en": "The determinants family checks D and Dᵢ, not all xᵢ; use the solve family for the solution."
@@ -2744,6 +2782,7 @@
       "cramer-four-singular-minors",
       "cramer-four-forced-pivot"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "D=0 wymaga klasyfikacji rzędem; zadania determinantów nie zastępują pełnego rozwiązania.",
       "en": "D=0 requires rank classification; determinant-only tasks do not replace a full solution."
@@ -2779,7 +2818,8 @@
       "gauss-unique",
       "gauss-four-forced-pivot",
       "gauss-overdetermined-4x3-unique"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-system-rank-classification",
@@ -2819,9 +2859,42 @@
       "system-rectangular-4x3",
       "gauss-four-dependent-diagnostic"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Odpowiedź klasyfikacyjna nie ocenia dowolnego symbolicznego opisu całej rodziny rozwiązań.",
       "en": "A classification response does not grade arbitrary symbolic representations of an entire solution family."
+    }
+  },
+  {
+    "id": "mathematics.integration-system-inverse",
+    "registryLessonId": "mathematics.integration-system-inverse",
+    "skillId": "mathematics.integration-system-inverse",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Metoda macierzowa Ax=b",
+      "en": "Inverse-matrix method Ax=b"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-elimination",
+      "mathematics.matrix-path-equation-left-right",
+      "mathematics.matrix-path-inverse-two",
+      "mathematics.integration-system-rank-classification"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "inverse-applications",
+        "levels": [
+          "medium"
+        ]
+      }
+    ],
+    "primaryFamilies": [],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Wybierz medium z jedną kolumną b; nie utożsamiaj wielokolumnowych równań AX=B z jednym układem.",
+      "en": "Choose medium with one right-hand-side column; do not equate multi-column AX=B with a single system."
     }
   },
   {
@@ -2862,6 +2935,7 @@
       "gauss-rectangular-4x3-parameters",
       "gauss-rectangular-2x3-parameters"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Oceniaj kanoniczne współczynniki parametrów z istniejącego formularza, nie dowolne równoważne zapisy symboliczne.",
       "en": "Assess canonical parameter coefficients using the existing form, not arbitrary equivalent symbolic representations."
@@ -2901,6 +2975,7 @@
       "gauss-three-by-five-three-parameters",
       "gauss-five-three-parameters"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Rozróżnij warianty sprzeczne (klasyfikacja) od parametrycznych (pełne współczynniki).",
       "en": "Distinguish inconsistent variants (classification) from parametric variants (full coefficients)."
@@ -2944,7 +3019,8 @@
       "function-vertex",
       "function-monotonicity",
       "function-range"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-function-domain",
@@ -2972,7 +3048,8 @@
     "primaryFamilies": [
       "function-domain",
       "function-radical-over-linear-domain"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-function-log-domain",
@@ -3000,7 +3077,8 @@
     "primaryFamilies": [
       "analysis-log-domain",
       "function-log-rational-domain"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-function-absolute",
@@ -3024,7 +3102,8 @@
     ],
     "primaryFamilies": [
       "analysis-absolute"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-function-mixed-domain",
@@ -3059,7 +3138,8 @@
     "primaryFamilies": [
       "function-tangent-domain",
       "function-mixed-domain"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-function-graph-basic",
@@ -3103,7 +3183,8 @@
       "function-graph-extrema",
       "function-graph-symmetry",
       "function-graph-injectivity"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-function-graph-gaps",
@@ -3146,7 +3227,8 @@
       "function-disconnected-monotonicity",
       "function-punctured-symmetry",
       "function-asymptote-range"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-function-graph-integrated",
@@ -3193,7 +3275,8 @@
       "function-integrated-asymptotes",
       "function-even-open-range",
       "function-single-hole-recovery"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-function-composition",
@@ -3232,7 +3315,8 @@
       "function-parity",
       "function-affine-inverse",
       "function-mobius-inverse-point"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-function-exp-log-equations",
@@ -3264,7 +3348,8 @@
     "primaryFamilies": [
       "analysis-elementary-equation",
       "analysis-log-inequality"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-limit-point",
@@ -3293,6 +3378,7 @@
       "limit-point",
       "limit-quadratic-ratio-point"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Rodzina limit-point ma różne kształty; przypisuj konkretną metodę dopiero po weryfikacji wariantu.",
       "en": "The limit-point family has different shapes; attribute a specific method only after verifying the variant."
@@ -3328,6 +3414,7 @@
       "limit-cancelled-quadratic-ratio",
       "limit-cancelled-pole"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Nie utożsamiaj usuwalnej nieciągłości z pozostałym biegunem. Współdzielona rodzina limit-point wymaga dopasowania wariantu.",
       "en": "Do not equate removable discontinuities with remaining poles. The shared limit-point family requires variant matching."
@@ -3355,7 +3442,8 @@
     ],
     "primaryFamilies": [
       "limit-conjugate"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-limit-infinity",
@@ -3396,7 +3484,8 @@
       "limit-mixed-fractional-roots",
       "limit-exponential-function-ratio",
       "limit-root-infinity-conjugates"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-limit-euler",
@@ -3424,7 +3513,8 @@
     "primaryFamilies": [
       "analysis-euler-function",
       "analysis-euler-function-infinity"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-limit-asymptotes",
@@ -3460,7 +3550,8 @@
       "analysis-asymptote-horizontal",
       "analysis-asymptote-oblique",
       "analysis-asymptotes-combined-rational"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-limit-continuity",
@@ -3493,6 +3584,7 @@
       "limit-piecewise-heine",
       "limit-oscillatory-heine"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Zachowaj istniejące argumenty Heinego; odpowiedź klasyfikacyjna nie jest oceną dowodu ogólnego.",
       "en": "Retain existing Heine arguments; a classification answer does not grade a general proof."
@@ -3538,6 +3630,7 @@
       "derivative-fractional-powers",
       "derivative-higher-root-powers"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Wykorzystaj istniejące laboratorium x² i rozwiązania. Nie deklaruj sprawdzania ogólnego dowodu definicji pochodnej.",
       "en": "Use the existing x² lab and solutions. Do not claim assessment of a general derivative-definition proof."
@@ -3581,7 +3674,8 @@
       "derivative-product-point",
       "derivative-quotient-point",
       "derivative-quadratic-quotient"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-derivative-chain",
@@ -3621,7 +3715,8 @@
       "derivative-trig-chain",
       "derivative-trig-special-point",
       "derivative-log-quadratic"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-limit-lhospital",
@@ -3651,6 +3746,7 @@
       "analysis-lhospital",
       "analysis-lhospital-infinity"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Katalog objaśnia warunki stosowalności dla swoich wariantów. Wynik liczbowy nie zalicza ogólnego dowodu warunków.",
       "en": "The catalog explains applicability conditions for its variants. A numerical result does not assess a general proof of the conditions."
@@ -3693,7 +3789,8 @@
       "analysis-study-quartic",
       "analysis-study-rational-shift",
       "derivative-stationary"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-derivative-nondifferentiability",
@@ -3725,7 +3822,8 @@
       "derivative-absolute-one-sided",
       "derivative-piecewise-point",
       "derivative-vertical-cusp"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-derivative-concavity",
@@ -3749,7 +3847,8 @@
     ],
     "primaryFamilies": [
       "analysis-concavity"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-derivative-function-study",
@@ -3788,6 +3887,7 @@
       "analysis-study-smooth-rational",
       "analysis-study-hole-pole"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Istniejące rozwiązania analizują funkcję, ale formularze wybranych rodzin oceniają współrzędne punktów lub wartości ekstremów, nie wszystkie elementy badania.",
       "en": "Existing solutions study the function, but selected family forms grade coordinates or extremum values, not every analysis component."
@@ -3822,6 +3922,7 @@
     "primaryFamilies": [
       "derivative-sign-sketch"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "derivative-sign-sketch ocenia cztery współrzędne, nie sam rysunek. Pozostaw szkic i uzasadnienie do oceny na papierze.",
       "en": "derivative-sign-sketch grades four coordinates, not the sketch itself. Leave sketch and justification to paper review."
@@ -3860,6 +3961,7 @@
       "derivative-profit-maximum",
       "derivative-economics"
     ],
+    "assessment": "supported-subset",
     "boundary": {
       "pl": "Zastosowania i pełne badanie mają różne cele odpowiedzi; wybieraj wariant globalny z właściwego poziomu.",
       "en": "Applications and full studies have different answer targets; select a global-extremum variant at its actual supported level."
@@ -3891,7 +3993,8 @@
     "primaryFamilies": [
       "integral-direct",
       "integral-direct-product"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-integral-table",
@@ -3923,7 +4026,35 @@
       "integral-table",
       "integral-table-arctan",
       "integral-table-i02-stage"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-integral-definite",
+    "registryLessonId": "mathematics.integration-integral-definite",
+    "skillId": "mathematics.integration-integral-definite",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Całka oznaczona, sumy i pole ze znakiem",
+      "en": "Definite integral, sums and signed area"
+    },
+    "prerequisites": [
+      "mathematics.integration-integral-direct",
+      "mathematics.integration-limit-continuity",
+      "mathematics.integration-integral-table"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-definite"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-definite"
+    ],
+    "assessment": "existing-family-candidate",
+    "labPresetId": "linear-left-sum"
   },
   {
     "id": "mathematics.integration-integral-substitution",
@@ -3955,7 +4086,8 @@
       "integral-substitution",
       "integral-substitution-definite",
       "integral-log-substitution"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-integral-parts",
@@ -3991,7 +4123,8 @@
       "integral-parts-definite",
       "integral-parts-trig-linear",
       "integral-parts-trig-quadratic"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-integral-recurring",
@@ -4014,32 +4147,8 @@
     ],
     "primaryFamilies": [
       "integral-recurring"
-    ]
-  },
-  {
-    "id": "mathematics.integration-integral-definite",
-    "registryLessonId": "mathematics.integration-integral-definite",
-    "skillId": "mathematics.integration-integral-definite",
-    "subject": "mathematics",
-    "title": {
-      "pl": "Całka oznaczona, sumy i pole ze znakiem",
-      "en": "Definite integral, sums and signed area"
-    },
-    "prerequisites": [
-      "mathematics.integration-integral-direct",
-      "mathematics.integration-limit-continuity"
     ],
-    "practiceScope": "existing-family-candidate",
-    "catalogBacked": true,
-    "familyRefs": [
-      {
-        "familyId": "integral-definite"
-      }
-    ],
-    "primaryFamilies": [
-      "integral-definite"
-    ],
-    "labPresetId": "linear-left-sum"
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-integral-improper",
@@ -4076,7 +4185,8 @@
       "integral-improper-endpoint",
       "integral-improper-interior-power",
       "integral-improper-interior-pv"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-integral-area",
@@ -4109,7 +4219,8 @@
       "integral-area-between",
       "integral-area-parabolas",
       "integral-area-horizontal-slices"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-integral-arc",
@@ -4138,7 +4249,8 @@
     "primaryFamilies": [
       "integral-arc-length",
       "integral-arc-parametric"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-multivar-limits",
@@ -4178,7 +4290,8 @@
       "multivar-polar-homogeneous-limit",
       "multivar-angular-continuity",
       "multivar-anisotropic-limit"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-multivar-partials",
@@ -4230,7 +4343,8 @@
       "multivar-trig-partial",
       "multivar-rational-partial",
       "multivar-source-shape-partial"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.integration-multivar-extrema",
@@ -4288,6 +4402,7 @@
       "multivar-bilinear-extrema",
       "multivar-cubic-extrema-full",
       "multivar-quadratic-cubic-extrema"
-    ]
+    ],
+    "assessment": "existing-family-candidate"
   }
 ]

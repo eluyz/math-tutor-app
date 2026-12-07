@@ -1781,7 +1781,8 @@
       },
       "requires": [
         "mathematics.integration-system-classification",
-        "mathematics.beginner-brackets"
+        "mathematics.beginner-brackets",
+        "mathematics.integration-system-substitution"
       ],
       "decision": "REUSE",
       "assessment": "existing-family-candidate",
@@ -1815,33 +1816,6 @@
       "boundary": {
         "pl": "Silnik sprawdza wskazaną niewiadomą, a nie automatycznie każdą wartość pośrednią.",
         "en": "The engine checks the requested unknown, not automatically every intermediate value."
-      }
-    },
-    {
-      "id": "mathematics.integration-system-inverse",
-      "kind": "planned-lesson-route",
-      "title": {
-        "pl": "Metoda macierzowa Ax=b",
-        "en": "Inverse-matrix method Ax=b"
-      },
-      "requires": [
-        "mathematics.integration-system-elimination",
-        "mathematics.matrix-path-equation-left-right",
-        "mathematics.matrix-path-inverse-two"
-      ],
-      "decision": "REUSE",
-      "assessment": "supported-subset",
-      "practice": [
-        {
-          "familyId": "inverse-applications",
-          "levels": [
-            "medium"
-          ]
-        }
-      ],
-      "boundary": {
-        "pl": "Wybierz medium z jedną kolumną b; nie utożsamiaj wielokolumnowych równań AX=B z jednym układem.",
-        "en": "Choose medium with one right-hand-side column; do not equate multi-column AX=B with a single system."
       }
     },
     {
@@ -1991,6 +1965,34 @@
       "boundary": {
         "pl": "Odpowiedź klasyfikacyjna nie ocenia dowolnego symbolicznego opisu całej rodziny rozwiązań.",
         "en": "A classification response does not grade arbitrary symbolic representations of an entire solution family."
+      }
+    },
+    {
+      "id": "mathematics.integration-system-inverse",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Metoda macierzowa Ax=b",
+        "en": "Inverse-matrix method Ax=b"
+      },
+      "requires": [
+        "mathematics.integration-system-elimination",
+        "mathematics.matrix-path-equation-left-right",
+        "mathematics.matrix-path-inverse-two",
+        "mathematics.integration-system-rank-classification"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "inverse-applications",
+          "levels": [
+            "medium"
+          ]
+        }
+      ],
+      "boundary": {
+        "pl": "Wybierz medium z jedną kolumną b; nie utożsamiaj wielokolumnowych równań AX=B z jednym układem.",
+        "en": "Choose medium with one right-hand-side column; do not equate multi-column AX=B with a single system."
       }
     },
     {
@@ -2871,6 +2873,27 @@
       ]
     },
     {
+      "id": "mathematics.integration-integral-definite",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Całka oznaczona, sumy i pole ze znakiem",
+        "en": "Definite integral, sums and signed area"
+      },
+      "requires": [
+        "mathematics.integration-integral-direct",
+        "mathematics.integration-limit-continuity",
+        "mathematics.integration-integral-table"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-definite"
+        }
+      ],
+      "labPresetId": "linear-left-sum"
+    },
+    {
       "id": "mathematics.integration-integral-substitution",
       "kind": "planned-lesson-route",
       "title": {
@@ -2940,26 +2963,6 @@
           "familyId": "integral-recurring"
         }
       ]
-    },
-    {
-      "id": "mathematics.integration-integral-definite",
-      "kind": "planned-lesson-route",
-      "title": {
-        "pl": "Całka oznaczona, sumy i pole ze znakiem",
-        "en": "Definite integral, sums and signed area"
-      },
-      "requires": [
-        "mathematics.integration-integral-direct",
-        "mathematics.integration-limit-continuity"
-      ],
-      "decision": "REUSE",
-      "assessment": "existing-family-candidate",
-      "practice": [
-        {
-          "familyId": "integral-definite"
-        }
-      ],
-      "labPresetId": "linear-left-sum"
     },
     {
       "id": "mathematics.integration-integral-improper",
