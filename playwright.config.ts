@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: './e2e',
+  grepInvert: /@legacy-pad/,
   // Keep failures inspectable through the Checks API when log downloads are unavailable.
   reporter: process.env.CI
     ? [['list'], ['github'], ['json', { outputFile: 'test-results/e2e-results.json' }]]

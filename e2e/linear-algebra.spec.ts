@@ -162,7 +162,7 @@ for(const width of [375,768,1280])for(const en of [false,true])test(`MT-EDU-006B
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
 });
 
-for(const en of [false,true])test(`MT-EDU-006B ${en?"EN":"PL"}: all rank classifications, language switch and scratchpad Undo`,async({page})=>{
+for(const en of [false,true])test(`MT-EDU-006B ${en?"EN":"PL"}: all rank classifications, language switch and scratchpad Undo`, { tag: "@legacy-pad" },async({page})=>{
   test.setTimeout(90_000);
   await page.setViewportSize({width:375,height:900});await page.goto("/");
   if(en)await button(page,"English").click();

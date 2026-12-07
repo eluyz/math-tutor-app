@@ -1,3 +1,4 @@
+import { expectNotationSources } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { learnerStorage as storage } from "./helpers/progress";
 import { HISTORY_KEY } from "../src/progress/model";
@@ -93,7 +94,7 @@ for (const viewport of [{width:375,height:812},{width:1280,height:800}]) {
         await expect(p.locator(".learning-hint")).not.toContainText(["43/6","43/6"]);
         await p.getByRole("button",{name:c.solution,exact:true}).click();
         await expect(p.getByRole("button",{name:c.hide,exact:true})).toHaveAttribute("aria-expanded","true");
-        await expect(p.locator(".solution-calculation")).toHaveText(["n = 6","Σx = 3 + 3 + 1 + 16 + 7 + 13 = 43","μ = (43)/6 = 43/6"]);
+        await expectNotationSources(p.locator(".solution-calculation"), ["n = 6","Σx = 3 + 3 + 1 + 16 + 7 + 13 = 43","μ = (43)/6 = 43/6"]);
         await expect(p.locator(".solution-step-explanation")).toHaveText(locale==="pl"?[
           "Każda podana wartość to jedna obserwacja, także gdy się powtarza.","Dodaj wszystkie obserwacje, zachowując znaki liczb ujemnych.","Średnia to suma podzielona przez n. Zachowaj wynik dokładny; nie zaokrąglaj ułamka.",
         ]:["Each listed value is one observation, even when it is repeated.","Add every observation, retaining the signs of negative values.","The mean is the sum divided by n. Keep the result exact; do not round a fraction."]);
@@ -108,7 +109,7 @@ for (const viewport of [{width:375,height:812},{width:1280,height:800}]) {
         await p.getByRole("button",{name:c.hard,exact:true}).click();
         await expect(p.locator(".question")).toHaveAttribute("data-seed","0");
         await p.getByRole("button",{name:c.solution,exact:true}).click();
-        await expect(p.locator(".solution-calculation")).toHaveText(["n = 7","Σx = (-16) + (-13) + 8 + 17 + (-1) + 14 + (-9) = 0","μ = (0)/7 = 0"]);
+        await expectNotationSources(p.locator(".solution-calculation"), ["n = 7","Σx = (-16) + (-13) + 8 + 17 + (-1) + 14 + (-9) = 0","μ = (0)/7 = 0"]);
       });
 
       test("keeps input/question/reveals across locale changes and supports keyboard submission",async({page})=>{
@@ -131,7 +132,7 @@ for (const viewport of [{width:375,height:812},{width:1280,height:800}]) {
         await expect(p.locator(".question")).toContainText("3, 3, 1, 16, 7, 13");
         await expect(p.locator(".feedback")).toContainText(other.correct);
         await expect(p.locator(".learning-hint")).toHaveCount(1);
-        await expect(p.locator(".solution-calculation").last()).toHaveText("μ = (43)/6 = 43/6");
+        await expect(p.locator(".solution-calculation").last()).toHaveAttribute("data-notation", "μ = (43)/6 = 43/6");
         await expect(page.getByRole("button",{name:locale==="pl"?"English":"Polski",exact:true})).toBeFocused();
         await p.getByLabel(other.answer,{exact:true}).fill("43/5");
         await expect(p.locator(".feedback")).toHaveCount(0);

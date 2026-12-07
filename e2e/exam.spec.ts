@@ -87,7 +87,8 @@ test("MT-EXAM-001: invalid scope blocks start and only confirmed deletion clears
   expect(await page.evaluate((key) => localStorage.getItem(key), EXAM_HISTORY_KEY)).toBeNull();
 });
 
-test("MT-EXAM-001: changing language preserves an integral answer and scratchpad; exam history survives refresh", async ({ page }) => {
+for (const legacy of [false, true]) test(`MT-EXAM-001: changing language preserves an integral answer and history (${legacy ? "rollback" : "paper-first"})`,
+  { tag: legacy ? "@legacy-pad" : "@paper-first" }, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await page.getByRole("button", { name: "Sprawdzian", exact: true }).click();
@@ -96,12 +97,18 @@ test("MT-EXAM-001: changing language preserves an integral answer and scratchpad
   await page.getByRole("button", { name: "Rozpocznij sprawdzian" }).click();
   await expect(page.locator(".exam-work .question")).toHaveAttribute("data-difficulty", "easy");
   await page.locator(".exam-work #exam-answer").fill("2/3");
-  await page.getByRole("button", { name: "Pokaż brudnopis" }).click();
-  await page.getByRole("button", { name: "Pisz", exact: true }).click();
-  await page.locator(".exam-work").getByLabel("Notatki tekstowe").fill("∫ x dx");
+  if (legacy) {
+    await page.getByRole("button", { name: "Pokaż brudnopis" }).click();
+    await page.getByRole("button", { name: "Pisz", exact: true }).click();
+    await page.locator(".exam-work").getByLabel("Notatki tekstowe").fill("∫ x dx");
+  }
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.locator(".exam-work #exam-answer")).toHaveValue("2/3");
-  await expect(page.locator(".exam-work").getByLabel("Text notes")).toHaveValue("∫ x dx");
+  if (legacy) await expect(page.locator(".exam-work").getByLabel("Text notes")).toHaveValue("∫ x dx");
+  else {
+    await expect(page.locator(".exam-work .scratchpad")).toHaveCount(0);
+    await expect(page.locator(".exam-work")).toContainText("Do your working on paper.");
+  }
   await page.getByRole("button", { name: "Submit exam" }).click();
   await page.getByRole("button", { name: "Confirm submission" }).click();
   await page.getByRole("button", { name: "New exam" }).click();

@@ -124,7 +124,7 @@ for (const viewport of [
         "matrix-dimensions",
       );
     });
-    test("eksperckie macierze, pełne pola, reset kroków oraz granica historii brudnopisu", async ({
+    test("eksperckie macierze, pełne pola, reset kroków oraz granica historii brudnopisu", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page

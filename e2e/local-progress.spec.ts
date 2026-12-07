@@ -91,7 +91,7 @@ for (const viewport of [
       ).toBe(false);
     });
 
-    test("zapisuje raz uczciwy wynik 10 zadań, zachowuje po reload, tłumaczy, eksportuje i usuwa z potwierdzeniem", async ({
+    test("zapisuje raz uczciwy wynik 10 zadań, zachowuje po reload, tłumaczy, eksportuje i usuwa z potwierdzeniem", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await openProgress(page);
@@ -222,7 +222,7 @@ for (const viewport of [
       await expect(stat(page, "sessions")).toHaveText("0");
     });
 
-    test("zwinięty brudnopis ma właściwą kolejność, zachowuje DOM, zaznaczenie, rysunek, natywne Undo i stan nauki", async ({
+    test("zwinięty brudnopis ma właściwą kolejność, zachowuje DOM, zaznaczenie, rysunek, natywne Undo i stan nauki", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();
@@ -352,7 +352,7 @@ for (const viewport of [
       expect(await stored(page)).toBeNull();
     });
 
-    test("auto-clear ON/OFF działa także po zwinięciu, a schowanie modala oddaje fokus i scroll", async ({
+    test("auto-clear ON/OFF działa także po zwinięciu, a schowanie modala oddaje fokus i scroll", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();

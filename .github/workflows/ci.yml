@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, qa/batch-c-controlled-acceptance]
   push:
-    branches: [main, mt-v2-002-registry, mt-v2-003-navigation, mt-v2-005-integration, mt-v2-006-007-learning, mt-v2-009-full-catalogue]
+    branches: [main, mt-v2-002-registry, mt-v2-003-navigation, mt-v2-005-integration, mt-v2-006-007-learning, mt-v2-009-full-catalogue, mt-v2-010-011-final-integration]
 
 permissions:
   contents: read
@@ -169,3 +169,26 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
+
+  legacy-scratchpad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Verify the rollback build's scratchpad and draft guards
+        run: npm run test:e2e:legacy-pad
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: legacy-pad-verification
+          path: |
+            test-results/legacy-pad-results.json
+            test-results/legacy-pad/
+          if-no-files-found: warn
+          retention-days: 14

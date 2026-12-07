@@ -17,7 +17,7 @@ async function chooseReplacement(page: Page, accept: boolean) {
 }
 
 for (const {width, en} of [{width:375,en:false},{width:1280,en:true}]) {
-  test(`Next preserves an unchecked session answer until explicit consent ${width}px ${en?'EN':'PL'}`, async ({page}) => {
+  test(`Next preserves an unchecked session answer until explicit consent ${width}px ${en?'EN':'PL'}`, { tag: "@legacy-pad" }, async ({page}) => {
     await page.setViewportSize({width,height:900});
     await page.goto("/");
     const button = (name:string) => page.getByRole("button",{name,exact:true});
@@ -53,7 +53,7 @@ for (const {width, en} of [{width:375,en:false},{width:1280,en:true}]) {
     expect(history.sessions[0].entries.every((entry:{outcome:string})=>entry.outcome==='skipped')).toBe(true);
   });
 
-  test(`Next protects auto-clear notes after a correct free-practice answer ${width}px ${en?'EN':'PL'}`, async ({page}) => {
+  test(`Next protects auto-clear notes after a correct free-practice answer ${width}px ${en?'EN':'PL'}`, { tag: "@legacy-pad" }, async ({page}) => {
     await page.setViewportSize({width,height:900});
     await page.goto("/");
     const button = (name:string) => page.getByRole("button",{name,exact:true});
@@ -96,7 +96,7 @@ for (const width of [1280, 375]) {
     test.use({ viewport: { width, height: 900 } });
     test.beforeEach(async ({ page }) => { await page.goto("/"); });
 
-    test("logo, progress, subjects and locale preserve an active session", async ({ page }) => {
+    test("logo, progress, subjects and locale preserve an active session", { tag: "@legacy-pad" }, async ({ page }) => {
       const workspace = page.locator(".learning-workspace:not(.statistics-practice)");
       await page.getByRole("button", { name: "Rozpocznij sesję (10 zadań)", exact: true }).click();
       await page.getByLabel("Twoja odpowiedź", { exact: true }).fill("123");
@@ -243,7 +243,7 @@ test('explicitly accepting reload leaves the old document and clears its in-memo
   await expect(page.locator('.feedback')).toHaveClass('feedback invalid');
 });
 
-test('unsupported difficulty retains scratchpad with auto-clear disabled',async({page})=>{
+test('unsupported difficulty retains scratchpad with auto-clear disabled', { tag: "@legacy-pad" },async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Matematyka na studia',exact:true}).click();
   await page.getByRole('button',{name:'Macierze',exact:true}).click();
@@ -262,7 +262,7 @@ test('unsupported difficulty retains scratchpad with auto-clear disabled',async(
 });
 
 for (const en of [false, true]) {
-  test(`cancel preserves the submitted answer; confirmed replacement validates a blank answer ${en ? "EN" : "PL"}`, async ({ page }) => {
+  test(`cancel preserves the submitted answer; confirmed replacement validates a blank answer ${en ? "EN" : "PL"}`, { tag: "@legacy-pad" }, async ({ page }) => {
     await page.goto("/");
     const button = (name: string) => page.getByRole("button", { name, exact: true });
     if (en) await button("English").click();

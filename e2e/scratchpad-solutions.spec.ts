@@ -34,7 +34,7 @@ for (const { name, viewport } of [
     await expectOnlyProgressStorage(page);
   });
 
-  test("natywna historia: auto-clear ON odcina Undo i Redo po usunięciu tekstu Backspace", async ({ page }) => {
+  test("natywna historia: auto-clear ON odcina Undo i Redo po usunięciu tekstu Backspace", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     const text = page.getByLabel("Notatki tekstowe");
     await text.pressSequentially("notatka poprzedniego zadania");
@@ -52,7 +52,7 @@ for (const { name, viewport } of [
     await expect(page.getByRole("button", { name: "Ponów", exact: true })).toBeDisabled();
   });
 
-  test("natywna historia: nowa notatka ma Undo i Redo bez dostępu do poprzedniego zadania", async ({ page }) => {
+  test("natywna historia: nowa notatka ma Undo i Redo bez dostępu do poprzedniego zadania", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     const text = page.getByLabel("Notatki tekstowe");
     await text.pressSequentially("stare obliczenia");
@@ -73,7 +73,7 @@ for (const { name, viewport } of [
     await expect(text).toHaveValue("nowe obliczenia");
   });
 
-  test("natywna historia: auto-clear OFF zachowuje Undo i Redo między zadaniami, trybami i powiększeniem", async ({ page }) => {
+  test("natywna historia: auto-clear OFF zachowuje Undo i Redo między zadaniami, trybami i powiększeniem", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     await page.getByLabel("Czyść brudnopis przy nowym zadaniu").uncheck();
     const text = page.getByLabel("Notatki tekstowe");
@@ -95,7 +95,7 @@ for (const { name, viewport } of [
     await text.press("ControlOrMeta+z"); await expect(text).toHaveValue("zachowaj historie");
   });
 
-  test("natywna historia: bieżące zadanie zachowuje Undo/Redo i odwracalne ręczne czyszczenie", async ({ page }) => {
+  test("natywna historia: bieżące zadanie zachowuje Undo/Redo i odwracalne ręczne czyszczenie", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     const text = page.getByLabel("Notatki tekstowe");
     await text.pressSequentially("biezace obliczenia");
@@ -115,7 +115,7 @@ for (const { name, viewport } of [
     await expect(text).toHaveValue("biezace obliczenia");
   });
 
-  test("notatki, symbole w zaznaczeniu, natywne undo/redo, tryby, rysunki i clear z undo", async ({ page }) => {
+  test("notatki, symbole w zaznaczeniu, natywne undo/redo, tryby, rysunki i clear z undo", { tag: "@legacy-pad" }, async ({ page }) => {
     const notes = page.getByRole("region", { name: "Brudnopis", exact: true });
     const text = page.getByLabel("Notatki tekstowe"), svg = page.getByRole("img", { name: "Pole rysowania" });
     await notes.getByRole("button", { name: "Pisz", exact: true }).click();
@@ -142,7 +142,7 @@ for (const { name, viewport } of [
     await notes.getByRole("button", { name: "Pisz", exact: true }).click(); await expect(text).toHaveValue("");
   });
 
-  test("powiększenie, focus trap, resize i anulowany/dotykowy wskaźnik nie tracą pracy", async ({ page }) => {
+  test("powiększenie, focus trap, resize i anulowany/dotykowy wskaźnik nie tracą pracy", { tag: "@legacy-pad" }, async ({ page }) => {
     const svg = page.getByRole("img", { name: "Pole rysowania" });
     await draw(page, svg);
     const points = await svg.locator("[data-stroke]").getAttribute("points");
@@ -178,7 +178,7 @@ for (const { name, viewport } of [
     await cdp.detach();
   });
 
-  test("auto-clear ON/OFF, przejścia między zadaniami i sesjami, niezależny reset rozwiązania", async ({ page }) => {
+  test("auto-clear ON/OFF, przejścia między zadaniami i sesjami, niezależny reset rozwiązania", { tag: "@legacy-pad" }, async ({ page }) => {
     const notes = page.getByLabel("Notatki tekstowe");
     const auto = page.getByLabel("Czyść brudnopis przy nowym zadaniu");
     await expect(auto).toBeChecked();
@@ -245,7 +245,7 @@ for (const { name, viewport } of [
     await expect(page.locator(".solution-panel li")).toHaveCount(0);
   });
 
-  test("auto-clear ON tworzy granicę historii także przy ponownym uruchomieniu identycznego zadania", async ({ page }) => {
+  test("auto-clear ON tworzy granicę historii także przy ponownym uruchomieniu identycznego zadania", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     const notes = page.getByLabel("Notatki tekstowe");
     for (const target of [

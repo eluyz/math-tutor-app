@@ -1,3 +1,4 @@
+import { expectNotationSources, notationSources } from "./helpers/notation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { HISTORY_KEY } from "../src/progress/model";
 import { numeric } from "./helpers/arithmetic";
@@ -178,9 +179,8 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
           await expect(panel.locator(".feedback")).toHaveClass(/\bcorrect\b/);
           await expect(panel.locator(".feedback")).toContainText(c.correct);
           await button(panel, c.show).click();
-          await expect(panel.locator(".solution-calculation").first())
-            .toHaveText(`N = ${result.frequencies.join(" + ")} = ${result.total}`);
-          await expect(panel.locator(".solution-calculation").nth(1)).toHaveText(new RegExp(`(?:^| = )${result.selected}$`));
+          await expect(panel.locator(".solution-calculation").first()).toHaveAttribute("data-notation", `N = ${result.frequencies.join(" + ")} = ${result.total}`);
+          await expect(panel.locator(".solution-calculation").nth(1)).toHaveAttribute("data-notation", new RegExp(`(?:^| = )${result.selected}$`));
           await expect(panel.locator(".solution-answer")).toContainText(`${result.answer}.`);
           await expectNoOverflow(page, table);
           if (seed + 1 < families.length) {
@@ -222,7 +222,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
       await expect(panel.locator(".learning-hint")).toHaveCount(2);
       const firstHints = await panel.locator(".learning-hint").allTextContents();
       await button(panel, c.show).click();
-      const calculations = await panel.locator(".solution-calculation").allTextContents();
+      const calculations = await notationSources(panel.locator(".solution-calculation"));
       await button(page, c.switchLocale).click();
       await expect(panel.getByRole("heading", { name: other.title, exact: true })).toBeVisible();
       await expect(tableFor(panel)).toHaveAccessibleName(other.caption);
@@ -233,7 +233,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
       await expect(radios.nth(1)).toBeChecked();
       await expect(panel.locator(".learning-hint")).toHaveCount(2);
       expect(await panel.locator(".learning-hint").allTextContents()).not.toEqual(firstHints);
-      await expect(panel.locator(".solution-calculation")).toHaveText(calculations);
+      await expectNotationSources(panel.locator(".solution-calculation"), calculations);
 
       for (const target of [
         button(panel, other.next), panel.locator("[data-level=medium]"),
@@ -256,7 +256,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
       await statistics(page).click();
       await expect(radios.nth(1)).toBeChecked();
       await expect(panel.locator(".feedback")).toContainText(c[state]);
-      await expect(panel.locator(".solution-calculation")).toHaveText(calculations);
+      await expectNotationSources(panel.locator(".solution-calculation"), calculations);
 
       await first.check();
       await confirmDiscard(page, () => button(panel, c.next).click(), true);
@@ -319,7 +319,7 @@ for (const locale of ["pl", "en"] as const) {
     await button(panel, labels[locale].check).click();
     await expect(panel.locator(".feedback")).toHaveClass(/\bcorrect\b/);
     await button(panel, labels[locale].show).click();
-    await expect(panel.locator(".solution-calculation").last()).toHaveText("(100 × 1/3)% = (100/3)%");
+    await expect(panel.locator(".solution-calculation").last()).toHaveAttribute("data-notation", "(100 × 1/3)% = (100/3)%");
     await expectNoOverflow(page, tableFor(panel));
   });
 }

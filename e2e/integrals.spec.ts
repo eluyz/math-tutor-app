@@ -65,7 +65,7 @@ for (const width of [375, 768, 1280]) for (const en of [false, true])
     expect(errors).toEqual([]);
   });
 
-test("MT-EDU-008: active integral session locks category/level and preserves notes and answer on language switch", async ({ page }) => {
+test("MT-EDU-008: active integral session locks category/level and preserves notes and answer on language switch", { tag: "@legacy-pad" }, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await page.getByRole("button", { name: "Matematyka na studia", exact: true }).click();

@@ -67,9 +67,10 @@ test("ułamki: dokładna odpowiedź, walidacja i brak starej oceny", async ({ pa
   await page.goto("/");
   await page.getByRole("button", { name: "Ułamki", exact: true }).click();
   await page.getByRole("button", { name: /Dodawanie ułamków/ }).click();
-  const question = await page.locator(".question").innerText();
-  const match = question.match(/^(\d+)\/(\d+) \+ (\d+)\/(\d+) = \?$/);
-  expect(match).not.toBeNull();
+  const source = await page.locator(".question").getAttribute("data-statement");
+  const match = source?.match(/^(\d+)\/(\d+) \+ (\d+)\/(\d+) = \?$/);
+  await expect(page.locator(".question math mfrac")).toHaveCount(2);
+  expect(match).toBeTruthy();
   const [, p, a, q, b] = match!.map(Number);
   const answer = page.getByLabel("Twoja odpowiedź");
   await answer.fill("1/0");
@@ -93,7 +94,7 @@ test("poziom trudności i kategoria tworzą nowe zadanie bez starej informacji z
   await expect(page.locator(".panel-top")).toContainText("TRUDNY");
   await page.getByRole("button", { name: "Równania liniowe", exact: true }).click();
   await page.getByRole("button", { name: /Równanie z ułamkiem/ }).click();
-  await expect(page.locator(".question")).toContainText("x/");
+  await expect(page.locator(".question")).toHaveAttribute("data-statement", /x\//);
   await expect(page.getByLabel("Twoja odpowiedź")).toHaveValue("");
 });
 

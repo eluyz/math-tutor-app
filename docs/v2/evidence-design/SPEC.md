@@ -2,6 +2,8 @@
 
 Status: proposed technical design, not an implementation or release acceptance. Base: PR #351, e6d5267bd0c7c06d42775aec3a8cd4d24f893705 (branch mt-v2-003-navigation). Implementation BLOCKED until MT-V2-005 is accepted and its actual runner contracts have been reconciled. This document alone does not publish any lesson, change a storage key, or enable review. MT-V2-006 owns evidence and projection; 007 consumes it; 009 reads it; 010 may later add adapters. No XP, badges, rankings, server, accounts or scratchpad changes.
 
+This document records the original design. The [current architecture](../ARCHITECTURE.md#native-practice-and-exam-evidence) describes the shipped integration boundaries for Math practice, exam exposure and the single review pilot.
+
 ## 1. Verified baseline and boundary
 
 | Source at base | Observation / consequence |

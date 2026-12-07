@@ -74,7 +74,7 @@ for (const viewport of [
       await expect(heading).toHaveText("Wybierz temat.");
       await expect(page.getByRole("button", { name: "Rozpocznij ćwiczenie", exact: true })).toBeVisible();
     });
-    test("zmiana języka zachowuje odpowiedź, diagnozę, częściowe kroki i natywne Undo brudnopisu", async ({
+    test("zmiana języka zachowuje odpowiedź, diagnozę, częściowe kroki i natywne Undo brudnopisu", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();
@@ -284,7 +284,7 @@ for (const viewport of [
         "expert",
       );
     });
-    test("język w trakcie sesji zachowuje pierwszą ocenę, podgląd i podsumowanie", async ({
+    test("język w trakcie sesji zachowuje pierwszą ocenę, podgląd i podsumowanie", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();

@@ -1,3 +1,4 @@
+import { expectNotationSources } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { learnerStorage } from "./helpers/progress";
 import { HISTORY_KEY } from "../src/progress/model";
@@ -65,18 +66,18 @@ for(const width of [375,1280]) for(const locale of ["pl","en"] as const) {
     "Sort the observations in increasing order, retaining all repetitions.","Check whether the observation count is odd or even. Use the middle value or the mean of the two middle values.",
    ]:["Uporządkuj obserwacje rosnąco; zachowaj wszystkie powtórzenia.","Sprawdź parzystość liczby obserwacji. Wybierz środkową wartość lub średnią dwóch środkowych."]);
    await p.getByRole("button",{name:copy.solution,exact:true}).click();
-   await expect(p.locator(".solution-calculation")).toHaveText(["x↑ = [1, 4, 5, 6, 9]","n = 5; k = 3","Me = x[3] = 5"]);
+   await expectNotationSources(p.locator(".solution-calculation"), ["x↑ = [1, 4, 5, 6, 9]","n = 5; k = 3","Me = x[3] = 5"]);
    await expect(p.locator(".solution-step-explanation")).toHaveText(en?[
     "Sort every observation without removing repeated values.","For odd n, the middle position is (n+1)/2. Positions start at 1.","The median is the observation at the middle position.",
    ]:["Sortujemy wszystkie obserwacje, nie usuwając powtórzeń.","Dla nieparzystego n środkowa pozycja to (n+1)/2. Liczymy od 1.","Mediana jest wartością obserwacji na środkowej pozycji."]);
    await p.getByRole("button",{name:copy.medium,exact:true}).click();
    await p.getByRole("button",{name:copy.next,exact:true}).click();
    await p.getByRole("button",{name:copy.solution,exact:true}).click();
-   await expect(p.locator(".solution-calculation")).toHaveText(["x↑ = [1, 2, 2, 3, 7, 10]","n = 6; k₁ = 3; k₂ = 4","Me = (x[3] + x[4])/2 = ((2) + (3))/2 = 5/2"]);
+   await expectNotationSources(p.locator(".solution-calculation"), ["x↑ = [1, 2, 2, 3, 7, 10]","n = 6; k₁ = 3; k₂ = 4","Me = (x[3] + x[4])/2 = ((2) + (3))/2 = 5/2"]);
    await expect(p.locator(".solution-step-explanation").last()).toHaveText(en?"The median is the mean of the two middle values; it may be a fraction.":"Mediana jest średnią dwóch środkowych wartości; wynik może być ułamkiem.");
    await p.getByRole("button",{name:copy.hard,exact:true}).click();
    await p.getByRole("button",{name:copy.solution,exact:true}).click();
-   await expect(p.locator(".solution-calculation")).toHaveText(["x↑ = [-16, -13, -9, -1, 8, 14, 17]","n = 7; k = 4","Me = x[4] = −1"]);
+   await expectNotationSources(p.locator(".solution-calculation"), ["x↑ = [-16, -13, -9, -1, 8, 14, 17]","n = 7; k = 4","Me = x[4] = −1"]);
   });
   test("retains locale state, resets topic/track changes and supports keyboard selection",async({page})=>{
    await enter(page);const p=panel(page);
@@ -90,7 +91,7 @@ for(const width of [375,1280]) for(const locale of ["pl","en"] as const) {
    await expect(p.getByRole("textbox")).toHaveValue("10/4");
    await expect(p.locator(".question")).toHaveAttribute("data-seed","1");
    await expect(p.locator(".learning-hint")).toHaveCount(1);
-   await expect(p.locator(".solution-calculation").last()).toHaveText("Me = (x[3] + x[4])/2 = ((2) + (3))/2 = 5/2");
+   await expect(p.locator(".solution-calculation").last()).toHaveAttribute("data-notation", "Me = (x[3] + x[4])/2 = ((2) + (3))/2 = 5/2");
    await expect(p.locator("[data-topic=median]")).toHaveAttribute("aria-pressed","true");
    await page.getByRole("button",{name:en?"English":"Polski",exact:true}).click();
    await p.getByRole("button",{name:copy.mean,exact:true}).click();

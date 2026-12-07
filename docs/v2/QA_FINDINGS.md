@@ -37,4 +37,17 @@ The baseline is #358 at `e6bd2650577b4c9b777d47d2e7adf89cf6144364`. Reference so
 | Screen reader | NOT VERIFIED | Real assistive-technology announcement, mathematical speech and landmark checks. Automation covers accessibility roles, focus, contrast and controls. |
 | Owner acceptance | NOT VERIFIED | PM walkthrough of UAT-01–07. |
 | Full syllabus and method mastery | OPEN | Existing graded results do not certify every method or written proof. Shared and partially covered competencies retain their original scope, and only the validated linear-sequence pilot creates scheduled reviews. |
-| Scratchpad retirement | MT-V2-011 | Separate migration and regression scope. |
+| Physical-device paper-first handoff | NOT VERIFIED | Owner rehearses finishing a live rollback session and starting a paper-first session on physical hardware. |
+
+## Practice, exams and paper-first
+
+| Scope | Acceptance and regression inventory |
+| --- | --- |
+| MT-V2-010 native evidence | `paper-first.spec.ts` verifies two tabs presenting the same task, native correct grading, one numerical credit, no review cycle, lesson freshness, exposure-only exams and storage recovery. Existing `learning-evidence.spec.ts` covers interrupted writes, stale epochs and due reviews. |
+| MT-V2-010 interfaces | Shared task visuals and mathematical presentation, the native Statistics adapters at their supported topics/levels, and existing exam and session regression suites. New paper-first layout cases cover three modes at seven widths in PL/EN with keyboard focus and reduced motion. |
+| MT-V2-011 rollback | Tests that operate the scratchpad now run under `@legacy-pad` in an isolated rollback job. This includes the scratchpad-order and scratchpad-solutions suites and the applicable cases in calculus-state, catalog-search, determinants, exam, five-levels, integrals, linear-algebra, local-progress, localization and night-navigation. They retain their assertions. The exam migration test now runs in both modes. |
+| MT-V2-011 persisted data | The private development fixture seeds existing IndexedDB activity through the normal API. The migration test preserves v1 practice and exam histories byte-for-byte, and checks that progress remains readable after reload. The editor itself has no persistent records. |
+| MT-V2-011 Gauss timeouts | At #361, four 30-second local scenarios each traversed three matrix shapes at two difficulties, plus duplicate scratchpad Undo/Redo checks. They stopped at different steps under concurrent load. All passed isolated with longer limits and #361's remote CI passed at the original limits. Now 12 cases cover the same shapes, both levels, two widths and both languages, with a stricter check of every coefficient across language changes. The active-workflow cases use the normal timeout and no retries. Scratchpad Undo/Redo remains checked by the rollback suites. The initial local split run passed all 12 at the normal limit, with cases taking 5.8–10.5 seconds. |
+| Mathematical presentation | Bilingual calculator-step assertions verify the exact native math source while browser assertions verify visible fraction bars and reflow. Existing verification of grading and known equivalent results remains in place. |
+
+UAT-01–07 keep their automated coverage above. The exact-HEAD run linked from the Draft PR is the execution record. The owner-facing examination uses [the private pilot instructions](PILOT_ACCEPTANCE.md).

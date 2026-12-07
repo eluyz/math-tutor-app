@@ -44,7 +44,7 @@ function independentGaussian(matrix: Fraction[][]): Fraction {
 }
 for (const width of [375, 768, 1280])
   for (const english of [false, true]) {
-    test(`MT-EDU-006A ${width}px ${english ? "EN" : "PL"}: determinants, answers, solutions, scratchpad and session`, async ({
+    test(`MT-EDU-006A ${width}px ${english ? "EN" : "PL"}: determinants, answers, solutions, scratchpad and session`, { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       test.setTimeout(120_000);
