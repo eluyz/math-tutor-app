@@ -56,7 +56,7 @@ for (const width of widths) for (const locale of ["pl", "en"] as const) {
     if (process.env.MT_STUDIO_CAPTURE && width === 1280 && !en)
       await page.screenshot({ path: "docs/v2/screenshots/navigation/lab-1280-pl.png", fullPage: true });
     await page.locator('[data-mode="review"]').click();
-    await expect(page.locator(".studio-panel")).toContainText(en ? "is planned" : "jest planowana");
+    await expect(page.locator(".studio-panel")).toContainText(en ? "No scheduled reviews" : "Brak zaplanowanych powtórek");
     await checkLayout();
   });
 }

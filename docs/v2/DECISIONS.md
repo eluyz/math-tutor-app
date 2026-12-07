@@ -20,3 +20,11 @@ Use concise, functional wording in both PL and EN. Titles identify the destinati
 ## Reuse first (MT-V2-005)
 
 Use existing teaching content, exercise families, task identities, answer fields, graders, hints and solution steps whenever a reviewed task matches the lesson objective and difficulty. Store a reference to that task and its family in the registry. Add authored material for prerequisite explanations, method selection and practice gaps. Paper self-check uses reference reasoning for comparison and supplies no automated mastery evidence.
+
+## Learning evidence and reviews (MT-V2-006/007)
+
+Versioned IndexedDB owns learning evidence under a separate origin-local database. Reserve a canonical existing task identity before presentation in the lesson runner. Audit reading and paper self-check independently from scored work. A retry or a correction of a previously seen item cannot earn fresh independent evidence. Existing exercise and exam histories remain independent records.
+
+Use the linear sequence limit pilot for the four-offset queue. Its closed rubric verifies a normalization and justification within one task form. The pool supports that bounded review, with no distinct transfer form certified for mastery. Show limited evidence and leave demonstration unset. Matrix coverage labels distinguish related and partial practice. The review time zone is acquired when the cycle starts and pinned for that cycle. All thresholds and the device-clock model are pilot assumptions.
+
+Load lesson bodies, the runner and laboratories on demand. Check that the generated compact catalogue matches the authored lists in CI.

@@ -1,8 +1,7 @@
 import { expect, test } from "vitest";
-import { assessAnswer, formatRational } from "../../answers";
+import { assessAnswer } from "../../answers";
 import { getAnswerSpec } from "../../exercises";
 import { isUniversityTask } from "../../university/catalog";
-import { div } from "../../rational";
 import { addCalendarDays, calendarDate, nextReview } from "./calendar";
 import { applyEvidence, initialEvidence, type Command, type Snapshot } from "./model";
 import { canApplyReview, updateReview } from "./review";
@@ -86,7 +85,9 @@ test("each pilot task independently reduces to the leading coefficient quotient"
       throw new Error("Unreviewed task in review pool");
     }
     const { numerator, denominator } = task.university.expression;
-    const value = formatRational(div(numerator[1], denominator[1]));
+    const a = numerator[1];
+    const b = denominator[1];
+    const value = `${a.numerator * b.denominator}/${a.denominator * b.numerator}`;
     expect(assessAnswer(getAnswerSpec(task), { kind: "limit", classification: "finite", value })).toEqual({ kind: "correct" });
   }
 });

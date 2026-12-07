@@ -1,4 +1,5 @@
-import { course, courseByContent, type CourseLesson } from "./content/adapter";
+import catalogue from "./content/catalogue.json";
+import { lessonPractice, type MathPractice } from "./lessonPractice";
 import { competencyIndex } from "../competencyIndex";
 import { legacyDifficulties, type Difficulty } from "../difficulty";
 import type { CategoryId } from "../exercises";
@@ -9,9 +10,16 @@ import type { Locale } from "../locales/types";
 import { statisticsCurriculum, type StatisticsTopic } from "../statistics/curriculum";
 import { subjectStatus } from "../subjectRoadmap";
 import {
-  stageIds, type LessonDefinition, type LocalizedText,
+  stageIds, type LessonDefinition, type LessonId, type LocalizedText,
   type PracticeReference, type SkillDefinition, type SkillId,
 } from "./contracts";
+
+const course = catalogue as readonly {
+  id: LessonId; registryLessonId: LessonId; skillId: SkillId; subject: "mathematics";
+  title: LocalizedText; prerequisites: readonly LessonId[];
+  practice?: readonly MathPractice[]; practiceScope?: string;
+}[];
+const courseByContent = new Map(course.map(lesson => [lesson.id, lesson]));
 
 export const mathematicsPractice = allTemplates.map(family => ({
   subject: "mathematics" as const,
@@ -70,7 +78,7 @@ const mathCategorySkills = (Object.keys(mathPrerequisites) as CategoryId[]).map(
   }),
 );
 
-function prerequisitesFor(lesson: CourseLesson): SkillId[] {
+function prerequisitesFor(lesson: typeof course[number]): SkillId[] {
   return lesson.prerequisites.map(id => {
     const prerequisite = courseByContent.get(id);
     if (!prerequisite) throw new Error(`Unknown prerequisite: ${id}`);
@@ -78,12 +86,17 @@ function prerequisitesFor(lesson: CourseLesson): SkillId[] {
   });
 }
 
+function scoredPractice(lesson: typeof course[number]): readonly MathPractice[] {
+  if (lesson.practiceScope === "related-only") return [];
+  const original = lessonPractice[lesson.registryLessonId];
+  return lesson.practice ?? (original ? [original] : []);
+}
 const courseSkills = course.map((lesson): SkillDefinition => ({
   id: lesson.skillId,
   subject: lesson.subject,
   title: lesson.title,
   prerequisites: prerequisitesFor(lesson),
-  practice: lesson.mode === "reference" && lesson.coverage.practiceScope === "related-only" ? [] : lesson.practice,
+  practice: scoredPractice(lesson),
 }));
 
 const statisticsPrerequisites: Partial<Record<StatisticsTopic, readonly SkillId[]>> = {
@@ -129,7 +142,7 @@ export const learningRegistry = {
       title: sequenceStageTitles[id],
       ...(id === "intuition" && ["mathematics.beginner-limit-meaning", "mathematics.first-sequence-limit"].includes(lesson.registryLessonId)
         && { labPresetId: "sequence-approach" }),
-      ...(id === "independent" && { practice: courseSkills.find(skill => skill.id === lesson.skillId)?.practice[0] as PracticeReference | undefined }),
+      ...(id === "independent" && { practice: scoredPractice(lesson)[0] }),
     })),
   })),
   competencies: competencyIndex,

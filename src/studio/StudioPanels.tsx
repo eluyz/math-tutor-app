@@ -6,7 +6,7 @@ import type { Locale } from "../locales/types";
 import { subjectCopy, type SubjectId } from "../subjectRoadmap";
 import type { StudioRoute, StudioView } from "../navigation/studioRoute";
 import { labNames } from "./LabPreview";
-import { MathematicsLab } from "../learning/labs";
+const MathematicsLab = lazy(() => import("../learning/labs").then(module => ({ default: module.MathematicsLab })));
 
 const ReviewQueue = lazy(() => import("../learning/evidence/ReviewQueue"));
 
@@ -97,7 +97,7 @@ export function StudioPanels({ route, locale, bookmark, onNavigate, onDraftChang
       <div className="studio-actions">
         {labPresetIds.map((id, index) => <button key={id} aria-pressed={labIndex === index} onClick={() => selectLab(index)}>{labNames[index][locale === "en" ? 1 : 0]}</button>)}
       </div>
-      <MathematicsLab key={labPresetIds[labIndex]} preset={labPresetIds[labIndex]} locale={locale} />
+      <Suspense fallback={null}><MathematicsLab key={labPresetIds[labIndex]} preset={labPresetIds[labIndex]} locale={locale} /></Suspense>
     </> : <p>{c.noLab}</p>)}
     {view === "review" && (subject === "mathematics" ? <Suspense fallback={null}><ReviewQueue onDraftChange={onDraftChange} /></Suspense> : <>
       <p>{c.reviewInfo}</p>

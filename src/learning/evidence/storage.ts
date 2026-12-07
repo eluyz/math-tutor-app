@@ -1,4 +1,4 @@
-import { calendarDate, deviceZone } from "./calendar";
+import { addCalendarDays, calendarDate, deviceZone, offsets } from "./calendar";
 import { canApplyReview, updateReview } from "./review";
 import { applyEvidence, initialEvidence, type Attempt, type Command, type Snapshot } from "./model";
 
@@ -38,6 +38,18 @@ function readState(value: unknown): Snapshot {
       ![state.viewed, state.seen, state.attempts, state.skills].every(item => item && typeof item === "object" && !Array.isArray(item)) ||
       Object.values(state.attempts).some(attempt => !attempt?.target?.key || !Object.hasOwn(state.seen, attempt.target.key))) {
     throw new Error("Invalid learning evidence schema");
+  }
+  if (state.cycle) {
+    const { anchor, zone, completed, next, id } = state.cycle;
+    calendarDate(state.lastAt, zone);
+    addCalendarDays(anchor, 0);
+    if (!Array.isArray(completed) || next !== completed.length || next > offsets.length || !state.attempts[id] ||
+      completed.some((date, index) => addCalendarDays(date, 0) < addCalendarDays(anchor, offsets[index]) ||
+        (index > 0 && date <= completed[index - 1]))) throw new Error("Invalid review cycle");
+  }
+  if (Object.values(state.skills).some(skill => !skill ||
+      ![skill.supported, skill.independent].every(n => Number.isSafeInteger(n) && n >= 0))) {
+    throw new Error("Invalid skill evidence");
   }
   return state;
 }
@@ -102,12 +114,14 @@ export async function commitEvidence(id: string, command: Command, at = Date.now
         const previous = before ? { first: before.first, credited: before.credited } : undefined;
         const attempt = applyEvidence(state, command, at);
         const zone = deviceZone();
+        const previousCycle = JSON.stringify(state.cycle);
         updateReview(state, command, attempt, at, zone, previous);
         state.seq++;
-        state.lastAt = Math.max(state.lastAt, at);
+        if (command.kind === "answer" && command.outcome !== "invalid") state.lastAt = Math.max(state.lastAt, at);
         // Keep only the selected variant in the append-only event; the pool is neither evidence nor user data.
         const payload = command.kind === "start" ? { ...command, choices: undefined, target: attempt?.target } : command;
-        events.add({ command: canonical, attempt, payload, at, zone, localDate: calendarDate(at, zone), seq: state.seq }, id);
+        events.add({ command: canonical, attempt, payload, at, zone, localDate: calendarDate(at, zone), seq: state.seq,
+          reviewChange: previousCycle !== JSON.stringify(state.cycle) ? state.cycle ?? null : undefined }, id);
         meta.put(state, "state");
         committed = { state, attempt };
       } catch (error) { failure = error; tx.abort(); }

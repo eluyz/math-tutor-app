@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MatrixDisplay } from "../MatrixDisplay";
 import { AnswerFields } from "../AnswerFields";
 import { emptyAnswer } from "../answers";
@@ -8,7 +8,7 @@ import { useLocale } from "../locales/LocaleProvider";
 import { localizeTask } from "../locales/catalog";
 import { hasUnsubmittedAnswer } from "../navigation/unsavedWork";
 import { SolutionPanel } from "../solutions/SolutionPanel";
-import { MathematicsLab } from "./labs";
+
 import { MathNotation } from "./MathNotation";
 import { type AuthoredStage, type PaperQuestion } from "./content/beginner";
 import { stageIds, type ResumePoint, type StageId } from "./contracts";
@@ -20,28 +20,10 @@ import { useEvidenceTask } from "./evidence/useEvidenceTask";
 import { methodCopy } from "./evidence/reviewPolicy";
 import type { Attempt, Context, Method } from "./evidence/model";
 import type { SkillId } from "./contracts";
+import { lessonCopy } from "./lessonCopy";
 import "./lesson.css";
 
-export const lessonCopy = {
-  pl: {
-    catalogue: "Lista lekcji", stage: "Etap lekcji", next: "Następny etap", previous: "Poprzedni etap",
-    prereq: "Wymagania wstępne", paper: "Samokontrola na kartce", exact: "Zadanie sprawdzane automatycznie",
-    paperHelp: "Rozwiąż na kartce, a potem porównaj tok rozumowania z rozwiązaniem.",
-    reveal: "Pokaż rozwiązanie", nextStep: "Pokaż kolejny krok", all: "Pokaż wszystkie kroki",
-    showHint: "Pokaż podpowiedź", correct: "Poprawny wynik.", wrong: "Wynik jest inny. Sprawdź obliczenia.",
-    discard: "Przejście dalej usunie niezapisaną odpowiedź w lekcji. Kontynuować?",
-    commonError: "Częsty błąd",
-  },
-  en: {
-    catalogue: "Lesson list", stage: "Lesson stage", next: "Next stage", previous: "Previous stage",
-    prereq: "Prerequisites", paper: "Paper self-check", exact: "Automatically checked exercise",
-    paperHelp: "Work on paper, then compare your reasoning with the solution.",
-    reveal: "Show solution", nextStep: "Show next step", all: "Show all steps",
-    showHint: "Show hint", correct: "Correct answer.", wrong: "The result differs. Check your working.",
-    discard: "Leaving this step will discard your unsubmitted lesson answer. Continue?",
-    commonError: "Common error",
-  },
-};
+const MathematicsLab = lazy(() => import("./labs").then(module => ({ default: module.MathematicsLab })));
 
 function PaperReview({ question, onReview }: { question: PaperQuestion; onReview: () => void }) {
   const { locale } = useLocale();
@@ -111,7 +93,10 @@ function ReferenceStage({ lesson, stageId, onDraftChange }: {
     {stage.prompt && <p>{stage.prompt[locale]}</p>}
     <p>{related
       ? en ? "Related practice. This lesson’s method is checked on paper." : "Powiązane ćwiczenie. Metodę z tej lekcji sprawdź na kartce."
-      : en ? "The app checks the result. Justify your method on paper." : "Aplikacja sprawdza wynik. Uzasadnij metodę na kartce."}</p>
+      : lesson.coverage.practiceScope === "supported-subset"
+        ? en ? "Automatic checking covers part of this topic. Check the method on paper."
+          : "Automatyczne sprawdzanie obejmuje część tematu. Metodę sprawdź na kartce."
+        : en ? "The app checks the result. Justify your method on paper." : "Aplikacja sprawdza wynik. Uzasadnij metodę na kartce."}</p>
     <EvidencePractice variants={lessonVariants(lesson.practice)} skillId={lesson.skillId} context={context}
       onDraftChange={onDraftChange} showSolution={stageId !== "intuition"} />
   </>;
@@ -157,6 +142,7 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
   const [result, setResult] = useState<CheckResult["kind"] | null>(null);
   const [hints, setHints] = useState(0);
   const [storageFailed, setStorageFailed] = useState(false);
+  const [credit, setCredit] = useState<Attempt["credited"]>(null);
   const unsaved = useRef(false);
   const busy = useRef(false);
   const draftHandler = useRef(onDraftChange);
@@ -189,9 +175,12 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
       const method: Method = attempt.context !== "review" ? "unassessed" : reason === "normalize" ? "justified" : "needs-work";
       try {
         await pendingHelp.current;
-        if (!unsaved.current) await commitEvidence(crypto.randomUUID(), {
-          kind: "answer", attemptId: attempt.id, outcome: checked.kind, method,
-        }, Date.now(), epoch);
+        if (!unsaved.current) {
+          const saved = await commitEvidence(crypto.randomUUID(), {
+            kind: "answer", attemptId: attempt.id, outcome: checked.kind, method,
+          }, Date.now(), epoch);
+          setCredit(saved.attempt?.credited ?? null);
+        }
       } catch {
         unsaved.current = true;
         setStorageFailed(true);
@@ -217,6 +206,9 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
         }} />
     </form>
     <p id="lesson-feedback" role="status">{message}</p>
+    {credit && !storageFailed && attempt.context !== "review" && <p role="status">{credit === "independent"
+      ? locale === "en" ? "Independent result saved." : "Zapisano samodzielny wynik."
+      : locale === "en" ? "Practice result saved." : "Zapisano wynik ćwiczenia."}</p>}
     {storageFailed && <p role="status">{locale === "en" ? "Progress not saved." : "Nie zapisano postępu."}</p>}
     {hints > 0 && <p>{localized.hint}</p>}
     {hints > 1 && <p>{localized.nextHint}</p>}
@@ -244,11 +236,13 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
   const paperReview = () => {
     void commitEvidence(crypto.randomUUID(), { kind: "paper", ...point }).catch(() => {});
   };
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   const changeStage = (stageId: StageId) => onNavigate({ lessonId: point.lessonId, stageId });
 
   return <article className="studio-panel studio-enter lesson-runner" aria-labelledby="studio-title">
     <div className="lesson-heading">
-      <h1 id="studio-title" tabIndex={-1}>{lesson.title[locale]}</h1>
+      <h1 id="studio-title" ref={heading} tabIndex={-1}>{lesson.title[locale]}</h1>
       <button type="button" onClick={() => onNavigate()}>{c.catalogue}</button>
     </div>
     <div className="lesson-stage">
@@ -278,7 +272,7 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
     </>}
     {stage?.id === "intuition" && <>
       <p>{stage.prompt[locale]}</p>
-      {stageDefinition.labPresetId && <MathematicsLab preset={stageDefinition.labPresetId} locale={locale} />}
+      {stageDefinition.labPresetId && <Suspense fallback={null}><MathematicsLab preset={stageDefinition.labPresetId} locale={locale} /></Suspense>}
     </>}
     {stage?.id === "example" && <WorkedExample stage={stage} />}
     {(stage?.id === "guided" || stage?.id === "retention") && <PaperReview question={stage.question} onReview={paperReview} />}

@@ -1,0 +1,1597 @@
+[
+  {
+    "id": "mathematics.beginner-number-sense",
+    "registryLessonId": "mathematics.first-numbers",
+    "skillId": "mathematics.number-sense",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Liczby, zero i porównywanie",
+      "en": "Numbers, zero and comparison"
+    },
+    "prerequisites": []
+  },
+  {
+    "id": "mathematics.beginner-arithmetic",
+    "registryLessonId": "mathematics.beginner-arithmetic",
+    "skillId": "mathematics.beginner-arithmetic",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Cztery działania",
+      "en": "Four operations"
+    },
+    "prerequisites": [
+      "mathematics.beginner-number-sense"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-signed",
+    "registryLessonId": "mathematics.beginner-signed",
+    "skillId": "mathematics.beginner-signed",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Liczby ze znakiem",
+      "en": "Signed numbers"
+    },
+    "prerequisites": [
+      "mathematics.beginner-arithmetic"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-order",
+    "registryLessonId": "mathematics.beginner-order",
+    "skillId": "mathematics.beginner-order",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Kolejność działań i grupowanie",
+      "en": "Order of operations and grouping"
+    },
+    "prerequisites": [
+      "mathematics.beginner-signed"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-fraction-meaning",
+    "registryLessonId": "mathematics.first-fractions",
+    "skillId": "mathematics.beginner-fraction-meaning",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Ułamek i ułamki równoważne",
+      "en": "Fractions and equivalent fractions"
+    },
+    "prerequisites": [
+      "mathematics.beginner-order"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-fraction-operations",
+    "registryLessonId": "mathematics.beginner-fraction-operations",
+    "skillId": "mathematics.beginner-fraction-operations",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Działania na ułamkach",
+      "en": "Fraction operations"
+    },
+    "prerequisites": [
+      "mathematics.beginner-fraction-meaning"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-powers",
+    "registryLessonId": "mathematics.beginner-powers",
+    "skillId": "mathematics.beginner-powers",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Potęgi i wykładniki",
+      "en": "Powers and exponents"
+    },
+    "prerequisites": [
+      "mathematics.beginner-fraction-operations"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-roots",
+    "registryLessonId": "mathematics.beginner-roots",
+    "skillId": "mathematics.beginner-roots",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Pierwiastki, wartość bezwzględna",
+      "en": "Roots and absolute value"
+    },
+    "prerequisites": [
+      "mathematics.beginner-powers"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-symbols",
+    "registryLessonId": "mathematics.beginner-symbols",
+    "skillId": "mathematics.beginner-symbols",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Litery i zapis matematyczny",
+      "en": "Letters and mathematical notation"
+    },
+    "prerequisites": [
+      "mathematics.beginner-order",
+      "mathematics.beginner-fraction-operations",
+      "mathematics.beginner-powers",
+      "mathematics.beginner-roots"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-brackets",
+    "registryLessonId": "mathematics.beginner-brackets",
+    "skillId": "mathematics.beginner-brackets",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Nawiasy i rozdzielność",
+      "en": "Parentheses and distributivity"
+    },
+    "prerequisites": [
+      "mathematics.beginner-symbols"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-like-terms",
+    "registryLessonId": "mathematics.beginner-like-terms",
+    "skillId": "mathematics.beginner-like-terms",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wyrazy podobne i iloczyny algebraiczne",
+      "en": "Like terms and algebraic products"
+    },
+    "prerequisites": [
+      "mathematics.beginner-brackets",
+      "mathematics.beginner-powers"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-factor-cancel",
+    "registryLessonId": "mathematics.beginner-factor-cancel",
+    "skillId": "mathematics.beginner-factor-cancel",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Czynniki, skracanie i dziedzina",
+      "en": "Factors, cancellation and domain restrictions"
+    },
+    "prerequisites": [
+      "mathematics.beginner-like-terms",
+      "mathematics.beginner-fraction-operations"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-equations",
+    "registryLessonId": "mathematics.beginner-equations",
+    "skillId": "mathematics.beginner-equations",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Równania, nierówności i odległość",
+      "en": "Equations, inequalities and distance"
+    },
+    "prerequisites": [
+      "mathematics.beginner-factor-cancel",
+      "mathematics.beginner-signed"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-functions",
+    "registryLessonId": "mathematics.beginner-functions",
+    "skillId": "mathematics.beginner-functions",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Funkcja, argument i dziedzina",
+      "en": "Function, input and domain"
+    },
+    "prerequisites": [
+      "mathematics.beginner-equations",
+      "mathematics.beginner-roots",
+      "mathematics.beginner-symbols"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-sequence-notation",
+    "registryLessonId": "mathematics.beginner-sequence-notation",
+    "skillId": "mathematics.sequence-notation",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Ciąg i indeks wyrazu",
+      "en": "Sequences and term indices"
+    },
+    "prerequisites": [
+      "mathematics.beginner-functions",
+      "mathematics.beginner-powers",
+      "mathematics.beginner-fraction-operations"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-sequence-properties",
+    "registryLessonId": "mathematics.beginner-sequence-properties",
+    "skillId": "mathematics.beginner-sequence-properties",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Monotoniczność i ograniczoność",
+      "en": "Monotonicity and boundedness"
+    },
+    "prerequisites": [
+      "mathematics.beginner-sequence-notation",
+      "mathematics.beginner-equations"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-limit-meaning",
+    "registryLessonId": "mathematics.beginner-limit-meaning",
+    "skillId": "mathematics.beginner-limit-meaning",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Co oznacza granica ciągu",
+      "en": "What a sequence limit means"
+    },
+    "prerequisites": [
+      "mathematics.beginner-sequence-properties",
+      "mathematics.beginner-equations"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-linear-ratio",
+    "registryLessonId": "mathematics.first-sequence-limit",
+    "skillId": "mathematics.finite-rational-limit",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Granica ilorazu liniowego",
+      "en": "Limit of a linear ratio"
+    },
+    "prerequisites": [
+      "mathematics.beginner-limit-meaning",
+      "mathematics.beginner-factor-cancel"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-polynomial-limits",
+    "registryLessonId": "mathematics.beginner-polynomial-limits",
+    "skillId": "mathematics.beginner-polynomial-limits",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wielomiany i ilorazy różnych stopni",
+      "en": "Polynomials and ratios of different degrees"
+    },
+    "prerequisites": [
+      "mathematics.beginner-linear-ratio",
+      "mathematics.beginner-like-terms",
+      "mathematics.beginner-powers"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-radical-ratio",
+    "registryLessonId": "mathematics.beginner-radical-ratio",
+    "skillId": "mathematics.beginner-radical-ratio",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Granice ilorazów z pierwiastkami",
+      "en": "Limits of ratios involving roots"
+    },
+    "prerequisites": [
+      "mathematics.beginner-polynomial-limits",
+      "mathematics.beginner-roots"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-conjugate",
+    "registryLessonId": "mathematics.beginner-conjugate",
+    "skillId": "mathematics.beginner-conjugate",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Sprzężenie i postać ∞−∞",
+      "en": "Conjugates and the ∞−∞ form"
+    },
+    "prerequisites": [
+      "mathematics.beginner-radical-ratio",
+      "mathematics.beginner-brackets"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-geometric-exponential",
+    "registryLessonId": "mathematics.beginner-geometric-exponential",
+    "skillId": "mathematics.beginner-geometric-exponential",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Ciągi geometryczne i ilorazy wykładnicze",
+      "en": "Geometric sequences and exponential ratios"
+    },
+    "prerequisites": [
+      "mathematics.beginner-polynomial-limits",
+      "mathematics.beginner-sequence-notation"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-logarithms",
+    "registryLessonId": "mathematics.beginner-logarithms",
+    "skillId": "mathematics.beginner-logarithms",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Funkcja wykładnicza i logarytm",
+      "en": "Exponential function and logarithm"
+    },
+    "prerequisites": [
+      "mathematics.beginner-geometric-exponential",
+      "mathematics.beginner-functions"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-euler",
+    "registryLessonId": "mathematics.beginner-euler",
+    "skillId": "mathematics.beginner-euler",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Liczba e i granice typu 1^∞",
+      "en": "Euler's number and 1^∞ limits"
+    },
+    "prerequisites": [
+      "mathematics.beginner-geometric-exponential",
+      "mathematics.beginner-functions",
+      "mathematics.beginner-factor-cancel",
+      "mathematics.beginner-logarithms"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-convergence-theorems",
+    "registryLessonId": "mathematics.beginner-convergence-theorems",
+    "skillId": "mathematics.beginner-convergence-theorems",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Twierdzenia o zbieżności i podciągi",
+      "en": "Convergence theorems and subsequences"
+    },
+    "prerequisites": [
+      "mathematics.beginner-limit-meaning",
+      "mathematics.beginner-sequence-properties",
+      "mathematics.beginner-geometric-exponential"
+    ]
+  },
+  {
+    "id": "mathematics.beginner-mixed-limits",
+    "registryLessonId": "mathematics.beginner-mixed-limits",
+    "skillId": "mathematics.beginner-mixed-limits",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Dobór metody granicy – zadania mieszane",
+      "en": "Choosing a limit method – mixed problems"
+    },
+    "prerequisites": [
+      "mathematics.beginner-conjugate",
+      "mathematics.beginner-euler",
+      "mathematics.beginner-convergence-theorems"
+    ]
+  },
+  {
+    "id": "mathematics.matrix-path-read-matrix",
+    "registryLessonId": "mathematics.matrix-path-read-matrix",
+    "skillId": "mathematics.matrix-path-read-matrix",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Odczyt macierzy",
+      "en": "Reading matrices"
+    },
+    "prerequisites": [
+      "mathematics.beginner-signed",
+      "mathematics.beginner-symbols"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-dimensions",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-entry",
+        "difficulty": "easy",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-special-matrices",
+    "registryLessonId": "mathematics.matrix-path-special-matrices",
+    "skillId": "mathematics.matrix-path-special-matrices",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Równość i rodzaje macierzy",
+      "en": "Equality and special matrices"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-read-matrix"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-dimensions",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-entry",
+        "difficulty": "easy",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "related-only"
+  },
+  {
+    "id": "mathematics.matrix-path-scale",
+    "registryLessonId": "mathematics.matrix-path-scale",
+    "skillId": "mathematics.matrix-path-scale",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Mnożenie przez skalar",
+      "en": "Scalar multiplication"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-read-matrix",
+      "mathematics.beginner-fraction-operations"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-scale",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-scale",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-add-subtract",
+    "registryLessonId": "mathematics.matrix-path-add-subtract",
+    "skillId": "mathematics.matrix-path-add-subtract",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Dodawanie i odejmowanie",
+      "en": "Addition and subtraction"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-scale",
+      "mathematics.beginner-signed"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-add",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-subtract",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-add",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-subtract",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-transpose",
+    "registryLessonId": "mathematics.matrix-path-transpose",
+    "skillId": "mathematics.matrix-path-transpose",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Transpozycja",
+      "en": "Transpose"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-special-matrices"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-transpose",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-transpose",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-compatibility",
+    "registryLessonId": "mathematics.matrix-path-compatibility",
+    "skillId": "mathematics.matrix-path-compatibility",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wykonalność działań",
+      "en": "Operation compatibility"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-add-subtract",
+      "mathematics.matrix-path-transpose"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-compatibility",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-dimensions",
+        "difficulty": "easy",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-product",
+    "registryLessonId": "mathematics.matrix-path-product",
+    "skillId": "mathematics.matrix-path-product",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Mnożenie wiersz × kolumna",
+      "en": "Row-by-column multiplication"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-compatibility",
+      "mathematics.beginner-order"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-product",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-product",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-product",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-matrix-laws",
+    "registryLessonId": "mathematics.matrix-path-matrix-laws",
+    "skillId": "mathematics.matrix-path-matrix-laws",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Własności działań i kolejność",
+      "en": "Matrix laws and order"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-product",
+      "mathematics.matrix-path-transpose"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-worksheet-composites",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-composite-operations",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-transpose-dimensions",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rectangular-evaluation",
+        "difficulty": "easy",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "supported-subset"
+  },
+  {
+    "id": "mathematics.matrix-path-chains",
+    "registryLessonId": "mathematics.matrix-path-chains",
+    "skillId": "mathematics.matrix-path-chains",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Łańcuchy iloczynów i transpozycje",
+      "en": "Product chains and transposes"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-matrix-laws"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-chained-dimensions",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-transpose-dimensions",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-four-factor-dimensions",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rectangular-evaluation",
+        "difficulty": "medium",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-powers-commutator",
+    "registryLessonId": "mathematics.matrix-path-powers-commutator",
+    "skillId": "mathematics.matrix-path-powers-commutator",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Potęgi dodatnie i komutator",
+      "en": "Positive powers and commutator"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-product",
+      "mathematics.matrix-path-matrix-laws",
+      "mathematics.beginner-powers"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-powers",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-powers",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-commutator-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-determinant-two",
+    "registryLessonId": "mathematics.matrix-path-determinant-two",
+    "skillId": "mathematics.matrix-path-determinant-two",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wyznacznik 1×1 i 2×2",
+      "en": "Determinants of order 1 and 2"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-special-matrices",
+      "mathematics.matrix-path-product"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-two",
+        "difficulty": "easy",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-two",
+        "difficulty": "hard",
+        "category": "determinants"
+      }
+    ],
+    "practiceScope": "supported-subset"
+  },
+  {
+    "id": "mathematics.matrix-path-radical-determinants",
+    "registryLessonId": "mathematics.matrix-path-radical-determinants",
+    "skillId": "mathematics.matrix-path-radical-determinants",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wyznacznik z pierwiastkami",
+      "en": "Determinant with radicals"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-determinant-two",
+      "mathematics.beginner-roots",
+      "mathematics.beginner-brackets"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-radical-two",
+        "difficulty": "hard",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-radical-mixed-two",
+        "difficulty": "hard",
+        "category": "determinants"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-sarrus",
+    "registryLessonId": "mathematics.matrix-path-sarrus",
+    "skillId": "mathematics.matrix-path-sarrus",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wyznacznik 3×3 — Sarrus",
+      "en": "3×3 determinant — Sarrus"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-determinant-two"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-sarrus",
+        "difficulty": "easy",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-sarrus",
+        "difficulty": "hard",
+        "category": "determinants"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-laplace",
+    "registryLessonId": "mathematics.matrix-path-laplace",
+    "skillId": "mathematics.matrix-path-laplace",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Minory, dopełnienia i Laplace",
+      "en": "Minors, cofactors and Laplace"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-sarrus",
+      "mathematics.beginner-powers"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-laplace-column-three",
+        "difficulty": "hard",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-laplace-four",
+        "difficulty": "hard",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-dense-four",
+        "difficulty": "hard",
+        "category": "determinants"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-determinant-laws",
+    "registryLessonId": "mathematics.matrix-path-determinant-laws",
+    "skillId": "mathematics.matrix-path-determinant-laws",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Własności wyznacznika",
+      "en": "Determinant properties"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-laplace",
+      "mathematics.matrix-path-matrix-laws"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-zero-row",
+        "difficulty": "easy",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-properties",
+        "difficulty": "medium",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-row-operations",
+        "difficulty": "advanced",
+        "category": "determinants"
+      }
+    ],
+    "practiceScope": "supported-subset"
+  },
+  {
+    "id": "mathematics.matrix-path-gaussian-four",
+    "registryLessonId": "mathematics.matrix-path-gaussian-four",
+    "skillId": "mathematics.matrix-path-gaussian-four",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Operacje elementarne i wyznacznik 4×4",
+      "en": "Elementary operations and 4×4 determinant"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-determinant-laws",
+      "mathematics.beginner-fraction-operations"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-gaussian-pivot-four",
+        "difficulty": "medium",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-row-operations",
+        "difficulty": "advanced",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-dense-four",
+        "difficulty": "hard",
+        "category": "determinants"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-determinant-five",
+    "registryLessonId": "mathematics.matrix-path-determinant-five",
+    "skillId": "mathematics.matrix-path-determinant-five",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wyznacznik 5×5",
+      "en": "5×5 determinant"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-gaussian-four",
+      "mathematics.matrix-path-laplace"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-laplace-five",
+        "difficulty": "advanced",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-dense-five",
+        "difficulty": "advanced",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-gaussian-pivot-five",
+        "difficulty": "hard",
+        "category": "determinants"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-determinant-strategy",
+    "registryLessonId": "mathematics.matrix-path-determinant-strategy",
+    "skillId": "mathematics.matrix-path-determinant-strategy",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wybór metody wyznacznika",
+      "en": "Choosing a determinant method"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-determinant-five"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-strategy-four",
+        "difficulty": "easy",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-strategy-five",
+        "difficulty": "easy",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-dense-four",
+        "difficulty": "hard",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-gaussian-pivot-five",
+        "difficulty": "hard",
+        "category": "determinants"
+      }
+    ],
+    "practiceScope": "supported-subset"
+  },
+  {
+    "id": "mathematics.matrix-path-rank-elimination",
+    "registryLessonId": "mathematics.matrix-path-rank-elimination",
+    "skillId": "mathematics.matrix-path-rank-elimination",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Rząd przez eliminację",
+      "en": "Rank by elimination"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-gaussian-four"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-four-square",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-four-rectangular",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-four-two",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-four-three",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-five-four",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-six-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-rank-minors",
+    "registryLessonId": "mathematics.matrix-path-rank-minors",
+    "skillId": "mathematics.matrix-path-rank-minors",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Rząd przez minory",
+      "en": "Rank by minors"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-rank-elimination",
+      "mathematics.matrix-path-laplace"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-four-two",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-four-three",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-four-rectangular",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "related-only"
+  },
+  {
+    "id": "mathematics.matrix-path-inverse-two",
+    "registryLessonId": "mathematics.matrix-path-inverse-two",
+    "skillId": "mathematics.matrix-path-inverse-two",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Odwracalność i macierz odwrotna 2×2",
+      "en": "Invertibility and 2×2 inverse"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-determinant-two",
+      "mathematics.matrix-path-rank-elimination",
+      "mathematics.matrix-path-special-matrices"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-two",
+        "difficulty": "easy",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-existence",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-two",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-inverse-gauss-jordan",
+    "registryLessonId": "mathematics.matrix-path-inverse-gauss-jordan",
+    "skillId": "mathematics.matrix-path-inverse-gauss-jordan",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Odwrotna 3×3 i 4×4 — Gauss–Jordan",
+      "en": "3×3 and 4×4 inverse — Gauss–Jordan"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-inverse-two",
+      "mathematics.matrix-path-gaussian-four"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-four-gauss-jordan",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-inverse-adjugate",
+    "registryLessonId": "mathematics.matrix-path-inverse-adjugate",
+    "skillId": "mathematics.matrix-path-inverse-adjugate",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Odwrotna przez dopełnienia algebraiczne",
+      "en": "Inverse by adjugate"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-inverse-two",
+      "mathematics.matrix-path-inverse-gauss-jordan",
+      "mathematics.matrix-path-laplace"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-two",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-four-gauss-jordan",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "related-only"
+  },
+  {
+    "id": "mathematics.matrix-path-inverse-laws",
+    "registryLessonId": "mathematics.matrix-path-inverse-laws",
+    "skillId": "mathematics.matrix-path-inverse-laws",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Własności odwrotności, potęgi ujemne i sprzężenie",
+      "en": "Inverse laws, negative powers and conjugation"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-inverse-gauss-jordan",
+      "mathematics.matrix-path-powers-commutator"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-negative-square-two",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-negative-square-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-conjugation-two",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-conjugation-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "supported-subset"
+  },
+  {
+    "id": "mathematics.matrix-path-equation-scalar",
+    "registryLessonId": "mathematics.matrix-path-equation-scalar",
+    "skillId": "mathematics.matrix-path-equation-scalar",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Równania z dodawaniem i skalarami",
+      "en": "Equations with addition and scalars"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-matrix-laws",
+      "mathematics.beginner-equations"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-add",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-subtract",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-scale",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-worksheet-composites",
+        "difficulty": "medium",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "related-only"
+  },
+  {
+    "id": "mathematics.matrix-path-equation-left-right",
+    "registryLessonId": "mathematics.matrix-path-equation-left-right",
+    "skillId": "mathematics.matrix-path-equation-left-right",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Równania AX=B i XA=B",
+      "en": "Equations AX=B and XA=B"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-inverse-gauss-jordan",
+      "mathematics.matrix-path-equation-scalar"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-applications",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-right-applications",
+        "difficulty": "advanced",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-right-source-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-four-ax-equation",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-four-xa-equation",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-equation-shift",
+    "registryLessonId": "mathematics.matrix-path-equation-shift",
+    "skillId": "mathematics.matrix-path-equation-shift",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Równania AX=kX+B i kX+A=BX",
+      "en": "Equations AX=kX+B and kX+A=BX"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-equation-left-right",
+      "mathematics.matrix-path-special-matrices"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-ax-shift",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-bx-shift",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-ax-shift-three",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-ax-shift-four",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-equation-right-factor",
+    "registryLessonId": "mathematics.matrix-path-equation-right-factor",
+    "skillId": "mathematics.matrix-path-equation-right-factor",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wyłączanie X z lewej strony iloczynów",
+      "en": "Factoring X on the left of products"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-equation-left-right",
+      "mathematics.matrix-path-matrix-laws"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-right-applications",
+        "difficulty": "advanced",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-right-source-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-worksheet-composites",
+        "difficulty": "medium",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "related-only"
+  },
+  {
+    "id": "mathematics.matrix-path-equation-two-sided",
+    "registryLessonId": "mathematics.matrix-path-equation-two-sided",
+    "skillId": "mathematics.matrix-path-equation-two-sided",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Równania AXB=C",
+      "en": "Equations AXB=C"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-equation-left-right",
+      "mathematics.matrix-path-inverse-laws"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-axb",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-axb-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-equation-inverse-expression",
+    "registryLessonId": "mathematics.matrix-path-equation-inverse-expression",
+    "skillId": "mathematics.matrix-path-equation-inverse-expression",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Równania z odwrotnością wyrażenia",
+      "en": "Equations involving the inverse of an expression"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-equation-scalar",
+      "mathematics.matrix-path-inverse-gauss-jordan"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-inverse-plus",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "supported-subset"
+  },
+  {
+    "id": "mathematics.matrix-path-coupled-scalar",
+    "registryLessonId": "mathematics.matrix-path-coupled-scalar",
+    "skillId": "mathematics.matrix-path-coupled-scalar",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Dwie niewiadome macierze — współczynniki skalarne",
+      "en": "Two unknown matrices — scalar coefficients"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-equation-scalar",
+      "mathematics.matrix-path-determinant-two"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-coupled-equations",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-coupled-equations",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-coupled-equations",
+        "difficulty": "expert",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "supported-subset"
+  },
+  {
+    "id": "mathematics.matrix-path-coupled-matrix",
+    "registryLessonId": "mathematics.matrix-path-coupled-matrix",
+    "skillId": "mathematics.matrix-path-coupled-matrix",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Dwie niewiadome macierze — współczynniki macierzowe",
+      "en": "Two unknown matrices — matrix coefficients"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-coupled-scalar",
+      "mathematics.matrix-path-equation-two-sided"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-coefficient-coupled-equations",
+        "difficulty": "medium",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-coefficient-coupled-equations",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-rank-capelli",
+    "registryLessonId": "mathematics.matrix-path-rank-capelli",
+    "skillId": "mathematics.matrix-path-rank-capelli",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Rząd a liczba rozwiązań",
+      "en": "Rank and solution counts"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-rank-elimination",
+      "mathematics.matrix-path-equation-left-right"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "capelli-matrices",
+        "difficulty": "hard",
+        "category": "systems"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "capelli-given-ranks",
+        "difficulty": "easy",
+        "category": "systems"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "capelli-free-parameters",
+        "difficulty": "easy",
+        "category": "systems"
+      }
+    ],
+    "practiceScope": "direct-candidate"
+  },
+  {
+    "id": "mathematics.matrix-path-mixed",
+    "registryLessonId": "mathematics.matrix-path-mixed",
+    "skillId": "mathematics.matrix-path-mixed",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Zadania mieszane — wybór metody",
+      "en": "Mixed practice — method selection"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-chains",
+      "mathematics.matrix-path-determinant-strategy",
+      "mathematics.matrix-path-rank-minors",
+      "mathematics.matrix-path-inverse-adjugate",
+      "mathematics.matrix-path-inverse-laws",
+      "mathematics.matrix-path-equation-shift",
+      "mathematics.matrix-path-equation-right-factor",
+      "mathematics.matrix-path-equation-inverse-expression",
+      "mathematics.matrix-path-coupled-matrix",
+      "mathematics.matrix-path-rank-capelli",
+      "mathematics.matrix-path-radical-determinants"
+    ],
+    "practice": [
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rectangular-evaluation",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-commutator-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-dense-four",
+        "difficulty": "hard",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "determinant-gaussian-pivot-five",
+        "difficulty": "hard",
+        "category": "determinants"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "inverse-three",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-axb",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-coefficient-coupled-equations",
+        "difficulty": "hard",
+        "category": "matrices"
+      },
+      {
+        "subject": "mathematics",
+        "familyId": "matrix-rank-five-four",
+        "difficulty": "hard",
+        "category": "matrices"
+      }
+    ],
+    "practiceScope": "supported-subset"
+  }
+]

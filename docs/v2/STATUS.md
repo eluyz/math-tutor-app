@@ -16,3 +16,9 @@ The branch mt-v2-discovery contains discovery, target architecture and an isolat
 **Review scope.** The integration exposes the sequence, derivative and integral labs in Focus Studio. Six stages per lesson are available, with 16 verified bindings to existing exercise variants and paper self-checks for authored questions. The existing progress records remain the source of the progress view. Persistent lesson mastery, a review queue, additional subject lessons and rollout remain future work.
 
 **Evidence boundary.** Use the exact PR head and its Checks tab for the final CI result. Local testing covers the content checker, independent oracles, seven viewport widths and browser interaction in Polish and English. Mobile captures use Chromium emulation. The full CI workflow also runs on pushes to the registry, navigation and integration branches. Pages retains its main-only gates. The reference repository served only as a read-only comparison.
+
+## MT-V2-INT-02 + MT-V2-006/007
+
+The combined branch integrates 34 matrix and determinant lessons and 26 beginner lessons. Matrix assessment scope remains explicit. Lesson evidence is stored separately in IndexedDB and the date-based review pilot is available for linear sequence limits. Matrix method transfer, an instrumented legacy practice adapter, richer progress reporting and browser-to-browser portability remain future work.
+
+The main entry is smaller after deferring the lesson runner, content bodies and labs. The Vite size advisory still applies to the current legacy engine entry. Full regression evidence is tracked on the exact integration PR HEAD. See [the architecture](ARCHITECTURE.md), [policy decisions](DECISIONS.md) and [the matrix audit](education/matrices/REUSE_MATRIX.md).

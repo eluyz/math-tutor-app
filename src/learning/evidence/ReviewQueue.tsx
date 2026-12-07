@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "../../locales/LocaleProvider";
+import { lessonCopy } from "../lessonCopy";
 import { EvidencePractice } from "../LessonRunner";
 import { calendarDate, nextReview } from "./calendar";
 import { evidenceKey, type Snapshot } from "./model";
@@ -13,6 +14,7 @@ export default function ReviewQueue({ onDraftChange }: { onDraftChange: (dirty: 
   const [failed, setFailed] = useState(false);
   const [now, setNow] = useState(Date.now);
   const [opened, setOpened] = useState<string>();
+  const [dirty, setDirty] = useState(false);
   useEffect(() => {
     let mounted = true;
     const refresh = () => {
@@ -36,7 +38,7 @@ export default function ReviewQueue({ onDraftChange }: { onDraftChange: (dirty: 
     {failed && <p role="status">{en ? "Learning storage unavailable." : "Zapis nauki niedostępny."}</p>}
     {clockError && <p role="status">{en ? "Check the device clock before reviewing." : "Sprawdź zegar urządzenia przed powtórką."}</p>}
     {opened && <EvidencePractice key={opened} variants={variants} skillId={reviewSkill}
-      context="review" reviewId={opened} onDraftChange={onDraftChange} />}
+      context="review" reviewId={opened} onDraftChange={value => { setDirty(value); onDraftChange(value); }} />}
     {!opened && state && !failed && (!cycle || !due || !today
       ? <p>{cycle ? en ? "All four reviews completed." : "Ukończono cztery powtórki."
         : en ? "No scheduled reviews. A fresh independent result on linear sequence limits starts the pilot."
@@ -52,7 +54,10 @@ export default function ReviewQueue({ onDraftChange }: { onDraftChange: (dirty: 
           {en ? "Start review" : "Rozpocznij powtórkę"}
         </button>}
       </>)}
-    {opened && due?.id !== opened && <button type="button" onClick={() => { setOpened(undefined); onDraftChange(false); }}>
+    {opened && due?.id !== opened && <button type="button" onClick={() => {
+      if (dirty && !window.confirm(lessonCopy[locale].discard)) return;
+      setOpened(undefined); onDraftChange(false);
+    }}>
       {en ? "Back to review queue" : "Wróć do kolejki"}
     </button>}
     <p>{en ? "Pilot based on this device’s clock. Method transfer is not yet verified."
