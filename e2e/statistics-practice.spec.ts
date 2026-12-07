@@ -170,7 +170,9 @@ for (const viewport of [{width:375,height:812},{width:1280,height:800}]) {
         for (const subject of await page.locator(".subject-navigation").getByRole("button").all()) await expect(subject).toBeDisabled();
         await expect(page.locator(".statistics-practice")).toBeHidden();
         const question=await page.locator(".exam-work .question").innerText();
-        await page.getByRole("link",{name:locale==="pl"?"Math Tutor — strona startowa":"Math Tutor — home"}).click();
+        const home = page.getByRole("link", { name: locale === "pl" ? "Math Tutor — strona startowa" : "Math Tutor — home" });
+        await expect(home).toHaveAttribute("aria-disabled", "true");
+        await home.press("Enter");
         await expect(page.locator(".exam-work .question")).toHaveText(question);
       });
     });
