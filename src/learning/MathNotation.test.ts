@@ -16,3 +16,13 @@ test("renders roots, quotients and negative exponents without dropping grouping"
   expect(markup).toContain("<msqrt>");
   expect(markup).toContain("<msup><mn>2</mn><mrow><mo>-</mo><mn>2</mn></mrow></msup>");
 });
+
+test("uses native MathML tables, fenced absolute values and definite integral bounds", () => {
+  const format = (text: string) => renderToStaticMarkup(createElement(MathNotation, { text, display: true }));
+  expect(format("A=[[1,2];[3,4]]")).toContain("<mtable><mtr><mtd>");
+  expect(format("|x−1|≤2")).toContain("<mo>|</mo><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mo>|</mo>");
+  expect(format("∫₀² x² dx")).toContain("<msubsup><mo>∫</mo><mtext>0</mtext><mtext>2</mtext></msubsup>");
+  expect(format("aₙ^2")).toContain("<msubsup><mi>a</mi><mtext>n</mtext><mn>2</mn></msubsup>");
+  expect(format("2n/(n+1)")).toContain("<mfrac><mrow><mn>2</mn><mi>n</mi></mrow>");
+  expect(format("[0,1)")).toContain('class="lesson-linear"');
+});

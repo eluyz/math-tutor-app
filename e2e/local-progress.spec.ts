@@ -20,7 +20,7 @@ async function openProgress(page: Page, en = false) {
   await page
     .getByRole("navigation")
     .getByRole("button", {
-      name: en ? "My progress" : "Moje postępy",
+      name: en ? "Progress" : "Postępy",
       exact: true,
     })
     .click();
@@ -399,7 +399,7 @@ for (const viewport of [
       // Exercise the application's visibility transition even from a modal state.
       await page
         .getByRole("navigation")
-        .getByRole("button", { name: "Moje postępy", exact: true })
+        .getByRole("button", { name: "Postępy", exact: true })
         .evaluate((element: HTMLButtonElement) => element.click());
       await expect(page.locator("#progress-title")).toBeFocused();
       expect(await page.evaluate(() => document.body.style.overflow)).not.toBe(

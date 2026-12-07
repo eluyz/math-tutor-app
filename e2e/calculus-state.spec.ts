@@ -101,14 +101,14 @@ for (const width of [375, 768, 1280])
       await expect(
         page.getByText("Not enough data to suggest a level", { exact: true }),
       ).toBeVisible();
-      await button("My progress").click();
+      await button("Progress").click();
       await expect(page.locator(".progress-dashboard")).toBeVisible();
       expect(await page.locator("main").innerText()).not.toMatch(
         polishLearningText,
       );
       await expectOnlyProgressStorage(page);
       await page.reload();
-      await button("Moje postępy").click();
+      await button("Postępy").click();
       await expect(
         page.locator('.progress-totals [data-stat="sessions"]'),
       ).toHaveText("1");

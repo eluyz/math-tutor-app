@@ -1,4 +1,4 @@
-import { STUDIO_BOOKMARK_KEY } from "./studioBookmark";
+import { STUDIO_BOOKMARK_KEY, STUDIO_LESSON_KEY } from "./studioBookmark";
 import { useLayoutEffect, useRef, useState } from "react";
 import { stageIds, type ResumePoint } from "../learning/contracts";
 import { learningRegistry } from "../learning/registry";
@@ -69,6 +69,13 @@ function readBookmark(): StudioRoute | null {
   }
 }
 
+function readLastLesson(): ResumePoint | undefined {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STUDIO_LESSON_KEY) ?? "null");
+    return resolveStudioRoute("mathematics", "learn", saved?.lessonId, saved?.stageId).lesson ?? readBookmark()?.lesson;
+  } catch { return readBookmark()?.lesson; }
+}
+
 function sameRoute(a: StudioRoute, b: StudioRoute) {
   return a.subject === b.subject && a.view === b.view && a.topic === b.topic &&
     a.lesson?.lessonId === b.lesson?.lessonId && a.lesson?.stageId === b.lesson?.stageId;
@@ -78,6 +85,7 @@ function sameRoute(a: StudioRoute, b: StudioRoute) {
 export function useStudioRoute(canNavigate: (target: StudioRoute) => boolean) {
   const [route, setRoute] = useState(readUrl);
   const [bookmark, setBookmark] = useState(readBookmark);
+  const [lastLesson, setLastLesson] = useState(readLastLesson);
   const current = useRef(route);
   const position = useRef(0);
   const canNavigateRef = useRef(canNavigate);
@@ -86,9 +94,16 @@ export function useStudioRoute(canNavigate: (target: StudioRoute) => boolean) {
     canNavigateRef.current = canNavigate;
   }, [canNavigate]);
 
+  function rememberLesson(point: ResumePoint | undefined) {
+    if (!point) return;
+    setLastLesson(point);
+    try { localStorage.setItem(STUDIO_LESSON_KEY, JSON.stringify(point)); } catch { /* Continue in memory. */ }
+  }
+
   function accept(target: StudioRoute) {
     current.current = target;
     setRoute(target);
+    rememberLesson(target.lesson);
     if (target.view !== "home" && target.view !== "exam" && subjectStatus[target.subject] !== "planned") {
       setBookmark(target);
       try { localStorage.setItem(STUDIO_BOOKMARK_KEY, JSON.stringify(target)); } catch { /* Continue in memory. */ }
@@ -97,6 +112,7 @@ export function useStudioRoute(canNavigate: (target: StudioRoute) => boolean) {
 
   useLayoutEffect(() => {
     position.current = history.state?.[historyPosition] ?? 0;
+    rememberLesson(current.current.lesson);
     history.replaceState({ ...history.state, [historyPosition]: position.current }, "", routeUrl(current.current, true));
 
     function onPopState(event: PopStateEvent) {
@@ -125,5 +141,5 @@ export function useStudioRoute(canNavigate: (target: StudioRoute) => boolean) {
     accept(target);
   }
 
-  return { route, bookmark, navigate };
+  return { route, bookmark, lastLesson, navigate };
 }

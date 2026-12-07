@@ -20,9 +20,9 @@ const ReviewQueue = lazy(() => import("../learning/evidence/ReviewQueue"));
 
 export const studioCopy = {
   pl: {
-    learn: "Nauka od zera", lab: "Laboratorium", review: "Powtórki", catalog: "Katalog działów",
+    learn: "Nauka", lab: "Laboratorium", review: "Powtórki", catalog: "Katalog",
     focus: "Tryb skupienia", unfocus: "Zakończ skupienie", home: "Pulpit",
-    intro: "Rozwiąż zadanie na kartce, a wynik wpisz w aplikacji.",
+    progress: "Postępy", menu: "Menu", recent: "Ostatni widok",
     resume: "Kontynuuj naukę", outline: "Ścieżka nauki",
     planned: "Planowane",
     reviewInfo: "Automatyczna kolejka powtórek jest planowana. Możesz samodzielnie wrócić do ćwiczeń.",
@@ -32,9 +32,9 @@ export const studioCopy = {
     practice: "Przejdź do ćwiczeń", available: "Ćwiczenia dostępne",
   },
   en: {
-    learn: "Learn from scratch", lab: "Laboratory", review: "Review", catalog: "Subject catalogue",
+    learn: "Learn", lab: "Laboratory", review: "Review", catalog: "Catalogue",
     focus: "Focus mode", unfocus: "Exit focus mode", home: "Overview",
-    intro: "Work out the problem on paper, then enter your answer.",
+    progress: "Progress", menu: "Menu", recent: "Last view",
     resume: "Continue learning", outline: "Learning path",
     planned: "Planned",
     reviewInfo: "A review queue is planned. You can return to practice whenever you like.",
@@ -51,11 +51,12 @@ type PanelProps = {
   route: StudioRoute;
   locale: Locale;
   bookmark: StudioRoute | null;
+  lastLesson?: ResumePoint;
   onDraftChange: (dirty: boolean) => void;
   onNavigate: (subject: SubjectId, view: StudioView, point?: ResumePoint, topic?: StatisticsTopic) => void;
 };
 
-export function StudioPanels({ route, locale, bookmark, onNavigate, onDraftChange }: PanelProps) {
+export function StudioPanels({ route, locale, bookmark, lastLesson, onNavigate, onDraftChange }: PanelProps) {
   const { subject, view } = route;
   const c = studioCopy[locale];
   const subjectDetails = subjectCopy[locale].subjects[subject];
@@ -65,14 +66,16 @@ export function StudioPanels({ route, locale, bookmark, onNavigate, onDraftChang
   const practice = () => onNavigate(subject, "practice");
 
   if (view === "home") {
+    const resume = learningRegistry.lessons.find(item => item.id === lastLesson?.lessonId);
+    const stage = resume?.stages.find(item => item.id === lastLesson?.stageId);
     return <section className="studio-dashboard" aria-labelledby="studio-title">
       <div>
         <p className="studio-kicker">{subjectDetails.label}</p>
         <h1 id="studio-title" tabIndex={-1}>{c.home}</h1>
-        <p>{c.intro}</p>
+        {resume && stage && <p className="studio-resume-name">{resume.title[locale]} · {stage.title[locale]}</p>}
         <div className="studio-actions">
-          {bookmark && <button className="studio-primary" onClick={() => onNavigate(bookmark.subject, bookmark.view, bookmark.lesson)}>{c.resume}</button>}
-          <button onClick={() => onNavigate(subject, "learn")}>{c.outline}</button>
+          {resume && <button className="studio-primary" onClick={() => onNavigate("mathematics", "learn", lastLesson)}>{c.resume}</button>}
+          {!resume && bookmark && <button onClick={() => onNavigate(bookmark.subject, bookmark.view, bookmark.lesson, bookmark.topic)}>{c.recent}</button>}
           <button onClick={() => onNavigate(subject, "catalog")}>{c.catalog}</button>
         </div>
       </div>

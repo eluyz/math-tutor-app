@@ -92,10 +92,12 @@ export function SolutionPanel({
   inSession,
   onReveal,
   notation = plainNotation,
+  fullReveal = false,
 }: {
   task: GeneratedTask;
   inSession: boolean;
   onReveal: () => void;
+  fullReveal?: boolean;
   notation?: (text: string) => ReactNode;
 }) {
   const { copy, locale } = useLocale();
@@ -127,6 +129,14 @@ export function SolutionPanel({
           >
             {c.show}
           </button>
+          {fullReveal && <button type="button" onClick={() => {
+            const total = solutionFor(task).length;
+            onReveal();
+            setOpened(true);
+            setVisible(total);
+          }}>
+            {locale === "pl" ? "Pokaż pełne rozwiązanie" : "Show full solution"}
+          </button>}
         </>
       ) : (
         <>

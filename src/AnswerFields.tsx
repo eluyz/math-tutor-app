@@ -6,13 +6,14 @@ type Props = {
   value: AnswerInput;
   onChange: (value: AnswerInput) => void;
   fractionInput?: boolean;
+  scalarLabel?: string;
   showSubmit?: boolean;
   idPrefix?: string;
   invalid?: boolean;
   feedbackId?: string;
 };
 
-export function AnswerFields({ spec, value, onChange, fractionInput, showSubmit = true, idPrefix = "", invalid = false, feedbackId }: Props) {
+export function AnswerFields({ spec, value, onChange, fractionInput, scalarLabel, showSubmit = true, idPrefix = "", invalid = false, feedbackId }: Props) {
   const { copy } = useLocale();
   const fieldId = (name: string) => `${idPrefix}${name}`;
   const describedBy = [fieldId("answer-help"), feedbackId].filter(Boolean).join(" ");
@@ -223,7 +224,7 @@ export function AnswerFields({ spec, value, onChange, fractionInput, showSubmit 
   if (spec.kind === "scalar")
     return (
       <>
-        <label htmlFor={fieldId("answer")}>{ui.answer}</label>
+        <label htmlFor={fieldId("answer")}>{scalarLabel ?? ui.answer}</label>
         <div className="answer-row">
           <input
             id={fieldId("answer")}

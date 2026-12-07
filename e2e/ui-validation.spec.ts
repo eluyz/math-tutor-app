@@ -65,7 +65,7 @@ for (const width of [375, 390, 768, 1280, 1440]) for (const en of [false, true])
     await button(en ? "Confirm submission" : "Potwierdź oddanie").click();
     await expect(page.locator(".exam-score")).toContainText("0 / 5");
 
-    await button(en ? "My progress" : "Moje postępy").click();
+    await button(en ? "Progress" : "Postępy").click();
     await expect(page.locator(".progress-empty")).toBeVisible();
     await capture("progress", width === 1440 && !en);
   });

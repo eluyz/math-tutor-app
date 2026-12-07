@@ -143,17 +143,18 @@ export default function App() {
     (checkedStep === null && stepAnswer.trim().length > 0);
   useUnloadWarning(sessionNumber > 0 || examLocked || statisticsDraft || mathDraft || lessonDraft);
 
-  const { route, bookmark, navigate } = useStudioRoute(target =>
+  const { route, bookmark, lastLesson, navigate } = useStudioRoute(target =>
     !examLocked && !(target.view === "exam" && sessionRef.current && !sessionRef.current.completed) &&
     (!lessonDraft || window.confirm(lessonCopy[locale].discard)) &&
     (!statisticsDraft || !target.topic || target.topic === route.topic || window.confirm(statisticsPracticeCopy[locale].discard)),
   );
   const { subject, view } = route;
+  const [menuOpen, setMenuOpen] = useState(false);
   const practiceVisible = view === "home" || view === "practice";
   const studio = studioCopy[locale];
   const modeLabels = {
     learn: studio.learn, practice: copy.progress.learn, lab: studio.lab,
-    review: studio.review, progress: copy.progress.title, exam: examCopy[locale].navigation,
+    review: studio.review, progress: studio.progress, exam: examCopy[locale].navigation,
   };
   const lastRoute = useRef(route);
 
@@ -200,6 +201,7 @@ export default function App() {
     if (subject === "statistics" && practiceVisible) setStatisticsVisited(true);
     if (lastRoute.current === route) return;
     lastRoute.current = route;
+    setMenuOpen(false);
     focusStudioHeading(route);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [route, subject, practiceVisible]);
@@ -573,7 +575,7 @@ export default function App() {
 
   const PracticeHeading = view === "home" ? "h2" : "h1";
   return (
-    <div className="site-shell studio-shell" data-focus-mode={focusMode}>
+    <div className={route.lesson ? "site-shell studio-shell studio-in-lesson" : "site-shell studio-shell"} data-focus-mode={focusMode}>
       <a className="skip-link" href="#main-content" onClick={event => {
         event.preventDefault();
         document.getElementById("main-content")?.focus();
@@ -600,10 +602,12 @@ export default function App() {
             <small>Focus Studio</small>
           </span>
         </a>
+        {route.lesson && !focusMode && <button className="studio-mobile-menu" type="button" aria-controls="studio-navigation"
+          aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{studio.menu}</button>}
         <LanguagePicker />
       </header>
 
-      <div className="studio-navigation" hidden={focusMode}>
+      <div id="studio-navigation" className="studio-navigation" data-menu-open={menuOpen} hidden={focusMode}>
         <SubjectNavigation locale={locale} subject={subject} onSelect={selectSubject} disabled={examLocked} />
         <nav className="view-navigation" aria-label={copy.progress.navigation} aria-description={subject !== "mathematics" ? studio.noRecords : undefined}>
           {studioModes.map(mode => (
@@ -621,14 +625,14 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
       <div className="studio-toolbar" hidden={view === "home" && !focusMode}>
         <button type="button" disabled={examLocked} onClick={() => navigate(subject, "catalog")}
-          aria-current={view === "catalog" ? "page" : undefined} hidden={focusMode || view === "home"}>{studio.catalog}</button>
+          aria-current={view === "catalog" ? "page" : undefined} hidden={focusMode || view === "home" || view === "catalog"}>{studio.catalog}</button>
         <button type="button" aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}>{focusMode ? studio.unfocus : studio.focus}</button>
       </div>
       {route.lesson
         ? <Suspense fallback={null}><LessonRunner key={`${route.lesson.lessonId}:${route.lesson.stageId}`}
             point={route.lesson} onDraftChange={setLessonDraft}
             onNavigate={point => navigate(subject, "learn", point)} /></Suspense>
-        : <StudioPanels route={route} bookmark={bookmark} locale={locale} onNavigate={navigate} onDraftChange={setLessonDraft} />}
+        : <StudioPanels route={route} bookmark={bookmark} lastLesson={lastLesson} locale={locale} onNavigate={navigate} onDraftChange={setLessonDraft} />}
       <div hidden={subject !== "mathematics"}>
       {progress.issue && <p className="storage-notice" role="status">{copy.progress.issues[progress.issue]}</p>}
 

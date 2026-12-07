@@ -45,3 +45,7 @@
 .review-method input[type="radio"] { min-height: 44px; min-width: 20px; accent-color: var(--ui-accent); }
 .lesson-types { display: grid; gap: 4px; margin-block: 10px; }
 .lesson-types select { width: 100%; max-width: 100%; min-width: 0; font: inherit; }
+.lesson-equation { display: block; min-width: 0; max-width: 100%; overflow-x: auto; }
+.lesson-equation .lesson-math { font-size: clamp(24px, 3.2vw, 32px); margin-block: 4px; }
+.lesson-prompt, .lesson-question, .lesson-generated, .given-matrices { min-width: 0; }
+.lesson-question .given-matrices, .lesson-generated .structured-answer { max-width: 100%; overflow-x: auto; }

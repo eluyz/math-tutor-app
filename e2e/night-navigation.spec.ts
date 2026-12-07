@@ -108,7 +108,7 @@ for (const width of [1280, 375]) {
       const run = await workspace.locator(".question").getAttribute("data-exercise-run");
       await page.locator(".brand").click();
       await expect(page.getByLabel("Twoja odpowiedź", { exact: true })).toHaveValue("123");
-      await page.getByRole("button", { name: "Moje postępy", exact: true }).click();
+      await page.getByRole("button", { name: "Postępy", exact: true }).click();
       await page.getByRole("button", { name: "Ćwiczenia", exact: true }).click();
       await page.getByRole("button", { name: /Statystyka i prawdopodobieństwo/ }).click();
       await page.getByRole("button", { name: /Ekonometria/ }).click();

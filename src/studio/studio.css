@@ -109,3 +109,17 @@
 .studio-dashboard p { margin: 0; color: var(--ui-muted); }
 .studio-dashboard .studio-kicker { color: var(--ui-accent); }
 .studio-lessons button { min-height: 44px; width: 100%; text-align: left; }
+.studio-mobile-menu { display: none; }
+.studio-lessons .studio-topics { gap: 2px 12px; }
+.studio-lessons .studio-topics > li { padding: 0; border: 0; border-bottom: 1px solid var(--ui-line); border-radius: 0; }
+.studio-lessons button, .studio-topics button { background: var(--ui-surface); color: var(--ui-text); border: 0; font: inherit; padding: 6px 8px; }
+.studio-lessons button:hover, .studio-topics button:hover { background: var(--ui-selected); }
+@media (max-width: 600px) {
+  .studio-in-lesson .studio-mobile-menu {
+    display: inline-block; min-height: 44px; margin-inline-start: auto; padding: 0 8px;
+    font: inherit; color: var(--ui-text); background: var(--ui-surface);
+    border: 1px solid var(--ui-control); border-radius: 6px;
+  }
+  .studio-in-lesson .studio-navigation[data-menu-open="false"] { display: none; }
+  .studio-in-lesson .studio-toolbar { margin-block: 4px; }
+}

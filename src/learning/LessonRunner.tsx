@@ -71,7 +71,7 @@ function WorkedExample({ stage }: { stage: Extract<AuthoredStage, { id: "example
 function TaskPrompt({ task }: { task: GeneratedTask }) {
   return <>
     <div className="lesson-prompt">{task.question.split("\n").map((line, index) =>
-      <div key={index}><MathNotation text={line} /></div>)}</div>
+      <div key={index}><MathNotation text={line} display /></div>)}</div>
     {"matrices" in task && task.matrices && <div className="given-matrices">
       {task.matrices.map(matrix => <MatrixDisplay key={matrix.label} {...matrix} />)}
     </div>}
@@ -159,7 +159,7 @@ export function EvidencePractice({ variants, skillId, context, onDraftChange, sh
     {context === "worked"
       ? <section className="lesson-question">
         <TaskPrompt task={localized} />
-        {showSolution && <SolutionPanel key={task.id} task={localized} inSession={false} onReveal={() => {}} />}
+        {showSolution && <SolutionPanel key={task.id} task={localized} inSession={false} fullReveal onReveal={() => {}} />}
       </section>
       : <GeneratedPractice key={attempt.id} task={task} attempt={attempt} epoch={epoch!}
           onDraftChange={value => { setDirty(value); onDraftChange(value); }} />}
@@ -239,6 +239,7 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
         </label>)}
       </fieldset>}
       <AnswerFields spec={spec} value={answer} idPrefix="lesson-" fractionInput
+        scalarLabel={locale === "pl" ? "Wynik" : "Result"}
         invalid={result === "invalid"} feedbackId="lesson-feedback"
         onChange={value => {
           if (busy.current) return;
@@ -255,7 +256,7 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
     {hints > 0 && <p>{localized.hint}</p>}
     {hints > 1 && <p>{localized.nextHint}</p>}
     {hints < 2 && <div className="studio-actions"><button type="button" disabled={saving} onClick={() => { markHelp(); setHints(hints + 1); }}>{c.showHint} {hints + 1}</button></div>}
-    <div inert={saving}><SolutionPanel task={localized} inSession={false} onReveal={markHelp} notation={text => <MathNotation text={text} />} /></div>
+    <div inert={saving}><SolutionPanel task={localized} inSession={false} fullReveal onReveal={markHelp} notation={text => <MathNotation text={text} />} /></div>
   </section>;
 }
 
