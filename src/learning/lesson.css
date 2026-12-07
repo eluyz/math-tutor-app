@@ -43,3 +43,5 @@
 .review-method { margin: 8px 0; border: 1px solid var(--ui-control); border-radius: 8px; }
 .lesson-generated .review-method label { display: flex; align-items: center; gap: 8px; }
 .review-method input[type="radio"] { min-height: 44px; min-width: 20px; accent-color: var(--ui-accent); }
+.lesson-types { display: grid; gap: 4px; margin-block: 10px; }
+.lesson-types select { width: 100%; max-width: 100%; min-width: 0; font: inherit; }

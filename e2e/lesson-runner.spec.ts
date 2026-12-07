@@ -62,7 +62,7 @@ for (const width of widths) for (const locale of ["pl", "en"] as const) {
 for (const offset of [0, 13]) test(`all stages of lessons ${offset + 1}–${offset + 13} are reachable`, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("./?view=learn");
-  await expect(page.locator(".studio-lessons button")).toHaveCount(60);
+  await expect(page.locator(".studio-lessons button")).toHaveCount(112);
   for (const lesson of beginnerLessons.slice(offset, offset + 13)) {
     await page.locator(".studio-lessons").getByRole("button", { name: lesson.title.pl, exact: true }).click();
     await expect(page.locator("#studio-title")).toHaveText(lesson.title.pl);

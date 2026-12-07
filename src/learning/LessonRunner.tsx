@@ -3,9 +3,11 @@ import { MatrixDisplay } from "../MatrixDisplay";
 import { AnswerFields } from "../AnswerFields";
 import { emptyAnswer } from "../answers";
 import { checkAnswer, getAnswerSpec, type CheckResult } from "../exercises";
-import type { GeneratedTask } from "../generators";
+import { allTemplates, type GeneratedTask } from "../generators";
+import { catalogueByLesson, practiceFor } from "./content/courseCatalogue";
+import type { MathPractice } from "./lessonPractice";
 import { useLocale } from "../locales/LocaleProvider";
-import { localizeTask } from "../locales/catalog";
+import { familyTitle, localizeTask } from "../locales/catalog";
 import { hasUnsubmittedAnswer } from "../navigation/unsavedWork";
 import { SolutionPanel } from "../solutions/SolutionPanel";
 
@@ -76,6 +78,40 @@ function TaskPrompt({ task }: { task: GeneratedTask }) {
   </>;
 }
 
+function ReferencePractice({ defaults, available, skillId, context, onDraftChange, showSolution, preferredId }: {
+  defaults: readonly MathPractice[]; available: readonly MathPractice[];
+  skillId: SkillId; context: Context; onDraftChange: (dirty: boolean) => void; showSolution?: boolean; preferredId?: string;
+}) {
+  const { locale, difficultyLabels } = useLocale();
+  const en = locale === "en";
+  const [selected, setSelected] = useState("");
+  const [dirty, setDirty] = useState(false);
+  const target = available.find(item => `${item.familyId}:${item.difficulty}` === selected);
+  const variants = lessonVariants(target ? [target] : defaults, preferredId);
+  return <>
+    {variants.length > 0 && <EvidencePractice key={selected} variants={variants} skillId={skillId}
+      context={target && context === "independent" && !defaults.some(item => item.familyId === target.familyId && item.difficulty === target.difficulty) ? "guided" : context}
+      onDraftChange={value => { setDirty(value); onDraftChange(value); }} showSolution={showSolution} />}
+    {(available.length > 1 || (available.length === 1 && defaults.length === 0)) && <label className="lesson-types">
+      {en ? "Task types" : "Typy zadań"}
+      <select value={selected} onChange={event => {
+        if (dirty && !window.confirm(lessonCopy[locale].discard)) return;
+        setSelected(event.currentTarget.value);
+      }}>
+        <option value="">{en ? "Suggested tasks" : "Proponowane zadania"}</option>
+        {[...new Set(available.map(ref => ref.familyId))].map(id => {
+          const family = allTemplates.find(template => template.id === id)!;
+          return <optgroup label={familyTitle(family, locale)} key={id}>
+            {available.filter(ref => ref.familyId === id).map(ref => <option key={ref.difficulty} value={`${id}:${ref.difficulty}`}>
+              {familyTitle(family, locale)} · {difficultyLabels[ref.difficulty]}
+            </option>)}
+          </optgroup>;
+        })}
+      </select>
+    </label>}
+  </>;
+}
+
 function ReferenceStage({ lesson, stageId, onDraftChange }: {
   lesson: Extract<CourseLesson, { mode: "reference" }>;
   stageId: StageId;
@@ -84,11 +120,13 @@ function ReferenceStage({ lesson, stageId, onDraftChange }: {
   const { locale } = useLocale();
   const en = locale === "en";
   const stage = lesson.stages.find(item => item.id === stageId)!;
+  const record = catalogueByLesson.get(lesson.registryLessonId)!;
   const related = lesson.coverage.practiceScope === "related-only";
   const scored = !related && (stageId === "guided" || stageId === "independent" || stageId === "retention");
   const context = scored ? stageId === "guided" ? "guided" : "independent" : "worked";
   return <>
-    <p>{lesson.objective[locale]}</p>
+    {!record.catalogBacked && <p>{lesson.objective[locale]}</p>}
+    {record.boundary && <p>{record.boundary[locale]}</p>}
     {stage.explanation && <p>{stage.explanation[locale]}</p>}
     {stage.prompt && <p>{stage.prompt[locale]}</p>}
     <p>{related
@@ -97,7 +135,8 @@ function ReferenceStage({ lesson, stageId, onDraftChange }: {
         ? en ? "Automatic checking covers part of this topic. Check the method on paper."
           : "Automatyczne sprawdzanie obejmuje część tematu. Metodę sprawdź na kartce."
         : en ? "The app checks the result. Justify your method on paper." : "Aplikacja sprawdza wynik. Uzasadnij metodę na kartce."}</p>
-    <EvidencePractice variants={lessonVariants(lesson.practice)} skillId={lesson.skillId} context={context}
+    <ReferencePractice defaults={record.catalogBacked ? lesson.practice.slice(0, 1) : lesson.practice}
+      available={practiceFor(record.familyRefs)} skillId={lesson.skillId} context={context}
       onDraftChange={onDraftChange} showSolution={stageId !== "intuition"} />
   </>;
 }
@@ -254,7 +293,10 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
         {definition.stages.map(item => <option value={item.id} key={item.id}>{item.title[locale]}</option>)}
       </select>
     </div>
-    {lesson.mode === "reference" && <ReferenceStage lesson={lesson} stageId={point.stageId} onDraftChange={onDraftChange} />}
+    {lesson.mode === "reference" && <>
+      {point.stageId === "intuition" && stageDefinition.labPresetId && <Suspense fallback={null}><MathematicsLab preset={stageDefinition.labPresetId} locale={locale} /></Suspense>}
+      <ReferenceStage lesson={lesson} stageId={point.stageId} onDraftChange={onDraftChange} />
+    </>}
     {stage?.id === "foundations" && <>
       <p>{lesson.objective[locale]}</p>
       <p>{stage.explanation[locale]}</p>
@@ -280,7 +322,9 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
     {stage?.id === "example" && <WorkedExample stage={stage} />}
     {(stage?.id === "guided" || stage?.id === "retention") && <PaperReview question={stage.question} onReview={paperReview} />}
     {stage?.id === "independent" && <>
-      {binding && <EvidencePractice variants={lessonVariants([binding], binding.taskId)} skillId={lesson.skillId} context="independent" onDraftChange={onDraftChange} />}
+      <ReferencePractice defaults={binding ? [binding] : []} preferredId={binding?.taskId}
+        available={practiceFor(catalogueByLesson.get(lesson.registryLessonId)!.familyRefs)}
+        skillId={lesson.skillId} context="independent" onDraftChange={onDraftChange} />
       <p>{stage.methodPrompt[locale]}</p>
       {stage.questions.map(question => <PaperReview key={question.id} question={question} onReview={paperReview} />)}
     </>}

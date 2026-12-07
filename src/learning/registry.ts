@@ -1,4 +1,4 @@
-import catalogue from "./content/catalogue.json";
+import { courseCatalogue as course, practiceFor } from "./content/courseCatalogue";
 import { lessonPractice, type MathPractice } from "./lessonPractice";
 import { competencyIndex } from "../competencyIndex";
 import { legacyDifficulties, type Difficulty } from "../difficulty";
@@ -10,15 +10,10 @@ import type { Locale } from "../locales/types";
 import { statisticsCurriculum, type StatisticsTopic } from "../statistics/curriculum";
 import { subjectStatus } from "../subjectRoadmap";
 import {
-  stageIds, type LessonDefinition, type LessonId, type LocalizedText,
+  stageIds, type LessonDefinition, type LocalizedText,
   type PracticeReference, type SkillDefinition, type SkillId,
 } from "./contracts";
 
-const course = catalogue as readonly {
-  id: LessonId; registryLessonId: LessonId; skillId: SkillId; subject: "mathematics";
-  title: LocalizedText; prerequisites: readonly LessonId[];
-  practice?: readonly MathPractice[]; practiceScope?: string;
-}[];
 const courseByContent = new Map(course.map(lesson => [lesson.id, lesson]));
 
 export const mathematicsPractice = allTemplates.map(family => ({
@@ -88,6 +83,7 @@ function prerequisitesFor(lesson: typeof course[number]): SkillId[] {
 
 function scoredPractice(lesson: typeof course[number]): readonly MathPractice[] {
   if (lesson.practiceScope === "related-only") return [];
+  if (lesson.catalogBacked) return practiceFor(lesson.familyRefs);
   const original = lessonPractice[lesson.registryLessonId];
   return lesson.practice ?? (original ? [original] : []);
 }
@@ -142,6 +138,7 @@ export const learningRegistry = {
       title: sequenceStageTitles[id],
       ...(id === "intuition" && ["mathematics.beginner-limit-meaning", "mathematics.first-sequence-limit"].includes(lesson.registryLessonId)
         && { labPresetId: "sequence-approach" }),
+      ...(id === "intuition" && lesson.labPresetId && { labPresetId: lesson.labPresetId }),
       ...(id === "independent" && { practice: scoredPractice(lesson)[0] }),
     })),
   })),

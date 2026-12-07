@@ -8,7 +8,7 @@ import { subjectCopy, subjectStatus } from "../subjectRoadmap";
 import { statisticsPracticeCopy } from "../locales/statistics";
 import type { DatasetDifficulty } from "./datasets";
 import { createStatisticsPracticeTask } from "./practiceModel";
-import { statisticsCurriculum, type StatisticsTrack, type StatisticsLesson } from "./curriculum";
+import { statisticsCurriculum, type StatisticsTrack, type StatisticsLesson, type StatisticsTopic } from "./curriculum";
 import { medianCopy } from "./st102Copy";
 import { varianceCopy } from "./st103Copy";
 import { meanCopy } from "./st101Copy";
@@ -32,11 +32,12 @@ export function nextStatisticsSeed(seed: number): number {
 }
 
 /** Statistics lessons share local presentation state; no Mathematics progress/storage changes. */
-export function StatisticsPractice({locale, onDraftChange}: {locale: Locale; onDraftChange?: (draft: boolean) => void}) {
+export function StatisticsPractice({locale, onDraftChange, topic}: {locale: Locale; onDraftChange?: (draft: boolean) => void; topic?: StatisticsTopic}) {
   const c=statisticsPracticeCopy[locale];
   const subjects=subjectCopy[locale];
   const [track,setTrack]=useState<StatisticsTrack>("fundamentals");
-  const [lesson,setLesson]=useState<StatisticsLesson|null>("mean");
+  const initial = statisticsCurriculum[0].topics.find(item => item.id === topic);
+  const [lesson,setLesson]=useState<StatisticsLesson|null>(() => initial && "lesson" in initial ? initial.lesson : "mean");
   const [difficulty,setDifficulty]=useState<DatasetDifficulty>("easy");
   const [seed,setSeed]=useState(0);
   const [raw,setRaw]=useState("");
@@ -88,6 +89,13 @@ export function StatisticsPractice({locale, onDraftChange}: {locale: Locale; onD
     } else if(focusRequest==="answer" && task) input.current?.focus();
     focusRequested.current=null;
   },[task]);
+
+  useEffect(() => {
+    if (!initial || !("lesson" in initial)) return;
+    setTrack("fundamentals");
+    setLesson(initial.lesson);
+    reset();
+  }, [initial]);
 
   function canReplaceTask() {
     return !raw.trim() || assessment !== null || window.confirm(c.discard);

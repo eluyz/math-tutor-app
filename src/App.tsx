@@ -60,6 +60,7 @@ import { ExamMode } from "./exam/ExamMode";
 import { examCopy } from "./exam/copy";
 import { PlannedSubjectPanel, SubjectNavigation } from "./SubjectNavigation";
 import type { SubjectId } from "./subjectRoadmap";
+import { statisticsPracticeCopy } from "./locales/statistics";
 import { StatisticsPractice } from "./statistics/StatisticsPractice";
 import { PracticeSelectorPanel } from "./ui/PracticeSelectorPanel";
 import { hasUnsubmittedAnswer } from "./navigation/unsavedWork";
@@ -144,7 +145,8 @@ export default function App() {
 
   const { route, bookmark, navigate } = useStudioRoute(target =>
     !examLocked && !(target.view === "exam" && sessionRef.current && !sessionRef.current.completed) &&
-    (!lessonDraft || window.confirm(lessonCopy[locale].discard)),
+    (!lessonDraft || window.confirm(lessonCopy[locale].discard)) &&
+    (!statisticsDraft || !target.topic || target.topic === route.topic || window.confirm(statisticsPracticeCopy[locale].discard)),
   );
   const { subject, view } = route;
   const practiceVisible = view === "home" || view === "practice";
@@ -964,7 +966,7 @@ export default function App() {
         {view === "exam" && <ExamMode onLockedChange={setExamLocked} />}
       </div>
       {(statisticsVisited || (subject === "statistics" && practiceVisible)) && <div hidden={subject !== "statistics" || !practiceVisible}>
-        <StatisticsPractice locale={locale} onDraftChange={setStatisticsDraft} />
+        <StatisticsPractice locale={locale} topic={route.topic} onDraftChange={setStatisticsDraft} />
       </div>}
       {practiceVisible && subject !== "mathematics" && subject !== "statistics" && <PlannedSubjectPanel locale={locale} subject={subject} />}
       </main>

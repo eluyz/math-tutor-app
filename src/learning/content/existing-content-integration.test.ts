@@ -8,6 +8,8 @@ import { getAnswerSpec } from "../../exercises";
 import { localizeTask } from "../../locales/catalog";
 import { solutionFor } from "../../solutions/model";
 import { isPracticeAvailable, learningRegistry } from "../registry";
+import { course, courseByContent } from "./adapter";
+import { catalogueByLesson, practiceFor, primaryRouteByFamily } from "./courseCatalogue";
 import { stageIds } from "../contracts";
 import { statisticsCurriculum, type StatisticsLesson } from "../../statistics/curriculum";
 import { statisticsPracticeCopy } from "../../locales/statistics";
@@ -96,11 +98,19 @@ describe("MT-V2-EDU-ALL integration manifest (read-only contracts)", () => {
       for (const dependency of route.requires) expect(seen.has(dependency), route.id + "/" + dependency).toBe(true);
       seen.add(route.id);
       if (!route.artifact) {
-        expect(learningRegistry.lessons.some(lesson => lesson.id === route.id)).toBe(false);
+        expect(learningRegistry.lessons.some(lesson => lesson.id === route.id && lesson.availability === "published")).toBe(true);
       }
     }
-    // #356 is an external draft dependency. Its exact source references are checked
-    // by the standalone validator; --require-matrices is mandatory at integration.
+    expect(course).toHaveLength(112);
+    expect(learningRegistry.lessons).toHaveLength(112);
+    expect(primaryRouteByFamily.size).toBe(266);
+    for (const route of routes) {
+      const lesson = courseByContent.get(route.id as `mathematics.${string}`)!;
+      expect(lesson.stages.map(stage => stage.id)).toEqual(stageIds);
+      const entry = catalogueByLesson.get(lesson.registryLessonId)!;
+      expect(practiceFor(entry.familyRefs).map(ref => ref.familyId)).toEqual(
+        route.practice.flatMap(ref => (ref.levels ?? actual.get(ref.familyId)!.supportedDifficulties).map(() => ref.familyId)));
+    }
   });
 
   it("resolves actual variants and their native bilingual explanations and answer contracts", () => {
@@ -116,7 +126,7 @@ describe("MT-V2-EDU-ALL integration manifest (read-only contracts)", () => {
         for (const task of pool) if (!firstByFamily.has(task.templateId)) firstByFamily.set(task.templateId, task);
         expect(sorted(firstByFamily.keys()), category + "/" + difficulty).toEqual(sorted(expected.map(family => family.id)));
         for (const [familyId, task] of firstByFamily) {
-          if (sampled.has(familyId)) continue;
+
           for (const locale of ["pl", "en"] as const) {
             const presented = localizeTask(task, locale);
             expect(presented).toMatchObject({ id: task.id, templateId: familyId, contentKey: task.contentKey, difficulty });
