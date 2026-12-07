@@ -140,7 +140,7 @@ test("author and reference lessons offer the mapped labs and clickable prerequis
 });
 
 test("the authored lesson keeps one example and requires a deliberate paper self-check", async ({ page }) => {
-  await page.goto("./?view=learn&lesson=mathematics.beginner-number-sense&stage=foundations");
+  await page.goto("./?view=learn&lesson=mathematics.first-numbers&stage=foundations");
   const example = page.locator("[data-worked-case]");
   const prompt = await example.innerText();
   for (const stage of ["intuition", "example"]) {
