@@ -1,13 +1,19 @@
 import { lazy, Suspense, useState } from "react";
 import { learningRegistry } from "../learning/registry";
-import { labPresetIds, type ResumePoint } from "../learning/contracts";
+import { labPresetIds, type LabPresetId, type LocalizedText, type ResumePoint } from "../learning/contracts";
 import { courseGroups } from "../learning/content/courseCatalogue";
 import type { CategoryId } from "../exercises";
 import { categoryTitle } from "../catalogSearch";
 import type { Locale } from "../locales/types";
 import { subjectCopy, type SubjectId } from "../subjectRoadmap";
 import type { StudioRoute, StudioView } from "../navigation/studioRoute";
-import { labNames } from "./LabPreview";
+const labNames: Record<LabPresetId, LocalizedText> = {
+  "sequence-approach": { pl: "Granice ciągów", en: "Sequence limits" },
+  "parabola-tangent": { pl: "Pochodna i styczna", en: "Derivative and tangent" },
+  "linear-left-sum": { pl: "Całka i pole", en: "Integral and area" },
+  "determinant-orientation": { pl: "Macierze i wyznaczniki", en: "Matrices and determinants" },
+  "line-intersections": { pl: "Układy równań", en: "Systems of equations" },
+};
 const MathematicsLab = lazy(() => import("../learning/labs").then(module => ({ default: module.MathematicsLab })));
 
 const ReviewQueue = lazy(() => import("../learning/evidence/ReviewQueue"));
@@ -108,7 +114,7 @@ export function StudioPanels({ route, locale, bookmark, onNavigate, onDraftChang
       : <p>{c.noCourse}</p>)}
     {view === "lab" && (subject === "mathematics" ? <>
       <div className="studio-actions">
-        {labPresetIds.map((id, index) => <button key={id} aria-pressed={labIndex === index} onClick={() => selectLab(index)}>{labNames[index][locale === "en" ? 1 : 0]}</button>)}
+        {labPresetIds.map((id, index) => <button key={id} aria-pressed={labIndex === index} onClick={() => selectLab(index)}>{labNames[id][locale]}</button>)}
       </div>
       <Suspense fallback={null}><MathematicsLab key={labPresetIds[labIndex]} preset={labPresetIds[labIndex]} locale={locale} /></Suspense>
     </> : <p>{c.noLab}</p>)}

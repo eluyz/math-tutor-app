@@ -2,7 +2,8 @@ import { useId, useState, type ReactNode } from "react";
 import type { Locale } from "../../locales/types";
 import type { LabPresetId } from "../contracts";
 import { sequenceAt, tangentAt, tangentValue, secantSlope, riemannAt, sequenceRange, tangentRange, riemannRange, type RiemannMethod } from "./math";
-import "./labs.css";
+import { Frame, Readings } from "./presentation";
+import { MatrixLab, SystemsLab } from "./matricesSystems";
 
 type Props = { locale: Locale };
 type Range = { min: number; max: number; step: number; initial: number };
@@ -17,24 +18,6 @@ function Slider({ locale, label, range, value, change }: Props & { label: string
     <input type="range" min={range.min} max={range.max} step={range.step} value={value}
       onChange={event => change(Number(event.currentTarget.value))} aria-valuetext={fmt(locale, value)} />
   </label>;
-}
-function Frame({ locale, title, formula, prediction, explanation, question, answer, children }: Props & {
-  title: string; formula: string; prediction: string; explanation: string; question: string; answer: string; children: ReactNode;
-}) {
-  const titleId = useId();
-  return <section className="mt-lab" lang={locale} aria-labelledby={titleId}>
-    <h2 id={titleId}>{title}</h2><p className="mt-lab-formula">{formula}</p>
-    <p>{prediction}</p>{children}
-    <p>{explanation}</p>
-    <div className="mt-lab-check">
-      <h3>{pick(locale, "Sprawdź zrozumienie", "Check your understanding")}</h3>
-      <p>{question}</p>
-      <details><summary>{pick(locale, "Pokaż wyjaśnienie", "Show explanation")}</summary><p>{answer}</p></details>
-    </div>
-  </section>;
-}
-function Readings({ items }: { items: readonly (readonly [string, string])[] }) {
-  return <dl className="mt-lab-readings" aria-live="polite" aria-atomic="true">{items.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>;
 }
 function Plot({ locale, bounds, xticks, yticks, xLabel, yLabel, children }: Props & {
   bounds: Bounds; xticks: readonly number[]; yticks: readonly number[]; xLabel: string; yLabel: string;
@@ -141,5 +124,7 @@ export function MathematicsLab({ preset, locale }: Props & { preset: LabPresetId
     case "sequence-approach": return <SequenceLab locale={locale} />;
     case "parabola-tangent": return <DerivativeLab locale={locale} />;
     case "linear-left-sum": return <IntegralLab locale={locale} />;
+    case "determinant-orientation": return <MatrixLab locale={locale} />;
+    case "line-intersections": return <SystemsLab locale={locale} />;
   }
 }

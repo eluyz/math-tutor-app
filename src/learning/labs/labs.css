@@ -41,3 +41,11 @@
 .mt-lab-readings dd { font-weight: 650; font-variant-numeric: tabular-nums; }
 .mt-lab-check { display: grid; gap: 8px; border-top: 1px solid var(--ui-line, #dce3e7); padding-top: 12px; }
 .mt-lab-check summary { min-height: 44px; cursor: pointer; color: var(--ui-accent, #17634b); padding-block: 8px; }
+@media (max-width: 600px) {
+  .mt-lab { gap: 8px; }
+  .mt-lab-control { gap: 0; }
+  .mt-lab-plot { max-width: 300px; }
+  .mt-lab-readings { gap: 4px; }
+  .mt-lab-readings > div { padding: 5px 8px; }
+  .mt-lab-linear .mt-linear-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+}

@@ -10,7 +10,7 @@ import type { Locale } from "../locales/types";
 import { statisticsCurriculum, type StatisticsTopic } from "../statistics/curriculum";
 import { subjectStatus } from "../subjectRoadmap";
 import {
-  stageIds, type LessonDefinition, type LocalizedText,
+  stageIds, type LabPresetId, type LessonDefinition, type LocalizedText,
   type PracticeReference, type SkillDefinition, type SkillId,
 } from "./contracts";
 
@@ -123,6 +123,11 @@ const sequenceStageTitles = {
   retention: { pl: "Utrwalenie", en: "Retention" },
 } satisfies Record<(typeof stageIds)[number], LocalizedText>;
 
+const extraLabs: Readonly<Record<string, LabPresetId>> = {
+  "mathematics.matrix-path-determinant-two": "determinant-orientation",
+  "mathematics.integration-system-classification": "line-intersections",
+};
+
 export const learningRegistry = {
   subjects: subjectStatus,
   skills: [...courseSkills, ...mathCategorySkills, ...statisticsSkills] as readonly SkillDefinition[],
@@ -138,7 +143,7 @@ export const learningRegistry = {
       title: sequenceStageTitles[id],
       ...(id === "intuition" && ["mathematics.beginner-limit-meaning", "mathematics.first-sequence-limit"].includes(lesson.registryLessonId)
         && { labPresetId: "sequence-approach" }),
-      ...(id === "intuition" && lesson.labPresetId && { labPresetId: lesson.labPresetId }),
+      ...(id === "intuition" && (lesson.labPresetId || extraLabs[lesson.id]) && { labPresetId: lesson.labPresetId ?? extraLabs[lesson.id] }),
       ...(id === "independent" && { practice: scoredPractice(lesson)[0] }),
     })),
   })),
