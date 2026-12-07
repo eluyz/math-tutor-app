@@ -37,3 +37,9 @@ For baseline checks run `npm test`, `npm run build` and `npm run test:e2e`. Do n
 [Desktop home](screenshots/overview-desktop.png) · [Mobile home](screenshots/overview-mobile.png) · [Worked example, EN](screenshots/example-mobile-en.png) · [Tangent on tablet](screenshots/tangent-tablet.png) · [Area, EN](screenshots/area-desktop-en.png) · [Mobile progress](screenshots/progress-mobile.png)
 
 MT-V2-002 adds the [registry validation and inventory suite](../../src/learning/registry.test.ts). See the [stacked review instructions](LESSON_SKILL_REGISTRY.md#stacked-review) for the full CI trigger.
+
+## Production shell verification (MT-V2-003)
+
+The [Studio browser tests](../../e2e/studio-navigation.spec.ts) cover both languages at 320, 375, 390, 430, 768, 1280 and 1920 px. They exercise keyboard focus, readable foreground colors, reduced motion, route normalization, reload and bookmark restoration. They also verify that a hidden practice workspace keeps its draft and active session and that browser Back and Forward cannot exit an active exam. The existing suites exercise the native unload warning and task replacement confirmations.
+
+To regenerate the [production shell captures](screenshots/navigation/) locally, run `MT_STUDIO_CAPTURE=1 npx playwright test e2e/studio-navigation.spec.ts` with a sandbox-capable Chromium. The stack branch push triggers the same full Vitest, build, Playwright and Batch B–G CI configuration.

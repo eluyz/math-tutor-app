@@ -27,3 +27,11 @@ Conceptual entities for the next implementation:
 Versioned writes should validate before use, handle unavailable/quota/corrupt storage in memory and preserve unknown future versions. Use transactional IndexedDB or a serialized local writer for new multi-tab event commits. A simple read/modify/write of localStorage cannot guarantee atomic concurrent updates. Keep the existing math and exam storage contracts independent. Routing must consult the existing unsaved-work and exam locks before changing production subject or mode. An exam cannot mount a teaching reveal or schedule mastery credit on a viewed solution.
 
 MT-V2-002 implements the typed lesson, skill, practice and evidence contracts in the [lesson and skill registry](LESSON_SKILL_REGISTRY.md).
+
+## Subject-aware production shell (MT-V2-003)
+
+The shell now resolves a subject and view from query parameters at the existing Vite base path. Back and Forward use indexed same-document history entries. The router applies the same exam and session entry rules to direct controls and history traversal. When a traversal is rejected, it returns to the last accepted history entry. Changing language keeps the current route and mounted workspace.
+
+Mathematics practice and visited Statistics practice remain mounted across view changes. Existing task replacement confirmations and browser unload warnings still own draft protection. The local key `math-tutor.studio-route.v1` stores a subject and view for the home resume action. A reload restores the route from the URL. In-memory answers and active exams still rely on the browser warning before reload. Exam routes are excluded from the resume bookmark. Existing progress and exam records keep their own storage keys.
+
+The catalogue and course outline consume the MT-V2-002 registry. The laboratory mounts the three shared prototype diagrams, clearly identified as previews. Mathematics exams and progress use their existing views. Review shows its planned state and links to practice when the subject has exercises.
