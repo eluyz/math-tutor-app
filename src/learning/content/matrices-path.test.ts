@@ -58,7 +58,11 @@ describe("MT-V2-EDU-02 reference-only curriculum", () => {
     const familyIds = new Set(allRefs.map(ref => ref.familyId));
     for (const [id, competency] of indexed) {
       expect(path.lessons.some(lesson => lesson.coverage.competencies.includes(id)), id).toBe(true);
-      for (const familyId of competency.familyIds) expect(familyIds.has(familyId), id + "/" + familyId).toBe(true);
+      const scoped = new Set(path.lessons.filter(lesson => lesson.coverage.competencies.includes(id)).flatMap(lesson => lesson.practice.map(ref => ref.familyId)));
+      for (const familyId of competency.familyIds) {
+        expect(familyIds.has(familyId), id + "/" + familyId).toBe(true);
+        expect(scoped.has(familyId), id + " scoped/" + familyId).toBe(true);
+      }
     }
     for (const ref of distinct) {
       const family = allTemplates.find(template => template.id === ref.familyId);
