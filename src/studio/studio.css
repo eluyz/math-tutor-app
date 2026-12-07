@@ -92,6 +92,10 @@
   .studio-shell .view-navigation { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
+  .studio-shell .subject-navigation { padding-block: 8px; }
+  .studio-shell .subject-navigation button { min-height: 60px; padding: 6px 8px; gap: 3px; }
+  .studio-shell .view-navigation { padding-block: 6px; gap: 4px; }
+  .studio-shell .view-navigation button { padding-block: 4px; line-height: 1.25; }
   .studio-hero { grid-template-columns: 1fr; padding: 14px; }
   .studio-hero .studio-actions { margin-top: 8px; }
   .studio-shell .studio-hero + div .practice { padding-top: 16px; }
