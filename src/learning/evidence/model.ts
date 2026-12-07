@@ -2,7 +2,7 @@ import type { ReviewCycle } from "./calendar";
 import type { LessonId, SkillId, StageId } from "../contracts";
 
 export type Outcome = "correct" | "incorrect" | "invalid";
-export type Context = "worked" | "guided" | "practice" | "independent" | "review";
+export type Context = "worked" | "guided" | "practice" | "practice-assessment" | "independent" | "review";
 export type Method = "unassessed" | "justified" | "needs-work";
 export type Target = { taskId: string; key: string };
 export type Attempt = {
@@ -35,6 +35,7 @@ export type Snapshot = {
 export type Command =
   | { kind: "viewed"; lessonId: LessonId; stageId: StageId }
   | { kind: "paper"; lessonId: LessonId; stageId: StageId }
+  | { kind: "exposed"; source: "practice" | "exam"; keys: readonly string[] }
   | { kind: "start"; attemptId: string; skillId: SkillId; context: Context; choices: Target[]; reviewId?: string }
   | { kind: "help"; attemptId: string }
   | { kind: "answer"; attemptId: string; outcome: Outcome; method: Method };
@@ -53,6 +54,10 @@ export function applyEvidence(state: Snapshot, command: Command, at: number): At
     return;
   }
   if (command.kind === "paper") return;
+  if (command.kind === "exposed") {
+    for (const key of command.keys) state.seen[key] = true;
+    return;
+  }
   if (command.kind === "start") {
     if (state.attempts[command.attemptId]) throw new Error("Conflicting attempt");
     const unseen = command.choices.find(target => !Object.hasOwn(state.seen, target.key));
@@ -82,7 +87,8 @@ export function applyEvidence(state: Snapshot, command: Command, at: number): At
     attempt.method = command.method;
   }
   if (command.outcome === "correct") {
-    if (attempt.first === "correct" && !attempt.help && attempt.fresh && (attempt.context === "independent" || attempt.context === "review") && at >= state.lastAt) {
+    if (attempt.first === "correct" && !attempt.help && attempt.fresh &&
+        (attempt.context === "independent" || attempt.context === "review" || attempt.context === "practice-assessment") && at >= state.lastAt) {
       attempt.credited = "independent";
       skill.independent++;
     } else {

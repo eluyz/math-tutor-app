@@ -1,4 +1,5 @@
 import { createElement, type ReactNode } from "react";
+import "./mathNotation.css";
 
 const superscripts = "⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺";
 const subscripts = "₀₁₂₃₄₅₆₇₈₉ₙ₋₊";
@@ -119,4 +120,14 @@ export function MathNotation({ text, display = false }: { text: string; display?
   } catch {
     return <span className="lesson-linear">{text}</span>;
   }
+}
+
+export function TaskNotation({ text, displayAll = false }: { text: string; displayAll?: boolean }) {
+  const lines = text.split("\n");
+  if (!displayAll) return lines.length === 1 && /[/^√∛∫⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]|lim\(/.test(text)
+    ? <MathNotation text={text} display /> : text;
+  return lines.map((line, index) => <span className="task-notation-line" key={index}>
+    <MathNotation text={line} display />
+    {index < lines.length - 1 ? "\n" : null}
+  </span>);
 }

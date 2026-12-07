@@ -3,6 +3,7 @@ import { canApplyReview, updateReview } from "./review";
 import { applyEvidence, initialEvidence, type Attempt, type Command, type Snapshot } from "./model";
 
 export const databaseName = "math-tutor-learning-evidence";
+const pendingExposurePrefix = `${databaseName}.pending-exposure.v1:`;
 type Receipt = { command: string; attempt?: Attempt; seq: number };
 type Committed = { state: Snapshot; attempt?: Attempt };
 let connection: Promise<IDBDatabase> | undefined;
@@ -100,6 +101,7 @@ export async function commitEvidence(id: string, command: Command, at = Date.now
     const replay = events.get(id);
     let failure: unknown;
     let committed: Committed;
+    const reconciled: string[] = [];
     replay.onsuccess = () => {
       try {
         const state = readState(read.result);
@@ -116,6 +118,16 @@ export async function commitEvidence(id: string, command: Command, at = Date.now
           return;
         }
         if (!canApplyReview(state, command, at)) throw new Error("Review is no longer available");
+        if (command.kind === "start") {
+          for (const target of command.choices) {
+            const marker = pendingExposurePrefix + target.key;
+            if (localStorage.getItem(marker)) {
+              state.seen[target.key] = true;
+              reconciled.push(marker);
+            }
+          }
+        }
+        if (command.kind === "exposed") reconciled.push(...command.keys.map(key => pendingExposurePrefix + key));
         const previous = before ? { first: before.first, credited: before.credited } : undefined;
         const attempt = applyEvidence(state, command, at);
         const zone = deviceZone();
@@ -134,10 +146,16 @@ export async function commitEvidence(id: string, command: Command, at = Date.now
     };
     tx.onabort = () => reject(failure ?? tx.error ?? new Error("Learning evidence transaction aborted"));
     tx.oncomplete = () => {
+      try { for (const marker of reconciled) localStorage.removeItem(marker); } catch { /* A retained marker is conservative. */ }
       resolve(committed);
       announce(committed.state);
     };
   });
+}
+
+/** Fail-closed notice for an identity shown while IndexedDB was unavailable. */
+export function quarantineExposure(keys: readonly string[]) {
+  for (const key of keys) localStorage.setItem(pendingExposurePrefix + key, "1");
 }
 
 

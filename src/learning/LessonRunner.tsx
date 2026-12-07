@@ -16,7 +16,7 @@ import { familyTitle, localizeTask } from "../locales/catalog";
 import { hasUnsubmittedAnswer } from "../navigation/unsavedWork";
 import { SolutionPanel } from "../solutions/SolutionPanel";
 
-import { MathNotation } from "./MathNotation";
+import { MathNotation, TaskNotation } from "./MathNotation";
 import { type AuthoredStage, type PaperQuestion } from "./content/beginner";
 import { stageIds, type ResumePoint, type StageId } from "./contracts";
 import { learningRegistry } from "./registry";
@@ -82,8 +82,7 @@ function WorkedExample({ stage }: { stage: Extract<AuthoredStage, { id: "example
 function TaskPrompt({ task }: { task: GeneratedTask }) {
   const { locale } = useLocale();
   return <>
-    <div className="lesson-prompt">{task.question.split("\n").map((line, index) =>
-      <div key={index}><MathNotation text={line} display /></div>)}</div>
+    <div className="lesson-prompt"><TaskNotation text={task.question} displayAll /></div>
     <TaskVisuals task={task} locale={locale} />
   </>;
 }

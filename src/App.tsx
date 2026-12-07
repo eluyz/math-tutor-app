@@ -52,6 +52,10 @@ import { useUnloadWarning } from "./navigation/useUnloadWarning";
 import { studioModes, useStudioRoute, type StudioRoute } from "./navigation/studioRoute";
 import { lazy, Suspense } from "react";
 import { lessonCopy } from "./learning/lessonCopy";
+import { MathNotation, TaskNotation } from "./learning/MathNotation";
+import { legacyScratchpad, paperCopy } from "./learning/paperFirst";
+import { prepareNativePractice, type NativeReservation } from "./learning/evidence/nativePractice";
+import { eligibleReviewTask } from "./learning/evidence/reviewPolicy";
 const LearningProgress = lazy(() => import("./learning/evidence/LearningProgress"));
 const LessonRunner = lazy(() => import("./learning/LessonRunner").then(module => ({ default: module.LessonRunner })));
 import { studioCopy, StudioPanels } from "./studio/StudioPanels";
@@ -70,6 +74,7 @@ export default function App() {
   const { categories, studyCategories, feedback, ui, answerHints } = copy;
   const a = copy.app;
   const n = nightCopy[locale];
+  const paper = paperCopy[locale];
   const progress = useProgress();
   const [statisticsVisited, setStatisticsVisited] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
@@ -81,9 +86,14 @@ export default function App() {
   const generator = useRef<ReturnType<typeof createGenerator> | null>(null);
   const [run, setRun] = useState(0);
   const [source, setActive] = useState<GeneratedTask | null>(null);
+  const pendingSource = useRef<GeneratedTask | null>(null);
+  const [reservation, setReservation] = useState<{ task: GeneratedTask; evidence: NativeReservation }>();
+  const [saveFailed, setSaveFailed] = useState<GeneratedTask>();
+  const evidence = reservation?.task === source ? reservation.evidence : undefined;
+  const ready = Boolean(evidence && evidence.kind !== "blocked");
   const active = useMemo(
-    () => (source ? localizeTask(source, locale) : null),
-    [source, locale],
+    () => (source && ready ? localizeTask(source, locale) : null),
+    [source, locale, ready],
   );
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("order");
   const [difficulty, setDifficulty] = useState<Difficulty>("easy");
@@ -121,6 +131,7 @@ export default function App() {
             active ? getAnswerSpec(active) : undefined,
           );
   const [hintExpanded, setHintExpanded] = useState(false);
+  const [startingHintOpen, setStartingHintOpen] = useState(false);
   const [stepVisible, setStepVisible] = useState(false);
   const [stepAnswer, setStepAnswer] = useState("");
   const [checkedStep, setCheckedStep] = useState<string | null>(null);
@@ -161,6 +172,7 @@ export default function App() {
   );
 
   useLayoutEffect(() => {
+    if (source && !ready) return;
     const trackFocusOptions = trackFocusRequested.current;
     if (trackFocusOptions) {
       const selectedTrack = trackControls.current?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
@@ -176,7 +188,7 @@ export default function App() {
     }
     trackFocusRequested.current = null;
     searchFocusRequested.current = false;
-  }, [source]);
+  }, [source, ready]);
 
   useEffect(() => {
     if (sessionDone) document.getElementById("session-complete")?.focus();
@@ -199,6 +211,7 @@ export default function App() {
     setAnswer(exercise ? emptyAnswer(getAnswerSpec(exercise)) : "");
     setCheckedInput(null);
     setHintExpanded(false);
+    setStartingHintOpen(false);
     setStepVisible(false);
     setStepAnswer("");
     setCheckedStep(null);
@@ -216,10 +229,20 @@ export default function App() {
     setSession(next);
   }
 
+  function activateTask(task: GeneratedTask) {
+    pendingSource.current = task;
+    const { protectedInMemory, pending } = prepareNativePractice(task, () => setSaveFailed(task));
+    setActive(task);
+    if (protectedInMemory) setReservation({ task, evidence: { kind: "ready" } });
+    void pending.then(result => {
+      if (pendingSource.current === task) setReservation({ task, evidence: result });
+    });
+  }
+
   function showExercise(next: { exercise: GeneratedTask; repeated: boolean }, trackFocusOptions?: FocusOptions) {
     trackFocusRequested.current = trackFocusOptions ?? null;
     setRun((current) => current + 1);
-    setActive({ ...next.exercise });
+    activateTask({ ...next.exercise });
     setRepeated(next.repeated);
     resetAnswer(next.exercise);
   }
@@ -289,6 +312,7 @@ export default function App() {
     event.preventDefault();
     if (!active) return;
     const nextResult = checkAnswer(active, answer, feedback);
+    if (nextResult.kind !== "invalid") evidence?.answer?.(nextResult.kind);
     if (sessionRef.current) {
       updateSession(
         recordFirstAttempt(sessionRef.current, active.id, nextResult.kind),
@@ -682,20 +706,24 @@ export default function App() {
                     data-exercise-run={run}
                     data-template-id={active.templateId}
                     data-difficulty={active.difficulty}
+                    data-statement={active.question}
                     aria-label={`${a.problem}: ${active.question}`}
                     aria-live="polite"
                   >
-                    {active.question}
+                    {legacyScratchpad ? active.question : <TaskNotation text={active.question} />}
                   </div>
                   <TaskVisuals task={active} locale={locale} />
-                  {"startingHint" in active && (
+                  {"startingHint" in active && (!eligibleReviewTask(active) || startingHintOpen) && (
                     <p className="starting-hint">
                       <strong>{a.starting}</strong> {active.startingHint}
                     </p>
                   )}
                 </>
               ) : null}
-              <Scratchpad run={run} onReplaceRiskChange={setScratchpadAtRisk} active={!!active && practiceVisible && subject === "mathematics"} />
+              {legacyScratchpad && <Scratchpad run={run} onReplaceRiskChange={setScratchpadAtRisk} active={!!active && practiceVisible && subject === "mathematics"} />}
+              {source && !active && <div role="status">{evidence?.kind === "blocked"
+                ? <>{paper.blocked} <button type="button" data-preserves-work onClick={() => activateTask({ ...source })}>{paper.retry}</button></>
+                : paper.loading}</div>}
               {active ? (
                 <>
                   <form onSubmit={submitAnswer}>
@@ -721,6 +749,10 @@ export default function App() {
                       {functionZeros ? copy.answers.zeros.help : answerHints[getAnswerSpec(active).kind]}
                     </p>
                   </form>
+                  {!legacyScratchpad && <p className="input-help paper-work">{paper.work}</p>}
+                  {"startingHint" in active && eligibleReviewTask(active) && !startingHintOpen && <button type="button"
+                    onClick={() => { evidence?.help?.(); setStartingHintOpen(true); }}>{paper.startingHint}</button>}
+                  {(evidence?.kind === "offline" || saveFailed === source) && <p className="input-help" role="status">{paper.offline}</p>}
                   <div id="answer-feedback" role="status" aria-live="polite">
                   {result && (
                     <div className={`feedback ${result.kind}`}>
@@ -848,7 +880,9 @@ export default function App() {
                     key={run}
                     task={active}
                     inSession={sessionNumber > 0}
+                    notation={legacyScratchpad ? undefined : text => <MathNotation text={text} />}
                     onReveal={() => {
+                      evidence?.help?.();
                       if (sessionRef.current)
                         updateSession(
                           recordSolutionViewed(sessionRef.current, active.id),
