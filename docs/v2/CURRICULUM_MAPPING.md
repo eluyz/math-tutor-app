@@ -28,3 +28,5 @@ The 64 competencies total 14 bounded and 50 partial in the current navigation in
 Statistics uses a separate curriculum. Six of seven Fundamentals topics have a lesson binding (data/frequency tables, mean, median, mode, population variance and interpretation). Charts has no binding on this revision. Nine advanced topics have no playable lesson, including combinatorics, conditional probability, random variables, distributions and inference. Three levels per playable topic are active. Econometrics and financial mathematics are roadmap subjects. Keep these distinctions visible in subject selection.
 
 Recheck next session by loading allTemplates and competencyIndex with Vite's server.ssrLoadModule, grouping templates by category, deduplicating id and reporting unresolved familyIds. Compare to the mappings and then open a real lesson for both languages before upgrading a coverage status.
+
+MT-V2-002 repeats the registration audit against live task pools and statistics practice adapters in the [registry tests](../../src/learning/registry.test.ts).
