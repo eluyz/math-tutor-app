@@ -655,7 +655,8 @@
       },
       "coverage": {
         "competencies": [
-          "M01"
+          "M01",
+          "M04"
         ],
         "decision": "REUSE",
         "assessment": "candidate",
@@ -1961,8 +1962,8 @@
         "en": "3×3 determinant — Sarrus"
       },
       "objective": {
-        "pl": "Oblicz sześć iloczynów i odejmij sumę trzech ujemnych przekątnych.",
-        "en": "Calculate six products and subtract the sum of the three negative diagonals."
+        "pl": "Oblicz sześć iloczynów; odejmij sumę trzech iloczynów występujących ze znakiem minus we wzorze Sarrusa.",
+        "en": "Calculate six products; subtract the sum of the three products assigned a minus sign by Sarrus's rule."
       },
       "practice": [
         {
