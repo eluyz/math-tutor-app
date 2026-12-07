@@ -5,7 +5,7 @@ import { test, expect, type Page } from "@playwright/test";
 async function english(page: Page) {
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page).toHaveTitle("Math Tutor — Mathematics step by step");
+  await expect(page).toHaveTitle("Math Tutor · Focus Studio");
 }
 async function noPolish(page: Page) {
   expect(await page.locator("main").innerText()).not.toMatch(polish);
@@ -119,7 +119,7 @@ for (const viewport of [
         page.getByRole("button", { name: "English", exact: true }),
       ).toBeFocused();
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
-      await expect(page).toHaveTitle("Math Tutor — Mathematics step by step");
+      await expect(page).toHaveTitle("Math Tutor · Focus Studio");
       await expect(page.locator(".question")).toHaveAttribute(
         "data-exercise-run",
         id!,
