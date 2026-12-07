@@ -27,17 +27,33 @@ for (const width of widths) for (const locale of ["pl", "en"] as const) {
         expect(box!.y + box!.height).toBeLessThanOrEqual(812);
       }
     }
-    const ratio = await generated.evaluate(el => {
+    const contrast = await generated.evaluate(el => {
       const luminance = (color: string) => color.match(/\d+/g)!.slice(0, 3).map(Number)
         .map(n => n / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
         .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-      const fg = luminance(getComputedStyle(el.querySelector("h3")!).color);
-      const bg = luminance(getComputedStyle(el).backgroundColor);
-      return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+      const ratio = (foreground: string, background: string) => {
+        const fg = luminance(foreground);
+        const bg = luminance(background);
+        return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+      };
+      const bg = getComputedStyle(el).backgroundColor;
+      const submit = getComputedStyle(el.querySelector("button[type=submit]")!);
+      return {
+        label: ratio(getComputedStyle(el.querySelector("h3")!).color, bg),
+        fieldBorder: ratio(getComputedStyle(el.querySelector("input")!).borderTopColor, bg),
+        submitText: ratio(submit.color, submit.backgroundColor),
+      };
     });
-    expect(ratio).toBeGreaterThanOrEqual(4.5);
+    expect(contrast.label).toBeGreaterThanOrEqual(4.5);
+    expect(contrast.fieldBorder).toBeGreaterThanOrEqual(3);
+    expect(contrast.submitText).toBeGreaterThanOrEqual(4.5);
+    await answer.focus();
+    await page.keyboard.press("Tab");
+    await expect(check).toBeFocused();
+    await expect(check).toHaveCSS("outline-style", "solid");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (process.env.MT_LESSON_CAPTURE && ((width === 375 && locale === "pl") || (width === 1280 && locale === "en"))) {
+      await check.blur();
       await page.screenshot({ path: `docs/v2/screenshots/integration/exercise-${width}-${locale}.png` });
     }
   });
