@@ -24,6 +24,7 @@ export type Snapshot = {
   epoch: string;
   seq: number;
   lastAt: number;
+  lastActivity?: number;
   cycle?: ReviewCycle;
   viewed: Record<string, true>;
   seen: Record<string, true>;

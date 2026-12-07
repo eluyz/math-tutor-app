@@ -68,6 +68,7 @@ import { useUnloadWarning } from "./navigation/useUnloadWarning";
 import { studioModes, useStudioRoute, type StudioRoute } from "./navigation/studioRoute";
 import { lazy, Suspense } from "react";
 import { lessonCopy } from "./learning/lessonCopy";
+const LearningProgress = lazy(() => import("./learning/evidence/LearningProgress"));
 const LessonRunner = lazy(() => import("./learning/LessonRunner").then(module => ({ default: module.LessonRunner })));
 import { studioCopy, StudioPanels } from "./studio/StudioPanels";
 
@@ -966,6 +967,10 @@ export default function App() {
           issue={progress.issue}
           onDelete={progress.clear}
           onLearn={() => navigate(subject, "practice")}
+          learning={view === "progress" && subject === "mathematics" && <Suspense fallback={null}>
+            <LearningProgress lastLesson={lastLesson} onLesson={point => navigate("mathematics", "learn", point)}
+              onReview={() => navigate("mathematics", "review")} onExam={() => navigate("mathematics", "exam")} />
+          </Suspense>}
         />
         {view === "exam" && <ExamMode onLockedChange={setExamLocked} />}
       </div>

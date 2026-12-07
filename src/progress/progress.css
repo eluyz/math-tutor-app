@@ -150,3 +150,10 @@
 .progress-dashboard button:hover:not(:disabled) { border-color: var(--ui-accent); }
 .progress-dashboard :is(button, select):focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 3px; }
 .progress-confirm h2 { margin-top: 0; }
+.learning-progress { border-block: 1px solid var(--ui-line); padding-block: 12px; min-width: 0; overflow-wrap: anywhere; }
+.learning-progress-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; }
+.learning-progress-counts dt { color: var(--ui-muted); }
+.learning-progress-counts dd { margin-inline-start: 0; font-weight: 650; }
+.learning-progress details { margin-top: 12px; }
+.learning-progress table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.learning-progress :is(td, th) { padding: 5px; text-align: start; border-bottom: 1px solid var(--ui-line); }

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import type { CategoryId } from "../exercises";
 import { difficultyConfig, type Difficulty } from "../difficulty";
 import { useLocale } from "../locales/LocaleProvider";
@@ -56,12 +56,14 @@ export function ProgressDashboard({
   issue,
   onDelete,
   onLearn,
+  learning,
 }: {
   active: boolean;
   history: History;
   issue: HistoryIssue | null;
   onDelete: () => boolean;
   onLearn: () => void;
+  learning?: ReactNode;
 }) {
   const { copy, locale, difficultyLabels } = useLocale();
   const p = copy.progress;
@@ -115,6 +117,8 @@ export function ProgressDashboard({
           {p.back}
         </button>
       </div>
+      {learning}
+      <h2>{locale === "pl" ? "Historia ćwiczeń" : "Practice history"}</h2>
       <p>{p.privacy}</p>
       <p className="input-help">{p.temporary}</p>
       <p className="input-help">{p.retention(MAX_SESSIONS)}</p>
