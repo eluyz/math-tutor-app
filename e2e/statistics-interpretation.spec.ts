@@ -153,9 +153,11 @@ for(const width of [375,768,1280]) for(const locale of ["pl","en"] as const) {
       await expect(p.getByRole("radio",{checked:true})).toHaveCount(0);
       await expect(p.locator(".learning-hint,.feedback,.solution-calculation")).toHaveCount(0);
       await expect(radios.first()).toBeFocused();
-      // An altered DOM value must not be treated as a valid choice ID.
-      await radios.first().evaluate(el=>{(el as HTMLInputElement).value="not-an-option";});
-      await radios.first().click();
+      // Set and activate the forged choice in one browser task so a render cannot reset its value in between.
+      await radios.first().evaluate((radio: HTMLInputElement) => {
+        radio.value = "not-an-option";
+        radio.click();
+      });
       await p.getByRole("button",{name:c.check,exact:true}).click();
       await expect(p.locator(".feedback")).toContainText(en?"Choose one of the answers offered for this question.":"Wybierz jedną z odpowiedzi podanych w tym pytaniu.");
       await expect(p.getByRole("radiogroup")).toHaveAttribute("aria-invalid","true");
