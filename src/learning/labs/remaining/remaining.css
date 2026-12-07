@@ -18,3 +18,10 @@
   .mt-remaining-lab .mt-remaining-workspace {grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);}
   .mt-remaining-lab .mt-remaining-workspace>.mt-lab-readings {grid-column:1/-1;}
 }
+
+.mt-remaining-lab .mt-remaining-controls button {min-height:44px;max-width:100%;white-space:normal;padding:8px;font:inherit;color:var(--ui-text,#172b35);background:var(--ui-surface,#fff);border:1px solid var(--ui-control,#7d8d96);border-radius:8px;cursor:pointer;}
+.mt-remaining-lab .mt-remaining-controls button:focus-visible {outline:3px solid var(--ui-focus,#245ec7);outline-offset:3px;}
+.mt-remaining-lab .mt-remaining-variance {display:grid;gap:4px;}
+.mt-remaining-lab .mt-remaining-bar-row {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);align-items:center;gap:6px;font-size:.85rem;}
+.mt-remaining-lab .mt-remaining-bar-track {height:12px;background:var(--ui-selected,#e8f3ed);border:1px solid var(--ui-control,#7d8d96);}
+.mt-remaining-lab .mt-remaining-bar-fill {height:100%;background:var(--ui-accent,#17634b);}
