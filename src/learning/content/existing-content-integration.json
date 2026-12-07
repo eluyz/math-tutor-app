@@ -1,0 +1,5597 @@
+{
+  "schemaVersion": 1,
+  "contentMode": "reuse-first",
+  "status": "integration-plan-not-published",
+  "sourceBase": "78d729cfbc1ddc3330f347ca2968128756100f18",
+  "language": [
+    "pl",
+    "en"
+  ],
+  "sources": {
+    "integrated": {
+      "pr": 355,
+      "head": "78d729cfbc1ddc3330f347ca2968128756100f18"
+    },
+    "originalBeginner": {
+      "pr": 353,
+      "head": "30070b729ed623f7d10100e1619ea6662a5496bf"
+    },
+    "matrixReview": {
+      "pr": 356,
+      "head": "ac17971d98aa86b1f27a435415b1487bbd4f66bb"
+    }
+  },
+  "existingPaths": {
+    "beginner": {
+      "path": "src/learning/content/beginner-path.json",
+      "ref": "78d729cfbc1ddc3330f347ca2968128756100f18",
+      "blob": "8ed53c8d6149d27be57ec5e9b7d112648e4b2fc5",
+      "status": "present-in-base",
+      "lessonCount": 26
+    },
+    "matrices": {
+      "path": "src/learning/content/matrices-path.json",
+      "ref": "ac17971d98aa86b1f27a435415b1487bbd4f66bb",
+      "blob": "133ac7ebe139f09cbc8c6ab69a478c83f48b8c41",
+      "status": "external-draft-dependency",
+      "lessonCount": 34
+    }
+  },
+  "inventory": {
+    "reportedMathFamilies": 266,
+    "reportedVariants": 20157,
+    "variantCountStatus": "historical-documentation-not-recounted",
+    "competencies": 64,
+    "indexedUniqueFamilies": 221,
+    "unindexedFamilyIds": [
+      "algebra-distribute",
+      "algebra-like-terms",
+      "algebra-monomials",
+      "algebra-negative-brackets",
+      "algebra-polynomial-product",
+      "algebra-substitute",
+      "derivative-economics",
+      "derivative-fractional-powers",
+      "derivative-higher-root-powers",
+      "derivative-log-quadratic",
+      "derivative-point",
+      "derivative-stationary",
+      "derivative-tangent",
+      "equation-add",
+      "equation-fraction",
+      "equation-fraction-balance",
+      "equation-subtract",
+      "fraction-add",
+      "fraction-product",
+      "fraction-subtract",
+      "function-linear",
+      "function-monotonicity",
+      "function-radical-over-linear-domain",
+      "function-range",
+      "function-value",
+      "function-vertex",
+      "function-zeros",
+      "integral-improper-interior-pv",
+      "limit-cancelled-pole",
+      "limit-root-infinity-conjugates",
+      "matrix-entry",
+      "order-add-product",
+      "order-parentheses",
+      "order-subtract-product",
+      "quadratic-delta-sign",
+      "quadratic-difference-squares",
+      "quadratic-discriminant",
+      "quadratic-roots",
+      "quadratic-square-difference",
+      "quadratic-square-sum",
+      "signed-add",
+      "signed-product",
+      "signed-subtract-negative",
+      "system-classification",
+      "system-elimination"
+    ],
+    "statisticsTopics": 16,
+    "statisticsPlayable": 6,
+    "statisticsUnavailable": 10
+  },
+  "stageContract": {
+    "source": "src/learning/contracts.ts",
+    "ids": [
+      "foundations",
+      "intuition",
+      "example",
+      "guided",
+      "independent",
+      "retention"
+    ],
+    "referenceContract": "docs/v2/education/matrices/INTEGRATION.md at #356",
+    "runtimeResolver": "existing catalog / locale presenter / solution / answer controls / diagnostics",
+    "mastery": "existing LearningEvidence contract; method unassessed until actually justified"
+  },
+  "routes": [
+    {
+      "id": "mathematics.beginner-number-sense",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.first-numbers",
+      "skillId": "mathematics.number-sense",
+      "requires": [],
+      "decision": "REUSE",
+      "assessment": "existing-theory-only",
+      "practice": []
+    },
+    {
+      "id": "mathematics.beginner-arithmetic",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-arithmetic",
+      "skillId": "mathematics.beginner-arithmetic",
+      "requires": [
+        "mathematics.beginner-number-sense"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-theory-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "order-add-product",
+        "signed-product"
+      ]
+    },
+    {
+      "id": "mathematics.beginner-signed",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-signed",
+      "skillId": "mathematics.beginner-signed",
+      "requires": [
+        "mathematics.beginner-arithmetic"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "signed-add"
+        },
+        {
+          "familyId": "signed-subtract-negative"
+        },
+        {
+          "familyId": "signed-product"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-order",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-order",
+      "skillId": "mathematics.beginner-order",
+      "requires": [
+        "mathematics.beginner-signed"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "order-add-product"
+        },
+        {
+          "familyId": "order-subtract-product"
+        },
+        {
+          "familyId": "order-parentheses"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-fraction-meaning",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.first-fractions",
+      "skillId": "mathematics.beginner-fraction-meaning",
+      "requires": [
+        "mathematics.beginner-order"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-theory-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "fraction-add",
+        "fraction-product"
+      ]
+    },
+    {
+      "id": "mathematics.beginner-fraction-operations",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-fraction-operations",
+      "skillId": "mathematics.beginner-fraction-operations",
+      "requires": [
+        "mathematics.beginner-fraction-meaning"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "fraction-add"
+        },
+        {
+          "familyId": "fraction-subtract"
+        },
+        {
+          "familyId": "fraction-product"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-powers",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-powers",
+      "skillId": "mathematics.beginner-powers",
+      "requires": [
+        "mathematics.beginner-fraction-operations"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-theory-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "algebra-monomials",
+        "algebra-substitute"
+      ]
+    },
+    {
+      "id": "mathematics.beginner-roots",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-roots",
+      "skillId": "mathematics.beginner-roots",
+      "requires": [
+        "mathematics.beginner-powers"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-theory-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "function-domain"
+      ]
+    },
+    {
+      "id": "mathematics.beginner-symbols",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-symbols",
+      "skillId": "mathematics.beginner-symbols",
+      "requires": [
+        "mathematics.beginner-order",
+        "mathematics.beginner-fraction-operations",
+        "mathematics.beginner-powers",
+        "mathematics.beginner-roots"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "algebra-substitute"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-brackets",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-brackets",
+      "skillId": "mathematics.beginner-brackets",
+      "requires": [
+        "mathematics.beginner-symbols"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "algebra-distribute"
+        },
+        {
+          "familyId": "algebra-negative-brackets"
+        },
+        {
+          "familyId": "algebra-polynomial-product"
+        },
+        {
+          "familyId": "quadratic-square-sum"
+        },
+        {
+          "familyId": "quadratic-square-difference"
+        },
+        {
+          "familyId": "quadratic-difference-squares"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-like-terms",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-like-terms",
+      "skillId": "mathematics.beginner-like-terms",
+      "requires": [
+        "mathematics.beginner-brackets",
+        "mathematics.beginner-powers"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "algebra-like-terms"
+        },
+        {
+          "familyId": "algebra-monomials"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-factor-cancel",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-factor-cancel",
+      "skillId": "mathematics.beginner-factor-cancel",
+      "requires": [
+        "mathematics.beginner-like-terms",
+        "mathematics.beginner-fraction-operations"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-theory-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "quadratic-difference-squares",
+        "limit-cancelled-quadratic-ratio"
+      ]
+    },
+    {
+      "id": "mathematics.beginner-equations",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-equations",
+      "skillId": "mathematics.beginner-equations",
+      "requires": [
+        "mathematics.beginner-factor-cancel",
+        "mathematics.beginner-signed"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "equation-add"
+        },
+        {
+          "familyId": "equation-subtract"
+        },
+        {
+          "familyId": "equation-fraction"
+        },
+        {
+          "familyId": "equation-fraction-balance"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-functions",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-functions",
+      "skillId": "mathematics.beginner-functions",
+      "requires": [
+        "mathematics.beginner-equations",
+        "mathematics.beginner-roots",
+        "mathematics.beginner-symbols"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "function-value"
+        },
+        {
+          "familyId": "function-domain"
+        },
+        {
+          "familyId": "function-radical-over-linear-domain"
+        },
+        {
+          "familyId": "function-linear"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-sequence-notation",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-sequence-notation",
+      "skillId": "mathematics.sequence-notation",
+      "requires": [
+        "mathematics.beginner-functions",
+        "mathematics.beginner-powers",
+        "mathematics.beginner-fraction-operations"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-theory-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "sequence-rational"
+      ]
+    },
+    {
+      "id": "mathematics.beginner-sequence-properties",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-sequence-properties",
+      "skillId": "mathematics.beginner-sequence-properties",
+      "requires": [
+        "mathematics.beginner-sequence-notation",
+        "mathematics.beginner-equations"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "sequence-monotonic-bounded"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-limit-meaning",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-limit-meaning",
+      "skillId": "mathematics.beginner-limit-meaning",
+      "requires": [
+        "mathematics.beginner-sequence-properties",
+        "mathematics.beginner-equations"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-theory-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "sequence-rational"
+      ]
+    },
+    {
+      "id": "mathematics.beginner-linear-ratio",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.first-sequence-limit",
+      "skillId": "mathematics.finite-rational-limit",
+      "requires": [
+        "mathematics.beginner-limit-meaning",
+        "mathematics.beginner-factor-cancel"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "sequence-rational"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-polynomial-limits",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-polynomial-limits",
+      "skillId": "mathematics.beginner-polynomial-limits",
+      "requires": [
+        "mathematics.beginner-linear-ratio",
+        "mathematics.beginner-like-terms",
+        "mathematics.beginner-powers"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "sequence-rational"
+        },
+        {
+          "familyId": "sequence-polynomial-source-shapes"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-radical-ratio",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-radical-ratio",
+      "skillId": "mathematics.beginner-radical-ratio",
+      "requires": [
+        "mathematics.beginner-polynomial-limits",
+        "mathematics.beginner-roots"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "sequence-radical-ratio"
+        },
+        {
+          "familyId": "sequence-root-quartic"
+        },
+        {
+          "familyId": "sequence-negative-root-linear"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-conjugate",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-conjugate",
+      "skillId": "mathematics.beginner-conjugate",
+      "requires": [
+        "mathematics.beginner-radical-ratio",
+        "mathematics.beginner-brackets"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "sequence-conjugate"
+        },
+        {
+          "familyId": "sequence-conjugate-source-shapes"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-geometric-exponential",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-geometric-exponential",
+      "skillId": "mathematics.beginner-geometric-exponential",
+      "requires": [
+        "mathematics.beginner-polynomial-limits",
+        "mathematics.beginner-sequence-notation"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "sequence-geometric"
+        },
+        {
+          "familyId": "sequence-exponential-ratio"
+        },
+        {
+          "familyId": "sequence-power-exponential"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-logarithms",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-logarithms",
+      "skillId": "mathematics.beginner-logarithms",
+      "requires": [
+        "mathematics.beginner-geometric-exponential",
+        "mathematics.beginner-functions"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "analysis-power-law"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-euler",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-euler",
+      "skillId": "mathematics.beginner-euler",
+      "requires": [
+        "mathematics.beginner-geometric-exponential",
+        "mathematics.beginner-functions",
+        "mathematics.beginner-factor-cancel",
+        "mathematics.beginner-logarithms"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "analysis-euler-sequence"
+        },
+        {
+          "familyId": "sequence-euler-product"
+        },
+        {
+          "familyId": "sequence-euler-quadratic"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.beginner-convergence-theorems",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-convergence-theorems",
+      "skillId": "mathematics.beginner-convergence-theorems",
+      "requires": [
+        "mathematics.beginner-limit-meaning",
+        "mathematics.beginner-sequence-properties",
+        "mathematics.beginner-geometric-exponential"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-theory-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "sequence-monotonic-bounded",
+        "sequence-geometric"
+      ]
+    },
+    {
+      "id": "mathematics.beginner-mixed-limits",
+      "kind": "existing-content",
+      "artifact": "beginner",
+      "registryLessonId": "mathematics.beginner-mixed-limits",
+      "skillId": "mathematics.beginner-mixed-limits",
+      "requires": [
+        "mathematics.beginner-conjugate",
+        "mathematics.beginner-euler",
+        "mathematics.beginner-convergence-theorems"
+      ],
+      "decision": "REUSE",
+      "assessment": "mixed-no-mastery",
+      "practice": [],
+      "practiceFromRoutes": [
+        "mathematics.beginner-polynomial-limits",
+        "mathematics.beginner-radical-ratio",
+        "mathematics.beginner-conjugate",
+        "mathematics.beginner-geometric-exponential",
+        "mathematics.beginner-euler"
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-read-matrix",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-read-matrix",
+      "skillId": "mathematics.matrix-path-read-matrix",
+      "requires": [
+        "mathematics.beginner-signed",
+        "mathematics.beginner-symbols"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-dimensions",
+          "levels": [
+            "easy"
+          ]
+        },
+        {
+          "familyId": "matrix-entry",
+          "levels": [
+            "easy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-special-matrices",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-special-matrices",
+      "skillId": "mathematics.matrix-path-special-matrices",
+      "requires": [
+        "mathematics.matrix-path-read-matrix"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "related-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "matrix-dimensions",
+        "matrix-entry"
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-scale",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-scale",
+      "skillId": "mathematics.matrix-path-scale",
+      "requires": [
+        "mathematics.matrix-path-read-matrix",
+        "mathematics.beginner-fraction-operations"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-scale",
+          "levels": [
+            "easy",
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-add-subtract",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-add-subtract",
+      "skillId": "mathematics.matrix-path-add-subtract",
+      "requires": [
+        "mathematics.matrix-path-scale",
+        "mathematics.beginner-signed"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-add",
+          "levels": [
+            "easy",
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-subtract",
+          "levels": [
+            "easy",
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-transpose",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-transpose",
+      "skillId": "mathematics.matrix-path-transpose",
+      "requires": [
+        "mathematics.matrix-path-special-matrices"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-transpose",
+          "levels": [
+            "easy",
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-compatibility",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-compatibility",
+      "skillId": "mathematics.matrix-path-compatibility",
+      "requires": [
+        "mathematics.matrix-path-add-subtract",
+        "mathematics.matrix-path-transpose"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-compatibility",
+          "levels": [
+            "easy"
+          ]
+        },
+        {
+          "familyId": "matrix-dimensions",
+          "levels": [
+            "easy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-product",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-product",
+      "skillId": "mathematics.matrix-path-product",
+      "requires": [
+        "mathematics.matrix-path-compatibility",
+        "mathematics.beginner-order"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-product",
+          "levels": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-matrix-laws",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-matrix-laws",
+      "skillId": "mathematics.matrix-path-matrix-laws",
+      "requires": [
+        "mathematics.matrix-path-product",
+        "mathematics.matrix-path-transpose"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "matrix-worksheet-composites",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-composite-operations",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-transpose-dimensions",
+          "levels": [
+            "easy"
+          ]
+        },
+        {
+          "familyId": "matrix-rectangular-evaluation",
+          "levels": [
+            "easy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-chains",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-chains",
+      "skillId": "mathematics.matrix-path-chains",
+      "requires": [
+        "mathematics.matrix-path-matrix-laws"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-chained-dimensions",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-transpose-dimensions",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-four-factor-dimensions",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-rectangular-evaluation",
+          "levels": [
+            "medium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-powers-commutator",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-powers-commutator",
+      "skillId": "mathematics.matrix-path-powers-commutator",
+      "requires": [
+        "mathematics.matrix-path-product",
+        "mathematics.matrix-path-matrix-laws",
+        "mathematics.beginner-powers"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-powers",
+          "levels": [
+            "medium",
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-commutator-three",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-determinant-two",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-determinant-two",
+      "skillId": "mathematics.matrix-path-determinant-two",
+      "requires": [
+        "mathematics.matrix-path-special-matrices",
+        "mathematics.matrix-path-product"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "determinant-two",
+          "levels": [
+            "easy",
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-radical-determinants",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-radical-determinants",
+      "skillId": "mathematics.matrix-path-radical-determinants",
+      "requires": [
+        "mathematics.matrix-path-determinant-two",
+        "mathematics.beginner-roots",
+        "mathematics.beginner-brackets"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "determinant-radical-two",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "determinant-radical-mixed-two",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-sarrus",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-sarrus",
+      "skillId": "mathematics.matrix-path-sarrus",
+      "requires": [
+        "mathematics.matrix-path-determinant-two"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "determinant-sarrus",
+          "levels": [
+            "easy",
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-laplace",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-laplace",
+      "skillId": "mathematics.matrix-path-laplace",
+      "requires": [
+        "mathematics.matrix-path-sarrus",
+        "mathematics.beginner-powers"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "determinant-laplace-column-three",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "determinant-laplace-four",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "determinant-dense-four",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-determinant-laws",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-determinant-laws",
+      "skillId": "mathematics.matrix-path-determinant-laws",
+      "requires": [
+        "mathematics.matrix-path-laplace",
+        "mathematics.matrix-path-matrix-laws"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "determinant-zero-row",
+          "levels": [
+            "easy"
+          ]
+        },
+        {
+          "familyId": "determinant-properties",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "determinant-row-operations",
+          "levels": [
+            "advanced"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-gaussian-four",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-gaussian-four",
+      "skillId": "mathematics.matrix-path-gaussian-four",
+      "requires": [
+        "mathematics.matrix-path-determinant-laws",
+        "mathematics.beginner-fraction-operations"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "determinant-gaussian-pivot-four",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "determinant-row-operations",
+          "levels": [
+            "advanced"
+          ]
+        },
+        {
+          "familyId": "determinant-dense-four",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-determinant-five",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-determinant-five",
+      "skillId": "mathematics.matrix-path-determinant-five",
+      "requires": [
+        "mathematics.matrix-path-gaussian-four",
+        "mathematics.matrix-path-laplace"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "determinant-laplace-five",
+          "levels": [
+            "advanced"
+          ]
+        },
+        {
+          "familyId": "determinant-dense-five",
+          "levels": [
+            "advanced"
+          ]
+        },
+        {
+          "familyId": "determinant-gaussian-pivot-five",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-determinant-strategy",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-determinant-strategy",
+      "skillId": "mathematics.matrix-path-determinant-strategy",
+      "requires": [
+        "mathematics.matrix-path-determinant-five"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "determinant-strategy-four",
+          "levels": [
+            "easy"
+          ]
+        },
+        {
+          "familyId": "determinant-strategy-five",
+          "levels": [
+            "easy"
+          ]
+        },
+        {
+          "familyId": "determinant-dense-four",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "determinant-gaussian-pivot-five",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-rank-elimination",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-rank-elimination",
+      "skillId": "mathematics.matrix-path-rank-elimination",
+      "requires": [
+        "mathematics.matrix-path-gaussian-four"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-rank",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-four-square",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-four-rectangular",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-four-two",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-four-three",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-five-four",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-six-three",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-rank-minors",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-rank-minors",
+      "skillId": "mathematics.matrix-path-rank-minors",
+      "requires": [
+        "mathematics.matrix-path-rank-elimination",
+        "mathematics.matrix-path-laplace"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "NEW",
+      "assessment": "related-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "matrix-rank",
+        "matrix-rank-four-two",
+        "matrix-rank-four-three",
+        "matrix-rank-four-rectangular"
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-inverse-two",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-inverse-two",
+      "skillId": "mathematics.matrix-path-inverse-two",
+      "requires": [
+        "mathematics.matrix-path-determinant-two",
+        "mathematics.matrix-path-rank-elimination",
+        "mathematics.matrix-path-special-matrices"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "inverse-two",
+          "levels": [
+            "easy",
+            "hard"
+          ]
+        },
+        {
+          "familyId": "inverse-existence",
+          "levels": [
+            "medium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-inverse-gauss-jordan",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-inverse-gauss-jordan",
+      "skillId": "mathematics.matrix-path-inverse-gauss-jordan",
+      "requires": [
+        "mathematics.matrix-path-inverse-two",
+        "mathematics.matrix-path-gaussian-four"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "inverse-three",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "inverse-four-gauss-jordan",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-inverse-adjugate",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-inverse-adjugate",
+      "skillId": "mathematics.matrix-path-inverse-adjugate",
+      "requires": [
+        "mathematics.matrix-path-inverse-two",
+        "mathematics.matrix-path-inverse-gauss-jordan",
+        "mathematics.matrix-path-laplace"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "NEW",
+      "assessment": "related-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "inverse-three",
+        "inverse-two",
+        "inverse-four-gauss-jordan"
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-inverse-laws",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-inverse-laws",
+      "skillId": "mathematics.matrix-path-inverse-laws",
+      "requires": [
+        "mathematics.matrix-path-inverse-gauss-jordan",
+        "mathematics.matrix-path-powers-commutator"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "matrix-negative-square-two",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-negative-square-three",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-conjugation-two",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-conjugation-three",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-equation-scalar",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-equation-scalar",
+      "skillId": "mathematics.matrix-path-equation-scalar",
+      "requires": [
+        "mathematics.matrix-path-matrix-laws",
+        "mathematics.beginner-equations"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "NEW",
+      "assessment": "related-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "matrix-add",
+        "matrix-subtract",
+        "matrix-scale",
+        "matrix-worksheet-composites"
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-equation-left-right",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-equation-left-right",
+      "skillId": "mathematics.matrix-path-equation-left-right",
+      "requires": [
+        "mathematics.matrix-path-inverse-gauss-jordan",
+        "mathematics.matrix-path-equation-scalar"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "inverse-applications",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "inverse-right-applications",
+          "levels": [
+            "advanced"
+          ]
+        },
+        {
+          "familyId": "inverse-right-source-three",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "inverse-four-ax-equation",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "inverse-four-xa-equation",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-equation-shift",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-equation-shift",
+      "skillId": "mathematics.matrix-path-equation-shift",
+      "requires": [
+        "mathematics.matrix-path-equation-left-right",
+        "mathematics.matrix-path-special-matrices"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-ax-shift",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-bx-shift",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-ax-shift-three",
+          "levels": [
+            "medium"
+          ]
+        },
+        {
+          "familyId": "matrix-ax-shift-four",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-equation-right-factor",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-equation-right-factor",
+      "skillId": "mathematics.matrix-path-equation-right-factor",
+      "requires": [
+        "mathematics.matrix-path-equation-left-right",
+        "mathematics.matrix-path-matrix-laws"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "NEW",
+      "assessment": "related-only",
+      "practice": [],
+      "relatedFamilyIds": [
+        "inverse-right-applications",
+        "inverse-right-source-three",
+        "matrix-worksheet-composites"
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-equation-two-sided",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-equation-two-sided",
+      "skillId": "mathematics.matrix-path-equation-two-sided",
+      "requires": [
+        "mathematics.matrix-path-equation-left-right",
+        "mathematics.matrix-path-inverse-laws"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-axb",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "matrix-axb-three",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-equation-inverse-expression",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-equation-inverse-expression",
+      "skillId": "mathematics.matrix-path-equation-inverse-expression",
+      "requires": [
+        "mathematics.matrix-path-equation-scalar",
+        "mathematics.matrix-path-inverse-gauss-jordan"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "matrix-inverse-plus",
+          "levels": [
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-coupled-scalar",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-coupled-scalar",
+      "skillId": "mathematics.matrix-path-coupled-scalar",
+      "requires": [
+        "mathematics.matrix-path-equation-scalar",
+        "mathematics.matrix-path-determinant-two"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "matrix-coupled-equations",
+          "levels": [
+            "medium",
+            "hard",
+            "expert"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-coupled-matrix",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-coupled-matrix",
+      "skillId": "mathematics.matrix-path-coupled-matrix",
+      "requires": [
+        "mathematics.matrix-path-coupled-scalar",
+        "mathematics.matrix-path-equation-two-sided"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "matrix-coefficient-coupled-equations",
+          "levels": [
+            "medium",
+            "hard"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-rank-capelli",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-rank-capelli",
+      "skillId": "mathematics.matrix-path-rank-capelli",
+      "requires": [
+        "mathematics.matrix-path-rank-elimination",
+        "mathematics.matrix-path-equation-left-right"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "capelli-matrices",
+          "levels": [
+            "hard"
+          ]
+        },
+        {
+          "familyId": "capelli-given-ranks",
+          "levels": [
+            "easy"
+          ]
+        },
+        {
+          "familyId": "capelli-free-parameters",
+          "levels": [
+            "easy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematics.matrix-path-mixed",
+      "kind": "existing-content",
+      "artifact": "matrices",
+      "registryLessonId": "mathematics.matrix-path-mixed",
+      "skillId": "mathematics.matrix-path-mixed",
+      "requires": [
+        "mathematics.matrix-path-chains",
+        "mathematics.matrix-path-determinant-strategy",
+        "mathematics.matrix-path-rank-minors",
+        "mathematics.matrix-path-inverse-adjugate",
+        "mathematics.matrix-path-inverse-laws",
+        "mathematics.matrix-path-equation-shift",
+        "mathematics.matrix-path-equation-right-factor",
+        "mathematics.matrix-path-equation-inverse-expression",
+        "mathematics.matrix-path-coupled-matrix",
+        "mathematics.matrix-path-rank-capelli",
+        "mathematics.matrix-path-radical-determinants"
+      ],
+      "decision": "REUSE",
+      "sourceDecision": "REUSE",
+      "assessment": "mixed-no-mastery",
+      "practice": [],
+      "practiceFromRoutes": [
+        "mathematics.matrix-path-read-matrix",
+        "mathematics.matrix-path-scale",
+        "mathematics.matrix-path-add-subtract",
+        "mathematics.matrix-path-transpose",
+        "mathematics.matrix-path-compatibility",
+        "mathematics.matrix-path-product",
+        "mathematics.matrix-path-matrix-laws",
+        "mathematics.matrix-path-chains",
+        "mathematics.matrix-path-powers-commutator",
+        "mathematics.matrix-path-determinant-two",
+        "mathematics.matrix-path-radical-determinants",
+        "mathematics.matrix-path-sarrus",
+        "mathematics.matrix-path-laplace",
+        "mathematics.matrix-path-determinant-laws",
+        "mathematics.matrix-path-gaussian-four",
+        "mathematics.matrix-path-determinant-five",
+        "mathematics.matrix-path-determinant-strategy",
+        "mathematics.matrix-path-rank-elimination",
+        "mathematics.matrix-path-inverse-two",
+        "mathematics.matrix-path-inverse-gauss-jordan",
+        "mathematics.matrix-path-inverse-laws",
+        "mathematics.matrix-path-equation-left-right",
+        "mathematics.matrix-path-equation-shift",
+        "mathematics.matrix-path-equation-two-sided",
+        "mathematics.matrix-path-equation-inverse-expression",
+        "mathematics.matrix-path-coupled-scalar",
+        "mathematics.matrix-path-coupled-matrix",
+        "mathematics.matrix-path-rank-capelli"
+      ]
+    },
+    {
+      "id": "mathematics.integration-quadratic-equations",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Równania kwadratowe",
+        "en": "Quadratic equations"
+      },
+      "requires": [
+        "mathematics.beginner-equations",
+        "mathematics.beginner-roots",
+        "mathematics.beginner-brackets"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "quadratic-discriminant"
+        },
+        {
+          "familyId": "quadratic-delta-sign"
+        },
+        {
+          "familyId": "quadratic-roots"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-system-classification",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Układ liniowy 2×2 i liczba rozwiązań",
+        "en": "2×2 linear systems and solution counts"
+      },
+      "requires": [
+        "mathematics.beginner-equations",
+        "mathematics.beginner-functions"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "system-classification"
+        }
+      ],
+      "boundary": {
+        "pl": "Klasyfikacja i wartości przy rozwiązaniu jednoznacznym; nie jest to ocena rysunku prostych.",
+        "en": "Classification and values for a unique solution; this does not grade a line sketch."
+      }
+    },
+    {
+      "id": "mathematics.integration-system-substitution",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Metoda podstawiania",
+        "en": "Substitution"
+      },
+      "requires": [
+        "mathematics.integration-system-classification"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "system-substitution"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-system-elimination",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Eliminacja równań",
+        "en": "Elimination of equations"
+      },
+      "requires": [
+        "mathematics.integration-system-classification",
+        "mathematics.beginner-brackets"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "system-elimination"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-system-chains",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Łańcuchy równości i eliminacja niewiadomych",
+        "en": "Equality chains and elimination of unknowns"
+      },
+      "requires": [
+        "mathematics.integration-system-substitution",
+        "mathematics.integration-system-elimination"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "system-chain-five"
+        },
+        {
+          "familyId": "system-chain-five-unknowns"
+        }
+      ],
+      "boundary": {
+        "pl": "Silnik sprawdza wskazaną niewiadomą, a nie automatycznie każdą wartość pośrednią.",
+        "en": "The engine checks the requested unknown, not automatically every intermediate value."
+      }
+    },
+    {
+      "id": "mathematics.integration-system-inverse",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Metoda macierzowa Ax=b",
+        "en": "Inverse-matrix method Ax=b"
+      },
+      "requires": [
+        "mathematics.integration-system-elimination",
+        "mathematics.matrix-path-equation-left-right",
+        "mathematics.matrix-path-inverse-two"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "inverse-applications",
+          "levels": [
+            "medium"
+          ]
+        }
+      ],
+      "boundary": {
+        "pl": "Wybierz medium z jedną kolumną b; nie utożsamiaj wielokolumnowych równań AX=B z jednym układem.",
+        "en": "Choose medium with one right-hand-side column; do not equate multi-column AX=B with a single system."
+      }
+    },
+    {
+      "id": "mathematics.integration-system-cramer-two",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Cramer — warunek stosowalności i 2×2",
+        "en": "Cramer's rule — eligibility and 2×2"
+      },
+      "requires": [
+        "mathematics.integration-system-elimination",
+        "mathematics.matrix-path-determinant-two"
+      ],
+      "decision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "cramer-applicability"
+        },
+        {
+          "familyId": "system-cramer-two"
+        }
+      ],
+      "boundary": {
+        "pl": "Istniejąca diagnostyka Cramera używa macierzy kwadratowych. Warunek kwadratowości połącz z lekcjami wymiarów i rzędu; nie zaliczaj oceny prostokątnych przypadków na podstawie tych zadań.",
+        "en": "Existing Cramer diagnostics use square matrices. Link the square-matrix condition to dimensions and rank lessons; these tasks do not assess rectangular cases."
+      }
+    },
+    {
+      "id": "mathematics.integration-system-cramer-three",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Cramer 3×3 — wyznaczniki i rozwiązanie",
+        "en": "3×3 Cramer — determinants and solution"
+      },
+      "requires": [
+        "mathematics.integration-system-cramer-two",
+        "mathematics.matrix-path-sarrus"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "system-cramer-three"
+        },
+        {
+          "familyId": "cramer-determinants-three"
+        },
+        {
+          "familyId": "cramer-eligibility-solve-three"
+        }
+      ],
+      "boundary": {
+        "pl": "Rodzina determinantów sprawdza D i Dᵢ, nie wszystkie xᵢ; do rozwiązania użyj rodziny solve.",
+        "en": "The determinants family checks D and Dᵢ, not all xᵢ; use the solve family for the solution."
+      }
+    },
+    {
+      "id": "mathematics.integration-system-cramer-four",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Cramer 4×4 — Laplace, pivot i przypadek osobliwy",
+        "en": "4×4 Cramer — Laplace, pivot and singular case"
+      },
+      "requires": [
+        "mathematics.integration-system-cramer-three",
+        "mathematics.matrix-path-laplace",
+        "mathematics.matrix-path-gaussian-four",
+        "mathematics.matrix-path-rank-capelli"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "cramer-four"
+        },
+        {
+          "familyId": "cramer-determinants-four"
+        },
+        {
+          "familyId": "cramer-four-singular-minors"
+        },
+        {
+          "familyId": "cramer-four-forced-pivot"
+        }
+      ],
+      "boundary": {
+        "pl": "D=0 wymaga klasyfikacji rzędem; zadania determinantów nie zastępują pełnego rozwiązania.",
+        "en": "D=0 requires rank classification; determinant-only tasks do not replace a full solution."
+      }
+    },
+    {
+      "id": "mathematics.integration-system-gauss-unique",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Gauss — rozwiązanie jednoznaczne, pivot i podstawienie wsteczne",
+        "en": "Gauss — unique solution, pivot and back substitution"
+      },
+      "requires": [
+        "mathematics.integration-system-elimination",
+        "mathematics.matrix-path-rank-elimination"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "gauss-unique"
+        },
+        {
+          "familyId": "gauss-four-forced-pivot"
+        },
+        {
+          "familyId": "gauss-overdetermined-4x3-unique"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-system-rank-classification",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Kronecker–Capelli i klasyfikacja z obliczonych rang",
+        "en": "Kronecker–Capelli and classification from computed ranks"
+      },
+      "requires": [
+        "mathematics.matrix-path-rank-capelli",
+        "mathematics.integration-system-gauss-unique"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "capelli-matrices"
+        },
+        {
+          "familyId": "gauss-classification"
+        },
+        {
+          "familyId": "system-rectangular-3x2"
+        },
+        {
+          "familyId": "system-rectangular-4x3"
+        },
+        {
+          "familyId": "gauss-four-dependent-diagnostic"
+        }
+      ],
+      "boundary": {
+        "pl": "Odpowiedź klasyfikacyjna nie ocenia dowolnego symbolicznego opisu całej rodziny rozwiązań.",
+        "en": "A classification response does not grade arbitrary symbolic representations of an entire solution family."
+      }
+    },
+    {
+      "id": "mathematics.integration-system-gauss-parameters",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Gauss — pełne rozwiązanie z jednym lub dwoma parametrami",
+        "en": "Gauss — full solution with one or two parameters"
+      },
+      "requires": [
+        "mathematics.integration-system-rank-classification"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "gauss-parameters-one"
+        },
+        {
+          "familyId": "gauss-parameters-two"
+        },
+        {
+          "familyId": "gauss-rectangular-3x2-parameters"
+        },
+        {
+          "familyId": "gauss-rectangular-4x3-parameters"
+        },
+        {
+          "familyId": "gauss-rectangular-2x3-parameters"
+        }
+      ],
+      "boundary": {
+        "pl": "Oceniaj kanoniczne współczynniki parametrów z istniejącego formularza, nie dowolne równoważne zapisy symboliczne.",
+        "en": "Assess canonical parameter coefficients using the existing form, not arbitrary equivalent symbolic representations."
+      }
+    },
+    {
+      "id": "mathematics.integration-system-five-unknowns",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Układy 3×5 i 4×5, do trzech parametrów",
+        "en": "3×5 and 4×5 systems, up to three parameters"
+      },
+      "requires": [
+        "mathematics.integration-system-gauss-parameters"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "gauss-five-3x5"
+        },
+        {
+          "familyId": "gauss-five-4x5"
+        },
+        {
+          "familyId": "gauss-three-by-five-three-parameters"
+        },
+        {
+          "familyId": "gauss-five-three-parameters"
+        }
+      ],
+      "boundary": {
+        "pl": "Rozróżnij warianty sprzeczne (klasyfikacja) od parametrycznych (pełne współczynniki).",
+        "en": "Distinguish inconsistent variants (classification) from parametric variants (full coefficients)."
+      }
+    },
+    {
+      "id": "mathematics.integration-function-linear-quadratic",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Funkcja liniowa i kwadratowa — zera, wierzchołek, przebieg",
+        "en": "Linear and quadratic functions — zeros, vertex, behaviour"
+      },
+      "requires": [
+        "mathematics.beginner-functions",
+        "mathematics.integration-quadratic-equations"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "function-zeros"
+        },
+        {
+          "familyId": "function-linear"
+        },
+        {
+          "familyId": "function-vertex"
+        },
+        {
+          "familyId": "function-monotonicity"
+        },
+        {
+          "familyId": "function-range"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-function-domain",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Dziedzina — ułamki, pierwiastki i warunki",
+        "en": "Domain — fractions, roots and conditions"
+      },
+      "requires": [
+        "mathematics.beginner-functions",
+        "mathematics.beginner-factor-cancel"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "function-domain"
+        },
+        {
+          "familyId": "function-radical-over-linear-domain"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-function-log-domain",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Dziedzina logarytmów",
+        "en": "Logarithmic domains"
+      },
+      "requires": [
+        "mathematics.integration-function-domain",
+        "mathematics.beginner-logarithms"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "analysis-log-domain"
+        },
+        {
+          "familyId": "function-log-rational-domain"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-function-absolute",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Wartość bezwzględna — równania, nierówności i dziedzina",
+        "en": "Absolute value — equations, inequalities and domain"
+      },
+      "requires": [
+        "mathematics.beginner-roots",
+        "mathematics.integration-function-domain"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "analysis-absolute"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-function-mixed-domain",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Dziedzina z kilkoma warunkami",
+        "en": "Domains with multiple conditions"
+      },
+      "requires": [
+        "mathematics.integration-function-domain",
+        "mathematics.integration-function-log-domain",
+        "mathematics.integration-function-absolute"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "function-domain"
+        },
+        {
+          "familyId": "analysis-log-domain"
+        },
+        {
+          "familyId": "function-tangent-domain"
+        },
+        {
+          "familyId": "function-mixed-domain"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-function-graph-basic",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Odczyt wykresu — dziedzina, zbiór wartości, zera i własności",
+        "en": "Graph reading — domain, range, zeros and properties"
+      },
+      "requires": [
+        "mathematics.integration-function-linear-quadratic",
+        "mathematics.integration-function-domain"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "function-graph-domain-range"
+        },
+        {
+          "familyId": "function-graph-zeros"
+        },
+        {
+          "familyId": "function-graph-monotonicity"
+        },
+        {
+          "familyId": "function-graph-extrema"
+        },
+        {
+          "familyId": "function-graph-symmetry"
+        },
+        {
+          "familyId": "function-graph-injectivity"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-function-graph-gaps",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Wykresy z przerwami, końcami otwartymi i asymptotami",
+        "en": "Graphs with gaps, open endpoints and asymptotes"
+      },
+      "requires": [
+        "mathematics.integration-function-graph-basic"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "function-disconnected-domain"
+        },
+        {
+          "familyId": "function-disconnected-range"
+        },
+        {
+          "familyId": "function-disconnected-injectivity"
+        },
+        {
+          "familyId": "function-disconnected-monotonicity"
+        },
+        {
+          "familyId": "function-punctured-symmetry"
+        },
+        {
+          "familyId": "function-asymptote-range"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-function-graph-integrated",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Własności złożonych wykresów",
+        "en": "Integrated graph properties"
+      },
+      "requires": [
+        "mathematics.integration-function-graph-gaps"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "function-integrated-properties"
+        },
+        {
+          "familyId": "function-integrated-jump"
+        },
+        {
+          "familyId": "function-jump-gap-unbounded"
+        },
+        {
+          "familyId": "function-integrated-punctures"
+        },
+        {
+          "familyId": "function-integrated-asymptotes"
+        },
+        {
+          "familyId": "function-even-open-range"
+        },
+        {
+          "familyId": "function-single-hole-recovery"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-function-composition",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Złożenia, parzystość i funkcja odwrotna",
+        "en": "Composition, parity and inverse functions"
+      },
+      "requires": [
+        "mathematics.integration-function-domain",
+        "mathematics.integration-function-graph-basic"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "function-composition"
+        },
+        {
+          "familyId": "function-parity"
+        },
+        {
+          "familyId": "function-affine-inverse"
+        },
+        {
+          "familyId": "function-graph-symmetry"
+        },
+        {
+          "familyId": "function-mobius-inverse-point"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-function-exp-log-equations",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Potęgi, logarytmy, równania i nierówności",
+        "en": "Powers, logarithms, equations and inequalities"
+      },
+      "requires": [
+        "mathematics.beginner-logarithms",
+        "mathematics.integration-function-log-domain",
+        "mathematics.beginner-equations"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "analysis-power-law"
+        },
+        {
+          "familyId": "analysis-elementary-equation"
+        },
+        {
+          "familyId": "analysis-log-inequality"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-limit-point",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Granica w punkcie — podstawienie i granice jednostronne",
+        "en": "Point limits — substitution and one-sided limits"
+      },
+      "requires": [
+        "mathematics.integration-function-domain",
+        "mathematics.beginner-limit-meaning"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "limit-point"
+        },
+        {
+          "familyId": "limit-quadratic-ratio-point"
+        }
+      ],
+      "boundary": {
+        "pl": "Rodzina limit-point ma różne kształty; przypisuj konkretną metodę dopiero po weryfikacji wariantu.",
+        "en": "The limit-point family has different shapes; attribute a specific method only after verifying the variant."
+      }
+    },
+    {
+      "id": "mathematics.integration-limit-cancellation",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Granice 0/0, skracanie i biegun po skróceniu",
+        "en": "0/0 limits, cancellation and remaining poles"
+      },
+      "requires": [
+        "mathematics.integration-limit-point",
+        "mathematics.beginner-factor-cancel"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "limit-point"
+        },
+        {
+          "familyId": "limit-cancelled-quadratic-ratio"
+        },
+        {
+          "familyId": "limit-cancelled-pole"
+        }
+      ],
+      "boundary": {
+        "pl": "Nie utożsamiaj usuwalnej nieciągłości z pozostałym biegunem. Współdzielona rodzina limit-point wymaga dopasowania wariantu.",
+        "en": "Do not equate removable discontinuities with remaining poles. The shared limit-point family requires variant matching."
+      }
+    },
+    {
+      "id": "mathematics.integration-limit-conjugate",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Granice funkcji — sprzężenie",
+        "en": "Function limits by conjugation"
+      },
+      "requires": [
+        "mathematics.integration-limit-cancellation",
+        "mathematics.beginner-conjugate"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "limit-conjugate"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-limit-infinity",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Granice przy ±∞ — potęgi, pierwiastki i funkcje wykładnicze",
+        "en": "Limits at ±∞ — powers, roots and exponentials"
+      },
+      "requires": [
+        "mathematics.integration-limit-point",
+        "mathematics.beginner-radical-ratio",
+        "mathematics.beginner-geometric-exponential"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "limit-infinity"
+        },
+        {
+          "familyId": "limit-radical-infinity"
+        },
+        {
+          "familyId": "limit-mixed-fractional-roots"
+        },
+        {
+          "familyId": "limit-exponential-function-ratio"
+        },
+        {
+          "familyId": "limit-root-infinity-conjugates"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-limit-euler",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Granice Eulera funkcji",
+        "en": "Euler-type function limits"
+      },
+      "requires": [
+        "mathematics.integration-limit-point",
+        "mathematics.beginner-euler"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "analysis-euler-function"
+        },
+        {
+          "familyId": "analysis-euler-function-infinity"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-limit-asymptotes",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Asymptoty pionowe, poziome i ukośne",
+        "en": "Vertical, horizontal and oblique asymptotes"
+      },
+      "requires": [
+        "mathematics.integration-limit-cancellation",
+        "mathematics.integration-limit-infinity"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "analysis-asymptote-vertical"
+        },
+        {
+          "familyId": "analysis-asymptote-horizontal"
+        },
+        {
+          "familyId": "analysis-asymptote-oblique"
+        },
+        {
+          "familyId": "analysis-asymptotes-combined-rational"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-limit-continuity",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Ciągłość, granice jednostronne i kryterium Heinego",
+        "en": "Continuity, one-sided limits and Heine's criterion"
+      },
+      "requires": [
+        "mathematics.integration-limit-point",
+        "mathematics.integration-limit-cancellation",
+        "mathematics.beginner-convergence-theorems"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "limit-point"
+        },
+        {
+          "familyId": "limit-piecewise-heine"
+        },
+        {
+          "familyId": "limit-oscillatory-heine"
+        }
+      ],
+      "boundary": {
+        "pl": "Zachowaj istniejące argumenty Heinego; odpowiedź klasyfikacyjna nie jest oceną dowodu ogólnego.",
+        "en": "Retain existing Heine arguments; a classification answer does not grade a general proof."
+      }
+    },
+    {
+      "id": "mathematics.integration-derivative-basics",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Pochodna, nachylenie i potęgi",
+        "en": "Derivative, slope and powers"
+      },
+      "requires": [
+        "mathematics.integration-limit-point",
+        "mathematics.beginner-powers",
+        "mathematics.beginner-like-terms"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "derivative-formula"
+        },
+        {
+          "familyId": "derivative-point"
+        },
+        {
+          "familyId": "derivative-tangent"
+        },
+        {
+          "familyId": "derivative-fractional-powers"
+        },
+        {
+          "familyId": "derivative-higher-root-powers"
+        }
+      ],
+      "boundary": {
+        "pl": "Wykorzystaj istniejące laboratorium x² i rozwiązania. Nie deklaruj sprawdzania ogólnego dowodu definicji pochodnej.",
+        "en": "Use the existing x² lab and solutions. Do not claim assessment of a general derivative-definition proof."
+      },
+      "labPresetId": "parabola-tangent"
+    },
+    {
+      "id": "mathematics.integration-derivative-product-quotient",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Pochodne iloczynu i ilorazu",
+        "en": "Product and quotient differentiation"
+      },
+      "requires": [
+        "mathematics.integration-derivative-basics",
+        "mathematics.integration-function-domain"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "derivative-formula"
+        },
+        {
+          "familyId": "derivative-rational-point"
+        },
+        {
+          "familyId": "derivative-product-point"
+        },
+        {
+          "familyId": "derivative-quotient-point"
+        },
+        {
+          "familyId": "derivative-quadratic-quotient"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-derivative-chain",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Pochodna złożenia, logarytmy, wykładnicze i trygonometria",
+        "en": "Chain rule, logarithms, exponentials and trigonometry"
+      },
+      "requires": [
+        "mathematics.integration-derivative-basics",
+        "mathematics.integration-function-composition",
+        "mathematics.integration-function-exp-log-equations"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "derivative-formula"
+        },
+        {
+          "familyId": "analysis-log-exp-derivative"
+        },
+        {
+          "familyId": "derivative-trig-chain"
+        },
+        {
+          "familyId": "derivative-trig-special-point"
+        },
+        {
+          "familyId": "derivative-log-quadratic"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-limit-lhospital",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Reguła de l’Hospitala",
+        "en": "L’Hôpital's rule"
+      },
+      "requires": [
+        "mathematics.integration-derivative-product-quotient",
+        "mathematics.integration-derivative-chain",
+        "mathematics.integration-limit-infinity"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "analysis-lhospital"
+        },
+        {
+          "familyId": "analysis-lhospital-infinity"
+        }
+      ],
+      "boundary": {
+        "pl": "Katalog objaśnia warunki stosowalności dla swoich wariantów. Wynik liczbowy nie zalicza ogólnego dowodu warunków.",
+        "en": "The catalog explains applicability conditions for its variants. A numerical result does not assess a general proof of the conditions."
+      }
+    },
+    {
+      "id": "mathematics.integration-derivative-extrema",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Punkty stacjonarne, monotoniczność i ekstrema lokalne",
+        "en": "Stationary points, monotonicity and local extrema"
+      },
+      "requires": [
+        "mathematics.integration-derivative-product-quotient"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "derivative-monotonicity"
+        },
+        {
+          "familyId": "derivative-extrema"
+        },
+        {
+          "familyId": "analysis-study-quartic"
+        },
+        {
+          "familyId": "analysis-study-rational-shift"
+        },
+        {
+          "familyId": "derivative-stationary"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-derivative-nondifferentiability",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Nieróżniczkowalność, naroża i ostrza",
+        "en": "Nondifferentiability, corners and cusps"
+      },
+      "requires": [
+        "mathematics.integration-derivative-basics",
+        "mathematics.integration-limit-continuity"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "derivative-absolute-one-sided"
+        },
+        {
+          "familyId": "derivative-piecewise-point"
+        },
+        {
+          "familyId": "derivative-vertical-cusp"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-derivative-concavity",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Druga pochodna, wklęsłość i przegięcia",
+        "en": "Second derivative, concavity and inflection"
+      },
+      "requires": [
+        "mathematics.integration-derivative-extrema",
+        "mathematics.integration-derivative-chain"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "analysis-concavity"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-derivative-function-study",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Badanie funkcji — pełna analiza",
+        "en": "Complete function study"
+      },
+      "requires": [
+        "mathematics.integration-derivative-extrema",
+        "mathematics.integration-derivative-nondifferentiability",
+        "mathematics.integration-derivative-concavity",
+        "mathematics.integration-limit-asymptotes"
+      ],
+      "decision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "analysis-study-polynomial"
+        },
+        {
+          "familyId": "analysis-study-rational"
+        },
+        {
+          "familyId": "analysis-study-smooth-rational"
+        },
+        {
+          "familyId": "analysis-study-hole-pole"
+        }
+      ],
+      "boundary": {
+        "pl": "Istniejące rozwiązania analizują funkcję, ale formularze wybranych rodzin oceniają współrzędne punktów lub wartości ekstremów, nie wszystkie elementy badania.",
+        "en": "Existing solutions study the function, but selected family forms grade coordinates or extremum values, not every analysis component."
+      }
+    },
+    {
+      "id": "mathematics.integration-derivative-sketch",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Szkic wykresu z tabeli znaków",
+        "en": "Sketching from sign tables"
+      },
+      "requires": [
+        "mathematics.integration-derivative-function-study",
+        "mathematics.integration-function-graph-integrated"
+      ],
+      "decision": "EXTEND",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "analysis-study-polynomial"
+        },
+        {
+          "familyId": "analysis-study-rational"
+        },
+        {
+          "familyId": "derivative-sign-sketch"
+        }
+      ],
+      "boundary": {
+        "pl": "derivative-sign-sketch ocenia cztery współrzędne, nie sam rysunek. Pozostaw szkic i uzasadnienie do oceny na papierze.",
+        "en": "derivative-sign-sketch grades four coordinates, not the sketch itself. Leave sketch and justification to paper review."
+      }
+    },
+    {
+      "id": "mathematics.integration-derivative-global",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Ekstrema globalne i zastosowania ekonomiczne",
+        "en": "Global extrema and economic applications"
+      },
+      "requires": [
+        "mathematics.integration-derivative-extrema",
+        "mathematics.integration-derivative-function-study"
+      ],
+      "decision": "REUSE",
+      "assessment": "supported-subset",
+      "practice": [
+        {
+          "familyId": "derivative-profit-maximum"
+        },
+        {
+          "familyId": "derivative-economics"
+        },
+        {
+          "familyId": "analysis-study-polynomial"
+        },
+        {
+          "familyId": "analysis-study-rational"
+        }
+      ],
+      "boundary": {
+        "pl": "Zastosowania i pełne badanie mają różne cele odpowiedzi; wybieraj wariant globalny z właściwego poziomu.",
+        "en": "Applications and full studies have different answer targets; select a global-extremum variant at its actual supported level."
+      }
+    },
+    {
+      "id": "mathematics.integration-integral-direct",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Funkcja pierwotna i całkowanie bezpośrednie",
+        "en": "Antiderivative and direct integration"
+      },
+      "requires": [
+        "mathematics.integration-derivative-basics",
+        "mathematics.beginner-brackets"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-direct"
+        },
+        {
+          "familyId": "integral-direct-product"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-integral-table",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Całki tablicowe i trygonometryczne",
+        "en": "Table-based and trigonometric integrals"
+      },
+      "requires": [
+        "mathematics.integration-integral-direct",
+        "mathematics.integration-derivative-chain"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-table"
+        },
+        {
+          "familyId": "integral-table-arctan"
+        },
+        {
+          "familyId": "integral-table-i02-stage"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-integral-substitution",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Całkowanie przez podstawienie",
+        "en": "Integration by substitution"
+      },
+      "requires": [
+        "mathematics.integration-integral-table",
+        "mathematics.integration-derivative-chain"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-substitution"
+        },
+        {
+          "familyId": "integral-substitution-definite"
+        },
+        {
+          "familyId": "integral-log-substitution"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-integral-parts",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Całkowanie przez części",
+        "en": "Integration by parts"
+      },
+      "requires": [
+        "mathematics.integration-integral-table",
+        "mathematics.integration-derivative-product-quotient"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-parts"
+        },
+        {
+          "familyId": "integral-parts-definite"
+        },
+        {
+          "familyId": "integral-parts-trig-linear"
+        },
+        {
+          "familyId": "integral-parts-trig-quadratic"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-integral-recurring",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Całki powracające",
+        "en": "Recurring integrals"
+      },
+      "requires": [
+        "mathematics.integration-integral-parts"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-recurring"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-integral-definite",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Całka oznaczona, sumy i pole ze znakiem",
+        "en": "Definite integral, sums and signed area"
+      },
+      "requires": [
+        "mathematics.integration-integral-direct",
+        "mathematics.integration-limit-continuity"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-definite"
+        }
+      ],
+      "labPresetId": "linear-left-sum"
+    },
+    {
+      "id": "mathematics.integration-integral-improper",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Całki niewłaściwe i wartość główna",
+        "en": "Improper integrals and principal value"
+      },
+      "requires": [
+        "mathematics.integration-integral-definite",
+        "mathematics.integration-limit-infinity",
+        "mathematics.integration-integral-substitution"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-improper-infinity"
+        },
+        {
+          "familyId": "integral-improper-endpoint"
+        },
+        {
+          "familyId": "integral-improper-interior-power"
+        },
+        {
+          "familyId": "integral-improper-interior-pv"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-integral-area",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Pole między krzywymi, przekroje pionowe i poziome",
+        "en": "Area between curves, vertical and horizontal slices"
+      },
+      "requires": [
+        "mathematics.integration-integral-definite",
+        "mathematics.integration-function-linear-quadratic",
+        "mathematics.integration-system-substitution"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-area-between"
+        },
+        {
+          "familyId": "integral-area-parabolas"
+        },
+        {
+          "familyId": "integral-area-horizontal-slices"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-integral-arc",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Długość łuku, także parametrycznego",
+        "en": "Arc length including parametric curves"
+      },
+      "requires": [
+        "mathematics.integration-integral-definite",
+        "mathematics.integration-derivative-chain",
+        "mathematics.integration-integral-substitution"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "integral-arc-length"
+        },
+        {
+          "familyId": "integral-arc-parametric"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-multivar-limits",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Granice i ciągłość funkcji dwóch zmiennych",
+        "en": "Two-variable limits and continuity"
+      },
+      "requires": [
+        "mathematics.integration-limit-continuity",
+        "mathematics.integration-function-domain"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "multivar-path-limit"
+        },
+        {
+          "familyId": "multivar-continuity-point"
+        },
+        {
+          "familyId": "multivar-polar-homogeneous-limit"
+        },
+        {
+          "familyId": "multivar-angular-continuity"
+        },
+        {
+          "familyId": "multivar-anisotropic-limit"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-multivar-partials",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Pochodne cząstkowe, mieszane i gradient",
+        "en": "Partial and mixed derivatives, gradient"
+      },
+      "requires": [
+        "mathematics.integration-derivative-chain",
+        "mathematics.integration-multivar-limits"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "multivar-partial-point"
+        },
+        {
+          "familyId": "multivar-gradient-point"
+        },
+        {
+          "familyId": "multivar-cubic-partial"
+        },
+        {
+          "familyId": "multivar-chain-gradient"
+        },
+        {
+          "familyId": "multivar-elementary-partial"
+        },
+        {
+          "familyId": "multivar-trig-partial"
+        },
+        {
+          "familyId": "multivar-rational-partial"
+        },
+        {
+          "familyId": "multivar-source-shape-partial"
+        }
+      ]
+    },
+    {
+      "id": "mathematics.integration-multivar-extrema",
+      "kind": "planned-lesson-route",
+      "title": {
+        "pl": "Punkty stacjonarne, Hessian i ekstrema na obszarze",
+        "en": "Stationary points, Hessian and extrema on a region"
+      },
+      "requires": [
+        "mathematics.integration-multivar-partials",
+        "mathematics.matrix-path-determinant-two",
+        "mathematics.integration-system-elimination",
+        "mathematics.integration-derivative-global"
+      ],
+      "decision": "REUSE",
+      "assessment": "existing-family-candidate",
+      "practice": [
+        {
+          "familyId": "multivar-stationary-point"
+        },
+        {
+          "familyId": "multivar-hessian-classify"
+        },
+        {
+          "familyId": "multivar-rectangle-extrema"
+        },
+        {
+          "familyId": "multivar-disk-linear-extrema"
+        },
+        {
+          "familyId": "multivar-degenerate-quartic"
+        },
+        {
+          "familyId": "multivar-diagonal-quadratic-disk"
+        },
+        {
+          "familyId": "multivar-bilinear-extrema"
+        },
+        {
+          "familyId": "multivar-cubic-extrema-full"
+        },
+        {
+          "familyId": "multivar-quadratic-cubic-extrema"
+        }
+      ]
+    }
+  ],
+  "competencies": [
+    {
+      "id": "M01",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "matrix-scale",
+          "routeIds": [
+            "mathematics.matrix-path-scale"
+          ]
+        },
+        {
+          "familyId": "matrix-add",
+          "routeIds": [
+            "mathematics.matrix-path-add-subtract"
+          ]
+        },
+        {
+          "familyId": "matrix-subtract",
+          "routeIds": [
+            "mathematics.matrix-path-add-subtract"
+          ]
+        },
+        {
+          "familyId": "matrix-worksheet-composites",
+          "routeIds": [
+            "mathematics.matrix-path-matrix-laws"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "matrix-transpose",
+          "routeIds": [
+            "mathematics.matrix-path-transpose"
+          ]
+        },
+        {
+          "familyId": "matrix-worksheet-composites",
+          "routeIds": [
+            "mathematics.matrix-path-matrix-laws"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "matrix-product",
+          "routeIds": [
+            "mathematics.matrix-path-product"
+          ]
+        },
+        {
+          "familyId": "matrix-dimensions",
+          "routeIds": [
+            "mathematics.matrix-path-read-matrix",
+            "mathematics.matrix-path-compatibility"
+          ]
+        },
+        {
+          "familyId": "matrix-compatibility",
+          "routeIds": [
+            "mathematics.matrix-path-compatibility"
+          ]
+        },
+        {
+          "familyId": "matrix-chained-dimensions",
+          "routeIds": [
+            "mathematics.matrix-path-chains"
+          ]
+        },
+        {
+          "familyId": "matrix-rectangular-evaluation",
+          "routeIds": [
+            "mathematics.matrix-path-matrix-laws",
+            "mathematics.matrix-path-chains"
+          ]
+        },
+        {
+          "familyId": "matrix-transpose-dimensions",
+          "routeIds": [
+            "mathematics.matrix-path-matrix-laws",
+            "mathematics.matrix-path-chains"
+          ]
+        },
+        {
+          "familyId": "matrix-four-factor-dimensions",
+          "routeIds": [
+            "mathematics.matrix-path-chains"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "matrix-product",
+          "routeIds": [
+            "mathematics.matrix-path-product"
+          ]
+        },
+        {
+          "familyId": "matrix-add",
+          "routeIds": [
+            "mathematics.matrix-path-add-subtract"
+          ]
+        },
+        {
+          "familyId": "matrix-powers",
+          "routeIds": [
+            "mathematics.matrix-path-powers-commutator"
+          ]
+        },
+        {
+          "familyId": "matrix-composite-operations",
+          "routeIds": [
+            "mathematics.matrix-path-matrix-laws"
+          ]
+        },
+        {
+          "familyId": "matrix-commutator-three",
+          "routeIds": [
+            "mathematics.matrix-path-powers-commutator"
+          ]
+        },
+        {
+          "familyId": "matrix-rectangular-evaluation",
+          "routeIds": [
+            "mathematics.matrix-path-matrix-laws",
+            "mathematics.matrix-path-chains"
+          ]
+        },
+        {
+          "familyId": "matrix-transpose-dimensions",
+          "routeIds": [
+            "mathematics.matrix-path-matrix-laws",
+            "mathematics.matrix-path-chains"
+          ]
+        },
+        {
+          "familyId": "matrix-negative-square-two",
+          "routeIds": [
+            "mathematics.matrix-path-inverse-laws"
+          ]
+        },
+        {
+          "familyId": "matrix-conjugation-two",
+          "routeIds": [
+            "mathematics.matrix-path-inverse-laws"
+          ]
+        },
+        {
+          "familyId": "matrix-negative-square-three",
+          "routeIds": [
+            "mathematics.matrix-path-inverse-laws"
+          ]
+        },
+        {
+          "familyId": "matrix-conjugation-three",
+          "routeIds": [
+            "mathematics.matrix-path-inverse-laws"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "inverse-applications",
+          "routeIds": [
+            "mathematics.matrix-path-equation-left-right"
+          ]
+        },
+        {
+          "familyId": "inverse-right-applications",
+          "routeIds": [
+            "mathematics.matrix-path-equation-left-right"
+          ]
+        },
+        {
+          "familyId": "matrix-coupled-equations",
+          "routeIds": [
+            "mathematics.matrix-path-coupled-scalar"
+          ]
+        },
+        {
+          "familyId": "matrix-coefficient-coupled-equations",
+          "routeIds": [
+            "mathematics.matrix-path-coupled-matrix"
+          ]
+        },
+        {
+          "familyId": "matrix-ax-shift",
+          "routeIds": [
+            "mathematics.matrix-path-equation-shift"
+          ]
+        },
+        {
+          "familyId": "matrix-axb",
+          "routeIds": [
+            "mathematics.matrix-path-equation-two-sided"
+          ]
+        },
+        {
+          "familyId": "matrix-inverse-plus",
+          "routeIds": [
+            "mathematics.matrix-path-equation-inverse-expression"
+          ]
+        },
+        {
+          "familyId": "matrix-bx-shift",
+          "routeIds": [
+            "mathematics.matrix-path-equation-shift"
+          ]
+        },
+        {
+          "familyId": "matrix-ax-shift-three",
+          "routeIds": [
+            "mathematics.matrix-path-equation-shift"
+          ]
+        },
+        {
+          "familyId": "matrix-axb-three",
+          "routeIds": [
+            "mathematics.matrix-path-equation-two-sided"
+          ]
+        },
+        {
+          "familyId": "matrix-ax-shift-four",
+          "routeIds": [
+            "mathematics.matrix-path-equation-shift"
+          ]
+        },
+        {
+          "familyId": "inverse-four-xa-equation",
+          "routeIds": [
+            "mathematics.matrix-path-equation-left-right"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "determinant-two",
+          "routeIds": [
+            "mathematics.matrix-path-determinant-two"
+          ]
+        },
+        {
+          "familyId": "determinant-radical-two",
+          "routeIds": [
+            "mathematics.matrix-path-radical-determinants"
+          ]
+        },
+        {
+          "familyId": "determinant-radical-mixed-two",
+          "routeIds": [
+            "mathematics.matrix-path-radical-determinants"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "determinant-sarrus",
+          "routeIds": [
+            "mathematics.matrix-path-sarrus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "determinant-laplace-four",
+          "routeIds": [
+            "mathematics.matrix-path-laplace"
+          ]
+        },
+        {
+          "familyId": "determinant-laplace-column-three",
+          "routeIds": [
+            "mathematics.matrix-path-laplace"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "determinant-row-operations",
+          "routeIds": [
+            "mathematics.matrix-path-determinant-laws",
+            "mathematics.matrix-path-gaussian-four"
+          ]
+        },
+        {
+          "familyId": "determinant-dense-four",
+          "routeIds": [
+            "mathematics.matrix-path-laplace",
+            "mathematics.matrix-path-gaussian-four",
+            "mathematics.matrix-path-determinant-strategy"
+          ]
+        },
+        {
+          "familyId": "determinant-strategy-four",
+          "routeIds": [
+            "mathematics.matrix-path-determinant-strategy"
+          ]
+        },
+        {
+          "familyId": "determinant-gaussian-pivot-four",
+          "routeIds": [
+            "mathematics.matrix-path-gaussian-four"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "determinant-laplace-five",
+          "routeIds": [
+            "mathematics.matrix-path-determinant-five"
+          ]
+        },
+        {
+          "familyId": "determinant-dense-five",
+          "routeIds": [
+            "mathematics.matrix-path-determinant-five"
+          ]
+        },
+        {
+          "familyId": "determinant-strategy-five",
+          "routeIds": [
+            "mathematics.matrix-path-determinant-strategy"
+          ]
+        },
+        {
+          "familyId": "determinant-gaussian-pivot-five",
+          "routeIds": [
+            "mathematics.matrix-path-determinant-five",
+            "mathematics.matrix-path-determinant-strategy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "determinant-properties",
+          "routeIds": [
+            "mathematics.matrix-path-determinant-laws"
+          ]
+        },
+        {
+          "familyId": "determinant-zero-row",
+          "routeIds": [
+            "mathematics.matrix-path-determinant-laws"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "inverse-two",
+          "routeIds": [
+            "mathematics.matrix-path-inverse-two"
+          ]
+        },
+        {
+          "familyId": "inverse-three",
+          "routeIds": [
+            "mathematics.matrix-path-inverse-gauss-jordan"
+          ]
+        },
+        {
+          "familyId": "inverse-existence",
+          "routeIds": [
+            "mathematics.matrix-path-inverse-two"
+          ]
+        },
+        {
+          "familyId": "inverse-four-gauss-jordan",
+          "routeIds": [
+            "mathematics.matrix-path-inverse-gauss-jordan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "inverse-four-ax-equation",
+          "routeIds": [
+            "mathematics.matrix-path-equation-left-right"
+          ]
+        },
+        {
+          "familyId": "inverse-applications",
+          "routeIds": [
+            "mathematics.matrix-path-equation-left-right"
+          ]
+        },
+        {
+          "familyId": "inverse-right-applications",
+          "routeIds": [
+            "mathematics.matrix-path-equation-left-right"
+          ]
+        },
+        {
+          "familyId": "inverse-right-source-three",
+          "routeIds": [
+            "mathematics.matrix-path-equation-left-right"
+          ]
+        },
+        {
+          "familyId": "matrix-ax-shift",
+          "routeIds": [
+            "mathematics.matrix-path-equation-shift"
+          ]
+        },
+        {
+          "familyId": "matrix-axb",
+          "routeIds": [
+            "mathematics.matrix-path-equation-two-sided"
+          ]
+        },
+        {
+          "familyId": "matrix-inverse-plus",
+          "routeIds": [
+            "mathematics.matrix-path-equation-inverse-expression"
+          ]
+        },
+        {
+          "familyId": "matrix-bx-shift",
+          "routeIds": [
+            "mathematics.matrix-path-equation-shift"
+          ]
+        },
+        {
+          "familyId": "matrix-ax-shift-three",
+          "routeIds": [
+            "mathematics.matrix-path-equation-shift"
+          ]
+        },
+        {
+          "familyId": "matrix-axb-three",
+          "routeIds": [
+            "mathematics.matrix-path-equation-two-sided"
+          ]
+        },
+        {
+          "familyId": "inverse-four-xa-equation",
+          "routeIds": [
+            "mathematics.matrix-path-equation-left-right"
+          ]
+        },
+        {
+          "familyId": "matrix-ax-shift-four",
+          "routeIds": [
+            "mathematics.matrix-path-equation-shift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "matrix-rank",
+          "routeIds": [
+            "mathematics.matrix-path-rank-elimination"
+          ]
+        },
+        {
+          "familyId": "capelli-matrices",
+          "routeIds": [
+            "mathematics.matrix-path-rank-capelli"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-four-square",
+          "routeIds": [
+            "mathematics.matrix-path-rank-elimination"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-four-rectangular",
+          "routeIds": [
+            "mathematics.matrix-path-rank-elimination"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-four-two",
+          "routeIds": [
+            "mathematics.matrix-path-rank-elimination"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-four-three",
+          "routeIds": [
+            "mathematics.matrix-path-rank-elimination"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-five-four",
+          "routeIds": [
+            "mathematics.matrix-path-rank-elimination"
+          ]
+        },
+        {
+          "familyId": "matrix-rank-six-three",
+          "routeIds": [
+            "mathematics.matrix-path-rank-elimination"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U01",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "system-cramer-two",
+          "routeIds": [
+            "mathematics.integration-system-cramer-two"
+          ]
+        },
+        {
+          "familyId": "system-cramer-three",
+          "routeIds": [
+            "mathematics.integration-system-cramer-three"
+          ]
+        },
+        {
+          "familyId": "cramer-applicability",
+          "routeIds": [
+            "mathematics.integration-system-cramer-two"
+          ]
+        },
+        {
+          "familyId": "cramer-four-forced-pivot",
+          "routeIds": [
+            "mathematics.integration-system-cramer-four"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U02",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "cramer-eligibility-solve-three",
+          "routeIds": [
+            "mathematics.integration-system-cramer-three"
+          ]
+        },
+        {
+          "familyId": "system-cramer-three",
+          "routeIds": [
+            "mathematics.integration-system-cramer-three"
+          ]
+        },
+        {
+          "familyId": "cramer-determinants-three",
+          "routeIds": [
+            "mathematics.integration-system-cramer-three"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U03",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "cramer-four",
+          "routeIds": [
+            "mathematics.integration-system-cramer-four"
+          ]
+        },
+        {
+          "familyId": "cramer-determinants-four",
+          "routeIds": [
+            "mathematics.integration-system-cramer-four"
+          ]
+        },
+        {
+          "familyId": "cramer-four-singular-minors",
+          "routeIds": [
+            "mathematics.integration-system-cramer-four"
+          ]
+        },
+        {
+          "familyId": "cramer-four-forced-pivot",
+          "routeIds": [
+            "mathematics.integration-system-cramer-four"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U04",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "system-substitution",
+          "routeIds": [
+            "mathematics.integration-system-substitution"
+          ]
+        },
+        {
+          "familyId": "system-chain-five",
+          "routeIds": [
+            "mathematics.integration-system-chains"
+          ]
+        },
+        {
+          "familyId": "system-chain-five-unknowns",
+          "routeIds": [
+            "mathematics.integration-system-chains"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U05",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "capelli-given-ranks",
+          "routeIds": [
+            "mathematics.matrix-path-rank-capelli"
+          ]
+        },
+        {
+          "familyId": "capelli-free-parameters",
+          "routeIds": [
+            "mathematics.matrix-path-rank-capelli"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U06",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "capelli-matrices",
+          "routeIds": [
+            "mathematics.matrix-path-rank-capelli",
+            "mathematics.integration-system-rank-classification"
+          ]
+        },
+        {
+          "familyId": "gauss-classification",
+          "routeIds": [
+            "mathematics.integration-system-rank-classification"
+          ]
+        },
+        {
+          "familyId": "system-rectangular-3x2",
+          "routeIds": [
+            "mathematics.integration-system-rank-classification"
+          ]
+        },
+        {
+          "familyId": "system-rectangular-4x3",
+          "routeIds": [
+            "mathematics.integration-system-rank-classification"
+          ]
+        },
+        {
+          "familyId": "gauss-four-dependent-diagnostic",
+          "routeIds": [
+            "mathematics.integration-system-rank-classification"
+          ]
+        },
+        {
+          "familyId": "gauss-five-3x5",
+          "routeIds": [
+            "mathematics.integration-system-five-unknowns"
+          ]
+        },
+        {
+          "familyId": "gauss-five-4x5",
+          "routeIds": [
+            "mathematics.integration-system-five-unknowns"
+          ]
+        },
+        {
+          "familyId": "gauss-three-by-five-three-parameters",
+          "routeIds": [
+            "mathematics.integration-system-five-unknowns"
+          ]
+        },
+        {
+          "familyId": "gauss-five-three-parameters",
+          "routeIds": [
+            "mathematics.integration-system-five-unknowns"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U07",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "gauss-unique",
+          "routeIds": [
+            "mathematics.integration-system-gauss-unique"
+          ]
+        },
+        {
+          "familyId": "gauss-overdetermined-4x3-unique",
+          "routeIds": [
+            "mathematics.integration-system-gauss-unique"
+          ]
+        },
+        {
+          "familyId": "gauss-four-forced-pivot",
+          "routeIds": [
+            "mathematics.integration-system-gauss-unique"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U08",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "gauss-classification",
+          "routeIds": [
+            "mathematics.integration-system-rank-classification"
+          ]
+        },
+        {
+          "familyId": "capelli-matrices",
+          "routeIds": [
+            "mathematics.matrix-path-rank-capelli",
+            "mathematics.integration-system-rank-classification"
+          ]
+        },
+        {
+          "familyId": "gauss-parameters-one",
+          "routeIds": [
+            "mathematics.integration-system-gauss-parameters"
+          ]
+        },
+        {
+          "familyId": "gauss-parameters-two",
+          "routeIds": [
+            "mathematics.integration-system-gauss-parameters"
+          ]
+        },
+        {
+          "familyId": "gauss-rectangular-3x2-parameters",
+          "routeIds": [
+            "mathematics.integration-system-gauss-parameters"
+          ]
+        },
+        {
+          "familyId": "gauss-rectangular-4x3-parameters",
+          "routeIds": [
+            "mathematics.integration-system-gauss-parameters"
+          ]
+        },
+        {
+          "familyId": "gauss-rectangular-2x3-parameters",
+          "routeIds": [
+            "mathematics.integration-system-gauss-parameters"
+          ]
+        },
+        {
+          "familyId": "gauss-three-by-five-three-parameters",
+          "routeIds": [
+            "mathematics.integration-system-five-unknowns"
+          ]
+        },
+        {
+          "familyId": "gauss-five-three-parameters",
+          "routeIds": [
+            "mathematics.integration-system-five-unknowns"
+          ]
+        },
+        {
+          "familyId": "gauss-four-dependent-diagnostic",
+          "routeIds": [
+            "mathematics.integration-system-rank-classification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "sequence-rational",
+          "routeIds": [
+            "mathematics.beginner-linear-ratio",
+            "mathematics.beginner-polynomial-limits"
+          ]
+        },
+        {
+          "familyId": "sequence-polynomial-source-shapes",
+          "routeIds": [
+            "mathematics.beginner-polynomial-limits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "sequence-conjugate",
+          "routeIds": [
+            "mathematics.beginner-conjugate"
+          ]
+        },
+        {
+          "familyId": "sequence-radical-ratio",
+          "routeIds": [
+            "mathematics.beginner-radical-ratio"
+          ]
+        },
+        {
+          "familyId": "sequence-root-quartic",
+          "routeIds": [
+            "mathematics.beginner-radical-ratio"
+          ]
+        },
+        {
+          "familyId": "sequence-negative-root-linear",
+          "routeIds": [
+            "mathematics.beginner-radical-ratio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "sequence-conjugate",
+          "routeIds": [
+            "mathematics.beginner-conjugate"
+          ]
+        },
+        {
+          "familyId": "sequence-conjugate-source-shapes",
+          "routeIds": [
+            "mathematics.beginner-conjugate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "sequence-geometric",
+          "routeIds": [
+            "mathematics.beginner-geometric-exponential"
+          ]
+        },
+        {
+          "familyId": "sequence-exponential-ratio",
+          "routeIds": [
+            "mathematics.beginner-geometric-exponential"
+          ]
+        },
+        {
+          "familyId": "sequence-power-exponential",
+          "routeIds": [
+            "mathematics.beginner-geometric-exponential"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-euler-sequence",
+          "routeIds": [
+            "mathematics.beginner-euler"
+          ]
+        },
+        {
+          "familyId": "sequence-euler-product",
+          "routeIds": [
+            "mathematics.beginner-euler"
+          ]
+        },
+        {
+          "familyId": "sequence-euler-quadratic",
+          "routeIds": [
+            "mathematics.beginner-euler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "sequence-monotonic-bounded",
+          "routeIds": [
+            "mathematics.beginner-sequence-properties"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "function-domain",
+          "routeIds": [
+            "mathematics.beginner-functions",
+            "mathematics.integration-function-domain",
+            "mathematics.integration-function-mixed-domain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-log-domain",
+          "routeIds": [
+            "mathematics.integration-function-log-domain",
+            "mathematics.integration-function-mixed-domain"
+          ]
+        },
+        {
+          "familyId": "function-log-rational-domain",
+          "routeIds": [
+            "mathematics.integration-function-log-domain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-absolute",
+          "routeIds": [
+            "mathematics.integration-function-absolute"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "function-domain",
+          "routeIds": [
+            "mathematics.beginner-functions",
+            "mathematics.integration-function-domain",
+            "mathematics.integration-function-mixed-domain"
+          ]
+        },
+        {
+          "familyId": "analysis-log-domain",
+          "routeIds": [
+            "mathematics.integration-function-log-domain",
+            "mathematics.integration-function-mixed-domain"
+          ]
+        },
+        {
+          "familyId": "function-tangent-domain",
+          "routeIds": [
+            "mathematics.integration-function-mixed-domain"
+          ]
+        },
+        {
+          "familyId": "function-mixed-domain",
+          "routeIds": [
+            "mathematics.integration-function-mixed-domain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "function-graph-domain-range",
+          "routeIds": [
+            "mathematics.integration-function-graph-basic"
+          ]
+        },
+        {
+          "familyId": "function-graph-zeros",
+          "routeIds": [
+            "mathematics.integration-function-graph-basic"
+          ]
+        },
+        {
+          "familyId": "function-graph-monotonicity",
+          "routeIds": [
+            "mathematics.integration-function-graph-basic"
+          ]
+        },
+        {
+          "familyId": "function-graph-extrema",
+          "routeIds": [
+            "mathematics.integration-function-graph-basic"
+          ]
+        },
+        {
+          "familyId": "function-graph-symmetry",
+          "routeIds": [
+            "mathematics.integration-function-graph-basic",
+            "mathematics.integration-function-composition"
+          ]
+        },
+        {
+          "familyId": "function-graph-injectivity",
+          "routeIds": [
+            "mathematics.integration-function-graph-basic"
+          ]
+        },
+        {
+          "familyId": "function-disconnected-domain",
+          "routeIds": [
+            "mathematics.integration-function-graph-gaps"
+          ]
+        },
+        {
+          "familyId": "function-disconnected-range",
+          "routeIds": [
+            "mathematics.integration-function-graph-gaps"
+          ]
+        },
+        {
+          "familyId": "function-disconnected-injectivity",
+          "routeIds": [
+            "mathematics.integration-function-graph-gaps"
+          ]
+        },
+        {
+          "familyId": "function-disconnected-monotonicity",
+          "routeIds": [
+            "mathematics.integration-function-graph-gaps"
+          ]
+        },
+        {
+          "familyId": "function-punctured-symmetry",
+          "routeIds": [
+            "mathematics.integration-function-graph-gaps"
+          ]
+        },
+        {
+          "familyId": "function-asymptote-range",
+          "routeIds": [
+            "mathematics.integration-function-graph-gaps"
+          ]
+        },
+        {
+          "familyId": "function-integrated-properties",
+          "routeIds": [
+            "mathematics.integration-function-graph-integrated"
+          ]
+        },
+        {
+          "familyId": "function-integrated-jump",
+          "routeIds": [
+            "mathematics.integration-function-graph-integrated"
+          ]
+        },
+        {
+          "familyId": "function-jump-gap-unbounded",
+          "routeIds": [
+            "mathematics.integration-function-graph-integrated"
+          ]
+        },
+        {
+          "familyId": "function-integrated-punctures",
+          "routeIds": [
+            "mathematics.integration-function-graph-integrated"
+          ]
+        },
+        {
+          "familyId": "function-integrated-asymptotes",
+          "routeIds": [
+            "mathematics.integration-function-graph-integrated"
+          ]
+        },
+        {
+          "familyId": "function-even-open-range",
+          "routeIds": [
+            "mathematics.integration-function-graph-integrated"
+          ]
+        },
+        {
+          "familyId": "function-single-hole-recovery",
+          "routeIds": [
+            "mathematics.integration-function-graph-integrated"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "function-composition",
+          "routeIds": [
+            "mathematics.integration-function-composition"
+          ]
+        },
+        {
+          "familyId": "function-parity",
+          "routeIds": [
+            "mathematics.integration-function-composition"
+          ]
+        },
+        {
+          "familyId": "function-affine-inverse",
+          "routeIds": [
+            "mathematics.integration-function-composition"
+          ]
+        },
+        {
+          "familyId": "function-graph-symmetry",
+          "routeIds": [
+            "mathematics.integration-function-graph-basic",
+            "mathematics.integration-function-composition"
+          ]
+        },
+        {
+          "familyId": "function-mobius-inverse-point",
+          "routeIds": [
+            "mathematics.integration-function-composition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-power-law",
+          "routeIds": [
+            "mathematics.beginner-logarithms",
+            "mathematics.integration-function-exp-log-equations"
+          ]
+        },
+        {
+          "familyId": "analysis-elementary-equation",
+          "routeIds": [
+            "mathematics.integration-function-exp-log-equations"
+          ]
+        },
+        {
+          "familyId": "analysis-log-inequality",
+          "routeIds": [
+            "mathematics.integration-function-exp-log-equations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "limit-point",
+          "routeIds": [
+            "mathematics.integration-limit-point",
+            "mathematics.integration-limit-cancellation",
+            "mathematics.integration-limit-continuity"
+          ]
+        },
+        {
+          "familyId": "limit-quadratic-ratio-point",
+          "routeIds": [
+            "mathematics.integration-limit-point"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "limit-point",
+          "routeIds": [
+            "mathematics.integration-limit-point",
+            "mathematics.integration-limit-cancellation",
+            "mathematics.integration-limit-continuity"
+          ]
+        },
+        {
+          "familyId": "limit-cancelled-quadratic-ratio",
+          "routeIds": [
+            "mathematics.integration-limit-cancellation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "limit-point",
+          "routeIds": [
+            "mathematics.integration-limit-point",
+            "mathematics.integration-limit-cancellation",
+            "mathematics.integration-limit-continuity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "limit-infinity",
+          "routeIds": [
+            "mathematics.integration-limit-infinity"
+          ]
+        },
+        {
+          "familyId": "analysis-asymptote-horizontal",
+          "routeIds": [
+            "mathematics.integration-limit-asymptotes"
+          ]
+        },
+        {
+          "familyId": "analysis-asymptote-oblique",
+          "routeIds": [
+            "mathematics.integration-limit-asymptotes"
+          ]
+        },
+        {
+          "familyId": "limit-radical-infinity",
+          "routeIds": [
+            "mathematics.integration-limit-infinity"
+          ]
+        },
+        {
+          "familyId": "limit-mixed-fractional-roots",
+          "routeIds": [
+            "mathematics.integration-limit-infinity"
+          ]
+        },
+        {
+          "familyId": "limit-exponential-function-ratio",
+          "routeIds": [
+            "mathematics.integration-limit-infinity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "limit-conjugate",
+          "routeIds": [
+            "mathematics.integration-limit-conjugate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-euler-function",
+          "routeIds": [
+            "mathematics.integration-limit-euler"
+          ]
+        },
+        {
+          "familyId": "analysis-euler-function-infinity",
+          "routeIds": [
+            "mathematics.integration-limit-euler"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-asymptote-vertical",
+          "routeIds": [
+            "mathematics.integration-limit-asymptotes"
+          ]
+        },
+        {
+          "familyId": "analysis-asymptote-horizontal",
+          "routeIds": [
+            "mathematics.integration-limit-asymptotes"
+          ]
+        },
+        {
+          "familyId": "analysis-asymptote-oblique",
+          "routeIds": [
+            "mathematics.integration-limit-asymptotes"
+          ]
+        },
+        {
+          "familyId": "analysis-asymptotes-combined-rational",
+          "routeIds": [
+            "mathematics.integration-limit-asymptotes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "limit-point",
+          "routeIds": [
+            "mathematics.integration-limit-point",
+            "mathematics.integration-limit-cancellation",
+            "mathematics.integration-limit-continuity"
+          ]
+        },
+        {
+          "familyId": "limit-piecewise-heine",
+          "routeIds": [
+            "mathematics.integration-limit-continuity"
+          ]
+        },
+        {
+          "familyId": "limit-oscillatory-heine",
+          "routeIds": [
+            "mathematics.integration-limit-continuity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D01",
+      "indexCoverage": "bounded",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "derivative-formula",
+          "routeIds": [
+            "mathematics.integration-derivative-basics",
+            "mathematics.integration-derivative-product-quotient",
+            "mathematics.integration-derivative-chain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "derivative-formula",
+          "routeIds": [
+            "mathematics.integration-derivative-basics",
+            "mathematics.integration-derivative-product-quotient",
+            "mathematics.integration-derivative-chain"
+          ]
+        },
+        {
+          "familyId": "derivative-rational-point",
+          "routeIds": [
+            "mathematics.integration-derivative-product-quotient"
+          ]
+        },
+        {
+          "familyId": "derivative-product-point",
+          "routeIds": [
+            "mathematics.integration-derivative-product-quotient"
+          ]
+        },
+        {
+          "familyId": "derivative-quotient-point",
+          "routeIds": [
+            "mathematics.integration-derivative-product-quotient"
+          ]
+        },
+        {
+          "familyId": "derivative-quadratic-quotient",
+          "routeIds": [
+            "mathematics.integration-derivative-product-quotient"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "derivative-formula",
+          "routeIds": [
+            "mathematics.integration-derivative-basics",
+            "mathematics.integration-derivative-product-quotient",
+            "mathematics.integration-derivative-chain"
+          ]
+        },
+        {
+          "familyId": "analysis-log-exp-derivative",
+          "routeIds": [
+            "mathematics.integration-derivative-chain"
+          ]
+        },
+        {
+          "familyId": "derivative-trig-chain",
+          "routeIds": [
+            "mathematics.integration-derivative-chain"
+          ]
+        },
+        {
+          "familyId": "derivative-trig-special-point",
+          "routeIds": [
+            "mathematics.integration-derivative-chain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-lhospital",
+          "routeIds": [
+            "mathematics.integration-limit-lhospital"
+          ]
+        },
+        {
+          "familyId": "analysis-lhospital-infinity",
+          "routeIds": [
+            "mathematics.integration-limit-lhospital"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "derivative-monotonicity",
+          "routeIds": [
+            "mathematics.integration-derivative-extrema"
+          ]
+        },
+        {
+          "familyId": "derivative-extrema",
+          "routeIds": [
+            "mathematics.integration-derivative-extrema"
+          ]
+        },
+        {
+          "familyId": "analysis-study-quartic",
+          "routeIds": [
+            "mathematics.integration-derivative-extrema"
+          ]
+        },
+        {
+          "familyId": "analysis-study-rational-shift",
+          "routeIds": [
+            "mathematics.integration-derivative-extrema"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "derivative-absolute-one-sided",
+          "routeIds": [
+            "mathematics.integration-derivative-nondifferentiability"
+          ]
+        },
+        {
+          "familyId": "derivative-piecewise-point",
+          "routeIds": [
+            "mathematics.integration-derivative-nondifferentiability"
+          ]
+        },
+        {
+          "familyId": "derivative-vertical-cusp",
+          "routeIds": [
+            "mathematics.integration-derivative-nondifferentiability"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-concavity",
+          "routeIds": [
+            "mathematics.integration-derivative-concavity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-study-polynomial",
+          "routeIds": [
+            "mathematics.integration-derivative-function-study",
+            "mathematics.integration-derivative-sketch",
+            "mathematics.integration-derivative-global"
+          ]
+        },
+        {
+          "familyId": "analysis-study-rational",
+          "routeIds": [
+            "mathematics.integration-derivative-function-study",
+            "mathematics.integration-derivative-sketch",
+            "mathematics.integration-derivative-global"
+          ]
+        },
+        {
+          "familyId": "analysis-study-smooth-rational",
+          "routeIds": [
+            "mathematics.integration-derivative-function-study"
+          ]
+        },
+        {
+          "familyId": "analysis-study-hole-pole",
+          "routeIds": [
+            "mathematics.integration-derivative-function-study"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "analysis-study-polynomial",
+          "routeIds": [
+            "mathematics.integration-derivative-function-study",
+            "mathematics.integration-derivative-sketch",
+            "mathematics.integration-derivative-global"
+          ]
+        },
+        {
+          "familyId": "analysis-study-rational",
+          "routeIds": [
+            "mathematics.integration-derivative-function-study",
+            "mathematics.integration-derivative-sketch",
+            "mathematics.integration-derivative-global"
+          ]
+        },
+        {
+          "familyId": "derivative-sign-sketch",
+          "routeIds": [
+            "mathematics.integration-derivative-sketch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "derivative-profit-maximum",
+          "routeIds": [
+            "mathematics.integration-derivative-global"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I01",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "integral-direct",
+          "routeIds": [
+            "mathematics.integration-integral-direct"
+          ]
+        },
+        {
+          "familyId": "integral-direct-product",
+          "routeIds": [
+            "mathematics.integration-integral-direct"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I02",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "integral-table",
+          "routeIds": [
+            "mathematics.integration-integral-table"
+          ]
+        },
+        {
+          "familyId": "integral-table-arctan",
+          "routeIds": [
+            "mathematics.integration-integral-table"
+          ]
+        },
+        {
+          "familyId": "integral-table-i02-stage",
+          "routeIds": [
+            "mathematics.integration-integral-table"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I03",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "integral-substitution",
+          "routeIds": [
+            "mathematics.integration-integral-substitution"
+          ]
+        },
+        {
+          "familyId": "integral-substitution-definite",
+          "routeIds": [
+            "mathematics.integration-integral-substitution"
+          ]
+        },
+        {
+          "familyId": "integral-log-substitution",
+          "routeIds": [
+            "mathematics.integration-integral-substitution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "integral-parts",
+          "routeIds": [
+            "mathematics.integration-integral-parts"
+          ]
+        },
+        {
+          "familyId": "integral-parts-definite",
+          "routeIds": [
+            "mathematics.integration-integral-parts"
+          ]
+        },
+        {
+          "familyId": "integral-parts-trig-linear",
+          "routeIds": [
+            "mathematics.integration-integral-parts"
+          ]
+        },
+        {
+          "familyId": "integral-parts-trig-quadratic",
+          "routeIds": [
+            "mathematics.integration-integral-parts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I05",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "integral-recurring",
+          "routeIds": [
+            "mathematics.integration-integral-recurring"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I06",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "integral-definite",
+          "routeIds": [
+            "mathematics.integration-integral-definite"
+          ]
+        },
+        {
+          "familyId": "integral-improper-infinity",
+          "routeIds": [
+            "mathematics.integration-integral-improper"
+          ]
+        },
+        {
+          "familyId": "integral-improper-endpoint",
+          "routeIds": [
+            "mathematics.integration-integral-improper"
+          ]
+        },
+        {
+          "familyId": "integral-improper-interior-power",
+          "routeIds": [
+            "mathematics.integration-integral-improper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "integral-area-between",
+          "routeIds": [
+            "mathematics.integration-integral-area"
+          ]
+        },
+        {
+          "familyId": "integral-area-parabolas",
+          "routeIds": [
+            "mathematics.integration-integral-area"
+          ]
+        },
+        {
+          "familyId": "integral-area-horizontal-slices",
+          "routeIds": [
+            "mathematics.integration-integral-area"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I08",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "integral-arc-length",
+          "routeIds": [
+            "mathematics.integration-integral-arc"
+          ]
+        },
+        {
+          "familyId": "integral-arc-parametric",
+          "routeIds": [
+            "mathematics.integration-integral-arc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W01",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "multivar-partial-point",
+          "routeIds": [
+            "mathematics.integration-multivar-partials"
+          ]
+        },
+        {
+          "familyId": "multivar-gradient-point",
+          "routeIds": [
+            "mathematics.integration-multivar-partials"
+          ]
+        },
+        {
+          "familyId": "multivar-cubic-partial",
+          "routeIds": [
+            "mathematics.integration-multivar-partials"
+          ]
+        },
+        {
+          "familyId": "multivar-chain-gradient",
+          "routeIds": [
+            "mathematics.integration-multivar-partials"
+          ]
+        },
+        {
+          "familyId": "multivar-elementary-partial",
+          "routeIds": [
+            "mathematics.integration-multivar-partials"
+          ]
+        },
+        {
+          "familyId": "multivar-trig-partial",
+          "routeIds": [
+            "mathematics.integration-multivar-partials"
+          ]
+        },
+        {
+          "familyId": "multivar-rational-partial",
+          "routeIds": [
+            "mathematics.integration-multivar-partials"
+          ]
+        },
+        {
+          "familyId": "multivar-source-shape-partial",
+          "routeIds": [
+            "mathematics.integration-multivar-partials"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W02",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "multivar-stationary-point",
+          "routeIds": [
+            "mathematics.integration-multivar-extrema"
+          ]
+        },
+        {
+          "familyId": "multivar-hessian-classify",
+          "routeIds": [
+            "mathematics.integration-multivar-extrema"
+          ]
+        },
+        {
+          "familyId": "multivar-rectangle-extrema",
+          "routeIds": [
+            "mathematics.integration-multivar-extrema"
+          ]
+        },
+        {
+          "familyId": "multivar-disk-linear-extrema",
+          "routeIds": [
+            "mathematics.integration-multivar-extrema"
+          ]
+        },
+        {
+          "familyId": "multivar-degenerate-quartic",
+          "routeIds": [
+            "mathematics.integration-multivar-extrema"
+          ]
+        },
+        {
+          "familyId": "multivar-diagonal-quadratic-disk",
+          "routeIds": [
+            "mathematics.integration-multivar-extrema"
+          ]
+        },
+        {
+          "familyId": "multivar-bilinear-extrema",
+          "routeIds": [
+            "mathematics.integration-multivar-extrema"
+          ]
+        },
+        {
+          "familyId": "multivar-cubic-extrema-full",
+          "routeIds": [
+            "mathematics.integration-multivar-extrema"
+          ]
+        },
+        {
+          "familyId": "multivar-quadratic-cubic-extrema",
+          "routeIds": [
+            "mathematics.integration-multivar-extrema"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "indexCoverage": "partial",
+      "practiceDecision": "REUSE",
+      "integrationStatus": "candidate",
+      "bindings": [
+        {
+          "familyId": "multivar-path-limit",
+          "routeIds": [
+            "mathematics.integration-multivar-limits"
+          ]
+        },
+        {
+          "familyId": "multivar-continuity-point",
+          "routeIds": [
+            "mathematics.integration-multivar-limits"
+          ]
+        },
+        {
+          "familyId": "multivar-polar-homogeneous-limit",
+          "routeIds": [
+            "mathematics.integration-multivar-limits"
+          ]
+        },
+        {
+          "familyId": "multivar-angular-continuity",
+          "routeIds": [
+            "mathematics.integration-multivar-limits"
+          ]
+        },
+        {
+          "familyId": "multivar-anisotropic-limit",
+          "routeIds": [
+            "mathematics.integration-multivar-limits"
+          ]
+        }
+      ]
+    }
+  ],
+  "statistics": [
+    {
+      "id": "statistics.data-tables",
+      "topicId": "data-tables",
+      "trackId": "fundamentals",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.data-tables"
+      },
+      "requires": [
+        "mathematics.beginner-fraction-operations"
+      ],
+      "decision": "REUSE",
+      "practice": {
+        "subject": "statistics",
+        "lessonId": "frequency-tables",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "adapter": "src/statistics/frequencyPractice.ts",
+        "presenter": "src/statistics/st106Copy.ts"
+      },
+      "availability": "existing-practice-candidate",
+      "scope": "Existing counts, relative shares and exact percentages."
+    },
+    {
+      "id": "statistics.mean",
+      "topicId": "mean",
+      "trackId": "fundamentals",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.mean"
+      },
+      "requires": [
+        "mathematics.beginner-fraction-operations"
+      ],
+      "decision": "REUSE",
+      "practice": {
+        "subject": "statistics",
+        "lessonId": "mean",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "adapter": "src/statistics/practiceModel.ts",
+        "presenter": "src/statistics/st101Copy.ts"
+      },
+      "availability": "existing-practice-candidate",
+      "scope": "Arithmetic mean."
+    },
+    {
+      "id": "statistics.median",
+      "topicId": "median",
+      "trackId": "fundamentals",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.median"
+      },
+      "requires": [
+        "mathematics.beginner-number-sense"
+      ],
+      "decision": "REUSE",
+      "practice": {
+        "subject": "statistics",
+        "lessonId": "median",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "adapter": "src/statistics/practiceModel.ts",
+        "presenter": "src/statistics/st102Copy.ts"
+      },
+      "availability": "existing-practice-candidate",
+      "scope": "Ordered data, odd/even sample sizes."
+    },
+    {
+      "id": "statistics.mode",
+      "topicId": "mode",
+      "trackId": "fundamentals",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.mode"
+      },
+      "requires": [
+        "statistics.data-tables"
+      ],
+      "decision": "REUSE",
+      "practice": {
+        "subject": "statistics",
+        "lessonId": "mode",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "adapter": "src/statistics/modePractice.ts",
+        "presenter": "src/statistics/st105Copy.ts"
+      },
+      "availability": "existing-practice-candidate",
+      "scope": "Mode values, including multiple modes."
+    },
+    {
+      "id": "statistics.dispersion",
+      "topicId": "dispersion",
+      "trackId": "fundamentals",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.dispersion"
+      },
+      "requires": [
+        "statistics.mean",
+        "mathematics.beginner-signed"
+      ],
+      "decision": "REUSE",
+      "practice": {
+        "subject": "statistics",
+        "lessonId": "variance",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "adapter": "src/statistics/practiceModel.ts",
+        "presenter": "src/statistics/st103Copy.ts"
+      },
+      "availability": "existing-practice-candidate",
+      "scope": "Population variance only; no range, sample variance or standard deviation binding."
+    },
+    {
+      "id": "statistics.charts",
+      "topicId": "charts",
+      "trackId": "fundamentals",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.charts"
+      },
+      "requires": [
+        "statistics.data-tables"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "No topic binding; reading a frequency table is not graded chart interpretation."
+    },
+    {
+      "id": "statistics.interpretation",
+      "topicId": "interpretation",
+      "trackId": "fundamentals",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.interpretation"
+      },
+      "requires": [
+        "statistics.mean",
+        "statistics.median",
+        "statistics.dispersion"
+      ],
+      "decision": "REUSE",
+      "practice": {
+        "subject": "statistics",
+        "lessonId": "interpretation",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "adapter": "src/statistics/interpretationPractice.ts",
+        "presenter": "src/statistics/st104Copy.ts"
+      },
+      "availability": "existing-practice-candidate",
+      "scope": "Compare mean/median and effects of replacing one observation; not general inference."
+    },
+    {
+      "id": "statistics.descriptive",
+      "topicId": "descriptive",
+      "trackId": "university",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.descriptive"
+      },
+      "requires": [
+        "statistics.data-tables",
+        "statistics.mean",
+        "statistics.median",
+        "statistics.mode",
+        "statistics.dispersion",
+        "statistics.interpretation"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "Advanced descriptive topic has no binding; reuse fundamentals first."
+    },
+    {
+      "id": "statistics.combinatorics",
+      "topicId": "combinatorics",
+      "trackId": "university",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.combinatorics"
+      },
+      "requires": [
+        "mathematics.beginner-arithmetic",
+        "mathematics.beginner-powers"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "No topic binding."
+    },
+    {
+      "id": "statistics.probability",
+      "topicId": "probability",
+      "trackId": "university",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.probability"
+      },
+      "requires": [
+        "statistics.combinatorics",
+        "mathematics.beginner-fraction-operations"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "No topic binding."
+    },
+    {
+      "id": "statistics.conditional",
+      "topicId": "conditional",
+      "trackId": "university",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.conditional"
+      },
+      "requires": [
+        "statistics.probability"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "No topic binding."
+    },
+    {
+      "id": "statistics.random-variables",
+      "topicId": "random-variables",
+      "trackId": "university",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.random-variables"
+      },
+      "requires": [
+        "statistics.probability",
+        "statistics.mean"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "No topic binding."
+    },
+    {
+      "id": "statistics.distributions",
+      "topicId": "distributions",
+      "trackId": "university",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.distributions"
+      },
+      "requires": [
+        "statistics.random-variables",
+        "statistics.dispersion"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "No topic binding."
+    },
+    {
+      "id": "statistics.estimation",
+      "topicId": "estimation",
+      "trackId": "university",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.estimation"
+      },
+      "requires": [
+        "statistics.distributions",
+        "statistics.dispersion"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "No topic binding."
+    },
+    {
+      "id": "statistics.hypothesis-tests",
+      "topicId": "hypothesis-tests",
+      "trackId": "university",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.hypothesis-tests"
+      },
+      "requires": [
+        "statistics.estimation"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "No topic binding."
+    },
+    {
+      "id": "statistics.correlation",
+      "topicId": "correlation",
+      "trackId": "university",
+      "titleRef": {
+        "module": "src/locales/statistics.ts",
+        "key": "statisticsPracticeCopy.{locale}.topicLabels.correlation"
+      },
+      "requires": [
+        "statistics.dispersion",
+        "statistics.interpretation",
+        "mathematics.beginner-functions"
+      ],
+      "decision": "NEW",
+      "practice": null,
+      "availability": "planned-unavailable",
+      "scope": "No topic binding."
+    }
+  ],
+  "roadmapSubjects": [
+    {
+      "id": "econometrics",
+      "availability": "planned",
+      "practice": null
+    },
+    {
+      "id": "financial-mathematics",
+      "availability": "planned",
+      "practice": null
+    }
+  ],
+  "constraints": {
+    "noNewQuestionBank": true,
+    "noNewScoringEngine": true,
+    "neverInferMethodFromFinalAnswer": true,
+    "neverPublishUnresolvedReferences": true,
+    "requireExternalArtifactBeforeIntegration": true,
+    "defaultLevels": "catalog-supported-only",
+    "variantSelection": "resolve specific family and supported level; where family spans methods verify variant from structured task data, not translated question; if unverified keep method unassessed",
+    "duplicateCredit": "same existing task/contentKey or statistics seed identity must not grant repeated evidence across route aliases"
+  }
+}
