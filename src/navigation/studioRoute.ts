@@ -1,27 +1,36 @@
+import { STUDIO_BOOKMARK_KEY } from "./studioBookmark";
 import { useLayoutEffect, useRef, useState } from "react";
+import { stageIds, type ResumePoint } from "../learning/contracts";
+import { learningRegistry } from "../learning/registry";
 import { subjectOrder, subjectStatus, type SubjectId } from "../subjectRoadmap";
 
 export const studioModes = ["learn", "practice", "lab", "review", "progress", "exam"] as const;
 export type StudioMode = (typeof studioModes)[number];
 export type StudioView = StudioMode | "home" | "catalog";
-export type StudioRoute = Readonly<{ subject: SubjectId; view: StudioView }>;
+export type StudioRoute = Readonly<{ subject: SubjectId; view: StudioView; lesson?: ResumePoint }>;
 
 export const studioHome: StudioRoute = { subject: "mathematics", view: "home" };
-export const STUDIO_BOOKMARK_KEY = "math-tutor.studio-route.v1";
 const historyPosition = "mathTutorStudioPosition";
 
-export function resolveStudioRoute(subject: string | null, view: string | null): StudioRoute {
+export function resolveStudioRoute(subject: string | null, view: string | null, lessonId?: unknown, stageId?: unknown): StudioRoute {
   const validSubject = subjectOrder.find(id => id === subject) ?? studioHome.subject;
   const mode = studioModes.find(id => id === view);
   if (!mode) return { subject: validSubject, view: view === "catalog" ? "catalog" : "home" };
   if ((mode === "exam" || mode === "progress") && validSubject !== "mathematics")
     return { subject: validSubject, view: "practice" };
+  if (mode === "learn" && validSubject === "mathematics") {
+    const lesson = learningRegistry.lessons.find(item => item.id === lessonId && item.availability === "published");
+    if (lesson) {
+      const stage = stageIds.find(id => id === stageId) ?? stageIds[0];
+      return { subject: validSubject, view: mode, lesson: { lessonId: lesson.id, stageId: stage } };
+    }
+  }
   return { subject: validSubject, view: mode };
 }
 
 function readUrl() {
   const params = new URLSearchParams(location.search);
-  return resolveStudioRoute(params.get("subject"), params.get("view"));
+  return resolveStudioRoute(params.get("subject"), params.get("view"), params.get("lesson"), params.get("stage"));
 }
 
 function routeUrl(route: StudioRoute, keepAnchor = false) {
@@ -31,15 +40,22 @@ function routeUrl(route: StudioRoute, keepAnchor = false) {
   else url.searchParams.set("subject", route.subject);
   if (route.view === "home") url.searchParams.delete("view");
   else url.searchParams.set("view", route.view);
+  if (route.lesson) {
+    url.searchParams.set("lesson", route.lesson.lessonId);
+    url.searchParams.set("stage", route.lesson.stageId);
+  } else {
+    url.searchParams.delete("lesson");
+    url.searchParams.delete("stage");
+  }
   return url;
 }
 
 function readBookmark(): StudioRoute | null {
   try {
-    const value: { subject?: unknown; view?: unknown } | null = JSON.parse(localStorage.getItem(STUDIO_BOOKMARK_KEY) ?? "null");
+    const value: { subject?: unknown; view?: unknown; lesson?: { lessonId?: unknown; stageId?: unknown } } | null = JSON.parse(localStorage.getItem(STUDIO_BOOKMARK_KEY) ?? "null");
     const subject = subjectOrder.find(id => id === value?.subject);
     if (!subject || subjectStatus[subject] === "planned" || typeof value?.view !== "string") return null;
-    const route = resolveStudioRoute(subject, value.view);
+    const route = resolveStudioRoute(subject, value.view, value.lesson?.lessonId, value.lesson?.stageId);
     return route.view === value.view && route.view !== "home" && route.view !== "exam" ? route : null;
   } catch {
     return null;
@@ -47,7 +63,8 @@ function readBookmark(): StudioRoute | null {
 }
 
 function sameRoute(a: StudioRoute, b: StudioRoute) {
-  return a.subject === b.subject && a.view === b.view;
+  return a.subject === b.subject && a.view === b.view &&
+    a.lesson?.lessonId === b.lesson?.lessonId && a.lesson?.stageId === b.lesson?.stageId;
 }
 
 /** Practice instances remain mounted. This hook controls only the visible route. */
@@ -94,8 +111,8 @@ export function useStudioRoute(canNavigate: (target: StudioRoute) => boolean) {
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  function navigate(subject: SubjectId, view: StudioView) {
-    const target = resolveStudioRoute(subject, view);
+  function navigate(subject: SubjectId, view: StudioView, lesson?: ResumePoint) {
+    const target = resolveStudioRoute(subject, view, lesson?.lessonId, lesson?.stageId);
     if (sameRoute(current.current, target) || !canNavigate(target)) return;
     history.pushState({ [historyPosition]: ++position.current }, "", routeUrl(target));
     accept(target);

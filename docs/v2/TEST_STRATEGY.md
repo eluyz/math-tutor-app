@@ -43,3 +43,9 @@ MT-V2-002 adds the [registry validation and inventory suite](../../src/learning/
 The [Studio browser tests](../../e2e/studio-navigation.spec.ts) cover both languages at 320, 375, 390, 430, 768, 1280 and 1920 px. They exercise keyboard focus, readable foreground colors, reduced motion, route normalization, reload and bookmark restoration. They also verify that a hidden practice workspace keeps its draft and active session and that browser Back and Forward cannot exit an active exam. The existing suites exercise the native unload warning and task replacement confirmations.
 
 To regenerate the [production shell captures](screenshots/navigation/) locally, run `MT_STUDIO_CAPTURE=1 npx playwright test e2e/studio-navigation.spec.ts` with a sandbox-capable Chromium. The stack branch push triggers the same full Vitest, build, Playwright and Batch B–G CI configuration.
+
+## MT-V2-005 integration evidence
+
+- Run `node docs/v2/education/check-content.mjs` for bilingual structure, authored answer keys and exact mathematical witnesses. The Vitest runner independently checks one question per lesson, all generated exercise bindings and the models behind the three labs.
+- Run `npx playwright test e2e/lesson-runner.spec.ts e2e/studio-navigation.spec.ts` for lesson stages, feedback, language changes, lab controls, keyboard focus, reflow, response protection and exam navigation. Set `MT_LESSON_CAPTURE=1` to replace the integrated browser captures under `docs/v2/screenshots/integration/`.
+- Full verification includes Vitest, production build, Playwright and production-preview acceptance for Batch B–G. Use the CI run for the specific HEAD when reporting results.

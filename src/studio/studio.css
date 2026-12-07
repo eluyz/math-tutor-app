@@ -95,7 +95,7 @@
   .studio-shell .subject-navigation { padding-block: 8px; }
   .studio-shell .subject-navigation button { min-height: 60px; padding: 6px 8px; gap: 3px; }
   .studio-shell .view-navigation { padding-block: 6px; gap: 4px; }
-  .studio-shell .view-navigation button { padding-block: 4px; line-height: 1.25; }
+  .studio-shell .view-navigation button { padding: 4px 3px; font-size: 13px; line-height: 1.25; }
   .studio-hero { grid-template-columns: 1fr; padding: 14px; }
   .studio-hero .studio-actions { margin-top: 8px; }
   .studio-shell .studio-hero + div .practice { padding-top: 16px; }
@@ -103,3 +103,9 @@
   .studio-shell .studio-toolbar { margin-block-end: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .studio-enter { animation: none; } }
+
+.studio-dashboard { padding-block: 12px 4px; }
+.studio-dashboard h1 { margin: 0 0 4px; font-size: clamp(24px, 3vw, 36px); }
+.studio-dashboard p { margin: 0; color: var(--ui-muted); }
+.studio-dashboard .studio-kicker { color: var(--ui-accent); }
+.studio-lessons button { min-height: 44px; width: 100%; text-align: left; }

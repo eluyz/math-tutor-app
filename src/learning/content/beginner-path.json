@@ -66,8 +66,8 @@
             {
               "calculation": "4 < 12",
               "reason": {
-                "pl": "Po czterech występuje dwanaście.",
-                "en": "Twelve comes after four."
+                "pl": "Dwanaście leży na prawo od czterech.",
+                "en": "Twelve lies to the right of four."
               }
             },
             {
@@ -374,8 +374,8 @@
           "typicalError": {
             "incorrect": "−3−(−5)=−8",
             "correction": {
-              "pl": "Drugi minus należy do liczby −5; odejmujemy ją, a nie dodajemy.",
-              "en": "The second minus belongs to −5; we subtract it rather than add it."
+              "pl": "Pierwszy minus oznacza odejmowanie. Drugi należy do liczby −5. Odjęcie −5 daje ten sam wynik co dodanie 5.",
+              "en": "The first minus marks subtraction. The second belongs to the number −5. Subtracting −5 gives the same result as adding 5."
             }
           }
         },
@@ -706,7 +706,7 @@
           "id": "foundations",
           "explanation": {
             "pl": "Ułamek a/b to iloraz a przez b, przy b≠0. Dla dodatniego całkowitego b można myśleć o b równych częściach całości; a jest liczbą części. Mnożenie lub dzielenie obu części ułamka przez tę samą niezerową liczbę nie zmienia ilorazu. Znak minus może stać przed ułamkiem lub przy jednej z jego części. Liczby dziesiętne można zapisywać jako ułamki, np. 0,25=25/100=1/4 (EN: 0.25).",
-            "en": "A fraction a/b is a divided by b, with b≠0. For a positive integer b, picture b equal parts of a whole; a counts parts. Multiplying or dividing both parts by the same nonzero number preserves the quotient. A negative sign may appear before the fraction or on one of its parts. Decimals can be written as fractions, e.g. 0.25=25/100=1/4."
+            "en": "A fraction a/b is a divided by b, with b≠0. For a positive integer b, picture b equal parts of a whole; when a is a nonnegative integer, it counts parts. Multiplying or dividing both parts by the same nonzero number preserves the quotient. A negative sign may appear before the fraction or on one of its parts. Decimals can be written as fractions, e.g. 0.25=25/100=1/4."
           },
           "typicalError": {
             "incorrect": "18/24=3/24",
@@ -2663,16 +2663,16 @@
             {
               "id": "sequence-properties-i1",
               "prompt": {
-                "pl": "Podaj dolne i górne ograniczenie dla 2+1/n.",
-                "en": "Give a lower and upper bound for 2+1/n."
+                "pl": "Podaj największe ograniczenie dolne i najmniejsze ograniczenie górne dla 2+1/n.",
+                "en": "Give the greatest lower bound and least upper bound for 2+1/n."
               },
               "answer": {
                 "pl": "2; 3",
                 "en": "2; 3"
               },
               "solution": {
-                "pl": "0<1/n≤1, więc 2<aₙ≤3.",
-                "en": "0<1/n≤1, so 2<aₙ≤3."
+                "pl": "0<1/n≤1, więc 2<aₙ≤3. Pierwszy wyraz wynosi 3, a wyrazy dążą do 2.",
+                "en": "0<1/n≤1, so 2<aₙ≤3. The first term equals 3 and the terms tend to 2."
               },
               "assessment": "paper-review"
             },
@@ -4035,7 +4035,7 @@
               }
             },
             {
-              "calculation": "lim (1+uₙ)^vₙ=e^4",
+              "calculation": "lim(n→∞) (1+uₙ)^(vₙ)=e^4",
               "reason": {
                 "pl": "Z twierdzenia dla skończonego L=4.",
                 "en": "By the theorem for finite L=4."

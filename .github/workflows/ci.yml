@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, qa/batch-c-controlled-acceptance]
   push:
-    branches: [main, mt-v2-002-registry, mt-v2-003-navigation]
+    branches: [main, mt-v2-002-registry, mt-v2-003-navigation, mt-v2-005-integration]
 
 permissions:
   contents: read
@@ -29,6 +29,9 @@ jobs:
 
       - name: Run unit tests
         run: npm test
+
+      - name: Check bilingual lesson content and mathematical references
+        run: node docs/v2/education/check-content.mjs
 
       - name: Build production app
         run: npm run build

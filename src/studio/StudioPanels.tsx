@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { learningRegistry } from "../learning/registry";
-import { labPresetIds } from "../learning/contracts";
+import { labPresetIds, type ResumePoint } from "../learning/contracts";
 import { categoryTitle } from "../catalogSearch";
 import type { Locale } from "../locales/types";
 import { subjectCopy, type SubjectId } from "../subjectRoadmap";
 import type { StudioRoute, StudioView } from "../navigation/studioRoute";
-import { Lab, Plot, labNames } from "./LabPreview";
+import { labNames } from "./LabPreview";
+import { MathematicsLab } from "../learning/labs";
 
 export const studioCopy = {
   pl: {
@@ -13,26 +14,24 @@ export const studioCopy = {
     focus: "Tryb skupienia", unfocus: "Zakończ skupienie", home: "Pulpit",
     intro: "Rozwiąż zadanie na kartce, a wynik wpisz w aplikacji.",
     resume: "Kontynuuj naukę", outline: "Ścieżka nauki",
-    prototype: "Podgląd prototypu", planned: "Planowane",
+    planned: "Planowane",
     reviewInfo: "Automatyczna kolejka powtórek jest planowana. Możesz samodzielnie wrócić do ćwiczeń.",
     noCourse: "Ścieżka nauki od podstaw jest planowana dla tego przedmiotu.",
     noLab: "Laboratoria dla tego przedmiotu są planowane.",
     noRecords: "Egzaminy i historia postępów są dostępne w Matematyce.",
     practice: "Przejdź do ćwiczeń", available: "Ćwiczenia dostępne",
-    demo: "Punkty zbliżają się do prostej y = 2.",
   },
   en: {
     learn: "Learn from scratch", lab: "Laboratory", review: "Review", catalog: "Subject catalogue",
     focus: "Focus mode", unfocus: "Exit focus mode", home: "Overview",
     intro: "Work out the problem on paper, then enter your answer.",
     resume: "Continue learning", outline: "Learning path",
-    prototype: "Prototype preview", planned: "Planned",
+    planned: "Planned",
     reviewInfo: "A review queue is planned. You can return to practice whenever you like.",
     noCourse: "A beginner learning path is planned for this subject.",
     noLab: "Laboratories for this subject are planned.",
     noRecords: "Exams and progress history are available in Mathematics.",
     practice: "Go to practice", available: "Practice available",
-    demo: "The points approach the line y = 2.",
   },
 };
 
@@ -40,7 +39,7 @@ type PanelProps = {
   route: StudioRoute;
   locale: Locale;
   bookmark: StudioRoute | null;
-  onNavigate: (subject: SubjectId, view: StudioView) => void;
+  onNavigate: (subject: SubjectId, view: StudioView, point?: ResumePoint) => void;
 };
 
 export function StudioPanels({ route, locale, bookmark, onNavigate }: PanelProps) {
@@ -54,21 +53,17 @@ export function StudioPanels({ route, locale, bookmark, onNavigate }: PanelProps
   const practice = () => onNavigate(subject, "practice");
 
   if (view === "home") {
-    return <section className="studio-hero" aria-labelledby="studio-title">
+    return <section className="studio-dashboard" aria-labelledby="studio-title">
       <div>
         <p className="studio-kicker">{subjectDetails.label}</p>
         <h1 id="studio-title" tabIndex={-1}>{c.home}</h1>
         <p>{c.intro}</p>
         <div className="studio-actions">
-          {bookmark && <button className="studio-primary" onClick={() => onNavigate(bookmark.subject, bookmark.view)}>{c.resume}</button>}
+          {bookmark && <button className="studio-primary" onClick={() => onNavigate(bookmark.subject, bookmark.view, bookmark.lesson)}>{c.resume}</button>}
           <button onClick={() => onNavigate(subject, "learn")}>{c.outline}</button>
           <button onClick={() => onNavigate(subject, "catalog")}>{c.catalog}</button>
         </div>
       </div>
-      {subject === "mathematics" && <figure className="studio-hero-plot">
-        <strong>aₙ = 2 + 1/n</strong><Plot />
-        <figcaption>{c.demo}</figcaption>
-      </figure>}
     </section>;
   }
 
@@ -90,17 +85,16 @@ export function StudioPanels({ route, locale, bookmark, onNavigate }: PanelProps
     </>}
     {view === "learn" && (lessons.length ? <ul className="studio-topics studio-lessons">
       {lessons.map(lesson => <li key={lesson.id}>
-        <strong>{lesson.title[locale]}</strong>
-        <small>{lesson.availability === "prototype" ? c.prototype : c.planned}</small>
-        {lesson.availability === "prototype" && <ol>{lesson.stages.map(stage => <li key={stage.id}>{stage.title[locale]}</li>)}</ol>}
+        {lesson.availability === "published"
+          ? <button type="button" onClick={() => onNavigate(subject, "learn", { lessonId: lesson.id, stageId: "foundations" })}>{lesson.title[locale]}</button>
+          : <><strong>{lesson.title[locale]}</strong><small>{c.planned}</small></>}
       </li>)}
     </ul> : <p>{c.noCourse}</p>)}
     {view === "lab" && (subject === "mathematics" ? <>
-      <p>{c.prototype}</p>
       <div className="studio-actions">
         {labPresetIds.map((id, index) => <button key={id} aria-pressed={labIndex === index} onClick={() => selectLab(index)}>{labNames[index][locale === "en" ? 1 : 0]}</button>)}
       </div>
-      <Lab key={labPresetIds[labIndex]} kind={labIndex} l={locale === "en" ? 1 : 0} />
+      <MathematicsLab key={labPresetIds[labIndex]} preset={labPresetIds[labIndex]} locale={locale} />
     </> : <p>{c.noLab}</p>)}
     {view === "review" && <>
       <p>{c.reviewInfo}</p>

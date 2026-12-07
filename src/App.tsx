@@ -65,6 +65,7 @@ import { PracticeSelectorPanel } from "./ui/PracticeSelectorPanel";
 import { hasUnsubmittedAnswer } from "./navigation/unsavedWork";
 import { useUnloadWarning } from "./navigation/useUnloadWarning";
 import { studioModes, useStudioRoute, type StudioRoute } from "./navigation/studioRoute";
+import { LessonRunner, lessonCopy } from "./learning/LessonRunner";
 import { studioCopy, StudioPanels } from "./studio/StudioPanels";
 
 function focusStudioHeading({ subject, view }: StudioRoute) {
@@ -84,6 +85,7 @@ export default function App() {
   const progress = useProgress();
   const [statisticsVisited, setStatisticsVisited] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
+  const [lessonDraft, setLessonDraft] = useState(false);
   const [statisticsDraft, setStatisticsDraft] = useState(false);
   const [scratchpadAtRisk, setScratchpadAtRisk] = useState(false);
   const [examLocked, setExamLocked] = useState(false);
@@ -136,10 +138,11 @@ export default function App() {
   const [checkedStep, setCheckedStep] = useState<string | null>(null);
   const mathDraft = (!!active && hasUnsubmittedAnswer(answer, checkedInput !== null)) ||
     (checkedStep === null && stepAnswer.trim().length > 0);
-  useUnloadWarning(sessionNumber > 0 || examLocked || statisticsDraft || mathDraft);
+  useUnloadWarning(sessionNumber > 0 || examLocked || statisticsDraft || mathDraft || lessonDraft);
 
   const { route, bookmark, navigate } = useStudioRoute(target =>
-    !examLocked && !(target.view === "exam" && sessionRef.current && !sessionRef.current.completed),
+    !examLocked && !(target.view === "exam" && sessionRef.current && !sessionRef.current.completed) &&
+    (!lessonDraft || window.confirm(lessonCopy[locale].discard)),
   );
   const { subject, view } = route;
   const practiceVisible = view === "home" || view === "practice";
@@ -605,7 +608,7 @@ export default function App() {
                 (mode === "exam" && sessionNumber > 0)}
               aria-current={mode === view ? "page" : undefined}
               onClick={() => {
-                if (view === mode) focusStudioHeading(route);
+                if (view === mode && !route.lesson) focusStudioHeading(route);
                 else navigate(subject, mode);
               }}>{modeLabels[mode]}</button>
           ))}
@@ -617,7 +620,11 @@ export default function App() {
           aria-current={view === "catalog" ? "page" : undefined} hidden={focusMode || view === "home"}>{studio.catalog}</button>
         <button type="button" aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}>{focusMode ? studio.unfocus : studio.focus}</button>
       </div>
-      <StudioPanels route={route} bookmark={bookmark} locale={locale} onNavigate={navigate} />
+      {route.lesson
+        ? <LessonRunner key={`${route.lesson.lessonId}:${route.lesson.stageId}`}
+            point={route.lesson} onDraftChange={setLessonDraft}
+            onNavigate={point => navigate(subject, "learn", point)} />
+        : <StudioPanels route={route} bookmark={bookmark} locale={locale} onNavigate={navigate} />}
       <div hidden={subject !== "mathematics"}>
       {progress.issue && <p className="storage-notice" role="status">{copy.progress.issues[progress.issue]}</p>}
 

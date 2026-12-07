@@ -72,6 +72,6 @@ For the supplied static questions, the user must self-review on paper. If a ques
 
 ## Source and verification
 
-[Source trace](SOURCE_TRACE.md) maps methods to the university worksheet and C01–C06; [integration handoff](INTEGRATION.md) describes the non-implemented runtime work. The separate [check-content.mjs](check-content.mjs) performs structural and answer/identity checks without production imports.
+[Mathematical review](MATHEMATICAL_REVIEW.md) records the verified methods and examples. [Integration handoff](INTEGRATION.md) describes the authoring-stage contract. The separate [check-content.mjs](check-content.mjs) performs structural and answer/identity checks without production imports.
 
 Scope deliberately stops at sequence limits. Full formal real-analysis proofs (including construction of real exponentiation, completeness, logarithm limit and monotone convergence theorem) are not assumed as beginner prerequisites; standard theorems are explicitly named with hypotheses and applied. They are not falsely presented as finite numeric proofs. The path is not a claim of exhaustive syllabus coverage, published content, or student learning outcomes.

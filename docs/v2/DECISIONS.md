@@ -16,3 +16,7 @@
 ## Interface copy (MT-V2-003)
 
 Use concise, functional wording in both PL and EN. Titles identify the destination and buttons identify the action. Remove promotional and motivational slogans, filler and redundant explanations from the shell. Preserve the instructional detail required to understand a concept, perform a calculation or learn from feedback. Apply this standard to new and revised views.
+
+## Reuse first (MT-V2-005)
+
+Use existing teaching content, exercise families, task identities, answer fields, graders, hints and solution steps whenever a reviewed task matches the lesson objective and difficulty. Store a reference to that task and its family in the registry. Add authored material for prerequisite explanations, method selection and practice gaps. Paper self-check uses reference reasoning for comparison and supplies no automated mastery evidence.

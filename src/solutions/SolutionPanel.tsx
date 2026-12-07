@@ -1,5 +1,5 @@
 import { useLocale } from "../locales/LocaleProvider";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { GeneratedTask } from "../generators";
 import { formatRational as f, type AnswerSpec } from "../answers";
 import { MatrixDisplay } from "../MatrixDisplay";
@@ -8,7 +8,9 @@ import { isUniversityTask } from "../university/catalog";
 import { solutionFor, calculationText } from "./model";
 import "./solutions.css";
 
-export function FinalAnswer({ answer }: { answer: AnswerSpec }) {
+const plainNotation = (text: string) => text;
+
+export function FinalAnswer({ answer, notation = plainNotation }: { answer: AnswerSpec; notation?: (text: string) => ReactNode }) {
   const { copy } = useLocale();
   const c = copy.solution;
   const roots =
@@ -40,12 +42,12 @@ export function FinalAnswer({ answer }: { answer: AnswerSpec }) {
       return (
         <p className="solution-answer">
           {answer.value.kind === "finite"
-            ? f(answer.value.value)
+            ? notation(f(answer.value.value))
             : copy.answers.limit[answer.value.kind]}
         </p>
       );
     case "scalar":
-      return <p className="solution-answer">{f(answer.value)}</p>;
+      return <p className="solution-answer">{notation(f(answer.value))}</p>;
     case "list":
       return (
         <dl>
@@ -89,10 +91,12 @@ export function SolutionPanel({
   task,
   inSession,
   onReveal,
+  notation = plainNotation,
 }: {
   task: GeneratedTask;
   inSession: boolean;
   onReveal: () => void;
+  notation?: (text: string) => ReactNode;
 }) {
   const { copy, locale } = useLocale();
   const c = copy.solution;
@@ -147,11 +151,11 @@ export function SolutionPanel({
                 {step.kind === "working" ? (
                   step.calculations.map((calculation, j) => (
                     <p className="solution-calculation" key={j}>
-                      {calculationText(calculation)}
+                      {notation(calculationText(calculation))}
                     </p>
                   ))
                 ) : (
-                  <FinalAnswer answer={step.answer} />
+                  <FinalAnswer answer={step.answer} notation={notation} />
                 )}
               </li>
             ))}

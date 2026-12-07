@@ -35,3 +35,11 @@ The shell now resolves a subject and view from query parameters at the existing 
 Mathematics practice and visited Statistics practice remain mounted across view changes. Existing task replacement confirmations and browser unload warnings still own draft protection. The local key `math-tutor.studio-route.v1` stores a subject and view for the home resume action. A reload restores the route from the URL. In-memory answers and active exams still rely on the browser warning before reload. Exam routes are excluded from the resume bookmark. Existing progress and exam records keep their own storage keys.
 
 The catalogue and course outline consume the MT-V2-002 registry. The laboratory mounts the three shared prototype diagrams, clearly identified as previews. Mathematics exams and progress use their existing views. Review shows its planned state and links to practice when the subject has exercises.
+
+## Integrated lesson runner (MT-V2-005)
+
+The registry resolves authored content identifiers to stable lesson and skill IDs. The runner consumes the six stage definitions and resolves exact drills by reviewed task ID through existing task pools. The registered level and task must match. Existing AnswerFields, checkAnswer, bilingual presenters, hints and SolutionPanel own generated assessment. The authored question solution is displayed only on request during paper self-check. No answer string from content enters the grader.
+
+A lesson route adds `lesson` and `stage` to the subject/view query. Bookmarks persist only the available route, never an answer or result. The guarded router treats same-document Back and Forward like interface navigation. A dirty lesson response requires confirmation before leaving the stage, and the native unload warning covers reload or close. Language changes neither navigate nor reset the keyed stage. Active exams retain the global route lock.
+
+The lab browser renders the three registry presets. Sequence exploration is also reachable inside the limit intuition stages. All lab controls and observations remain local to the mounted demo.

@@ -1,0 +1,41 @@
+.studio-panel.lesson-runner { padding: clamp(12px, 2.5vw, 26px); max-width: 860px; margin-inline: auto; }
+.lesson-runner :is(button, select, input) { min-height: 44px; }
+.lesson-heading, .lesson-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lesson-heading { justify-content: space-between; }
+.lesson-runner .lesson-heading h1 { font-size: clamp(20px, 3vw, 32px); text-wrap: initial; }
+.lesson-stage { margin-block: 8px 12px; }
+.lesson-stage select { font: inherit; background: var(--ui-surface); max-width: 100%; color: var(--ui-text); border: 1px solid var(--ui-control); border-radius: 8px; padding-inline: 8px; }
+.studio-panel.lesson-runner p { margin-block: 6px; }
+.lesson-question { margin-block: 10px; padding: 10px 12px; border: 1px solid var(--ui-line); border-radius: 8px; }
+.lesson-question h3 { margin: 0 0 4px; font-size: 15px; }
+.lesson-generated { background: var(--ui-selected); }
+.lesson-generated form label { display: block; font-size: 14px; margin: 0; }
+.lesson-generated .answer-row { display: flex; flex-flow: row wrap; gap: 6px; margin: 2px 0; }
+.lesson-generated .answer-row :is(input, select) { flex: 1 1 8rem; min-width: 0; margin: 0; }
+.lesson-generated .answer-row input::placeholder { color: var(--ui-muted); }
+.lesson-generated .answer-row .check-button { border-radius: 8px; width: auto; min-width: 0; margin: 0; padding: 6px 12px; background: var(--ui-accent); }
+.lesson-generated .solution-panel { margin-block: 8px 0; }
+.lesson-prompt { font-size: 16px; }
+.lesson-linear { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lesson-math { font-size: 1.05em; max-width: 100%; overflow-x: auto; }
+.lesson-working { padding-inline-start: 1.5rem; }
+.lesson-working li { margin-block: 8px; }
+.lesson-disclosure { border-inline-start: 3px solid var(--ui-accent); padding-inline-start: 8px; margin-block-start: 8px; }
+.lesson-next { border-top: 1px solid var(--ui-line); padding-top: 8px; }
+.lesson-heading button {
+  padding: 4px 10px;
+  color: var(--ui-text);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-control);
+  border-radius: 8px;
+  font: inherit;
+}
+@media (max-width: 600px) {
+  .lesson-runner .lesson-heading h1 { margin: 0; font-size: 20px; }
+  .lesson-stage { margin-block: 4px 8px; }
+  .lesson-generated .answer-row :is(input, select) { flex-basis: 6rem; }
+  .lesson-generated .answer-row input { padding-inline: 8px; }
+  .lesson-generated .answer-row input::placeholder { font-size: 13px; }
+  .lesson-generated .answer-row .check-button span { margin-inline-start: 4px; }
+  .lesson-runner .structured-answer fieldset { margin-block: 4px; padding-block: 4px; }
+}

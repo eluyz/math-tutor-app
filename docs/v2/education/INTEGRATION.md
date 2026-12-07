@@ -1,5 +1,7 @@
 # MT-V2-004 integration handoff (Codex / registry and lesson runner owners)
 
+This handoff records the authored scope of #353. The integration results, grading bindings and validation are tracked in [the architectural contract](../ARCHITECTURE.md) and [the mathematical review](MATHEMATICAL_REVIEW.md).
+
 ## Scope and invariants
 
 Only `src/learning/content/` and `docs/v2/education/` may change in this PR. No changes to shared registry, App, router, navigation, global CSS, CI, existing practice, exam, persistence, or shared STATUS. No merge/deploy. Dependency #350 must be merged or reconciled before retargeting. The content JSON is authored, not published.
@@ -26,7 +28,7 @@ Top level: schemaVersion, language, subject, status, sourceBase, notationConvent
 
 - Render only selected locale; switching locale must preserve stage, variant, raw answer, submitted state, hint/reveal flags, method and focus.
 - On prerequisite link: offer return to current stage; retain guards and resume point; no implicit skip or credit. Do not expose answer content before response.
-- Existing `isPracticeAvailable` must resolve family and difficulty at integration SHA. For `sequence-rational/easy`, use the existing pilot binding and task presentation/assessor. Other family IDs in SOURCE_TRACE.md are category or candidate references, not verified per-item bindings. Exact generator matches, supported difficulty and variant math must be reviewed before enabling.
+- Existing `isPracticeAvailable` must resolve family and difficulty at integration SHA. For `sequence-rational/easy`, use the existing pilot binding and task presentation/assessor. Other family IDs in the content review are category or candidate references, not verified per-item bindings. Exact generator matches, supported difficulty and variant math must be reviewed before enabling.
 - Guided/static checks currently have no engine binding. Use explicit paper self-check with no automated mastery evidence, or attach a typed existing engine variant after matching skill and validating. Do not invent fake task IDs or content keys.
 - Render equations as structured accessible math (MathML via safe renderer or equivalent); never inject raw markup. Do not evaluate authored text. Preserve grouping and negative signs, use localized labels and decimals. A screen-reader reading for aₙ, x², ≠, →, lim, ∀, ∃, ∞, ε, roots and fractions is required.
 - Existing six stages and practice/exam model remain authoritative. Do not modify exams, v1 storage or learner evidence from this content task. No release without independent review and UI acceptance.
