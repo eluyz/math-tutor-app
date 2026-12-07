@@ -92,7 +92,23 @@
     ],
     "statisticsTopics": 16,
     "statisticsPlayable": 6,
-    "statisticsUnavailable": 10
+    "statisticsUnavailable": 10,
+    "reportedCategoryCounts": {
+      "order": 3,
+      "signed": 3,
+      "fractions": 3,
+      "algebra": 9,
+      "equations": 4,
+      "quadratics": 6,
+      "matrices": 45,
+      "determinants": 16,
+      "systems": 33,
+      "functions": 36,
+      "sequence-limits": 14,
+      "function-limits": 25,
+      "derivatives": 46,
+      "integrals": 23
+    }
   },
   "stageContract": {
     "source": "src/learning/contracts.ts",
@@ -5593,5 +5609,247 @@
     "defaultLevels": "catalog-supported-only",
     "variantSelection": "resolve specific family and supported level; where family spans methods verify variant from structured task data, not translated question; if unverified keep method unassessed",
     "duplicateCredit": "same existing task/contentKey or statistics seed identity must not grant repeated evidence across route aliases"
-  }
+  },
+  "sharedFamilies": [
+    {
+      "familyId": "function-domain",
+      "primaryRouteId": "mathematics.integration-function-domain",
+      "aliasRouteIds": [
+        "mathematics.beginner-functions",
+        "mathematics.integration-function-mixed-domain"
+      ]
+    },
+    {
+      "familyId": "function-radical-over-linear-domain",
+      "primaryRouteId": "mathematics.integration-function-domain",
+      "aliasRouteIds": [
+        "mathematics.beginner-functions"
+      ]
+    },
+    {
+      "familyId": "function-linear",
+      "primaryRouteId": "mathematics.integration-function-linear-quadratic",
+      "aliasRouteIds": [
+        "mathematics.beginner-functions"
+      ]
+    },
+    {
+      "familyId": "sequence-rational",
+      "primaryRouteId": "mathematics.beginner-linear-ratio",
+      "aliasRouteIds": [
+        "mathematics.beginner-polynomial-limits"
+      ]
+    },
+    {
+      "familyId": "analysis-power-law",
+      "primaryRouteId": "mathematics.beginner-logarithms",
+      "aliasRouteIds": [
+        "mathematics.integration-function-exp-log-equations"
+      ]
+    },
+    {
+      "familyId": "matrix-dimensions",
+      "primaryRouteId": "mathematics.matrix-path-read-matrix",
+      "aliasRouteIds": [
+        "mathematics.matrix-path-compatibility"
+      ]
+    },
+    {
+      "familyId": "matrix-transpose-dimensions",
+      "primaryRouteId": "mathematics.matrix-path-chains",
+      "aliasRouteIds": [
+        "mathematics.matrix-path-matrix-laws"
+      ]
+    },
+    {
+      "familyId": "matrix-rectangular-evaluation",
+      "primaryRouteId": "mathematics.matrix-path-chains",
+      "aliasRouteIds": [
+        "mathematics.matrix-path-matrix-laws"
+      ]
+    },
+    {
+      "familyId": "determinant-dense-four",
+      "primaryRouteId": "mathematics.matrix-path-laplace",
+      "aliasRouteIds": [
+        "mathematics.matrix-path-gaussian-four",
+        "mathematics.matrix-path-determinant-strategy"
+      ]
+    },
+    {
+      "familyId": "determinant-row-operations",
+      "primaryRouteId": "mathematics.matrix-path-gaussian-four",
+      "aliasRouteIds": [
+        "mathematics.matrix-path-determinant-laws"
+      ]
+    },
+    {
+      "familyId": "determinant-gaussian-pivot-five",
+      "primaryRouteId": "mathematics.matrix-path-determinant-five",
+      "aliasRouteIds": [
+        "mathematics.matrix-path-determinant-strategy"
+      ]
+    },
+    {
+      "familyId": "inverse-applications",
+      "primaryRouteId": "mathematics.matrix-path-equation-left-right",
+      "aliasRouteIds": [
+        "mathematics.integration-system-inverse"
+      ]
+    },
+    {
+      "familyId": "capelli-matrices",
+      "primaryRouteId": "mathematics.matrix-path-rank-capelli",
+      "aliasRouteIds": [
+        "mathematics.integration-system-rank-classification"
+      ]
+    },
+    {
+      "familyId": "analysis-log-domain",
+      "primaryRouteId": "mathematics.integration-function-log-domain",
+      "aliasRouteIds": [
+        "mathematics.integration-function-mixed-domain"
+      ]
+    },
+    {
+      "familyId": "function-graph-symmetry",
+      "primaryRouteId": "mathematics.integration-function-graph-basic",
+      "aliasRouteIds": [
+        "mathematics.integration-function-composition"
+      ]
+    },
+    {
+      "familyId": "limit-point",
+      "primaryRouteId": "mathematics.integration-limit-point",
+      "aliasRouteIds": [
+        "mathematics.integration-limit-cancellation",
+        "mathematics.integration-limit-continuity"
+      ]
+    },
+    {
+      "familyId": "derivative-formula",
+      "primaryRouteId": "mathematics.integration-derivative-basics",
+      "aliasRouteIds": [
+        "mathematics.integration-derivative-product-quotient",
+        "mathematics.integration-derivative-chain"
+      ]
+    },
+    {
+      "familyId": "analysis-study-polynomial",
+      "primaryRouteId": "mathematics.integration-derivative-function-study",
+      "aliasRouteIds": [
+        "mathematics.integration-derivative-sketch",
+        "mathematics.integration-derivative-global"
+      ]
+    },
+    {
+      "familyId": "analysis-study-rational",
+      "primaryRouteId": "mathematics.integration-derivative-function-study",
+      "aliasRouteIds": [
+        "mathematics.integration-derivative-sketch",
+        "mathematics.integration-derivative-global"
+      ]
+    }
+  ],
+  "gapRegister": [
+    {
+      "id": "existing-foundations",
+      "decision": "REUSE",
+      "status": "theory-already-authored",
+      "routeIds": [
+        "mathematics.beginner-number-sense",
+        "mathematics.beginner-arithmetic",
+        "mathematics.beginner-fraction-meaning",
+        "mathematics.beginner-powers",
+        "mathematics.beginner-roots",
+        "mathematics.beginner-factor-cancel",
+        "mathematics.beginner-sequence-notation",
+        "mathematics.beginner-limit-meaning",
+        "mathematics.beginner-convergence-theorems"
+      ],
+      "scope": "Use #355 beginner content, including definition and proof-oriented material; do not generate another course or infer practice exists."
+    },
+    {
+      "id": "matrix-methods",
+      "decision": "NEW",
+      "status": "theory-already-authored-assessment-unverified",
+      "routeIds": [
+        "mathematics.matrix-path-rank-minors",
+        "mathematics.matrix-path-inverse-adjugate",
+        "mathematics.matrix-path-equation-scalar",
+        "mathematics.matrix-path-equation-right-factor"
+      ],
+      "scope": "Reuse #356 theory. Minor-based rank, adjugate inverse and the two matrix-equation forms have no independently verified dedicated assessment. Confirm at integration HEAD before commissioning a new family."
+    },
+    {
+      "id": "cramer-eligibility",
+      "decision": "EXTEND",
+      "status": "confirmed-assessment-boundary",
+      "routeIds": [
+        "mathematics.integration-system-cramer-two"
+      ],
+      "scope": "cramerDiagnostics.ts restricts A to square 2–4. Reuse dimensions/rank theory; rectangular non-applicability needs separate method evidence, not a duplicated solver."
+    },
+    {
+      "id": "gauss-parameterization",
+      "decision": "REUSE",
+      "status": "confirmed-assessment-boundary",
+      "routeIds": [
+        "mathematics.integration-system-rank-classification",
+        "mathematics.integration-system-gauss-parameters",
+        "mathematics.integration-system-five-unknowns"
+      ],
+      "scope": "gauss.ts grades classification, gaussParameters.ts and gaussThreeParameters.ts grade canonical coefficient lists. Do not equate classification with a full parameterization or claim arbitrary symbolic equivalence."
+    },
+    {
+      "id": "function-study",
+      "decision": "EXTEND",
+      "status": "confirmed-assessment-boundary",
+      "routeIds": [
+        "mathematics.integration-derivative-function-study",
+        "mathematics.integration-derivative-sketch"
+      ],
+      "scope": "functionStudy.ts, functionStudyFollowup.ts and derivativeSketch.ts provide the analysis but grade selected coordinates/values. Keep complete written analysis and sketch as paper-reviewed evidence."
+    },
+    {
+      "id": "general-theory",
+      "decision": "REUSE",
+      "status": "scope-review-not-new-theory",
+      "routeIds": [
+        "mathematics.beginner-sequence-properties",
+        "mathematics.beginner-convergence-theorems",
+        "mathematics.integration-function-exp-log-equations",
+        "mathematics.integration-limit-continuity",
+        "mathematics.integration-multivar-limits"
+      ],
+      "scope": "C06/F07/G08/W03 have existing explanations or presenters. Historical acceptance audit requests a syllabus-scope decision. No new theoretical omission established here; only extend after a specific source-method mismatch is demonstrated."
+    },
+    {
+      "id": "statistics-unavailable",
+      "decision": "NEW",
+      "status": "confirmed-no-practice-binding",
+      "routeIds": [
+        "statistics.charts",
+        "statistics.descriptive",
+        "statistics.combinatorics",
+        "statistics.probability",
+        "statistics.conditional",
+        "statistics.random-variables",
+        "statistics.distributions",
+        "statistics.estimation",
+        "statistics.hypothesis-tests",
+        "statistics.correlation"
+      ],
+      "scope": "No existing curriculum binding for these ten topics. Do not publish, generate new tasks, or claim no theory anywhere. Commission only approved missing topics."
+    },
+    {
+      "id": "statistics-dispersion",
+      "decision": "EXTEND",
+      "status": "confirmed-limited-method-scope",
+      "routeIds": [
+        "statistics.dispersion"
+      ],
+      "scope": "Only population variance is playable. Range, sample variance and standard deviation are not covered by this binding; retain population-variance lesson and defer scope expansion."
+    }
+  ]
 }
