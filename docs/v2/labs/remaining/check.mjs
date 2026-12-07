@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { chromium } from "@playwright/test";
+const url=process.env.LAB_URL??"http://127.0.0.1:4317/math-tutor-app/docs/v2/labs/remaining/demo.html";
+const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE||undefined});
+try{
+  for(const width of [320,375,390,768,1280]){
+    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:"reduce"});
+    const errors=[];page.on("pageerror",e=>errors.push(e.message));await page.goto(url);
+    const labs=page.locator(".mt-remaining-lab");await labs.nth(3).waitFor();
+    assert.equal(await labs.count(),4);
+    const fn=labs.nth(0),lim=labs.nth(1),surface=labs.nth(2),stats=labs.nth(3);
+    const reading=(lab,name)=>lab.locator("dl > div").filter({has:page.getByText(name,{exact:true})}).locator("dd");
+    const slider=fn.getByRole("slider").nth(2);
+    await slider.focus();await page.keyboard.press("Home");assert.equal(await slider.inputValue(),"-2");
+    await fn.getByRole("combobox").selectOption("open");
+    assert.equal(await slider.inputValue(),"-1.75");
+    assert.equal(await reading(fn,"Zbiór wartości").innerText(),"[0; 4]");
+    await fn.getByRole("slider").first().focus();await page.keyboard.press("End");
+    assert.equal(await reading(fn,"Zbiór wartości").innerText(),"[0; 16)");
+    assert.equal(await reading(lim,"Ciągłość").innerText(),"Nieciągłość usuwalna");
+    await lim.getByRole("combobox").nth(0).selectOption("1");
+    assert.equal(await reading(lim,"Ciągłość").innerText(),"Ciągła w 0");
+    await lim.getByRole("slider").nth(1).focus();await page.keyboard.press("End");
+    assert.equal(await reading(lim,"Granica obustronna").innerText(),"Nie istnieje");
+    await lim.getByRole("combobox").nth(1).selectOption("right");
+    await lim.getByRole("combobox").nth(2).selectOption("0.0625");
+    assert.equal(await reading(lim,"f(x)").innerText(),"49/16");
+    await surface.getByRole("combobox").selectOption("saddle");
+    assert.equal(await reading(surface,"det H").innerText(),"−4");
+    const level=surface.getByRole("slider").nth(2);await level.focus();await page.keyboard.press("Home");
+    assert.equal(await level.inputValue(),"-4");
+    await surface.getByRole("combobox").selectOption("bowl");
+    assert.match(await surface.getByRole("status").innerText(),/Brak punktów/);
+    await surface.getByRole("combobox").selectOption("cap");
+    assert.equal(await reading(surface,"Klasyfikacja (0; 0)").innerText(),"Maksimum lokalne");
+    const outlier=stats.getByRole("button",{name:"Wartość odstająca z=14"});await outlier.focus();await page.keyboard.press("Enter");
+    assert.match(await reading(stats,"Średnia").innerText(),/^4,4 /);
+    assert.match(await reading(stats,"Wariancja populacyjna").innerText(),/^23,44 /);
+    assert.match(await reading(stats,"Mediana").innerText(),/^2 /);
+    await stats.locator("summary").focus();await page.keyboard.press("Enter");
+    assert.equal(await stats.locator("details").getAttribute("open"),"");
+    const noOverflow=()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1);
+    assert.ok(await noOverflow(),"PL overflow "+width);
+    await page.getByRole("button",{name:"English"}).click();
+    assert.equal(await fn.getAttribute("lang"),"en");
+    assert.equal(await slider.inputValue(),"-1.75");
+    assert.equal(await lim.getByRole("combobox").nth(2).inputValue(),"0.0625");
+    assert.equal(await surface.getByRole("combobox").inputValue(),"cap");
+    assert.equal(await stats.getByRole("slider").inputValue(),"14");
+    assert.match(await reading(stats,"Population variance").innerText(),/^23.44 /);
+    assert.equal(await stats.locator("details").getAttribute("open"),"");
+    assert.ok(await noOverflow(),"EN overflow "+width);
+    assert.deepEqual(errors,[]);await page.close();console.log("PASS "+width);
+  }
+}finally{await browser.close();}
