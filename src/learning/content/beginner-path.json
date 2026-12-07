@@ -8,8 +8,8 @@
   "status": "authored-not-published",
   "sourceBase": "1bf1483265475261d0c5fe8f13819de3192411e2",
   "notationConvention": {
-    "pl": "Wzory są wspólne dla PL/EN; ^ oznacza potęgę, / kreskę ułamkową, · mnożenie, indeks dolny numer wyrazu. Wszystkie granice ciągów dotyczą n→+∞, n∈{1,2,…}.",
-    "en": "Formulas are shared between PL/EN; ^ means exponentiation, / a fraction bar, · multiplication, subscript the term index. All sequence limits are as n→+∞, n∈{1,2,…}."
+    "pl": "Wzory są wspólne dla PL/EN; ^ oznacza potęgę, / kreskę ułamkową, · mnożenie, indeks dolny numer wyrazu. Wszystkie granice ciągów dotyczą n→+∞, n∈{1,2,…}. W zapisie liniowym złożone liczniki i mianowniki ujmujemy w nawiasy.",
+    "en": "Formulas are shared between PL/EN; ^ means exponentiation, / a fraction bar, · multiplication, subscript the term index. All sequence limits are as n→+∞, n∈{1,2,…}. In linear notation, group compound numerators and denominators with parentheses."
   },
   "lessons": [
     {
@@ -95,7 +95,17 @@
               "pl": "8 leży dalej na prawo niż 5.",
               "en": "8 lies farther right than 5."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Porównaj wartości na osi.",
+                "en": "Compare values on the number line."
+              },
+              {
+                "pl": "Która z liczb 8 i 5 jest na prawo?",
+                "en": "Which of 8 and 5 lies to the right?"
+              }
+            ]
           }
         },
         {
@@ -250,7 +260,17 @@
               "pl": "Dodaj cztery siódemki: 7+7+7+7=28.",
               "en": "Add four sevens: 7+7+7+7=28."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Mnożenie to powtarzanie grup.",
+                "en": "Multiplication repeats groups."
+              },
+              {
+                "pl": "Dodaj 7 cztery razy.",
+                "en": "Add 7 four times."
+              }
+            ]
           }
         },
         {
@@ -405,7 +425,17 @@
               "pl": "Dwa ujemne czynniki dają dodatni iloczyn; 4·3=12.",
               "en": "Two negative factors give a positive product; 4·3=12."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Rozpatrz znaki oddzielnie od modułu.",
+                "en": "Consider signs separately from magnitude."
+              },
+              {
+                "pl": "Znaki są takie same; jaki jest znak iloczynu?",
+                "en": "The signs agree; what is the product sign?"
+              }
+            ]
           }
         },
         {
@@ -567,7 +597,17 @@
               "pl": "3·4=12, następnie 2+12=14.",
               "en": "3·4=12, then 2+12=14."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Sprawdź pierwszeństwo działań.",
+                "en": "Check operation precedence."
+              },
+              {
+                "pl": "Najpierw oblicz 3·4.",
+                "en": "Calculate 3·4 first."
+              }
+            ]
           }
         },
         {
@@ -722,7 +762,17 @@
               "pl": "3·4=12, więc także 2·4=8.",
               "en": "3·4=12, so also 2·4=8."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Znajdź mnożnik zmieniający 3 w 12.",
+                "en": "Find the multiplier turning 3 into 12."
+              },
+              {
+                "pl": "Pomnóż przez niego także licznik.",
+                "en": "Multiply numerator by it too."
+              }
+            ]
           }
         },
         {
@@ -884,7 +934,17 @@
               "pl": "Pomnóż przez odwrotność: (2·5)/(3·4)=10/12=5/6.",
               "en": "Multiply by the reciprocal: (2·5)/(3·4)=10/12=5/6."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Użyj odwrotności dzielnika.",
+                "en": "Use the reciprocal of the divisor."
+              },
+              {
+                "pl": "Odwrotność 4/5 to 5/4; pomnóż ułamki.",
+                "en": "The reciprocal of 4/5 is 5/4; multiply fractions."
+              }
+            ]
           }
         },
         {
@@ -1039,7 +1099,17 @@
               "pl": "Pierwszy minus jest poza potęgą; w drugim przykładzie podstawą jest −2.",
               "en": "The first minus is outside the power; the second base is −2."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Ustal podstawę każdej potęgi.",
+                "en": "Identify the base of each power."
+              },
+              {
+                "pl": "W −2² minus jest na zewnątrz; w (−2)² w podstawie.",
+                "en": "In −2² the minus is outside; in (−2)² it belongs to the base."
+              }
+            ]
           }
         },
         {
@@ -1194,7 +1264,17 @@
               "pl": "Odległość od zera wynosi 7.",
               "en": "The distance from zero is 7."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Moduł to odległość od zera.",
+                "en": "Absolute value is distance from zero."
+              },
+              {
+                "pl": "Policz jednostki między −7 i 0.",
+                "en": "Count the units between −7 and 0."
+              }
+            ]
           }
         },
         {
@@ -1359,7 +1439,17 @@
               "pl": "4x=4·(−3)=−12.",
               "en": "4x=4·(−3)=−12."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Podstaw liczbę za literę.",
+                "en": "Substitute the number for the letter."
+              },
+              {
+                "pl": "Zapisz 4·(−3).",
+                "en": "Write 4·(−3)."
+              }
+            ]
           }
         },
         {
@@ -1514,7 +1604,17 @@
               "pl": "x²−2x+2x−4; środkowe wyrazy się znoszą.",
               "en": "x²−2x+2x−4; middle terms cancel."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Pomnóż każdy składnik przez każdy.",
+                "en": "Multiply every term by every term."
+              },
+              {
+                "pl": "Zredukuj x²−2x+2x−4.",
+                "en": "Combine x²−2x+2x−4."
+              }
+            ]
           }
         },
         {
@@ -1677,7 +1777,17 @@
               "pl": "4x−x=3x; x² ma inny wykładnik.",
               "en": "4x−x=3x; x² has a different exponent."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Grupuj tylko te same wykładniki.",
+                "en": "Group only the same exponents."
+              },
+              {
+                "pl": "4x−x ma współczynnik 4−1.",
+                "en": "4x−x has coefficient 4−1."
+              }
+            ]
           }
         },
         {
@@ -1840,7 +1950,17 @@
               "pl": "Podziel każdy składnik: 6x/3+9/3.",
               "en": "Divide every term: 6x/3+9/3."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Kreska obejmuje cały licznik.",
+                "en": "The fraction bar covers the entire numerator."
+              },
+              {
+                "pl": "Rozdziel na 6x/3 i 9/3.",
+                "en": "Split into 6x/3 and 9/3."
+              }
+            ]
           }
         },
         {
@@ -2003,7 +2123,17 @@
               "pl": "Odejmij 2: 3x=12; podziel przez 3; sprawdź 14.",
               "en": "Subtract 2: 3x=12; divide by 3; check 14."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Usuń stałą z lewej strony.",
+                "en": "Remove the constant from the left."
+              },
+              {
+                "pl": "Odejmij 2 od obu stron, potem podziel przez 3.",
+                "en": "Subtract 2 from both sides, then divide by 3."
+              }
+            ]
           }
         },
         {
@@ -2103,8 +2233,8 @@
         {
           "id": "foundations",
           "explanation": {
-            "pl": "Funkcja f przypisuje każdemu dozwolonemu argumentowi x dokładnie jedną wartość f(x). Zapis f(x) nie oznacza f·x. Dziedzina D to zbiór dozwolonych argumentów, zbiór wartości to rzeczywiście otrzymywane wyniki. Punkt wykresu ma współrzędne (x,f(x)), x na osi poziomej. Przy wzorze rzeczywistym sprawdzamy mianowniki ≠0 i argumenty pierwiastków parzystych ≥0. Dla logarytmu argument musi być >0; podstawy logarytmów są dodatnie i różne od 1. Warunki łączymy jednocześnie. Wykres prostej f(x)=ax+b ma nachylenie a i przecina oś y w (0,b).",
-            "en": "A function f assigns exactly one output f(x) to each allowed input x. f(x) does not mean f·x. The domain D is the set of allowed inputs; the range is the set of actual outputs. A graph point has coordinates (x,f(x)), with x on the horizontal axis. For real formulas check denominators ≠0 and even-root arguments ≥0. A logarithm requires a positive argument and a positive base not equal to 1. All conditions must hold simultaneously. The graph of f(x)=ax+b is a line with slope a and y-intercept (0,b)."
+            "pl": "Funkcja f przypisuje każdemu dozwolonemu argumentowi x dokładnie jedną wartość f(x). Zapis f(x) nie oznacza f·x. Dziedzina D to zbiór dozwolonych argumentów, zbiór wartości to rzeczywiście otrzymywane wyniki. Punkt wykresu ma współrzędne (x,f(x)), x na osi poziomej. Przy wzorze rzeczywistym sprawdzamy mianowniki ≠0 i argumenty pierwiastków parzystych ≥0. Dla logarytmu argument musi być >0; podstawy logarytmów są dodatnie i różne od 1. Warunki łączymy jednocześnie. Wykres prostej f(x)=ax+b ma nachylenie a i przecina oś y w (0,b). Zapis ℝ∖{a} oznacza zbiór wszystkich liczb rzeczywistych poza a. Definicję logarytmu poznasz w osobnej lekcji przed liczbą e.",
+            "en": "A function f assigns exactly one output f(x) to each allowed input x. f(x) does not mean f·x. The domain D is the set of allowed inputs; the range is the set of actual outputs. A graph point has coordinates (x,f(x)), with x on the horizontal axis. For real formulas check denominators ≠0 and even-root arguments ≥0. A logarithm requires a positive argument and a positive base not equal to 1. All conditions must hold simultaneously. The graph of f(x)=ax+b is a line with slope a and y-intercept (0,b). ℝ∖{a} denotes all real numbers except a. Logarithms are defined in a separate lesson before Euler's number."
           },
           "typicalError": {
             "incorrect": "f(3)=3f",
@@ -2167,7 +2297,17 @@
               "pl": "(−2)²−1=4−1=3.",
               "en": "(−2)²−1=4−1=3."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Podstaw −2 do każdego x.",
+                "en": "Substitute −2 for every x."
+              },
+              {
+                "pl": "Napisz (−2)²−1.",
+                "en": "Write (−2)²−1."
+              }
+            ]
           }
         },
         {
@@ -2331,7 +2471,17 @@
               "pl": "2·3+1=7.",
               "en": "2·3+1=7."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Indeks wskazuje wartość n.",
+                "en": "The subscript indicates the value of n."
+              },
+              {
+                "pl": "Zapisz 2·3+1.",
+                "en": "Write 2·3+1."
+              }
+            ]
           }
         },
         {
@@ -2494,7 +2644,17 @@
               "pl": "aₙ₊₁−aₙ=3>0 dla każdego n.",
               "en": "aₙ₊₁−aₙ=3>0 for all n."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Porównaj kolejne wyrazy.",
+                "en": "Compare consecutive terms."
+              },
+              {
+                "pl": "Oblicz (3(n+1)+1)−(3n+1).",
+                "en": "Calculate (3(n+1)+1)−(3n+1)."
+              }
+            ]
           }
         },
         {
@@ -2664,7 +2824,17 @@
               "pl": "1/n<1/10 ⇔ n>10, więc 11.",
               "en": "1/n<1/10 ⇔ n>10, so 11."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Warunek odległości jest ostry.",
+                "en": "The distance condition is strict."
+              },
+              {
+                "pl": "1/n<1/10 jest równoważne n>10.",
+                "en": "1/n<1/10 is equivalent to n>10."
+              }
+            ]
           }
         },
         {
@@ -2834,7 +3004,17 @@
               "pl": "(4−1/n)/(2+3/n)→4/2=2.",
               "en": "(4−1/n)/(2+3/n)→4/2=2."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Podziel każdy składnik przez n.",
+                "en": "Divide every term by n."
+              },
+              {
+                "pl": "Otrzymasz (4−1/n)/(2+3/n).",
+                "en": "Obtain (4−1/n)/(2+3/n)."
+              }
+            ]
           }
         },
         {
@@ -2998,7 +3178,17 @@
               "pl": "Dziel przez n²: (2/n+1/n²)/(1+4/n²)→0/1.",
               "en": "Divide by n²: (2/n+1/n²)/(1+4/n²)→0/1."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Porównaj stopnie.",
+                "en": "Compare the degrees."
+              },
+              {
+                "pl": "Podziel przez n²; licznik to 2/n+1/n².",
+                "en": "Divide by n²; numerator is 2/n+1/n²."
+              }
+            ]
           }
         },
         {
@@ -3168,7 +3358,17 @@
               "pl": "√(9+1/n²)→√9=3.",
               "en": "√(9+1/n²)→√9=3."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Wyłącz n² spod pierwiastka.",
+                "en": "Factor n² out of the radicand."
+              },
+              {
+                "pl": "Dla n≥1, √(n²)=n.",
+                "en": "For n≥1, √(n²)=n."
+              }
+            ]
           }
         },
         {
@@ -3338,7 +3538,17 @@
               "pl": "Sprzężenie daje 4n/[√(n²+4n)+n]; po podzieleniu przez n: 4/(1+1)=2.",
               "en": "Conjugation gives 4n/[√(n²+4n)+n]; divide by n: 4/(1+1)=2."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Użyj sprzężenia.",
+                "en": "Use the conjugate."
+              },
+              {
+                "pl": "Po różnicy kwadratów licznik wynosi 4n.",
+                "en": "After difference of squares the numerator is 4n."
+              }
+            ]
           }
         },
         {
@@ -3437,8 +3647,8 @@
         {
           "id": "foundations",
           "explanation": {
-            "pl": "Dla n≥1: gdy |q|<1, q^n→0 (także q=0 i ujemne q o małym module); q=1 daje 1; q>1 daje +∞. q=−1 oscyluje; q<−1 zmienia znak i rośnie co do modułu, więc nie ma granicy skończonej ani niewłaściwej. Zapis 3^n oznacza iloczyn n czynników 3, nie 3n. W ilorazie sum potęg o dodatnich podstawach wybierz największą rzeczywiście występującą podstawę po redukcji; dziel przez jej potęgę. Dla 0<a<b, (a/b)^n→0; współczynniki przy dominujących potęgach muszą być niezerowe. Wielomian względem n rośnie wolniej niż b^n dla b>1: n^k/b^n→0 dla stałego całkowitego k≥0 (twierdzenie o wzroście wykładniczym).",
-            "en": "For n≥1: if |q|<1, q^n→0 (including q=0 and negative q of small magnitude); q=1 gives 1; q>1 gives +∞. q=−1 oscillates; q<−1 alternates sign and grows in magnitude, so it has no finite or infinite limit. 3^n means a product of n factors of 3, not 3n. In ratios of sums of powers with positive bases, choose the largest base actually present after combining terms; divide by its power. If 0<a<b, (a/b)^n→0; dominant coefficients must be nonzero. A polynomial in n grows more slowly than b^n for b>1: n^k/b^n→0 for fixed integer k≥0 (exponential growth theorem)."
+            "pl": "Dla n≥1: gdy |q|<1, q^n→0 (także q=0 i ujemne q o małym module); q=1 daje 1; q>1 daje +∞. q=−1 oscyluje; q<−1 zmienia znak i rośnie co do modułu, więc nie ma granicy skończonej ani niewłaściwej. Zapis 3^n oznacza iloczyn n czynników 3, nie 3n. W ilorazie sum potęg o dodatnich podstawach wybierz największą rzeczywiście występującą podstawę po redukcji; dziel przez jej potęgę. Dla 0<a<b, (a/b)^n→0; współczynniki przy dominujących potęgach muszą być niezerowe. Wielomian względem n rośnie wolniej niż b^n dla b>1: n^k/b^n→0 dla stałego całkowitego k≥0 (twierdzenie o wzroście wykładniczym). Dla 0<|q|<1 liczba c=1/|q|>1. Nierówność Bernoulliego c^n≥1+n(c−1) wynika z powtarzanego mnożenia (po pomnożeniu przez c≥1 dodatkowy składnik jest nieujemny). Zatem |q|^n≤1/[1+n(c−1)]→0. Dla q>1 ta sama dolna granica rośnie bez ograniczenia. Dla n^k/b^n stosunek kolejnych dodatnich wyrazów wynosi (1+1/n)^k/b→1/b<1; od pewnego indeksu jest ograniczony przez stałe r<1, więc kolejne wyrazy nie przekraczają stałej razy potęgę r i zanikają.",
+            "en": "For n≥1: if |q|<1, q^n→0 (including q=0 and negative q of small magnitude); q=1 gives 1; q>1 gives +∞. q=−1 oscillates; q<−1 alternates sign and grows in magnitude, so it has no finite or infinite limit. 3^n means a product of n factors of 3, not 3n. In ratios of sums of powers with positive bases, choose the largest base actually present after combining terms; divide by its power. If 0<a<b, (a/b)^n→0; dominant coefficients must be nonzero. A polynomial in n grows more slowly than b^n for b>1: n^k/b^n→0 for fixed integer k≥0 (exponential growth theorem). For 0<|q|<1 let c=1/|q|>1. Bernoulli's inequality c^n≥1+n(c−1) follows from repeated multiplication (multiplying by c≥1 adds a nonnegative extra term). Thus |q|^n≤1/[1+n(c−1)]→0. For q>1 the same lower bound grows without bound. For n^k/b^n the ratio of consecutive positive terms is (1+1/n)^k/b→1/b<1; eventually it is bounded by a fixed r<1, so later terms are bounded by a constant times powers of r and tend to zero."
           },
           "typicalError": {
             "incorrect": "(−2)^n→−∞",
@@ -3501,7 +3711,17 @@
               "pl": "Moduł podstawy 1/3<1, więc moduły wyrazów dążą do 0.",
               "en": "The base magnitude 1/3<1, so term magnitudes tend to 0."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Sprawdź moduł podstawy.",
+                "en": "Check the base magnitude."
+              },
+              {
+                "pl": "|−1/3|=1/3<1.",
+                "en": "|−1/3|=1/3<1."
+              }
+            ]
           }
         },
         {
@@ -3579,6 +3799,172 @@
       }
     },
     {
+      "id": "mathematics.beginner-logarithms",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-logarithms",
+      "skillId": "mathematics.beginner-logarithms",
+      "prerequisites": [
+        "mathematics.beginner-geometric-exponential",
+        "mathematics.beginner-functions"
+      ],
+      "title": {
+        "pl": "Funkcja wykładnicza i logarytm",
+        "en": "Exponential function and logarithm"
+      },
+      "objective": {
+        "pl": "Rozumiej logarytm jako odwrotność potęgi i odczytaj e^x, także dla niecałkowitego x.",
+        "en": "Understand logarithms as the inverse of exponentiation and read e^x for noninteger x."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Dla dodatniej podstawy a≠1 funkcja a^x jest określona dla wszystkich rzeczywistych x, zawsze dodatnia i ciągła. Dla całkowitych x używamy reguł potęg; dla x=p/q, q>0, a^(p/q) to dodatni q-ty pierwiastek z a^p; dla pozostałych x wartości są ciągłym przedłużeniem. Przy a>1 funkcja jest ściśle rosnąca, przy 0<a<1 ściśle malejąca; przyjmuje wszystkie dodatnie wartości. Logarytm logₐ b jest jedynym wykładnikiem y, dla którego a^y=b. Wymaga b>0. ln b=logₑ b. Dla dodatnich u,v: ln(uv)=ln u+ln v, ln(u^t)=t ln u (t∈ℝ), bo odpowiadają regułom potęg. ln(e^x)=x i e^(ln b)=b. Logarytm nie rozdziela się na sumę argumentów.",
+            "en": "For positive base a≠1, a^x is defined for all real x, always positive and continuous. For integer x use power rules; for x=p/q, q>0, a^(p/q) is the positive qth root of a^p; for other x values extend continuously. For a>1 the function is strictly increasing, for 0<a<1 strictly decreasing; it takes every positive value. Logarithm logₐ b is the unique exponent y such that a^y=b. It requires b>0. ln b=logₑ b. For positive u,v: ln(uv)=ln u+ln v, ln(u^t)=t ln u (t∈ℝ), by the exponent rules. ln(e^x)=x and e^(ln b)=b. A logarithm does not distribute over a sum of arguments."
+          },
+          "typicalError": {
+            "incorrect": "ln(0)=0",
+            "correction": {
+              "pl": "e^x>0 dla każdego rzeczywistego x; nie ma takiego x, które daje 0. ln 1=0, bo e^0=1.",
+              "en": "e^x>0 for every real x; no x gives 0. ln 1=0 because e^0=1."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Zapisz pary (x,2^x) dla x=−1,0,1,2. Następnie odwróć pytanie: do jakiej potęgi podnieść 2, by dostać 1/2?",
+            "en": "List pairs (x,2^x) for x=−1,0,1,2. Then reverse the question: to what power must 2 be raised to get 1/2?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Uprość ln[(e²)^3].",
+            "en": "Simplify ln[(e²)^3]."
+          },
+          "steps": [
+            {
+              "calculation": "(e²)^3=e^6",
+              "reason": {
+                "pl": "Potęga potęgi mnoży wykładniki: 2·3=6.",
+                "en": "A power of a power multiplies exponents: 2·3=6."
+              }
+            },
+            {
+              "calculation": "ln(e^6)=6",
+              "reason": {
+                "pl": "Logarytm naturalny jest odwrotnością funkcji o podstawie e.",
+                "en": "The natural logarithm is the inverse of exponentiation with base e."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "logarithms-g",
+            "prompt": {
+              "pl": "Oblicz log₂ 8.",
+              "en": "Calculate log₂ 8."
+            },
+            "answer": {
+              "pl": "3",
+              "en": "3"
+            },
+            "solution": {
+              "pl": "Szukamy y, dla którego 2^y=8; 2·2·2=8, więc y=3.",
+              "en": "Find y such that 2^y=8; 2·2·2=8, so y=3."
+            },
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Logarytm pyta o wykładnik.",
+                "en": "A logarithm asks for an exponent."
+              },
+              {
+                "pl": "Znajdź y w 2^y=8.",
+                "en": "Find y in 2^y=8."
+              }
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "logarithms-i1",
+              "prompt": {
+                "pl": "Oblicz ln(e^(−4)).",
+                "en": "Calculate ln(e^(−4))."
+              },
+              "answer": {
+                "pl": "−4",
+                "en": "−4"
+              },
+              "solution": {
+                "pl": "ln i e^x są funkcjami odwrotnymi; odczytaj wykładnik −4.",
+                "en": "ln and e^x are inverse functions; read exponent −4."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "logarithms-i2",
+              "prompt": {
+                "pl": "Oblicz 16^(1/2).",
+                "en": "Calculate 16^(1/2)."
+              },
+              "answer": {
+                "pl": "4",
+                "en": "4"
+              },
+              "solution": {
+                "pl": "Potęga 1/2 oznacza dodatni pierwiastek; 4²=16.",
+                "en": "Exponent 1/2 means the positive square root; 4²=16."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij zależność między wykładnikiem, potęgą a logarytmem i sprawdź dodatniość argumentu.",
+            "en": "Explain the relationship between exponent, power and logarithm and check positivity of the argument."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "logarithms-r",
+            "prompt": {
+              "pl": "Oblicz log₃(1/9).",
+              "en": "Calculate log₃(1/9)."
+            },
+            "answer": {
+              "pl": "−2",
+              "en": "−2"
+            },
+            "solution": {
+              "pl": "3^(−2)=1/3²=1/9, więc szukany wykładnik to −2.",
+              "en": "3^(−2)=1/3²=1/9, so the required exponent is −2."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
       "id": "mathematics.beginner-euler",
       "subject": "mathematics",
       "contentStatus": "authored",
@@ -3587,7 +3973,8 @@
       "prerequisites": [
         "mathematics.beginner-geometric-exponential",
         "mathematics.beginner-functions",
-        "mathematics.beginner-factor-cancel"
+        "mathematics.beginner-factor-cancel",
+        "mathematics.beginner-logarithms"
       ],
       "title": {
         "pl": "Liczba e i granice typu 1^∞",
@@ -3601,8 +3988,8 @@
         {
           "id": "foundations",
           "explanation": {
-            "pl": "e≈2,71828 jest dodatnią stałą: lim(1+1/n)^n=e. Dla ciągów uₙ→0, vₙ rzeczywistych oraz 1+uₙ>0 od pewnego n, jeśli uₙvₙ→L∈ℝ, to (1+uₙ)^vₙ→e^L. Jest to twierdzenie, nie reguła podstawiania: wynika z ln(1+t)/t→1 dla t→0 i ciągłości funkcji wykładniczej; dla uₙ=0 używa się ciągłego przedłużenia tego ilorazu. ln jest logarytmem naturalnym: ln(e^x)=x; e^x jest ciągła. 1^∞ samo nie daje 1. Najpierw zapisz podstawę jako 1+uₙ, sprawdź dodatniość, uₙ→0 i oblicz iloczyn uₙvₙ. Przypadki z iloczynem ±∞ wymagają osobnego uzasadnienia i nie są oceniane w tej lekcji.",
-            "en": "e≈2.71828 is a positive constant: lim(1+1/n)^n=e. For sequences uₙ→0, real vₙ and 1+uₙ>0 eventually, if uₙvₙ→L∈ℝ then (1+uₙ)^vₙ→e^L. This is a theorem, not substitution: it follows from ln(1+t)/t→1 as t→0 and continuity of the exponential; at uₙ=0 use the continuous extension of this ratio. ln is the natural logarithm: ln(e^x)=x; e^x is continuous. 1^∞ alone does not give 1. First write the base as 1+uₙ, check positivity and uₙ→0, and compute uₙvₙ. Cases with product ±∞ need separate justification and are not assessed here."
+            "pl": "e≈2,71828 jest dodatnią stałą: lim(1+1/n)^n=e. Dla ciągów uₙ→0, vₙ rzeczywistych oraz 1+uₙ>0 od pewnego n, jeśli uₙvₙ→L∈ℝ, to (1+uₙ)^vₙ→e^L. Jest to twierdzenie, nie reguła podstawiania: wynika z ln(1+t)/t→1 dla t→0 i ciągłości funkcji wykładniczej; dla uₙ=0 używa się ciągłego przedłużenia tego ilorazu. ln jest logarytmem naturalnym: ln(e^x)=x; e^x jest ciągła. 1^∞ samo nie daje 1. Najpierw zapisz podstawę jako 1+uₙ, sprawdź dodatniość, uₙ→0 i oblicz iloczyn uₙvₙ. Przypadki z iloczynem ±∞ wymagają osobnego uzasadnienia i nie są oceniane w tej lekcji. Samo twierdzenie o logarytmie jest tutaj podane jako wynik matematyczny, nie wyprowadzane rachunkiem różniczkowym. Iloczyn vₙln(1+uₙ)=uₙvₙ·[ln(1+uₙ)/uₙ] dąży do L·1=L; potęgowanie przez e odwraca logarytm.",
+            "en": "e≈2.71828 is a positive constant: lim(1+1/n)^n=e. For sequences uₙ→0, real vₙ and 1+uₙ>0 eventually, if uₙvₙ→L∈ℝ then (1+uₙ)^vₙ→e^L. This is a theorem, not substitution: it follows from ln(1+t)/t→1 as t→0 and continuity of the exponential; at uₙ=0 use the continuous extension of this ratio. ln is the natural logarithm: ln(e^x)=x; e^x is continuous. 1^∞ alone does not give 1. First write the base as 1+uₙ, check positivity and uₙ→0, and compute uₙvₙ. Cases with product ±∞ need separate justification and are not assessed here. The logarithm limit is supplied as a theorem, not derived using calculus here. The product vₙln(1+uₙ)=uₙvₙ·[ln(1+uₙ)/uₙ] tends to L·1=L; exponentiation with base e reverses the logarithm."
           },
           "typicalError": {
             "incorrect": "(1+2/n)^n→1",
@@ -3672,7 +4059,17 @@
               "pl": "uₙ=3/n→0, podstawa dodatnia, uₙn=3.",
               "en": "uₙ=3/n→0, base positive, uₙn=3."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Zapisz podstawę jako 1+uₙ.",
+                "en": "Write the base as 1+uₙ."
+              },
+              {
+                "pl": "Oblicz (3/n)·n.",
+                "en": "Calculate (3/n)·n."
+              }
+            ]
           }
         },
         {
@@ -3772,8 +4169,8 @@
         {
           "id": "foundations",
           "explanation": {
-            "pl": "Twierdzenie o trzech ciągach: jeśli lₙ≤aₙ≤uₙ od pewnego n oraz lₙ→L i uₙ→L, to aₙ→L. Ciąg niemalejący ograniczony z góry albo nierosnący ograniczony z dołu ma skończoną granicę (twierdzenie o zbieżności monotonicznej); samo twierdzenie nie podaje jej wartości. Jeśli aₙ→L, każdy jego podciąg o ściśle rosnących indeksach też dąży do L. Dwa podciągi z różnymi granicami wykluczają wspólną granicę. Samo ograniczenie nie wystarcza. Przykład rekurencji: jeśli a₁=0 i aₙ₊₁=(aₙ+2)/2, indukcyjnie 0≤aₙ≤2; różnica (2−aₙ)/2≥0, więc istnieje L; z ciągłości działań L=(L+2)/2, stąd L=2.",
-            "en": "Squeeze theorem: if lₙ≤aₙ≤uₙ eventually and lₙ→L and uₙ→L, then aₙ→L. A nondecreasing sequence bounded above or nonincreasing sequence bounded below has a finite limit (monotone convergence); the theorem alone does not specify its value. If aₙ→L, every subsequence with strictly increasing indices also tends to L. Two subsequences with different limits rule out a common limit. Boundedness alone is insufficient. Recursive example: if a₁=0 and aₙ₊₁=(aₙ+2)/2, induction gives 0≤aₙ≤2; difference (2−aₙ)/2≥0, hence L exists; by limit laws L=(L+2)/2, so L=2."
+            "pl": "Twierdzenie o trzech ciągach: jeśli lₙ≤aₙ≤uₙ od pewnego n oraz lₙ→L i uₙ→L, to aₙ→L. Ciąg niemalejący ograniczony z góry albo nierosnący ograniczony z dołu ma skończoną granicę (twierdzenie o zbieżności monotonicznej); samo twierdzenie nie podaje jej wartości. Jeśli aₙ→L, każdy jego podciąg o ściśle rosnących indeksach też dąży do L. Dwa podciągi z różnymi granicami wykluczają wspólną granicę. Samo ograniczenie nie wystarcza. Przykład rekurencji: jeśli a₁=0 i aₙ₊₁=(aₙ+2)/2, indukcyjnie 0≤aₙ≤2; różnica (2−aₙ)/2≥0, więc istnieje L; z ciągłości działań L=(L+2)/2, stąd L=2. Indukcja uzasadnia wszystkie kolejne indeksy: a₁=0∈[0,2]; jeśli 0≤aₙ≤2, to 1≤(aₙ+2)/2≤2, więc warunek zachodzi także dla n+1.",
+            "en": "Squeeze theorem: if lₙ≤aₙ≤uₙ eventually and lₙ→L and uₙ→L, then aₙ→L. A nondecreasing sequence bounded above or nonincreasing sequence bounded below has a finite limit (monotone convergence); the theorem alone does not specify its value. If aₙ→L, every subsequence with strictly increasing indices also tends to L. Two subsequences with different limits rule out a common limit. Boundedness alone is insufficient. Recursive example: if a₁=0 and aₙ₊₁=(aₙ+2)/2, induction gives 0≤aₙ≤2; difference (2−aₙ)/2≥0, hence L exists; by limit laws L=(L+2)/2, so L=2. Induction proves all successive indices: a₁=0∈[0,2]; if 0≤aₙ≤2 then 1≤(aₙ+2)/2≤2, so the condition holds at n+1 too."
           },
           "typicalError": {
             "incorrect": "Ciąg ma granicę, bo jest ograniczony",
@@ -3843,7 +4240,17 @@
               "pl": "Ogranicz przez 2±1/n; obie granice to 2.",
               "en": "Bound by 2±1/n; both limits are 2."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Oscylujący składnik ma moduł 1.",
+                "en": "The oscillating factor has magnitude 1."
+              },
+              {
+                "pl": "Ogranicz ciąg między 2−1/n i 2+1/n.",
+                "en": "Bound the sequence between 2−1/n and 2+1/n."
+              }
+            ]
           }
         },
         {
@@ -4007,7 +4414,17 @@
               "pl": "Iloraz wielomianów równych stopni; dziel przez n², granica mianownika 3≠0.",
               "en": "Equal-degree polynomial ratio; divide by n², denominator limit 3≠0."
             },
-            "assessment": "paper-review"
+            "assessment": "paper-review",
+            "hints": [
+              {
+                "pl": "Rozpoznaj iloraz wielomianów.",
+                "en": "Recognize the polynomial ratio."
+              },
+              {
+                "pl": "Oba stopnie są równe; dziel przez n².",
+                "en": "Both degrees agree; divide by n²."
+              }
+            ]
           }
         },
         {
