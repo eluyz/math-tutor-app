@@ -32,6 +32,10 @@ export function StatisticsLab({locale}:LabProps){
           }}
         </Plot>
         <p className="mt-lab-legend">{t("Kółka: cztery stałe wartości. Kwadrat: z. Długie kreski: średnia; krótkie: mediana. Gdy są równe, linie nakładają się.","Circles: four fixed values. Square: z. Long dashes: mean; short dashes: median. When equal, the lines overlap.")}</p>
+        <div className="mt-remaining-variance" aria-hidden="true">
+          <p>{t("Wariancja populacyjna (skala 0–55)","Population variance (scale 0–55)")}</p>
+          {[{label:"z = 4",v:num(base.populationVariance)},{label:t("Aktualna","Current"),v:num(m.populationVariance)}].map((row,i)=><div key={i} className="mt-remaining-bar-row"><span>{row.label}</span><div className="mt-remaining-bar-track"><div className="mt-remaining-bar-fill" style={{width:row.v/55*100+"%"}}/></div><span>{fmt(locale,row.v)}</span></div>)}
+        </div>
       </div>
       <Readings items={[[t("Dane uporządkowane","Sorted data"),m.ordered.join("; ")],[t("Suma","Sum"),m.sum],[t("Średnia","Mean"),exact(m.mean)],[t("Mediana","Median"),exact(m.median)],[t("Wariancja populacyjna","Population variance"),exact(m.populationVariance)],[t("Wariancja dla z=4","Variance at z=4"),exact(base.populationVariance)]]}/>
     </div>
