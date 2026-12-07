@@ -38,3 +38,13 @@ export function variantsFor(binding: MathPractice) {
 export function lessonTask(binding: Binding) {
   return variantsFor(binding).find(task => task.id === binding.taskId);
 }
+
+
+/** Rotate reviewed references while keeping the original pilot item as the first choice. */
+export function lessonVariants(references: readonly MathPractice[], preferredId?: string) {
+  const pools = references.map(variantsFor);
+  const length = Math.max(0, ...pools.map(pool => pool.length));
+  const result = Array.from({ length }, (_, row) => pools.flatMap(pool => pool[row] ? [pool[row]] : [])).flat();
+  const preferred = result.find(task => task.id === preferredId);
+  return preferred ? [preferred, ...result.filter(task => task.id !== preferredId)] : result;
+}

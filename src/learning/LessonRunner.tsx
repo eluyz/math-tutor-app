@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MatrixDisplay } from "../MatrixDisplay";
 import { AnswerFields } from "../AnswerFields";
 import { emptyAnswer } from "../answers";
@@ -14,7 +14,11 @@ import { type AuthoredStage, type PaperQuestion } from "./content/beginner";
 import { stageIds, type ResumePoint, type StageId } from "./contracts";
 import { learningRegistry } from "./registry";
 import { courseByContent, courseByLesson, type CourseLesson } from "./content/adapter";
-import { lessonPractice, lessonTask, variantsFor } from "./lessonPractice";
+import { lessonPractice, lessonVariants } from "./lessonPractice";
+import { commitEvidence } from "./evidence/storage";
+import { useEvidenceTask } from "./evidence/useEvidenceTask";
+import type { Attempt, Context, Method } from "./evidence/model";
+import type { SkillId } from "./contracts";
 import "./lesson.css";
 
 export const lessonCopy = {
@@ -38,7 +42,7 @@ export const lessonCopy = {
   },
 };
 
-function PaperReview({ question }: { question: PaperQuestion }) {
+function PaperReview({ question, onReview }: { question: PaperQuestion; onReview: () => void }) {
   const { locale } = useLocale();
   const c = lessonCopy[locale];
   const [hint, setHint] = useState(0);
@@ -51,7 +55,7 @@ function PaperReview({ question }: { question: PaperQuestion }) {
     <div className="studio-actions">
       {!revealed && hint < (question.hints?.length ?? 0) &&
         <button type="button" onClick={() => setHint(hint + 1)}>{c.showHint} {hint + 1}</button>}
-      <button type="button" aria-expanded={revealed} onClick={() => setRevealed(!revealed)}>
+      <button type="button" aria-expanded={revealed} onClick={() => { if (!revealed) onReview(); setRevealed(!revealed); }}>
         {revealed ? (locale === "pl" ? "Ukryj rozwiązanie" : "Hide solution") : c.reveal}
       </button>
     </div>
@@ -98,11 +102,8 @@ function ReferenceStage({ lesson, stageId, onDraftChange }: {
   const en = locale === "en";
   const stage = lesson.stages.find(item => item.id === stageId)!;
   const related = lesson.coverage.practiceScope === "related-only";
-  const [index, setIndex] = useState(0);
-  const reference = lesson.practice[index];
-  const options = variantsFor(reference);
-  const task = options[(stageIds.indexOf(stageId) + index) % options.length];
-  const exercise = stageId === "guided" || stageId === "independent" || stageId === "retention";
+  const scored = !related && (stageId === "guided" || stageId === "independent" || stageId === "retention");
+  const context = scored ? stageId === "guided" ? "guided" : "independent" : "worked";
   return <>
     <p>{lesson.objective[locale]}</p>
     {stage.explanation && <p>{stage.explanation[locale]}</p>}
@@ -110,19 +111,40 @@ function ReferenceStage({ lesson, stageId, onDraftChange }: {
     <p>{related
       ? en ? "Related practice. This lesson’s method is checked on paper." : "Powiązane ćwiczenie. Metodę z tej lekcji sprawdź na kartce."
       : en ? "The app checks the result. Justify your method on paper." : "Aplikacja sprawdza wynik. Uzasadnij metodę na kartce."}</p>
-    {task && (exercise && !related
-      ? <GeneratedPractice key={task.id} task={task} onDraftChange={onDraftChange} />
-      : <section className="lesson-question">
-        <TaskPrompt task={localizeTask(task, locale)} />
-        {stageId !== "intuition" && <SolutionPanel key={task.id} task={localizeTask(task, locale)} inSession={false} onReveal={() => {}} />}
-      </section>)}
-    {!exercise && lesson.practice.length > 1 && <button type="button" onClick={() => setIndex((index + 1) % lesson.practice.length)}>
-      {en ? "Another example" : "Inny przykład"}
+    <EvidencePractice variants={lessonVariants(lesson.practice)} skillId={lesson.skillId} context={context}
+      onDraftChange={onDraftChange} showSolution={stageId !== "intuition"} />
+  </>;
+}
+
+export function EvidencePractice({ variants, skillId, context, onDraftChange, showSolution = true, reviewId }: {
+  variants: readonly GeneratedTask[]; skillId: SkillId; context: Context;
+  onDraftChange: (dirty: boolean) => void; showSolution?: boolean; reviewId?: string;
+}) {
+  const { locale } = useLocale();
+  const en = locale === "en";
+  const { task, attempt, epoch, failed, loading, next } = useEvidenceTask(variants, skillId, context, reviewId);
+  const [dirty, setDirty] = useState(false);
+  if (!task || !attempt || failed) return <p role="status">{failed
+    ? en ? "Learning storage unavailable." : "Zapis nauki niedostępny."
+    : loading ? en ? "Loading exercise…" : "Wczytywanie zadania…"
+    : en ? "No fresh variants." : "Brak świeżych wariantów."}</p>;
+  const localized = localizeTask(task, locale);
+  return <>
+    {!attempt.fresh && <p role="status">{en ? "No fresh variants. This item is for practice." : "Brak świeżych wariantów. To zadanie służy ćwiczeniu."}</p>}
+    {context === "worked"
+      ? <section className="lesson-question">
+        <TaskPrompt task={localized} />
+        {showSolution && <SolutionPanel key={task.id} task={localized} inSession={false} onReveal={() => {}} />}
+      </section>
+      : <GeneratedPractice key={attempt.id} task={task} attempt={attempt} epoch={epoch!}
+          onDraftChange={value => { setDirty(value); onDraftChange(value); }} />}
+    {!dirty && attempt.fresh && context !== "review" && <button type="button" onClick={next}>
+      {en ? "Next variant" : "Kolejny wariant"}
     </button>}
   </>;
 }
 
-function GeneratedPractice({ task, onDraftChange }: { task: GeneratedTask; onDraftChange: (dirty: boolean) => void }) {
+function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: GeneratedTask; attempt: Attempt; epoch: string; onDraftChange: (dirty: boolean) => void }) {
   const { locale, copy } = useLocale();
   const c = lessonCopy[locale];
   const localized = localizeTask(task, locale);
@@ -131,18 +153,46 @@ function GeneratedPractice({ task, onDraftChange }: { task: GeneratedTask; onDra
   const [submitted, setSubmitted] = useState(false);
   const [result, setResult] = useState<CheckResult["kind"] | null>(null);
   const [hints, setHints] = useState(0);
+  const [storageFailed, setStorageFailed] = useState(false);
+  const unsaved = useRef(false);
+  const busy = useRef(false);
+  const draftHandler = useRef(onDraftChange);
+  draftHandler.current = onDraftChange;
+  const pendingHelp = useRef(Promise.resolve());
+  const markHelp = () => {
+    pendingHelp.current = pendingHelp.current.then(async () => {
+      try {
+        await commitEvidence(crypto.randomUUID(), { kind: "help", attemptId: attempt.id }, Date.now(), epoch);
+      } catch {
+        unsaved.current = true;
+        setStorageFailed(true);
+      }
+    });
+  };
   const dirty = hasUnsubmittedAnswer(answer, submitted);
   useLayoutEffect(() => {
-    onDraftChange(dirty);
-    return () => onDraftChange(false);
-  }, [dirty, onDraftChange]);
+    draftHandler.current(dirty);
+    return () => draftHandler.current(false);
+  }, [dirty]);
   const message = result === "correct" ? c.correct : result === "incorrect" ? c.wrong : result === "invalid" ? checkAnswer(localized, answer, copy.feedback).message : "";
   return <section className="lesson-question lesson-generated">
     <h3>{c.exact}</h3>
     <TaskPrompt task={localized} />
-    <form onSubmit={event => {
+    <form onSubmit={async event => {
       event.preventDefault();
+      if (busy.current) return;
+      busy.current = true;
       const checked = checkAnswer(localized, answer, copy.feedback);
+      const method: Method = "unassessed";
+      try {
+        await pendingHelp.current;
+        if (!unsaved.current) await commitEvidence(crypto.randomUUID(), {
+          kind: "answer", attemptId: attempt.id, outcome: checked.kind, method,
+        }, Date.now(), epoch);
+      } catch {
+        unsaved.current = true;
+        setStorageFailed(true);
+      } finally { busy.current = false; }
       setSubmitted(checked.kind !== "invalid");
       setResult(checked.kind);
     }}>
@@ -155,10 +205,11 @@ function GeneratedPractice({ task, onDraftChange }: { task: GeneratedTask; onDra
         }} />
     </form>
     <p id="lesson-feedback" role="status">{message}</p>
+    {storageFailed && <p role="status">{locale === "en" ? "Progress not saved." : "Nie zapisano postępu."}</p>}
     {hints > 0 && <p>{localized.hint}</p>}
     {hints > 1 && <p>{localized.nextHint}</p>}
-    {hints < 2 && <div className="studio-actions"><button type="button" onClick={() => setHints(hints + 1)}>{c.showHint} {hints + 1}</button></div>}
-    <SolutionPanel task={localized} inSession={false} onReveal={() => {}} notation={text => <MathNotation text={text} />} />
+    {hints < 2 && <div className="studio-actions"><button type="button" onClick={() => { markHelp(); setHints(hints + 1); }}>{c.showHint} {hints + 1}</button></div>}
+    <SolutionPanel task={localized} inSession={false} onReveal={markHelp} notation={text => <MathNotation text={text} />} />
   </section>;
 }
 
@@ -175,7 +226,12 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
   const stageDefinition = definition.stages.find(item => item.id === point.stageId)!;
   const order = stageIds.indexOf(point.stageId);
   const binding = stageDefinition.practice ? lessonPractice[lesson.registryLessonId] : undefined;
-  const task = binding ? lessonTask(binding) : undefined;
+  useEffect(() => {
+    void commitEvidence(crypto.randomUUID(), { kind: "viewed", ...point }).catch(() => {});
+  }, [point.lessonId, point.stageId]);
+  const paperReview = () => {
+    void commitEvidence(crypto.randomUUID(), { kind: "paper", ...point }).catch(() => {});
+  };
   const changeStage = (stageId: StageId) => onNavigate({ lessonId: point.lessonId, stageId });
 
   return <article className="studio-panel studio-enter lesson-runner" aria-labelledby="studio-title">
@@ -213,11 +269,11 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
       {stageDefinition.labPresetId && <MathematicsLab preset={stageDefinition.labPresetId} locale={locale} />}
     </>}
     {stage?.id === "example" && <WorkedExample stage={stage} />}
-    {(stage?.id === "guided" || stage?.id === "retention") && <PaperReview question={stage.question} />}
+    {(stage?.id === "guided" || stage?.id === "retention") && <PaperReview question={stage.question} onReview={paperReview} />}
     {stage?.id === "independent" && <>
-      {task && <GeneratedPractice task={task} onDraftChange={onDraftChange} />}
+      {binding && <EvidencePractice variants={lessonVariants([binding], binding.taskId)} skillId={lesson.skillId} context="independent" onDraftChange={onDraftChange} />}
       <p>{stage.methodPrompt[locale]}</p>
-      {stage.questions.map(question => <PaperReview key={question.id} question={question} />)}
+      {stage.questions.map(question => <PaperReview key={question.id} question={question} onReview={paperReview} />)}
     </>}
     <div className="studio-actions lesson-next">
       {order > 0 && <button type="button" onClick={() => changeStage(stageIds[order - 1])}>{c.previous}</button>}
