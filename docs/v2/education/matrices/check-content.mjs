@@ -40,6 +40,7 @@ function validate(path,beginner,competencies){
  const idx=new Set(Object.values(competencies).flat());
  check(Object.keys(competencies).length===14&&covered.size===14,"M01–M14 coverage");
  for(const id of idx)check(refs.has(id),"unreferenced indexed family "+id);
+ for(const [code,ids] of Object.entries(competencies)){const scoped=new Set(path.lessons.filter(l=>l.coverage.competencies.includes(code)).flatMap(l=>l.practice.map(r=>r.familyId)));for(const id of ids)check(scoped.has(id),code+" missing scoped reference "+id);}
  const byId=new Map(path.lessons.map(l=>[l.id,l])),reached=new Set();
  function visit(id){if(reached.has(id)||!byId.has(id))return;reached.add(id);for(const p of byId.get(id).prerequisites)visit(p);}
  visit("mathematics.matrix-path-mixed");check(reached.size===path.lessons.length,"capstone does not reach all lessons");
