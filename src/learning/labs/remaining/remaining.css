@@ -1,3 +1,4 @@
+.mt-remaining-lab {container-type:inline-size;}
 .mt-remaining-lab .mt-remaining-workspace {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;min-width:0;}
 .mt-remaining-lab .mt-remaining-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:4px 12px;min-width:0;}
 .mt-remaining-lab .mt-remaining-visual {min-width:0;display:grid;gap:6px;}
@@ -14,7 +15,7 @@
 .mt-remaining-lab .mt-remaining-table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;}
 .mt-remaining-lab .mt-remaining-table :is(th,td) {text-align:right;padding:4px;border-bottom:1px solid var(--ui-line,#dce3e7);}
 .mt-remaining-lab .mt-remaining-controls select {width:100%;}
-@media (min-width: 760px) {
+@container (min-width: 600px) {
   .mt-remaining-lab .mt-remaining-workspace {grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);}
   .mt-remaining-lab .mt-remaining-workspace>.mt-lab-readings {grid-column:1/-1;}
 }
