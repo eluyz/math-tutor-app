@@ -1,0 +1,5727 @@
+{
+  "schemaVersion": 1,
+  "language": [
+    "pl",
+    "en"
+  ],
+  "subject": "mathematics",
+  "status": "authored-not-published",
+  "sourceBase": "30070b729ed623f7d10100e1619ea6662a5496bf",
+  "notationConvention": {
+    "pl": "Zachowano identyfikatory etapów oraz strukturę ścieżki V2. Referencje wskazują istniejące rodziny i poziomy; obliczenia oraz ocenianie pozostają w obecnym silniku. Macierz zapisujemy wierszami, indeksy od 1, znak ᵀ oznacza transpozycję, −1 przy macierzy odwracalnej oznacza odwrotność.",
+    "en": "The V2 path structure and stage IDs are retained. References point to existing families and levels; calculations and assessment stay in the current engine. Matrices are written by rows, indices start at 1, ᵀ denotes transpose and exponent −1 of an invertible matrix denotes its inverse."
+  },
+  "contentMode": "reuse-first",
+  "lessons": [
+    {
+      "id": "mathematics.matrix-path-read-matrix",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-read-matrix",
+      "skillId": "mathematics.matrix-path-read-matrix",
+      "prerequisites": [
+        "mathematics.beginner-signed",
+        "mathematics.beginner-symbols"
+      ],
+      "title": {
+        "pl": "Odczyt macierzy",
+        "en": "Reading matrices"
+      },
+      "objective": {
+        "pl": "Odczytaj wymiar i element aᵢⱼ.",
+        "en": "Read dimensions and entry aᵢⱼ."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-dimensions",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-entry",
+          "difficulty": "easy",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M03"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-special-matrices",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-special-matrices",
+      "skillId": "mathematics.matrix-path-special-matrices",
+      "prerequisites": [
+        "mathematics.matrix-path-read-matrix"
+      ],
+      "title": {
+        "pl": "Równość i rodzaje macierzy",
+        "en": "Equality and special matrices"
+      },
+      "objective": {
+        "pl": "Rozpoznaj macierze zerowe, jednostkowe, diagonalne i trójkątne oraz ich przekątną.",
+        "en": "Identify zero, identity, diagonal and triangular matrices and their diagonal."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-dimensions",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-entry",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-scale",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-transpose",
+          "difficulty": "easy",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Macierze są równe tylko wtedy, gdy mają taki sam wymiar i równe elementy w każdej odpowiadającej pozycji. Macierz kwadratowa n×n ma przekątną główną od lewego górnego rogu: a₁₁,…,aₙₙ. Macierz zerowa 0ₘₓₙ ma same zera (może być prostokątna). Iₙ ma jedynki na głównej przekątnej i zera poza nią. Macierz diagonalna jest kwadratowa i ma zera poza przekątną; na przekątnej mogą wystąpić zera. Górnotrójkątna ma zera poniżej przekątnej, dolnotrójkątna — powyżej. Symetryczna spełnia Aᵀ=A, więc jest kwadratowa. Te klasy mogą się pokrywać, np. Iₙ jest diagonalna i trójkątna.",
+            "en": "Matrices are equal only when they have the same dimensions and equal entries in every corresponding position. A square n×n matrix has a main diagonal from the top left: a₁₁,…,aₙₙ. A zero matrix 0ₘₓₙ has only zeros (it may be rectangular). Iₙ has ones on its main diagonal and zeros elsewhere. A diagonal matrix is square and has zeros off the diagonal; diagonal entries may be zero. Upper triangular matrices have zeros below the diagonal, lower triangular above it. A symmetric matrix satisfies Aᵀ=A, so is square. These classes can overlap: Iₙ is diagonal and triangular."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            },
+            "correction": {
+              "pl": "Nie utożsamiaj macierzy zerowej z jednostkową: 0A=0, lecz IₘA=A dla A wymiaru m×n.",
+              "en": "Do not confuse zero and identity: 0A=0, but IₘA=A for an m×n matrix A."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          },
+          "prompt": {
+            "pl": "W wyświetlonej macierzy wskaż przekątną, jeśli jest kwadratowa. Czy może należeć do kilku klas? Uzasadnij.",
+            "en": "In the displayed matrix identify the main diagonal if square. Can it belong to several classes? Explain."
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M01",
+          "M02",
+          "M04",
+          "M11",
+          "M12"
+        ],
+        "decision": "EXTEND",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Rozpoznawanie wszystkich rodzajów macierzy i równości nie ma potwierdzonego dedykowanego zadania.",
+          "en": "Dedicated assessment of all special types and equality is not verified."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-scale",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-scale",
+      "skillId": "mathematics.matrix-path-scale",
+      "prerequisites": [
+        "mathematics.matrix-path-read-matrix",
+        "mathematics.beginner-fraction-operations"
+      ],
+      "title": {
+        "pl": "Mnożenie przez skalar",
+        "en": "Scalar multiplication"
+      },
+      "objective": {
+        "pl": "Pomnóż wszystkie elementy przez liczbę, zachowując znaki i rozmiar.",
+        "en": "Multiply every entry by a scalar, preserving signs and dimensions."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-scale",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-scale",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M01"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-add-subtract",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-add-subtract",
+      "skillId": "mathematics.matrix-path-add-subtract",
+      "prerequisites": [
+        "mathematics.matrix-path-scale",
+        "mathematics.beginner-signed"
+      ],
+      "title": {
+        "pl": "Dodawanie i odejmowanie",
+        "en": "Addition and subtraction"
+      },
+      "objective": {
+        "pl": "Sprawdź jednakowe wymiary, dodaj lub odejmij odpowiednie pola.",
+        "en": "Check equal dimensions and add or subtract corresponding entries."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-add",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-subtract",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-add",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-subtract",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M01"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-transpose",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-transpose",
+      "skillId": "mathematics.matrix-path-transpose",
+      "prerequisites": [
+        "mathematics.matrix-path-special-matrices"
+      ],
+      "title": {
+        "pl": "Transpozycja",
+        "en": "Transpose"
+      },
+      "objective": {
+        "pl": "Zamień wiersze z kolumnami, odczytaj wymiar i pozycje.",
+        "en": "Swap rows and columns; read the resulting dimensions and positions."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-transpose",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-transpose",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M02"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-compatibility",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-compatibility",
+      "skillId": "mathematics.matrix-path-compatibility",
+      "prerequisites": [
+        "mathematics.matrix-path-add-subtract",
+        "mathematics.matrix-path-transpose"
+      ],
+      "title": {
+        "pl": "Wykonalność działań",
+        "en": "Operation compatibility"
+      },
+      "objective": {
+        "pl": "Rozstrzygnij, czy suma, AB lub BA istnieją, i wyznacz wymiar.",
+        "en": "Decide whether sums, AB or BA exist and determine dimensions."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-compatibility",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-dimensions",
+          "difficulty": "easy",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M03"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-product",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-product",
+      "skillId": "mathematics.matrix-path-product",
+      "prerequisites": [
+        "mathematics.matrix-path-compatibility",
+        "mathematics.beginner-order"
+      ],
+      "title": {
+        "pl": "Mnożenie wiersz × kolumna",
+        "en": "Row-by-column multiplication"
+      },
+      "objective": {
+        "pl": "Oblicz każdy element jako sumę iloczynów, zachowując kolejność macierzy.",
+        "en": "Compute each entry as a sum of products, preserving matrix order."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-product",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-product",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-product",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M03",
+          "M04"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-matrix-laws",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-matrix-laws",
+      "skillId": "mathematics.matrix-path-matrix-laws",
+      "prerequisites": [
+        "mathematics.matrix-path-product",
+        "mathematics.matrix-path-transpose"
+      ],
+      "title": {
+        "pl": "Własności działań i kolejność",
+        "en": "Matrix laws and order"
+      },
+      "objective": {
+        "pl": "Uzasadnij łączność, rozdzielność i zmianę kolejności przy transpozycji iloczynu.",
+        "en": "Justify associativity, distributivity and reversal when transposing a product."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-worksheet-composites",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-composite-operations",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-transpose-dimensions",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rectangular-evaluation",
+          "difficulty": "easy",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Dla zgodnych wymiarów A+B=B+A, (A+B)+C=A+(B+C), (AB)C=A(BC), A(B+C)=AB+AC i (A+B)C=AC+BC. Rozdzielność wynika z rozdzielenia sumy iloczynów w każdym polu. Dla skalarów α,β: α(A+B)=αA+αB, (α+β)A=αA+βA, α(βA)=(αβ)A. Transpozycja zachowuje dodawanie i skalar: (A±B)ᵀ=Aᵀ±Bᵀ, (αA)ᵀ=αAᵀ, (Aᵀ)ᵀ=A. W iloczynie kolejność się odwraca: (AB)ᵀ=BᵀAᵀ, bo element (i,j) po transpozycji jest sumą aⱼₖbₖᵢ. Łączność pozwala zmieniać nawiasy, lecz nie kolejność czynników.",
+            "en": "For compatible dimensions A+B=B+A, (A+B)+C=A+(B+C), (AB)C=A(BC), A(B+C)=AB+AC and (A+B)C=AC+BC. Distributivity follows by splitting the sum of products for each entry. For scalars α,β: α(A+B)=αA+αB, (α+β)A=αA+βA, α(βA)=(αβ)A. Transpose preserves sums and scalars: (A±B)ᵀ=Aᵀ±Bᵀ, (αA)ᵀ=αAᵀ, (Aᵀ)ᵀ=A. A product reverses order: (AB)ᵀ=BᵀAᵀ because entry (i,j) after transposing is a sum of aⱼₖbₖᵢ. Associativity changes parentheses, not factor order."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          },
+          "prompt": {
+            "pl": "Przed obliczeniem wyrażenia zapisz, które działanie wykonasz najpierw i jaki rozmiar ma każdy wynik pośredni.",
+            "en": "Before evaluating the expression, write which operation comes first and the size of every intermediate result."
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M01",
+          "M02",
+          "M03",
+          "M04"
+        ],
+        "decision": "EXTEND",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Pełne uzasadnianie tożsamości symbolicznych nie jest potwierdzone jako osobny typ oceniania.",
+          "en": "Full justification of symbolic identities is not verified as a separate assessment."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-chains",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-chains",
+      "skillId": "mathematics.matrix-path-chains",
+      "prerequisites": [
+        "mathematics.matrix-path-matrix-laws"
+      ],
+      "title": {
+        "pl": "Łańcuchy iloczynów i transpozycje",
+        "en": "Product chains and transposes"
+      },
+      "objective": {
+        "pl": "Sprawdzaj kolejne wymiary także przy trzech i czterech czynnikach.",
+        "en": "Check successive dimensions with three and four factors."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-chained-dimensions",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-transpose-dimensions",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-four-factor-dimensions",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rectangular-evaluation",
+          "difficulty": "medium",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M03",
+          "M04"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-powers-commutator",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-powers-commutator",
+      "skillId": "mathematics.matrix-path-powers-commutator",
+      "prerequisites": [
+        "mathematics.matrix-path-product",
+        "mathematics.matrix-path-matrix-laws",
+        "mathematics.beginner-powers"
+      ],
+      "title": {
+        "pl": "Potęgi dodatnie i komutator",
+        "en": "Positive powers and commutator"
+      },
+      "objective": {
+        "pl": "Oblicz potęgi macierzy kwadratowej i AB−BA.",
+        "en": "Calculate powers of a square matrix and AB−BA."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-powers",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-powers",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-commutator-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M04"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-determinant-two",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-determinant-two",
+      "skillId": "mathematics.matrix-path-determinant-two",
+      "prerequisites": [
+        "mathematics.matrix-path-special-matrices",
+        "mathematics.matrix-path-product"
+      ],
+      "title": {
+        "pl": "Wyznacznik 1×1 i 2×2",
+        "en": "Determinants of order 1 and 2"
+      },
+      "objective": {
+        "pl": "Odróżnij wyznacznik od macierzy i oblicz wyznacznik 2×2.",
+        "en": "Distinguish a determinant from a matrix and calculate a 2×2 determinant."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-two",
+          "difficulty": "easy",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-two",
+          "difficulty": "hard",
+          "category": "determinants"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Wyznacznik det(A), zapisywany także |A|, jest liczbą związaną z macierzą kwadratową; nie ma zwykłego wyznacznika macierzy prostokątnej. Dla macierzy 1×1 jest jedynym elementem: det([a])=a. Dla 2×2 jego moduł opisuje pole równoległoboku rozpiętego przez kolumny, a znak orientację. Zerowy wyznacznik oznacza, że obraz zapada się do niższego wymiaru. Nie jest to wartość bezwzględna: det może być ujemny.",
+            "en": "The determinant det(A), also written |A|, is a number associated with a square matrix; a rectangular matrix has no ordinary determinant. For a 1×1 matrix it equals the sole entry: det([a])=a. For 2×2 its magnitude is the area of the parallelogram spanned by the columns, and its sign gives orientation. A zero determinant means the image collapses to a lower dimension. It is not an absolute value: det can be negative."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M06"
+        ],
+        "decision": "EXTEND",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Osobne ocenianie przypadku 1×1 i orientacji niepotwierdzone.",
+          "en": "Dedicated assessment of the 1×1 case and orientation is not verified."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-radical-determinants",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-radical-determinants",
+      "skillId": "mathematics.matrix-path-radical-determinants",
+      "prerequisites": [
+        "mathematics.matrix-path-determinant-two",
+        "mathematics.beginner-roots",
+        "mathematics.beginner-brackets"
+      ],
+      "title": {
+        "pl": "Wyznacznik z pierwiastkami",
+        "en": "Determinant with radicals"
+      },
+      "objective": {
+        "pl": "Zachowaj dokładną postać pierwiastków i poprawnie odejmij iloczyny.",
+        "en": "Keep exact radical forms and subtract products correctly."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-radical-two",
+          "difficulty": "hard",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-radical-mixed-two",
+          "difficulty": "hard",
+          "category": "determinants"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M06"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-sarrus",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-sarrus",
+      "skillId": "mathematics.matrix-path-sarrus",
+      "prerequisites": [
+        "mathematics.matrix-path-determinant-two"
+      ],
+      "title": {
+        "pl": "Wyznacznik 3×3 — Sarrus",
+        "en": "3×3 determinant — Sarrus"
+      },
+      "objective": {
+        "pl": "Oblicz sześć iloczynów i odejmij sumę trzech ujemnych przekątnych.",
+        "en": "Calculate six products and subtract the sum of the three negative diagonals."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-sarrus",
+          "difficulty": "easy",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-sarrus",
+          "difficulty": "hard",
+          "category": "determinants"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M07"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-laplace",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-laplace",
+      "skillId": "mathematics.matrix-path-laplace",
+      "prerequisites": [
+        "mathematics.matrix-path-sarrus",
+        "mathematics.beginner-powers"
+      ],
+      "title": {
+        "pl": "Minory, dopełnienia i Laplace",
+        "en": "Minors, cofactors and Laplace"
+      },
+      "objective": {
+        "pl": "Rozwiń wzdłuż wiersza lub kolumny, poprawnie stosując znaki.",
+        "en": "Expand along a row or column with correct cofactor signs."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-laplace-column-three",
+          "difficulty": "hard",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-laplace-four",
+          "difficulty": "hard",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-dense-four",
+          "difficulty": "hard",
+          "category": "determinants"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Aᵢⱼ to podmacierz powstała po skreśleniu wiersza i i kolumny j. Minor Mᵢⱼ=det(Aᵢⱼ) jest liczbą, dopełnienie Cᵢⱼ=(−1)^(i+j)Mᵢⱼ — liczbą ze znakiem szachownicy. W pierwszym wierszu znaki to +,−,+,−,…; w drugim −,+,−,+,… . Laplace w ustalonym wierszu i: det A=∑ⱼ aᵢⱼ Cᵢⱼ; w ustalonej kolumnie j: det A=∑ᵢ aᵢⱼ Cᵢⱼ. Symbol ∑ nakazuje dodać wszystkie wskazane składniki. Wolno wybrać dowolny wiersz albo kolumnę; wiele zer oszczędza rachunki. To twierdzenie obowiązuje dla n≥2 i kończy się przypadkiem 1×1.",
+            "en": "Aᵢⱼ is the submatrix obtained by deleting row i and column j. The minor Mᵢⱼ=det(Aᵢⱼ) is a number; cofactor Cᵢⱼ=(−1)^(i+j)Mᵢⱼ is that number with its checkerboard sign. First-row signs are +,−,+,−,…; second-row signs are −,+,−,+,… . Laplace along fixed row i: det A=∑ⱼ aᵢⱼ Cᵢⱼ; along fixed column j: det A=∑ᵢ aᵢⱼ Cᵢⱼ. The symbol ∑ means add all indicated terms. Choose any row or column; zeros save work. The theorem applies for n≥2 and terminates at the 1×1 case."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            },
+            "correction": {
+              "pl": "Sam minor nie zawiera znaku (−1)^(i+j). Przy rozwinięciu mnożysz również przez element aᵢⱼ.",
+              "en": "The minor alone does not include sign (−1)^(i+j). In the expansion also multiply by the entry aᵢⱼ."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M08",
+          "M09"
+        ],
+        "decision": "EXTEND",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-determinant-laws",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-determinant-laws",
+      "skillId": "mathematics.matrix-path-determinant-laws",
+      "prerequisites": [
+        "mathematics.matrix-path-laplace",
+        "mathematics.matrix-path-matrix-laws"
+      ],
+      "title": {
+        "pl": "Własności wyznacznika",
+        "en": "Determinant properties"
+      },
+      "objective": {
+        "pl": "Rozpoznaj zerowe i zależne wiersze, trójkątność oraz wpływ operacji.",
+        "en": "Recognize zero/dependent rows, triangular form and effects of operations."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-zero-row",
+          "difficulty": "easy",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-properties",
+          "difficulty": "medium",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-row-operations",
+          "difficulty": "advanced",
+          "category": "determinants"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Dla kwadratowych A,B tego samego stopnia n: det(AB)=det(A)det(B), det(Aᵀ)=det A, det(kA)=kⁿdet A, ponieważ mnożymy n wierszy przez k. Zamiana dwóch wierszy zmienia znak; mnożenie jednego wiersza przez k mnoży det przez k; dodanie wielokrotności innego wiersza nie zmienia det. Analogiczne reguły dotyczą kolumn. Gdy dwa wiersze lub kolumny są proporcjonalne (także gdy są równe) albo jeden jest zerowy, det=0. Dla macierzy trójkątnej det to iloczyn przekątnej. Zerowy współczynnik skali jednego wiersza daje det=0, lecz nie jest odwracalną operacją elementarną.",
+            "en": "For square A,B of the same order n: det(AB)=det(A)det(B), det(Aᵀ)=det A, det(kA)=kⁿdet A because all n rows are scaled by k. Swapping two rows reverses the sign; scaling one row by k multiplies det by k; adding a multiple of another row leaves det unchanged. The same rules apply to columns. Proportional (including equal) rows or columns, or a zero row or column, give det=0. A triangular matrix has determinant equal to the diagonal product. Scaling one row by zero gives det=0 but is not a reversible elementary operation."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            },
+            "correction": {
+              "pl": "det(kA)≠k det(A) w ogólności: skalowanie całej macierzy wpływa na n wierszy.",
+              "en": "det(kA) generally differs from k det(A): scaling the whole matrix affects n rows."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M09",
+          "M11"
+        ],
+        "decision": "EXTEND",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Nie potwierdzono osobnego oceniania wszystkich tożsamości det(AB), det(Aᵀ), det(kA).",
+          "en": "Separate assessment of all det(AB), det(Aᵀ), det(kA) identities is not verified."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-gaussian-four",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-gaussian-four",
+      "skillId": "mathematics.matrix-path-gaussian-four",
+      "prerequisites": [
+        "mathematics.matrix-path-determinant-laws",
+        "mathematics.beginner-fraction-operations"
+      ],
+      "title": {
+        "pl": "Operacje elementarne i wyznacznik 4×4",
+        "en": "Elementary operations and 4×4 determinant"
+      },
+      "objective": {
+        "pl": "Wybierz niezerowy pivot, wyzeruj elementy poniżej i śledź znak.",
+        "en": "Choose a nonzero pivot, eliminate below and track the sign."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-gaussian-pivot-four",
+          "difficulty": "medium",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-row-operations",
+          "difficulty": "advanced",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-dense-four",
+          "difficulty": "hard",
+          "category": "determinants"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Pivot to wybrany niezerowy element w bieżącym wierszu i kolumnie. Aby wyzerować element t pod pivotem p≠0, wykonujemy Rᵢ←Rᵢ−(t/p)Rⱼ na całym wierszu; w danej kolumnie t−(t/p)p=0. Zapis Rᵢ← oznacza zastąpienie całego wiersza i. Operacje elementarne są odwracalne: zamiana wierszy sama się cofa, mnożenie przez k≠0 cofa się przez 1/k, dodanie wielokrotności cofa się przez odjęcie tej samej wielokrotności. Przy liczeniu det zapisz czynnik f tak, aby det(A pierwotnej)=f·det(A bieżącej); zamiana mnoży f przez −1, skalowanie wiersza przez k≠0 dzieli f przez k, dodawanie wielokrotności nie zmienia f. Nie utożsamiaj det macierzy przed i po zamianie wierszy.",
+            "en": "A pivot is a chosen nonzero entry in the current row and column. To eliminate an entry t below pivot p≠0 use Rᵢ←Rᵢ−(t/p)Rⱼ on the entire row; in that column t−(t/p)p=0. Rᵢ← means replace the entire row i. Elementary operations are reversible: swapping twice undoes a swap, scaling by k≠0 is undone by 1/k, and adding a multiple is undone by subtracting it. For determinant calculations track f so that det(original A)=f·det(current A); swapping multiplies f by −1, scaling a row by k≠0 divides f by k, and adding a multiple leaves f unchanged. Do not equate determinants before and after a row swap."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M09"
+        ],
+        "decision": "EXTEND",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-determinant-five",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-determinant-five",
+      "skillId": "mathematics.matrix-path-determinant-five",
+      "prerequisites": [
+        "mathematics.matrix-path-gaussian-four",
+        "mathematics.matrix-path-laplace"
+      ],
+      "title": {
+        "pl": "Wyznacznik 5×5",
+        "en": "5×5 determinant"
+      },
+      "objective": {
+        "pl": "Zastosuj Laplace do mniejszych minorów lub eliminację z kontrolą znaku.",
+        "en": "Use Laplace down to smaller minors or elimination with sign tracking."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-laplace-five",
+          "difficulty": "advanced",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-dense-five",
+          "difficulty": "advanced",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-gaussian-pivot-five",
+          "difficulty": "hard",
+          "category": "determinants"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M10"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-determinant-strategy",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-determinant-strategy",
+      "skillId": "mathematics.matrix-path-determinant-strategy",
+      "prerequisites": [
+        "mathematics.matrix-path-determinant-five"
+      ],
+      "title": {
+        "pl": "Wybór metody wyznacznika",
+        "en": "Choosing a determinant method"
+      },
+      "objective": {
+        "pl": "Przed rachunkiem wybierz skrót, Laplace albo eliminację odpowiednio do struktury.",
+        "en": "Choose a property, Laplace or elimination based on structure before calculating."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-strategy-four",
+          "difficulty": "easy",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-strategy-five",
+          "difficulty": "easy",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-dense-four",
+          "difficulty": "hard",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-gaussian-pivot-five",
+          "difficulty": "hard",
+          "category": "determinants"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M08",
+          "M09",
+          "M10",
+          "M11"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-rank-elimination",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-rank-elimination",
+      "skillId": "mathematics.matrix-path-rank-elimination",
+      "prerequisites": [
+        "mathematics.matrix-path-gaussian-four"
+      ],
+      "title": {
+        "pl": "Rząd przez eliminację",
+        "en": "Rank by elimination"
+      },
+      "objective": {
+        "pl": "Zredukuj macierz do postaci schodkowej i policz pivoty także dla prostokątnych macierzy.",
+        "en": "Reduce to echelon form and count pivots, including rectangular matrices."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-four-square",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-four-rectangular",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-four-two",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-four-three",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-five-four",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-six-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Rząd r(A) to liczba niezależnych wierszy (również niezależnych kolumn). W postaci schodkowej zerowe wiersze są na dole, a pierwszy niezerowy element kolejnego niezerowego wiersza leży na prawo od poprzedniego. Rząd jest wtedy liczbą niezerowych wierszy/pivotów. Odwracalne operacje elementarne nie zmieniają rzędu: zmieniają zapis zależności, ale nie liczbę niezależnych informacji. Jeśli w kolumnie nie ma pivota w pozostałych wierszach, pomiń kolumnę i szukaj w następnej. Dla m×n: 0≤r(A)≤min(m,n); rząd zero ma tylko macierz zerowa. Rząd nie zależy od liczby wszystkich niezerowych elementów.",
+            "en": "Rank r(A) is the number of independent rows (also independent columns). In echelon form zero rows are at the bottom, and the leading nonzero entry in each nonzero row lies to the right of the preceding one. Rank is then the number of nonzero rows/pivots. Reversible elementary operations preserve rank: they change how dependencies are written, not the number of independent pieces of information. If a column has no pivot in the remaining rows, skip it and search the next column. For m×n: 0≤r(A)≤min(m,n); only the zero matrix has rank zero. Rank is not the number of all nonzero entries."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M14"
+        ],
+        "decision": "EXTEND",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-rank-minors",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-rank-minors",
+      "skillId": "mathematics.matrix-path-rank-minors",
+      "prerequisites": [
+        "mathematics.matrix-path-rank-elimination",
+        "mathematics.matrix-path-laplace"
+      ],
+      "title": {
+        "pl": "Rząd przez minory",
+        "en": "Rank by minors"
+      },
+      "objective": {
+        "pl": "Uzasadnij rząd przez niezerowy minor i górne ograniczenie.",
+        "en": "Justify rank by a nonzero minor and an upper bound."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-four-two",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-four-three",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-four-rectangular",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Minor rzędu k to wyznacznik dowolnej kwadratowej podmacierzy k×k wybranej z A (nie tylko skreślenie jednego wiersza i kolumny). Rząd jest największym k, dla którego istnieje niezerowy minor; jeśli brak niezerowego elementu, rząd=0. Niezerowy minor k×k dowodzi r(A)≥k. Aby dowieść r(A)=k, trzeba dodatkowo wykazać r(A)≤k: np. k=min(m,n), albo wszystkie minory (k+1)×(k+1) są zerowe, albo eliminacja daje k pivotów. Jeden zerowy minor nie wystarcza do wykluczenia rzędu k. Przy dużych macierzach eliminacja jest często krótsza; metoda minorów może dostarczyć sprawdzalnego certyfikatu rzędu.",
+            "en": "A minor of order k is the determinant of any k×k square submatrix selected from A (not only deletion of one row and column). Rank is the largest k for which a nonzero minor exists; if no entry is nonzero, rank=0. A nonzero k×k minor proves r(A)≥k. To prove r(A)=k also show r(A)≤k: e.g. k=min(m,n), or all (k+1)×(k+1) minors vanish, or elimination gives k pivots. A single zero minor is insufficient to rule out rank k. For large matrices elimination is often shorter; minors can provide a checkable rank certificate."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            },
+            "correction": {
+              "pl": "Nie wystarczy znaleźć dowolnego niezerowego minora; trzeba dowieść maksymalności jego stopnia.",
+              "en": "Finding any nonzero minor is not enough; prove maximality of its order."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          },
+          "prompt": {
+            "pl": "Na macierzy z generatora znajdź kandydat na niezerowy minor. Ustal, czy jego rozmiar daje już górne ograniczenie.",
+            "en": "On the generated matrix find a candidate nonzero minor. Decide whether its size also gives an upper bound."
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M14"
+        ],
+        "decision": "NEW",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Silnik ocenia rząd, ale nie potwierdzono oceny certyfikatu minorowego ani gotowego rozwiązania tą metodą.",
+          "en": "The engine checks rank, but a minor certificate assessment or existing worked solution by this method was not verified."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-inverse-two",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-inverse-two",
+      "skillId": "mathematics.matrix-path-inverse-two",
+      "prerequisites": [
+        "mathematics.matrix-path-determinant-two",
+        "mathematics.matrix-path-rank-elimination",
+        "mathematics.matrix-path-special-matrices"
+      ],
+      "title": {
+        "pl": "Odwracalność i macierz odwrotna 2×2",
+        "en": "Invertibility and 2×2 inverse"
+      },
+      "objective": {
+        "pl": "Sprawdź istnienie odwrotności, wyznacz ją i zweryfikuj oba iloczyny.",
+        "en": "Check invertibility, calculate the inverse and verify both products."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-two",
+          "difficulty": "easy",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-existence",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-two",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M12"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-inverse-gauss-jordan",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-inverse-gauss-jordan",
+      "skillId": "mathematics.matrix-path-inverse-gauss-jordan",
+      "prerequisites": [
+        "mathematics.matrix-path-inverse-two",
+        "mathematics.matrix-path-gaussian-four"
+      ],
+      "title": {
+        "pl": "Odwrotna 3×3 i 4×4 — Gauss–Jordan",
+        "en": "3×3 and 4×4 inverse — Gauss–Jordan"
+      },
+      "objective": {
+        "pl": "Redukuj [A|I] do [I|A⁻¹], stosując operacje do całego wiersza.",
+        "en": "Reduce [A|I] to [I|A⁻¹], applying operations to the entire row."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-four-gauss-jordan",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Zaczynamy od dwóch bloków [A|Iₙ] z tym samym n. Każda operacja wierszowa jest mnożeniem z lewej przez odwracalną macierz elementarną E. Po kolejnych operacjach oba bloki są [EA|E] (E oznacza tutaj iloczyn wszystkich wykonanych macierzy elementarnych). Jeśli EA=Iₙ, to E=A⁻¹, więc prawa część jest poszukiwaną odwrotnością. Gauss–Jordan usuwa elementy także nad pivotem i skaluje pivot do 1. Nie używaj operacji kolumnowych na [A|I] w tym algorytmie. Jeżeli lewy blok nie może stać się Iₙ, odwrotność nie istnieje.",
+            "en": "Start with two blocks [A|Iₙ] of the same order n. Each row operation multiplies on the left by an invertible elementary matrix E. After successive operations the blocks are [EA|E] (E here is the product of all performed elementary matrices). If EA=Iₙ then E=A⁻¹, so the right block is the desired inverse. Gauss–Jordan also eliminates above pivots and scales each pivot to 1. Do not use column operations on [A|I] in this algorithm. If the left block cannot become Iₙ, no inverse exists."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M12"
+        ],
+        "decision": "EXTEND",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-inverse-adjugate",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-inverse-adjugate",
+      "skillId": "mathematics.matrix-path-inverse-adjugate",
+      "prerequisites": [
+        "mathematics.matrix-path-inverse-two",
+        "mathematics.matrix-path-inverse-gauss-jordan",
+        "mathematics.matrix-path-laplace"
+      ],
+      "title": {
+        "pl": "Odwrotna przez dopełnienia algebraiczne",
+        "en": "Inverse by adjugate"
+      },
+      "objective": {
+        "pl": "Wyjaśnij konstrukcję adj(A) i oblicz odwrotność z det(A)≠0.",
+        "en": "Explain the adjugate construction and find the inverse when det(A)≠0."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-two",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-four-gauss-jordan",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Dla odwracalnej macierzy kwadratowej n≥2 najpierw oblicz det A≠0. Dla każdej pozycji (i,j) wyznacz Cᵢⱼ=(−1)^(i+j)det Aᵢⱼ. Zbierz te liczby w macierz C dopełnień. Następnie transponuj ją: adj(A)=Cᵀ. Macierz odwrotna A⁻¹=adj(A)/det A: skalar 1/det A mnoży każdy element. Dlaczego? (A·Cᵀ)ᵢⱼ jest sumą elementów i-tego wiersza A razy dopełnienia j-tego wiersza. Gdy i=j, to rozwinięcie Laplace'a daje det A; gdy i≠j, to rozwinięcie wyznacznika z dwoma równymi wierszami daje 0. Zatem A·Cᵀ=det(A)Iₙ. Ponieważ det A≠0, podzielenie przez det A daje odwrotność. Dla 2×2 odzyskujesz znany wzór, a dla 1×1 odwrotność [1/a] przy a≠0.",
+            "en": "For an invertible square matrix of order n≥2 first find det A≠0. At each position (i,j) calculate Cᵢⱼ=(−1)^(i+j)det Aᵢⱼ. Collect these in cofactor matrix C. Then transpose it: adj(A)=Cᵀ. The inverse is A⁻¹=adj(A)/det A: scalar 1/det A multiplies every entry. Why? Entry (i,j) of A·Cᵀ is the sum of entries of row i of A times cofactors of row j. If i=j, Laplace expansion gives det A; if i≠j, expansion of a determinant with two identical rows gives 0. Hence A·Cᵀ=det(A)Iₙ. Since det A≠0, dividing by det A yields the inverse. For 2×2 this recovers the familiar formula; for 1×1 the inverse is [1/a] when a≠0."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            },
+            "correction": {
+              "pl": "Nie pomijaj transpozycji C: dopełnienia w ogólności nie są jeszcze macierzą dołączoną.",
+              "en": "Do not omit transposing C: the cofactor matrix is generally not yet the adjugate."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          },
+          "prompt": {
+            "pl": "Na macierzy z istniejącego zadania wypisz macierz dopełnień C, następnie Cᵀ. Wynik porównaj z obliczoną przez silnik odwrotnością.",
+            "en": "For the matrix from the existing exercise write cofactor matrix C, then Cᵀ. Compare your result with the inverse from the engine."
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M12"
+        ],
+        "decision": "NEW",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Odpowiedź końcowa jest dostępna, ale rozwiązanie krokowe metodą dopełnień dla n≥3 i jego ocenianie niepotwierdzone. Nie przyznawaj opanowania metody na podstawie samego wyniku.",
+          "en": "The final answer is available, but a worked n≥3 adjugate solution and assessment of the method are unverified. Do not grant method mastery from the final answer alone."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-inverse-laws",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-inverse-laws",
+      "skillId": "mathematics.matrix-path-inverse-laws",
+      "prerequisites": [
+        "mathematics.matrix-path-inverse-gauss-jordan",
+        "mathematics.matrix-path-powers-commutator"
+      ],
+      "title": {
+        "pl": "Własności odwrotności, potęgi ujemne i sprzężenie",
+        "en": "Inverse laws, negative powers and conjugation"
+      },
+      "objective": {
+        "pl": "Użyj odwrotności w potędze ujemnej oraz zachowaj kolejność w iloczynach.",
+        "en": "Use the inverse in a negative power and preserve factor order."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-negative-square-two",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-negative-square-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-conjugation-two",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-conjugation-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Dla odwracalnych macierzy kwadratowych tego samego stopnia: (A⁻¹)⁻¹=A, (AB)⁻¹=B⁻¹A⁻¹, (Aᵀ)⁻¹=(A⁻¹)ᵀ, det(A⁻¹)=1/det A. Sprawdź np. (AB)(B⁻¹A⁻¹)=AIA⁻¹=I; kolejność odwróciła się, aby sąsiadowały B i B⁻¹. A⁰=Iₙ dla kwadratowej A, A^(−k)=(A⁻¹)^k dla k>0 wyłącznie gdy A odwracalna. W szczególnym przypadku A=I+N, N³=0, (I+N)(I−N+N²)=I+N³=I, więc A⁻¹=I−N+N². Nie wolno używać tego skrótu bez warunku N³=0. P⁻¹AP oraz PAP⁻¹ są różnymi wyrażeniami; wykonaj dokładnie kolejność z zadania, P musi być odwracalna.",
+            "en": "For invertible square matrices of the same order: (A⁻¹)⁻¹=A, (AB)⁻¹=B⁻¹A⁻¹, (Aᵀ)⁻¹=(A⁻¹)ᵀ, det(A⁻¹)=1/det A. For example (AB)(B⁻¹A⁻¹)=AIA⁻¹=I; the order reverses to place B next to B⁻¹. A⁰=Iₙ for square A, A^(−k)=(A⁻¹)^k for k>0 only when A is invertible. In the special case A=I+N, N³=0, (I+N)(I−N+N²)=I+N³=I, so A⁻¹=I−N+N². Do not use this shortcut without N³=0. P⁻¹AP and PAP⁻¹ are different expressions; follow the given order and require P invertible."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M04",
+          "M12"
+        ],
+        "decision": "EXTEND",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Osobna ocena wszystkich symbolicznych własności odwrotności niepotwierdzona.",
+          "en": "Dedicated assessment of all symbolic inverse identities is not verified."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-equation-scalar",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-equation-scalar",
+      "skillId": "mathematics.matrix-path-equation-scalar",
+      "prerequisites": [
+        "mathematics.matrix-path-matrix-laws",
+        "mathematics.beginner-equations"
+      ],
+      "title": {
+        "pl": "Równania z dodawaniem i skalarami",
+        "en": "Equations with addition and scalars"
+      },
+      "objective": {
+        "pl": "Izoluj X przez równe działania po obu stronach, bez macierzy odwrotnej gdy wystarcza skalar.",
+        "en": "Isolate X with equal operations on both sides, without an inverse when a scalar suffices."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-add",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-subtract",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-scale",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-worksheet-composites",
+          "difficulty": "medium",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Równanie macierzowe oznacza równość wymiarów i wszystkich odpowiadających pól. Jeśli obie strony mają zgodny wymiar, wolno dodać lub odjąć tę samą macierz, a także pomnożyć obie strony przez ten sam niezerowy skalar. Dla X+A=k(X−B) rozwiń prawą stronę: X+A=kX−kB. Odejmij X i dodaj kB do obu stron: A+kB=(k−1)X. Jeśli k≠1, pomnóż obie strony przez 1/(k−1): X=(A+kB)/(k−1). Jeśli k=1, warunek sprowadza się do A+B=0: gdy prawdziwy, każdy X właściwego wymiaru jest rozwiązaniem; w przeciwnym razie brak rozwiązań. Sprawdź podstawiając do pierwotnego równania.",
+            "en": "A matrix equation means equality of dimensions and every corresponding entry. With compatible shapes add/subtract the same matrix on both sides, or multiply both sides by the same nonzero scalar. For X+A=k(X−B), expand the right side: X+A=kX−kB. Subtract X and add kB on both sides: A+kB=(k−1)X. If k≠1, multiply by 1/(k−1): X=(A+kB)/(k−1). If k=1 the condition reduces to A+B=0: if true, every X of the required shape is a solution; otherwise there is no solution. Verify by substitution into the original equation."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            },
+            "correction": {
+              "pl": "Nie dziel przez k−1, gdy k=1. Nie wyznaczaj odwrotności macierzy, jeśli współczynnik przy X jest tylko skalarem.",
+              "en": "Do not divide by k−1 when k=1. Do not compute a matrix inverse when the coefficient of X is just a scalar."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M05"
+        ],
+        "decision": "NEW",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Powiązane ćwiczenia sprawdzają działania na macierzach, nie rozwiązanie X+A=k(X−B). Dedykowana rodzina i rozwiązania dla tego typu niepotwierdzone.",
+          "en": "Related tasks check matrix operations, not solving X+A=k(X−B). A dedicated family and worked solutions for this form are unverified."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-equation-left-right",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-equation-left-right",
+      "skillId": "mathematics.matrix-path-equation-left-right",
+      "prerequisites": [
+        "mathematics.matrix-path-inverse-gauss-jordan",
+        "mathematics.matrix-path-equation-scalar"
+      ],
+      "title": {
+        "pl": "Równania AX=B i XA=B",
+        "en": "Equations AX=B and XA=B"
+      },
+      "objective": {
+        "pl": "Rozróżnij stronę mnożenia przez odwrotność i sprawdź wynik w równaniu.",
+        "en": "Distinguish the side of inverse multiplication and verify by substitution."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-applications",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-right-applications",
+          "difficulty": "advanced",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-right-source-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-four-ax-equation",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-four-xa-equation",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M05",
+          "M13"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-equation-shift",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-equation-shift",
+      "skillId": "mathematics.matrix-path-equation-shift",
+      "prerequisites": [
+        "mathematics.matrix-path-equation-left-right",
+        "mathematics.matrix-path-special-matrices"
+      ],
+      "title": {
+        "pl": "Równania AX=kX+B i kX+A=BX",
+        "en": "Equations AX=kX+B and kX+A=BX"
+      },
+      "objective": {
+        "pl": "Zastąp skalar przez kI, wyłącz X i sprawdź odwracalność nowego współczynnika.",
+        "en": "Replace the scalar with kI, factor X and check the new coefficient is invertible."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-ax-shift",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-bx-shift",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-ax-shift-three",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-ax-shift-four",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M05",
+          "M13"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-equation-right-factor",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-equation-right-factor",
+      "skillId": "mathematics.matrix-path-equation-right-factor",
+      "prerequisites": [
+        "mathematics.matrix-path-equation-left-right",
+        "mathematics.matrix-path-matrix-laws"
+      ],
+      "title": {
+        "pl": "Wyłączanie X z lewej strony iloczynów",
+        "en": "Factoring X on the left of products"
+      },
+      "objective": {
+        "pl": "Rozwiąż równanie z X po lewej stronie dwóch różnych czynników macierzowych.",
+        "en": "Solve an equation with X on the left of two distinct matrix factors."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-right-applications",
+          "difficulty": "advanced",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-right-source-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-worksheet-composites",
+          "difficulty": "medium",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Jeżeli kXA=B+XC, to odejmij XC od obu stron: kXA−XC=B. Gdy wymiary są zgodne, kXA=X(kA), więc wspólny czynnik X jest z lewej: X(kA−C)=B. Oznacz D=kA−C. Jeśli D jest kwadratowa i odwracalna, pomnóż z prawej przez D⁻¹: XD D⁻¹=BD⁻¹, więc X=BD⁻¹. Nie wolno zamienić kolejności na D⁻¹B. Jeśli D jest osobliwa, ta metoda nie rozstrzyga istnienia ani liczby rozwiązań; użyj układu równań dla wierszy X. Sprawdź oba pierwotne iloczyny po podstawieniu.",
+            "en": "If kXA=B+XC, subtract XC from both sides: kXA−XC=B. For compatible shapes kXA=X(kA), so the common factor X is on the left: X(kA−C)=B. Write D=kA−C. If D is square and invertible, multiply on the right by D⁻¹: XD D⁻¹=BD⁻¹, so X=BD⁻¹. Do not reverse the order to D⁻¹B. If D is singular, this method does not decide existence or number of solutions; use systems for the rows of X. Verify both original products by substitution."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M05",
+          "M13"
+        ],
+        "decision": "NEW",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Brak potwierdzonej oceny pełnego równania kXA=B+XC; istniejące zadania XA=B ćwiczą ostatni krok.",
+          "en": "Full assessment of kXA=B+XC is unverified; existing XA=B tasks exercise the last step."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-equation-two-sided",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-equation-two-sided",
+      "skillId": "mathematics.matrix-path-equation-two-sided",
+      "prerequisites": [
+        "mathematics.matrix-path-equation-left-right",
+        "mathematics.matrix-path-inverse-laws"
+      ],
+      "title": {
+        "pl": "Równania AXB=C",
+        "en": "Equations AXB=C"
+      },
+      "objective": {
+        "pl": "Izoluj X przez poprawne mnożenie z lewej i prawej, przy dwóch odwracalnych macierzach.",
+        "en": "Isolate X by correct left and right multiplication when both matrices are invertible."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-axb",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-axb-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M05",
+          "M13"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-equation-inverse-expression",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-equation-inverse-expression",
+      "skillId": "mathematics.matrix-path-equation-inverse-expression",
+      "prerequisites": [
+        "mathematics.matrix-path-equation-scalar",
+        "mathematics.matrix-path-inverse-gauss-jordan"
+      ],
+      "title": {
+        "pl": "Równania z odwrotnością wyrażenia",
+        "en": "Equations involving the inverse of an expression"
+      },
+      "objective": {
+        "pl": "Odwróć obie strony, następnie izoluj X, sprawdź warunki i podstaw wynik.",
+        "en": "Invert both sides, isolate X, check conditions and substitute the result."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-inverse-plus",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Rozróżnij (A+kX)⁻¹=B od A⁻¹+kX=B. W pierwszym równaniu odwrócenie obu stron wymaga B odwracalnej; wtedy A+kX=B⁻¹. W drugim A musi być odwracalna, ale nie trzeba odwracać B: odejmij A⁻¹ od obu stron. Dla k≠0 wyniki to odpowiednio (B⁻¹−A)/k oraz (B−A⁻¹)/k. Gdy k=0, równanie nie zawiera X w istotny sposób: należy sprawdzić stały warunek i dziedzinę. Sprawdź dokładnie, do czego należy wykładnik −1.",
+            "en": "Distinguish (A+kX)⁻¹=B from A⁻¹+kX=B. In the first equation inverting both sides requires B invertible, giving A+kX=B⁻¹. In the second A must be invertible, but B need not be inverted: subtract A⁻¹ from both sides. For k≠0 the respective results are (B⁻¹−A)/k and (B−A⁻¹)/k. If k=0, X does not materially occur: check the constant condition and domain. Read exactly what exponent −1 applies to."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            },
+            "correction": {
+              "pl": "Nie rozszerzaj potęgi −1 na składnik X, jeśli zapis A⁻¹+kX nie zawiera nawiasu obejmującego sumę.",
+              "en": "Do not extend exponent −1 to X if A⁻¹+kX has no parentheses covering the sum."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M05",
+          "M13"
+        ],
+        "decision": "EXTEND",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Osobna rodzina A⁻¹+kX=B niepotwierdzona; istniejąca rodzina obejmuje odwrotność sumy.",
+          "en": "A separate A⁻¹+kX=B family is unverified; the existing family covers inverse of a sum."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-coupled-scalar",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-coupled-scalar",
+      "skillId": "mathematics.matrix-path-coupled-scalar",
+      "prerequisites": [
+        "mathematics.matrix-path-equation-scalar",
+        "mathematics.matrix-path-determinant-two"
+      ],
+      "title": {
+        "pl": "Dwie niewiadome macierze — współczynniki skalarne",
+        "en": "Two unknown matrices — scalar coefficients"
+      },
+      "objective": {
+        "pl": "Rozwiąż parę równań dla X,Y przez eliminację lub układy komórkowe.",
+        "en": "Solve two equations for X,Y by elimination or entrywise systems."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-coupled-equations",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-coupled-equations",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-coupled-equations",
+          "difficulty": "expert",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "explanation": {
+            "pl": "Dla aX+bY=P i cX+dY=Q przy wszystkich macierzach tego samego wymiaru każda pozycja tworzy taki sam układ dwóch współczynników z innymi prawymi stronami. Pomnóż pierwsze równanie przez d, drugie przez b i odejmij: (ad−bc)X=dP−bQ. Analogicznie c razy pierwsze odjęte od a razy drugiego daje (ad−bc)Y=aQ−cP. Jeśli ad−bc≠0, dzielimy każdy element przez ten skalar. Metoda działa dla dowolnego wspólnego wymiaru, nie tylko 2×2. Jeśli ad−bc=0, nie dzielimy; trzeba rozstrzygnąć zgodność układów komórkowych.",
+            "en": "For aX+bY=P and cX+dY=Q with all matrices of the same shape, every entry forms the same coefficient system with different right-hand sides. Multiply the first equation by d and the second by b and subtract: (ad−bc)X=dP−bQ. Similarly subtract c times the first equation from a times the second to get (ad−bc)Y=aQ−cP. If ad−bc≠0 divide each entry by that scalar. This works for any common dimensions, not only 2×2. If ad−bc=0 do not divide; check consistency of the entrywise systems."
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M05"
+        ],
+        "decision": "EXTEND",
+        "assessment": "partial",
+        "missingAssessment": {
+          "pl": "Katalogowa rodzina ma X,Y wymiaru 2×2 i jednoznaczne rozwiązanie; 3×3 oraz osobliwe układy niepotwierdzone.",
+          "en": "The catalog family has 2×2 X,Y and a unique solution; 3×3 and singular coupled cases are unverified."
+        }
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-coupled-matrix",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-coupled-matrix",
+      "skillId": "mathematics.matrix-path-coupled-matrix",
+      "prerequisites": [
+        "mathematics.matrix-path-coupled-scalar",
+        "mathematics.matrix-path-equation-two-sided"
+      ],
+      "title": {
+        "pl": "Dwie niewiadome macierze — współczynniki macierzowe",
+        "en": "Two unknown matrices — matrix coefficients"
+      },
+      "objective": {
+        "pl": "Rozwiąż istniejące zadania z macierzowymi współczynnikami i zachowaj stronę mnożenia.",
+        "en": "Solve existing matrix-coefficient tasks while preserving the multiplication side."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-coefficient-coupled-equations",
+          "difficulty": "medium",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-coefficient-coupled-equations",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M05"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-rank-capelli",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-rank-capelli",
+      "skillId": "mathematics.matrix-path-rank-capelli",
+      "prerequisites": [
+        "mathematics.matrix-path-rank-elimination",
+        "mathematics.matrix-path-equation-left-right"
+      ],
+      "title": {
+        "pl": "Rząd a liczba rozwiązań",
+        "en": "Rank and solution counts"
+      },
+      "objective": {
+        "pl": "Powiąż rząd A i [A|b] z klasyfikacją układu, jako przygotowanie do następnego działu.",
+        "en": "Connect ranks of A and [A|b] to system classification as a bridge to the next topic."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "capelli-matrices",
+          "difficulty": "hard",
+          "category": "systems"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "capelli-given-ranks",
+          "difficulty": "easy",
+          "category": "systems"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "capelli-free-parameters",
+          "difficulty": "easy",
+          "category": "systems"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M14"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    },
+    {
+      "id": "mathematics.matrix-path-mixed",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.matrix-path-mixed",
+      "skillId": "mathematics.matrix-path-mixed",
+      "prerequisites": [
+        "mathematics.matrix-path-chains",
+        "mathematics.matrix-path-determinant-strategy",
+        "mathematics.matrix-path-rank-minors",
+        "mathematics.matrix-path-inverse-adjugate",
+        "mathematics.matrix-path-inverse-laws",
+        "mathematics.matrix-path-equation-shift",
+        "mathematics.matrix-path-equation-right-factor",
+        "mathematics.matrix-path-equation-inverse-expression",
+        "mathematics.matrix-path-coupled-matrix",
+        "mathematics.matrix-path-rank-capelli",
+        "mathematics.matrix-path-radical-determinants"
+      ],
+      "title": {
+        "pl": "Zadania mieszane — wybór metody",
+        "en": "Mixed practice — method selection"
+      },
+      "objective": {
+        "pl": "Rozpoznaj typ problemu, wybierz właściwą metodę i sprawdź założenia przed obliczeniami.",
+        "en": "Recognize the problem type, choose an appropriate method and check assumptions before calculation."
+      },
+      "practice": [
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rectangular-evaluation",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-commutator-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-dense-four",
+          "difficulty": "hard",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "determinant-gaussian-pivot-five",
+          "difficulty": "hard",
+          "category": "determinants"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "inverse-three",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-axb",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-coefficient-coupled-equations",
+          "difficulty": "hard",
+          "category": "matrices"
+        },
+        {
+          "subject": "mathematics",
+          "familyId": "matrix-rank-five-four",
+          "difficulty": "hard",
+          "category": "matrices"
+        }
+      ],
+      "stages": [
+        {
+          "id": "foundations",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "solution.action",
+              "solution.reason"
+            ]
+          },
+          "typicalError": {
+            "reference": {
+              "kind": "existing-practice",
+              "source": "lesson.practice",
+              "purpose": "attempted-variant",
+              "parts": [
+                "hint",
+                "nextHint",
+                "diagnostics"
+              ]
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices"
+            ]
+          }
+        },
+        {
+          "id": "example",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "worked-variant",
+            "parts": [
+              "question",
+              "matrices",
+              "solution.steps",
+              "solution.answer"
+            ]
+          }
+        },
+        {
+          "id": "guided",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-guided",
+            "parts": [
+              "question",
+              "matrices",
+              "hint",
+              "nextHint",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        },
+        {
+          "id": "independent",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "two-fresh-independent",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          },
+          "methodPrompt": {
+            "pl": "Na kartce uzasadnij wybór działania i sprawdź warunki jego wykonalności. Porównaj z uzasadnieniem po oddaniu odpowiedzi.",
+            "en": "On paper justify your operation and check its applicability conditions. Compare with the reasoning after submitting."
+          }
+        },
+        {
+          "id": "retention",
+          "reference": {
+            "kind": "existing-practice",
+            "source": "lesson.practice",
+            "purpose": "fresh-delayed",
+            "parts": [
+              "question",
+              "matrices",
+              "answerSpec",
+              "solution.steps",
+              "diagnostics"
+            ]
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      },
+      "coverage": {
+        "competencies": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06",
+          "M07",
+          "M08",
+          "M09",
+          "M10",
+          "M11",
+          "M12",
+          "M13",
+          "M14"
+        ],
+        "decision": "REUSE",
+        "assessment": "candidate"
+      }
+    }
+  ]
+}
