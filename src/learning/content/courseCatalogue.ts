@@ -31,7 +31,7 @@ export function courseGroup(entry: CourseRecord) {
   if (entry.id.startsWith("mathematics.integration-multivar-")) return "multivariable";
   const family = allTemplates.find(template => template.id === entry.familyRefs[0]?.familyId);
   if (family && (entry.catalogBacked || family.category === "sequence-limits")) return family.category;
-  if (/(?:sequence|ratio|limit|conjugate|euler|geometric|convergence)/.test(entry.id)) return "sequence-limits";
+  if (/(?:^|-)(?:sequence|ratio|limits?|conjugate|euler|geometric|convergence)(?:-|$)/.test(entry.id)) return "sequence-limits";
   return "foundations";
 }
 export const courseGroups = new Map<string, CourseRecord[]>();

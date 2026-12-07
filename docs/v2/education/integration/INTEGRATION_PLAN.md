@@ -133,3 +133,9 @@ The standalone CLI explicitly reports PENDING_EXTERNAL_ARTIFACT if the matrix ar
 ## 6. PM approval needed
 
 Approve the central reference-map contract as the sole integration handoff; accept #355 and the #356 dependency independently. Reconcile any previously scheduled per-subject EDU tasks and stop authoring overlapping courses. Assign the common resolver/lesson-runner work to Codex, then integrate existing resources and close only demonstrated gaps. Do not merge this draft or publish any proposed lesson as part of this task.
+
+## INT-03 implementation against #358
+
+This handoff above records the #359 design. The runtime has reconciled its references with #358, including 34 matrix lessons and the pruned beginner content. The generated registry catalogue contains 112 mathematics routes with existing stable lesson and skill IDs. In reference routes, family and level selectors resolve actual task pools. The original course scope retains its reviewed defaults. Supplementary families already in the map can be practised with a numeric grader and bounded evidence. Mixed and related-only references retain their existing purpose. Statistics opens the six native bindings and keeps ten topics planned.
+
+The 64 competency associations and their original 14 bounded / 50 partial classifications retain the source index status. Numeric grading, a catalog-backed route and written-method mastery are distinct. The map contains no exercise copies. V2 review eligibility remains the existing linear sequence pilot.

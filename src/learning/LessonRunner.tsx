@@ -92,9 +92,9 @@ function ReferencePractice({ defaults, available, skillId, context, onDraftChang
     {variants.length > 0 && <EvidencePractice key={selected} variants={variants} skillId={skillId}
       context={target && context === "independent" && !defaults.some(item => item.familyId === target.familyId && item.difficulty === target.difficulty) ? "guided" : context}
       onDraftChange={value => { setDirty(value); onDraftChange(value); }} showSolution={showSolution} />}
-    {(available.length > 1 || (available.length === 1 && defaults.length === 0)) && <label className="lesson-types">
-      {en ? "Task types" : "Typy zadań"}
-      <select value={selected} onChange={event => {
+    {(available.length > 1 || (available.length === 1 && defaults.length === 0)) && <div className="lesson-types">
+      <label htmlFor="lesson-task-type">{en ? "Task types" : "Typy zadań"}</label>
+      <select id="lesson-task-type" value={selected} onChange={event => {
         if (dirty && !window.confirm(lessonCopy[locale].discard)) return;
         setSelected(event.currentTarget.value);
       }}>
@@ -108,7 +108,7 @@ function ReferencePractice({ defaults, available, skillId, context, onDraftChang
           </optgroup>;
         })}
       </select>
-    </label>}
+    </div>}
   </>;
 }
 
@@ -306,7 +306,8 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
         <p><MathNotation text={stage.typicalError.incorrect} /></p>
         <p>{stage.typicalError.correction[locale]}</p>
       </details>
-      {lesson.prerequisites.length > 0 && <details>
+    </>}
+    {point.stageId === "foundations" && lesson.prerequisites.length > 0 && <details>
         <summary>{c.prereq}</summary>
         <ul>{lesson.prerequisites.map(id => {
           const prerequisite = courseByContent.get(id)!;
@@ -315,7 +316,6 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
           </button></li>;
         })}</ul>
       </details>}
-    </>}
     {stage?.id === "intuition" && <>
       <p>{stage.prompt[locale]}</p>
       {stageDefinition.labPresetId && <Suspense fallback={null}><MathematicsLab preset={stageDefinition.labPresetId} locale={locale} /></Suspense>}
