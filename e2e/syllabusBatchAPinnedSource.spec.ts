@@ -121,8 +121,8 @@ test("#151 M07 exact displayed Sarrus source variant "+width+" "+(en?"EN":"PL"),
   await checked(page,en,"correct");
   await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
   await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-  const solution=await page.locator(".solution-panel").innerText();
-  expect(solution).toContain(f(answer).replaceAll("−","-").replaceAll("-","−").slice(0,2));
+  await expect(page.locator(".solution-final .solution-answer math"))
+    .toHaveAttribute("aria-label",f(answer).replaceAll("-","−"));
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
   expect(errors).toEqual([]);
 });

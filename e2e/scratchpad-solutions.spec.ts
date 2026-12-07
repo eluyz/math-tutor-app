@@ -20,13 +20,15 @@ for (const { name, viewport } of [
 ]) test.describe(`MT-EDU-002A — ${name}`, () => {
   test.use({ viewport, hasTouch: name !== "desktop" }); test.setTimeout(60_000);
   const external = new WeakMap<Page, string[]>();
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async ({ page }, info) => {
     const requests: string[] = []; external.set(page, requests);
     page.on("request", (request) => { if (!["127.0.0.1", "localhost"].includes(new URL(request.url()).hostname)) requests.push(request.url()); });
     await page.addInitScript(() => { Date.now = () => 42; });
     await page.goto("/");
     await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();
-    await page.getByRole("button", { name: "Pokaż brudnopis", exact: true }).click();
+    if (info.tags.includes("@legacy-pad")) {
+      await page.getByRole("button", { name: "Pokaż brudnopis", exact: true }).click();
+    }
   });
   test.afterEach(async ({ page }) => {
     expect(external.get(page)).toEqual([]);
@@ -226,7 +228,11 @@ for (const { name, viewport } of [
     await expect(page.locator(".solution-panel li")).toHaveCount(0); await expect(page.locator(".solution-final")).toHaveCount(0);
     await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).focus(); await page.keyboard.press("Enter");
     await expect(page.locator(".solution-panel li")).toHaveCount(1); await expect(page.locator(".solution-panel h5")).toBeFocused();
-    await page.keyboard.press("Tab"); await page.keyboard.press("Enter"); await expect(page.locator(".solution-panel li")).toHaveCount(2);
+    const nextStep = page.getByRole("button", { name: "Następny krok", exact: true });
+    await page.keyboard.press("Tab");
+    if (await page.locator(".solution-panel math:focus").count()) await page.keyboard.press("Tab");
+    await expect(nextStep).toBeFocused();
+    await page.keyboard.press("Enter"); await expect(page.locator(".solution-panel li")).toHaveCount(2);
     await page.getByRole("button", { name: "Pokaż wszystkie kroki", exact: true }).click();
     await expect(page.locator(".solution-final .solution-answer")).toHaveText(right.replace(/-/g, "−"));
     await page.getByRole("button", { name: "Matematyka na studia", exact: true }).click();
