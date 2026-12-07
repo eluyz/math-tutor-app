@@ -13,7 +13,7 @@ describe("sequence approach", () => {
     expect(sequenceAt(100).distance).toBe(0.01);
     expect(sequenceAt(101).distance).toBeLessThan(0.01);
   });
-  it.each([0, -1, 1.5, Infinity, NaN])("rejects n=%s", n => expect(() => sequenceAt(n)).toThrow(RangeError));
+  it.each([0, -1, 1.5, 121, Infinity, NaN])("rejects n=%s", n => expect(() => sequenceAt(n)).toThrow(RangeError));
 });
 
 describe("parabola tangent", () => {

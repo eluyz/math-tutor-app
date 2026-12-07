@@ -126,6 +126,10 @@ const sequenceStageTitles = {
 const extraLabs: Readonly<Record<string, LabPresetId>> = {
   "mathematics.matrix-path-determinant-two": "determinant-orientation",
   "mathematics.integration-system-classification": "line-intersections",
+  "mathematics.beginner-functions": "graph-domain-range",
+  "mathematics.integration-function-domain": "graph-domain-range",
+  "mathematics.integration-limit-continuity": "one-sided-hole",
+  "mathematics.integration-multivar-extrema": "bowl-saddle-slices",
 };
 
 export const learningRegistry = {

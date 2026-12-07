@@ -13,6 +13,10 @@ const labNames: Record<LabPresetId, LocalizedText> = {
   "linear-left-sum": { pl: "Całka i pole", en: "Integral and area" },
   "determinant-orientation": { pl: "Macierze i wyznaczniki", en: "Matrices and determinants" },
   "line-intersections": { pl: "Układy równań", en: "Systems of equations" },
+  "graph-domain-range": { pl: "Funkcje i wykresy", en: "Functions and graphs" },
+  "one-sided-hole": { pl: "Granice funkcji i ciągłość", en: "Function limits and continuity" },
+  "bowl-saddle-slices": { pl: "Funkcje dwóch zmiennych i ekstrema", en: "Two-variable functions and extrema" },
+  "outlier-and-frequency": { pl: "Wartości odstające i statystyki", en: "Outliers and statistics" },
 };
 const MathematicsLab = lazy(() => import("../learning/labs").then(module => ({ default: module.MathematicsLab })));
 
@@ -62,7 +66,9 @@ export function StudioPanels({ route, locale, bookmark, lastLesson, onNavigate, 
   const subjectDetails = subjectCopy[locale].subjects[subject];
   const plannedSubject = learningRegistry.subjects[subject] === "planned";
 
-  const [labIndex, selectLab] = useState(0);
+  const [selectedLab, selectLab] = useState<LabPresetId>("sequence-approach");
+  const presets = labPresetIds.filter(id => subject === "statistics" ? id === "outlier-and-frequency" : id !== "outlier-and-frequency");
+  const lab = presets.find(id => id === selectedLab) ?? presets[0];
   const practice = () => onNavigate(subject, "practice");
 
   if (view === "home") {
@@ -115,11 +121,11 @@ export function StudioPanels({ route, locale, bookmark, lastLesson, onNavigate, 
             : <>{topic.title[locale]} <small>{c.planned}</small></>}
         </li>)}</ul>
       : <p>{c.noCourse}</p>)}
-    {view === "lab" && (subject === "mathematics" ? <>
-      <div className="studio-actions">
-        {labPresetIds.map((id, index) => <button key={id} aria-pressed={labIndex === index} onClick={() => selectLab(index)}>{labNames[id][locale]}</button>)}
-      </div>
-      <Suspense fallback={null}><MathematicsLab key={labPresetIds[labIndex]} preset={labPresetIds[labIndex]} locale={locale} /></Suspense>
+    {view === "lab" && (!plannedSubject ? <>
+      {presets.length > 1 && <div className="studio-actions">
+        {presets.map(id => <button key={id} aria-pressed={lab === id} onClick={() => selectLab(id)}>{labNames[id][locale]}</button>)}
+      </div>}
+      <Suspense fallback={null}><MathematicsLab key={lab} preset={lab} locale={locale} /></Suspense>
     </> : <p>{c.noLab}</p>)}
     {view === "review" && (subject === "mathematics" ? <Suspense fallback={null}><ReviewQueue onDraftChange={onDraftChange} /></Suspense> : <>
       <p>{c.reviewInfo}</p>

@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from "react";
 import type { Locale } from "../../../locales/types";
 import { coefficientMin, coefficientMax, type Entries, type Pair } from "./model";
-import { Frame } from "../presentation";
+import { Frame, Slider } from "../presentation";
 export { Readings } from "../presentation";
 import "./local.css";
 
@@ -10,15 +10,16 @@ export type LabProps = {locale: Locale};
 export function LabFrame(props: React.ComponentProps<typeof Frame>) {
   return <Frame {...props} className="mt-lab-linear" />;
 }
-export function Controls({values,labels,onChange}: {values:Entries;labels:readonly string[];onChange:(v:Entries)=>void}) {
-  return <div className="mt-linear-controls">{values.map((value,i)=>
-    <label key={i} className="mt-lab-control">{labels[i]}: <strong>{value}</strong>
-      <input type="range" min={coefficientMin} max={coefficientMax} step={1} value={value}
-        aria-valuetext={String(value)} onChange={event=>{
-          const next = [...values] as [number,number,number,number];
-          next[i] = Number(event.currentTarget.value); onChange(next);
-        }} />
-    </label>)}</div>;
+export function Controls({ locale, values, labels, onChange }: LabProps & {
+  values: Entries; labels: readonly string[]; onChange: (value: Entries) => void;
+}) {
+  return <div className="mt-linear-controls">{values.map((value, i) =>
+    <Slider key={i} locale={locale} label={labels[i]} value={value} min={coefficientMin} max={coefficientMax}
+      change={selected => {
+        const next = [...values] as [number, number, number, number];
+        next[i] = selected;
+        onChange(next);
+      }} />)}</div>;
 }
 type Projection = (v:number)=>number;
 export function SquarePlot({extent,ticks,children}:{extent:number;ticks:readonly number[];children:(X:Projection,Y:Projection)=>ReactNode}) {

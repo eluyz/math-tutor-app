@@ -27,7 +27,7 @@ export const stageIds = [
 ] as const;
 export type StageId = (typeof stageIds)[number];
 
-export const labPresetIds = ["sequence-approach", "parabola-tangent", "linear-left-sum", "determinant-orientation", "line-intersections"] as const;
+export const labPresetIds = ["sequence-approach", "parabola-tangent", "linear-left-sum", "determinant-orientation", "line-intersections", "graph-domain-range", "one-sided-hole", "bowl-saddle-slices", "outlier-and-frequency"] as const;
 export type LabPresetId = (typeof labPresetIds)[number];
 
 export type LessonStage = Readonly<{

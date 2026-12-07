@@ -28,7 +28,7 @@ export function LimitLab({locale}:LabProps){
           {(X,Y)=><>
             <path className="mt-lab-curve" d={pathFor([[-1.2,c-1.2],[0,c]],X,Y)}/>
             <path className="mt-lab-reference" d={pathFor([[0,c+j],[1.2,c+j+1.2]],X,Y)}/>
-            {[...new Set([m.left,m.right])].map(v=><circle key={v} className="mt-remaining-open" cx={X(0)} cy={Y(v)} r="4"/>)}
+            {[...new Set([m.left,m.right])].filter(v => v !== p).map(v=><circle key={v} className="mt-remaining-open" cx={X(0)} cy={Y(v)} r="4"/>)}
             {p!==null&&<circle className="mt-lab-point" cx={X(0)} cy={Y(p)} r="4"/>}
             <circle className="mt-remaining-marker" cx={X(m.x)} cy={Y(num(m.value))} r="3"/>
           </>}

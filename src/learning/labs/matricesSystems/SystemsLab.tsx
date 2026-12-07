@@ -23,7 +23,7 @@ export function SystemsLab({locale}:LabProps) {
     explanation={t("Rozwiązanie spełnia oba równania jednocześnie. Odejmując równania otrzymujemy (m₁−m₂)x = b₂−b₁. Jeśli m₁≠m₂, istnieje jeden punkt. Przy równych nachyleniach różne wyrazy wolne dają sprzeczność, a równe – tę samą prostą. Laboratorium nie obejmuje prostych pionowych.","A solution satisfies both equations simultaneously. Subtracting gives (m₁−m₂)x = b₂−b₁. If m₁≠m₂ there is one point. Equal slopes and different intercepts are inconsistent; equal slopes and intercepts give the same line. This lab excludes vertical lines.")}
     question={t("Ile rozwiązań mają y = 2x + 1 i y = 2x − 1? Co zmieni zastąpienie −1 przez +1?","How many solutions do y = 2x + 1 and y = 2x − 1 have? What changes if −1 is replaced by +1?")}
     answer={t("Najpierw brak rozwiązań: proste są równoległe i różne. Po zmianie pokrywają się, więc rozwiązań jest nieskończenie wiele.","First there are no solutions: the lines are distinct and parallel. After the change they coincide, so there are infinitely many solutions.")}>
-    <Controls values={values} labels={[t("Nachylenie m₁","Slope m₁"),t("Wyraz wolny b₁","Intercept b₁"),t("Nachylenie m₂","Slope m₂"),t("Wyraz wolny b₂","Intercept b₂")]} onChange={setValues}/>
+    <Controls locale={locale} values={values} labels={[t("Nachylenie m₁","Slope m₁"),t("Wyraz wolny b₁","Intercept b₁"),t("Nachylenie m₂","Slope m₂"),t("Wyraz wolny b₂","Intercept b₂")]} onChange={setValues}/>
     <div className="mt-linear-actions">
       <button type="button" onClick={()=>setValues(systemInitial)}>{t("Jedno rozwiązanie","One solution")}</button>
       <button type="button" onClick={()=>setValues([1,1,1,-1])}>{t("Brak rozwiązań","No solutions")}</button>

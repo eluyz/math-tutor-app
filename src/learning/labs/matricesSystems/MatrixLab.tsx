@@ -18,7 +18,7 @@ export function MatrixLab({locale}:LabProps) {
     explanation={t("Kolumny macierzy są wektorami. Wyznacznik to pole ze znakiem, a pole geometryczne wynosi |det A|. Gdy det A = 0, wektory są liniowo zależne; równoległobok zapada się do odcinka lub punktu.","The matrix columns are vectors. The determinant is signed area, while geometric area is |det A|. When det A = 0, the vectors are linearly dependent; the parallelogram collapses to a segment or point.")}
     question={t("Czy det A = 0 oznacza, że wszystkie elementy macierzy są zerami? Podaj przykład.","Does det A = 0 mean that all matrix entries are zero? Give an example.")}
     answer={t("Nie. Dla u = (1; 1), v = (2; 2) mamy v = 2u, więc det A = 1·2 − 2·1 = 0, mimo że żaden element nie jest zerem.","No. For u = (1; 1), v = (2; 2), v = 2u, so det A = 1·2 − 2·1 = 0 although no entry is zero.")}>
-    <Controls values={values} labels={["uₓ = a","uᵧ = c","vₓ = b","vᵧ = d"]} onChange={setValues}/>
+    <Controls locale={locale} values={values} labels={["uₓ = a","uᵧ = c","vₓ = b","vᵧ = d"]} onChange={setValues}/>
     <div className="mt-linear-actions">
       <button type="button" onClick={()=>setValues(swapColumns)}>{t("Zamień kolumny","Swap columns")}</button>
       <button type="button" onClick={()=>setValues([1,1,2,2])}>{t("Wektory zależne","Dependent vectors")}</button>

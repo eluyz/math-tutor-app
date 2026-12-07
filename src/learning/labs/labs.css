@@ -49,3 +49,5 @@
   .mt-lab-readings > div { padding: 5px 8px; }
   .mt-lab-linear .mt-linear-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
 }
+.mt-lab-secant-marker { fill: var(--ui-surface); stroke: var(--ui-focus); stroke-width: 1.5; }
+.mt-lab-zero-rectangle { fill: none; stroke: var(--ui-accent); stroke-width: 3; stroke-dasharray: 6 3; }

@@ -1,30 +1,15 @@
 import { useId,type ReactNode } from "react";
 import type { Locale } from "../../../locales/types";
 import type { Pair } from "./model";
-import "../labs.css";
+import { Frame as SharedFrame, type FrameProps } from "../presentation";
+export { Readings, Slider } from "../presentation";
 import "./remaining.css";
 
 export type LabProps={locale:Locale};
 export const tr=(l:Locale,pl:string,en:string)=>l==="pl"?pl:en;
 export const fmt=(l:Locale,v:number)=>new Intl.NumberFormat(l,{maximumFractionDigits:6}).format(v);
-export function Frame({locale,title,formula,prediction,explanation,question,answer,children}:LabProps&{
-  title:string;formula:ReactNode;prediction:string;explanation:string;question:string;answer:string;children:ReactNode;
-}){
-  const id=useId();
-  return <section className="mt-lab mt-remaining-lab" lang={locale} aria-labelledby={id}>
-    <h2 id={id}>{title}</h2><p className="mt-lab-formula">{formula}</p><p>{prediction}</p>{children}
-    <p>{explanation}</p><div className="mt-lab-check"><h3>{tr(locale,"Sprawdź zrozumienie","Check your understanding")}</h3>
-      <p>{question}</p><details><summary>{tr(locale,"Pokaż wyjaśnienie","Show explanation")}</summary><p>{answer}</p></details>
-    </div>
-  </section>;
-}
-export function Slider({locale,label,value,min,max,step=1,change}:LabProps&{label:string;value:number;min:number;max:number;step?:number;change:(n:number)=>void}){
-  return <label className="mt-lab-control">{label}: <strong>{fmt(locale,value)}</strong>
-    <input type="range" min={min} max={max} step={step} value={value} aria-valuetext={fmt(locale,value)} onChange={e=>change(Number(e.currentTarget.value))}/>
-  </label>;
-}
-export function Readings({items}:{items:readonly (readonly [string,ReactNode])[]}){
-  return <dl className="mt-lab-readings" aria-live="polite" aria-atomic="true">{items.map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>;
+export function Frame(props: FrameProps) {
+  return <SharedFrame {...props} className="mt-remaining-lab" />;
 }
 type Projection=(n:number)=>number;
 export type Bounds=readonly [number,number,number,number];

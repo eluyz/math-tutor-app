@@ -7,6 +7,7 @@ function positiveInteger(n: number) {
 }
 export function sequenceAt(n: number) {
   positiveInteger(n);
+  if (n > sequenceRange.max) throw new RangeError("Sequence index outside the demonstration");
   return { n, term: 2 + 1 / n, limit: 2, distance: 1 / n };
 }
 export function tangentAt(x: number) {
