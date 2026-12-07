@@ -50,7 +50,6 @@ for (const viewport of [
       });
       await page.goto("/");
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();
-      await page.getByRole("button", { name: "Pokaż brudnopis", exact: true }).click();
     });
     test.afterEach(async ({ page }) => {
       expect(errors.get(page)).toEqual([]);
@@ -127,6 +126,7 @@ for (const viewport of [
     test("eksperckie macierze, pełne pola, reset kroków oraz granica historii brudnopisu", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
+      await page.getByRole("button", { name: "Pokaż brudnopis", exact: true }).click();
       await page
         .getByRole("button", { name: "Matematyka na studia", exact: true })
         .click();
