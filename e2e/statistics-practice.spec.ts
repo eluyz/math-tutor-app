@@ -1,14 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
+import { learnerStorage as storage } from "./helpers/progress";
 import { HISTORY_KEY } from "../src/progress/model";
 
 const copies = {
   pl: { subject:"Statystyka i prawdopodobieństwo", math:/Matematyka Dostępne/, title:"ST-101 — Średnia arytmetyczna", easy:"Łatwy", medium:"Średni", hard:"Trudny", answer:"Twoja odpowiedź", check:"Sprawdź", next:"Następne zadanie", hint1:"Pokaż podpowiedź", hint2:"Pokaż drugą podpowiedź", solution:"Pokaż rozwiązanie", hide:"Ukryj rozwiązanie", correct:"Poprawna odpowiedź.", wrong:"Wynik jest inny.", empty:"Wpisz odpowiedź, aby ją sprawdzić.", invalid:"Podaj liczbę całkowitą", exam:"Sprawdzian", startExam:"Rozpocznij sprawdzian", startSession:"Rozpocznij sesję (10 zadań)" },
   en: { subject:"Statistics & Probability", math:/Mathematics Available/, title:"ST-101 — Arithmetic mean", easy:"Easy", medium:"Medium", hard:"Hard", answer:"Your answer", check:"Check", next:"Next exercise", hint1:"Show hint", hint2:"Show second hint", solution:"Show solution", hide:"Hide solution", correct:"Correct answer.", wrong:"The result differs.", empty:"Enter an answer before checking it.", invalid:"Enter an integer", exam:"Exam", startExam:"Start exam", startSession:"Start a session (10 exercises)" },
 };
-
-async function storage(page: Page) {
-  return page.evaluate(()=>({local:Object.fromEntries(Object.entries(localStorage)), session:Object.fromEntries(Object.entries(sessionStorage))}));
-}
 
 for (const viewport of [{width:375,height:812},{width:1280,height:800}]) {
   for (const locale of ["pl","en"] as const) {
@@ -173,7 +170,9 @@ for (const viewport of [{width:375,height:812},{width:1280,height:800}]) {
         for (const subject of await page.locator(".subject-navigation").getByRole("button").all()) await expect(subject).toBeDisabled();
         await expect(page.locator(".statistics-practice")).toBeHidden();
         const question=await page.locator(".exam-work .question").innerText();
-        await page.getByRole("link",{name:locale==="pl"?"Math Tutor — strona startowa":"Math Tutor — home"}).click();
+        const home = page.getByRole("link", { name: locale === "pl" ? "Math Tutor — strona startowa" : "Math Tutor — home" });
+        await expect(home).toHaveAttribute("aria-disabled", "true");
+        await home.press("Enter");
         await expect(page.locator(".exam-work .question")).toHaveText(question);
       });
     });

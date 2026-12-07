@@ -41,7 +41,7 @@ export function PlannedSubjectPanel({ locale, subject }: { locale: Locale; subje
         <div>
           <p className="subject-roadmap-eyebrow">{copy.eyebrow}</p>
           <span className={`subject-status subject-status--${subjectStatus[subject]}`}>{status}</span>
-          <h1 id="subject-roadmap-title">{details.title}</h1>
+          <h1 id="subject-roadmap-title" tabIndex={-1}>{details.title}</h1>
         </div>
         <p className="subject-roadmap-description">{details.description}</p>
       </div>

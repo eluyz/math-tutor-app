@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, qa/batch-c-controlled-acceptance]
   push:
-    branches: [main, mt-v2-002-registry]
+    branches: [main, mt-v2-002-registry, mt-v2-003-navigation]
 
 permissions:
   contents: read

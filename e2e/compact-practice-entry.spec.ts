@@ -7,9 +7,10 @@ for (const { label, viewport } of [
   test.describe(`compact practice entry — ${label}`, () => {
     test.use({ viewport });
 
-    test("shows topic selection near the top without the removed hero", async ({ page }) => {
+    test("shows topic selection near the top of the exercises view", async ({ page }) => {
       await page.goto("/");
-      await expect(page.locator(".hero, .hero-art, .art-card")).toHaveCount(0);
+      await page.getByRole("button", { name: "Ćwiczenia", exact: true }).click();
+      await expect(page.locator(".studio-hero, .hero, .hero-art, .art-card")).toHaveCount(0);
       await expect(page.getByRole("heading", { name: /Wybierz temat/ })).toBeVisible();
       const practiceTop = await page.locator("#practice").evaluate((section) => section.getBoundingClientRect().top);
       expect(practiceTop).toBeLessThan(450);
@@ -21,7 +22,7 @@ for (const { label, viewport } of [
 
       await page.getByRole("button", { name: "English" }).click();
       await expect(page.getByRole("heading", { name: /Choose a topic/ })).toBeVisible();
-      await expect(page.locator(".hero, .hero-art")).toHaveCount(0);
+      await expect(page.locator(".studio-hero, .hero, .hero-art")).toHaveCount(0);
     });
   });
 }

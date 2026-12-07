@@ -5,7 +5,7 @@ import { difficultyConfig } from "./difficulty";
 import { SolutionPanel } from "./solutions/SolutionPanel";
 import { MistakeHelp } from "./diagnostics/MistakeHelp";
 import { Scratchpad } from "./scratchpad/Scratchpad";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   checkAnswer,
   checkStep,
@@ -64,6 +64,17 @@ import { StatisticsPractice } from "./statistics/StatisticsPractice";
 import { PracticeSelectorPanel } from "./ui/PracticeSelectorPanel";
 import { hasUnsubmittedAnswer } from "./navigation/unsavedWork";
 import { useUnloadWarning } from "./navigation/useUnloadWarning";
+import { studioModes, useStudioRoute, type StudioRoute } from "./navigation/studioRoute";
+import { studioCopy, StudioPanels } from "./studio/StudioPanels";
+
+function focusStudioHeading({ subject, view }: StudioRoute) {
+  const id = view === "progress" ? "progress-title"
+    : view === "exam" ? "exam-title"
+    : view !== "practice" ? "studio-title"
+    : subject === "mathematics" ? "practice-title"
+    : subject === "statistics" ? "statistics-title" : "subject-roadmap-title";
+  document.getElementById(id)?.focus({ preventScroll: true });
+}
 
 export default function App() {
   const { copy, locale, difficultyLabels } = useLocale();
@@ -71,14 +82,12 @@ export default function App() {
   const a = copy.app;
   const n = nightCopy[locale];
   const progress = useProgress();
-  const [view, setView] = useState<"learn" | "progress" | "exam">("learn");
-  const [subject, setSubject] = useState<SubjectId>("mathematics");
   const [statisticsVisited, setStatisticsVisited] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
   const [statisticsDraft, setStatisticsDraft] = useState(false);
   const [scratchpadAtRisk, setScratchpadAtRisk] = useState(false);
   const [examLocked, setExamLocked] = useState(false);
   const sessionId = useRef<string | null>(null);
-  const previousView = useRef(view);
   const generator = useRef<ReturnType<typeof createGenerator> | null>(null);
   const [run, setRun] = useState(0);
   const [source, setActive] = useState<GeneratedTask | null>(null);
@@ -125,11 +134,22 @@ export default function App() {
   const [stepVisible, setStepVisible] = useState(false);
   const [stepAnswer, setStepAnswer] = useState("");
   const [checkedStep, setCheckedStep] = useState<string | null>(null);
-  useUnloadWarning(
-    sessionNumber > 0 || examLocked || statisticsDraft ||
-    (!!active && hasUnsubmittedAnswer(answer, checkedInput !== null)) ||
-    (checkedStep === null && stepAnswer.trim().length > 0),
+  const mathDraft = (!!active && hasUnsubmittedAnswer(answer, checkedInput !== null)) ||
+    (checkedStep === null && stepAnswer.trim().length > 0);
+  useUnloadWarning(sessionNumber > 0 || examLocked || statisticsDraft || mathDraft);
+
+  const { route, bookmark, navigate } = useStudioRoute(target =>
+    !examLocked && !(target.view === "exam" && sessionRef.current && !sessionRef.current.completed),
   );
+  const { subject, view } = route;
+  const practiceVisible = view === "home" || view === "practice";
+  const studio = studioCopy[locale];
+  const modeLabels = {
+    learn: studio.learn, practice: copy.progress.learn, lab: studio.lab,
+    review: studio.review, progress: copy.progress.title, exam: examCopy[locale].navigation,
+  };
+  const lastRoute = useRef(route);
+
   const stepResult =
     active?.step && checkedStep !== null
       ? checkStep(active, checkedStep, feedback)
@@ -147,7 +167,7 @@ export default function App() {
       allTemplates.some((template) => template.category === category.id),
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const trackFocusOptions = trackFocusRequested.current;
     if (trackFocusOptions) {
       const selectedTrack = trackControls.current?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
@@ -156,10 +176,7 @@ export default function App() {
       // after an exercise changes height above the selector. Keyboard users
       // must still be able to see that focused control.
       if (selectedTrack && !trackFocusOptions.preventScroll) {
-        requestAnimationFrame(() => {
-          if (document.activeElement === selectedTrack)
-            selectedTrack.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
-        });
+        selectedTrack.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
       }
     } else if (active) {
       document.getElementById(searchFocusRequested.current ? "exercise-title" : "answer")?.focus();
@@ -173,17 +190,15 @@ export default function App() {
   }, [sessionDone]);
 
   useEffect(() => {
-    if (subject === "mathematics" && previousView.current !== view)
-      document
-        .getElementById(view === "progress" ? "progress-title" : view === "exam" ? "exam-title" : "practice-title")
-        ?.focus();
-    previousView.current = view;
-  }, [view, subject]);
+    if (subject === "statistics" && practiceVisible) setStatisticsVisited(true);
+    if (lastRoute.current === route) return;
+    lastRoute.current = route;
+    focusStudioHeading(route);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [route, subject, practiceVisible]);
 
   function selectSubject(next: SubjectId) {
-    if (examLocked) return;
-    if (next === "statistics") setStatisticsVisited(true);
-    setSubject(next);
+    navigate(next, practiceVisible || view === "exam" || view === "progress" ? "practice" : view);
   }
 
   function resetAnswer(exercise: GeneratedTask | null = null) {
@@ -332,8 +347,7 @@ export default function App() {
     const button = target.closest<HTMLButtonElement>("button");
     if (!button || button.disabled || button.hasAttribute("data-preserves-work")) return;
     const replacesTask = button.closest(".study-groups, .category-picker, .practice-controls, .exercise-list-items, #catalog-search-results, .practice-entry, .next-button");
-    const pending = (!!active && hasUnsubmittedAnswer(answer, checkedInput !== null)) ||
-      (checkedStep === null && stepAnswer.trim().length > 0) || scratchpadAtRisk;
+    const pending = mathDraft || scratchpadAtRisk;
     if (replacesTask && pending && !window.confirm(n.discard)) {
       event.preventDefault(); event.stopPropagation();
     }
@@ -540,25 +554,33 @@ export default function App() {
     </PracticeSelectorPanel>
   );
 
+  const practiceEntry = (
+    <div className="practice-entry">
+      <button type="button" className="primary-button" data-preserves-work={active ? true : undefined} onClick={() => {
+        if (active) document.getElementById("exercise-title")?.focus();
+        else { searchFocusRequested.current = true; newPracticeExample(); }
+      }}>{active ? n.resume : n.start}</button>
+      {active && <p>{categoryTitle(selectedCategory, locale)} · {n.level}: {difficultyLabels[difficulty]}</p>}
+    </div>
+  );
+
+  const PracticeHeading = view === "home" ? "h2" : "h1";
   return (
-    <div className="site-shell">
-      <a className="skip-link" href="#main-content">{a.skipContent}</a>
+    <div className="site-shell studio-shell" data-focus-mode={focusMode}>
+      <a className="skip-link" href="#main-content" onClick={event => {
+        event.preventDefault();
+        document.getElementById("main-content")?.focus();
+      }}>{a.skipContent}</a>
       <header className="topbar">
         <a
           className="brand"
-          href="/math-tutor-app/"
+          href={window.location.pathname}
+          aria-disabled={examLocked || undefined}
           onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             if (examLocked) return;
-            if (subject !== "mathematics") {
-              selectSubject("mathematics");
-              setView("learn");
-              return;
-            }
-            if (view === "progress" || view === "exam") {
-              setView("learn");
-              return;
-            }
+            navigate("mathematics", "home");
             window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
           }}
           aria-label={a.home}
@@ -568,50 +590,54 @@ export default function App() {
           </span>
           <span>
             math<span className="brand-accent">tutor</span>
-            <small>{a.tagline}</small>
+            <small>Focus Studio</small>
           </span>
         </a>
         <LanguagePicker />
       </header>
 
-      <SubjectNavigation locale={locale} subject={subject} onSelect={selectSubject} disabled={examLocked} />
+      <div className="studio-navigation" hidden={focusMode}>
+        <SubjectNavigation locale={locale} subject={subject} onSelect={selectSubject} disabled={examLocked} />
+        <nav className="view-navigation" aria-label={copy.progress.navigation} aria-description={subject !== "mathematics" ? studio.noRecords : undefined}>
+          {studioModes.map(mode => (
+            <button type="button" key={mode} data-mode={mode}
+              disabled={examLocked || ((mode === "exam" || mode === "progress") && subject !== "mathematics") ||
+                (mode === "exam" && sessionNumber > 0)}
+              aria-current={mode === view ? "page" : undefined}
+              onClick={() => {
+                if (view === mode) focusStudioHeading(route);
+                else navigate(subject, mode);
+              }}>{modeLabels[mode]}</button>
+          ))}
+        </nav>
+      </div>
       <main id="main-content" tabIndex={-1}>
+      <div className="studio-toolbar" hidden={view === "home" && !focusMode}>
+        <button type="button" disabled={examLocked} onClick={() => navigate(subject, "catalog")}
+          aria-current={view === "catalog" ? "page" : undefined} hidden={focusMode || view === "home"}>{studio.catalog}</button>
+        <button type="button" aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}>{focusMode ? studio.unfocus : studio.focus}</button>
+      </div>
+      <StudioPanels route={route} bookmark={bookmark} locale={locale} onNavigate={navigate} />
       <div hidden={subject !== "mathematics"}>
-      <nav className="view-navigation" aria-label={copy.progress.navigation}>
-        <button type="button" disabled={examLocked} aria-current={view === "learn" ? "page" : undefined} onClick={() => setView("learn")}>
-          {copy.progress.learn}
-        </button>
-        <button type="button" disabled={examLocked} aria-current={view === "progress" ? "page" : undefined} onClick={() => setView("progress")}>
-          {copy.progress.title}
-        </button>
-        <button type="button" disabled={sessionNumber > 0} aria-current={view === "exam" ? "page" : undefined}
-          onClick={() => setView("exam")}>{examCopy[locale].navigation}</button>
-      </nav>
       {progress.issue && <p className="storage-notice" role="status">{copy.progress.issues[progress.issue]}</p>}
 
-        <div className="learning-workspace" hidden={view !== "learn"} onClickCapture={protectDraft}>
+        <div className="learning-workspace" hidden={!practiceVisible} onClickCapture={protectDraft}>
         <section
           className="practice"
           id="practice"
           aria-labelledby="practice-title"
         >
+          {view === "home" && practiceEntry}
           <div className="section-heading">
             <div>
-
-              <h1 id="practice-title" tabIndex={-1}>
+              <PracticeHeading id="practice-title" tabIndex={-1}>
                 {a.chooseTopic}
                 <span className="period">.</span>
-              </h1>
+              </PracticeHeading>
             </div>
             <p>{n.chooseHelp}</p>
           </div>
-          <div className="practice-entry">
-            <button type="button" className="primary-button" data-preserves-work={active ? true : undefined} onClick={() => {
-              if (active) document.getElementById("exercise-title")?.focus();
-              else { searchFocusRequested.current = true; newPracticeExample(); }
-            }}>{active ? n.resume : n.start}</button>
-            {active && <p>{categoryTitle(selectedCategory, locale)} · {n.level}: {difficultyLabels[difficulty]}</p>}
-          </div>
+          {view !== "home" && practiceEntry}
           {sessionNumber > 0 && (
             <p className="session-progress" role="status">
               {a.progress(sessionNumber)}
@@ -726,7 +752,7 @@ export default function App() {
                   )}
                 </>
               ) : null}
-              <Scratchpad run={run} onReplaceRiskChange={setScratchpadAtRisk} active={!!active && view === "learn" && subject === "mathematics"} />
+              <Scratchpad run={run} onReplaceRiskChange={setScratchpadAtRisk} active={!!active && practiceVisible && subject === "mathematics"} />
               {active ? (
                 <>
                   <form onSubmit={submitAnswer}>
@@ -924,21 +950,21 @@ export default function App() {
           history={progress.history}
           issue={progress.issue}
           onDelete={progress.clear}
-          onLearn={() => setView("learn")}
+          onLearn={() => navigate(subject, "practice")}
         />
         {view === "exam" && <ExamMode onLockedChange={setExamLocked} />}
       </div>
-      {statisticsVisited && <div hidden={subject !== "statistics"}>
+      {(statisticsVisited || (subject === "statistics" && practiceVisible)) && <div hidden={subject !== "statistics" || !practiceVisible}>
         <StatisticsPractice locale={locale} onDraftChange={setStatisticsDraft} />
       </div>}
-      {subject !== "mathematics" && subject !== "statistics" && <PlannedSubjectPanel locale={locale} subject={subject} />}
+      {practiceVisible && subject !== "mathematics" && subject !== "statistics" && <PlannedSubjectPanel locale={locale} subject={subject} />}
       </main>
       <footer>
         <span>
           math<span className="brand-accent">tutor</span>
         </span>
         <p>
-          {a.footer} © {new Date().getFullYear()} Math Tutor · MIT
+          © {new Date().getFullYear()} Math Tutor · MIT
         </p>
       </footer>
     </div>
