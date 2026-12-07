@@ -279,14 +279,14 @@ export function ExamMode({ onLockedChange }: { onLockedChange: (locked: boolean)
         const own = isBlankAnswer(entry.answer) ? c.skipped
           : typeof entry.answer !== "string" && entry.answer.kind === "roots" && entry.answer.classification === "none"
             ? c.noRoots : describeInput(entry.answer, answer);
-        return <li key={item.id}>
+        return <li key={`${index}:${item.id}`}>
           <h5>{c.question(index + 1, exam.tasks.length)}: {item.title}</h5>
           <ExamQuestion task={item} />
           <p><strong>{c.ownAnswer}:</strong> {own}</p>
           <p><strong>{outcomeText[entry.outcome]}</strong></p>
           <div><strong>{c.correctAnswer}:</strong> <FinalAnswer answer={answer} /></div>
-          {entry.outcome === "incorrect" && <MistakeHelp key={item.id} task={item} answer={entry.answer} />}
-          <SolutionPanel key={item.id} task={item} inSession={false} onReveal={() => {}} />
+          {entry.outcome === "incorrect" && <MistakeHelp task={item} answer={entry.answer} />}
+          <SolutionPanel task={item} inSession={false} onReveal={() => {}} />
         </li>;
       })}</ol>
       <button type="button" className="primary-button" onClick={() => {
