@@ -25,3 +25,5 @@ Conceptual entities for the next implementation:
 - **ResumePoint** stores a version, lesson ID and stage ID. Unknown or retired stages map to the nearest available lesson entry. Resume never implies assessment.
 
 Versioned writes should validate before use, handle unavailable/quota/corrupt storage in memory and preserve unknown future versions. Use transactional IndexedDB or a serialized local writer for new multi-tab event commits. A simple read/modify/write of localStorage cannot guarantee atomic concurrent updates. Keep the existing math and exam storage contracts independent. Routing must consult the existing unsaved-work and exam locks before changing production subject or mode. An exam cannot mount a teaching reveal or schedule mastery credit on a viewed solution.
+
+MT-V2-002 implements the typed lesson, skill, practice and evidence contracts in the [lesson and skill registry](LESSON_SKILL_REGISTRY.md).

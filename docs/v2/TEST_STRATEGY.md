@@ -35,3 +35,5 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium CAPTURE=1 node docs/v2/check-pr
 For baseline checks run `npm test`, `npm run build` and `npm run test:e2e`. Do not relax timeouts, alter baseline hashes or claim a green suite from a subset. For release testing, add physical-device navigation, assistive technology, restored legacy records, two-tab writes, dates around DST and an observed beginner transfer task.
 
 [Desktop home](screenshots/overview-desktop.png) · [Mobile home](screenshots/overview-mobile.png) · [Worked example, EN](screenshots/example-mobile-en.png) · [Tangent on tablet](screenshots/tangent-tablet.png) · [Area, EN](screenshots/area-desktop-en.png) · [Mobile progress](screenshots/progress-mobile.png)
+
+MT-V2-002 adds the [registry validation and inventory suite](../../src/learning/registry.test.ts). See the [stacked review instructions](LESSON_SKILL_REGISTRY.md#stacked-review) for the full CI trigger.
