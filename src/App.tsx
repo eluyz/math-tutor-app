@@ -5,7 +5,7 @@ import { difficultyConfig } from "./difficulty";
 import { SolutionPanel } from "./solutions/SolutionPanel";
 import { MistakeHelp } from "./diagnostics/MistakeHelp";
 import { Scratchpad } from "./scratchpad/Scratchpad";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   checkAnswer,
   checkStep,
@@ -167,7 +167,7 @@ export default function App() {
       allTemplates.some((template) => template.category === category.id),
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const trackFocusOptions = trackFocusRequested.current;
     if (trackFocusOptions) {
       const selectedTrack = trackControls.current?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
@@ -176,10 +176,7 @@ export default function App() {
       // after an exercise changes height above the selector. Keyboard users
       // must still be able to see that focused control.
       if (selectedTrack && !trackFocusOptions.preventScroll) {
-        requestAnimationFrame(() => {
-          if (document.activeElement === selectedTrack)
-            selectedTrack.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
-        });
+        selectedTrack.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
       }
     } else if (active) {
       document.getElementById(searchFocusRequested.current ? "exercise-title" : "answer")?.focus();
