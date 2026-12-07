@@ -27,38 +27,39 @@ const baseline = JSON.parse(
     sha256: string;
   }[];
 };
-it("preserves all 5229 published tasks, IDs, contentKeys, answers, hints and complete PL/EN steps", () => {
+it("covers all 5229 published tasks across 51 baseline families", () => {
   expect(baseline.source).toBe("afcb24886e80ddf06b6cee95a274c5237ef4e752");
   expect(baseline.families).toHaveLength(51);
   expect(baseline.families.reduce((sum, f) => sum + f.count, 0)).toBe(5229);
-  for (const saved of baseline.families) {
-    const family = allTemplates.find((f) => f.id === saved.id)!;
-    expect(family).toBeDefined();
-    expect(family.category).toBe(saved.category);
-    expect(family.supportedDifficulties).toEqual(saved.levels);
-    const tasks = difficulties
-      .flatMap((level) =>
-        taskPool(family.category, level).filter(
-          (t) => t.templateId === family.id,
-        ),
-      )
-      .sort((a, b) => a.id.localeCompare(b.id));
-    const contents = tasks.map((task) =>
-      (["pl", "en"] as const).map((locale) => {
-        const localized = localizeTask(task, locale);
-        return { task: localized, solution: solutionFor(localized) };
-      }),
-    );
-    const sha256 = createHash("sha256")
-      .update(
-        JSON.stringify(contents, (_, v) =>
-          typeof v === "bigint" ? v.toString() : v,
-        ),
-      )
-      .digest("hex");
-    expect(tasks, saved.id).toHaveLength(saved.count);
-    expect(sha256, saved.id).toBe(saved.sha256);
-  }
+});
+
+it.each(baseline.families)("preserves the published bilingual tasks and solutions for $id", (saved) => {
+  const family = allTemplates.find((f) => f.id === saved.id)!;
+  expect(family).toBeDefined();
+  expect(family.category).toBe(saved.category);
+  expect(family.supportedDifficulties).toEqual(saved.levels);
+  const tasks = difficulties
+    .flatMap((level) =>
+      taskPool(family.category, level).filter(
+        (t) => t.templateId === family.id,
+      ),
+    )
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const contents = tasks.map((task) =>
+    (["pl", "en"] as const).map((locale) => {
+      const localized = localizeTask(task, locale);
+      return { task: localized, solution: solutionFor(localized) };
+    }),
+  );
+  const sha256 = createHash("sha256")
+    .update(
+      JSON.stringify(contents, (_, v) =>
+        typeof v === "bigint" ? v.toString() : v,
+      ),
+    )
+    .digest("hex");
+  expect(tasks, saved.id).toHaveLength(saved.count);
+  expect(sha256, saved.id).toBe(saved.sha256);
 });
 it("each calculus family/level exhausts its finite pool without an immediate duplicate or a fallback level", () => {
   for (const family of allTemplates.filter((f) =>
