@@ -10,9 +10,9 @@ import { Lab, Plot, labNames } from "./LabPreview";
 export const studioCopy = {
   pl: {
     learn: "Nauka od zera", lab: "Laboratorium", review: "Powtórki", catalog: "Katalog działów",
-    focus: "Tryb skupienia", unfocus: "Zakończ skupienie", home: "Ucz się we własnym tempie",
-    intro: "Wybierz temat, rozwiąż zadanie na kartce i sprawdź swój wynik.",
-    resume: "Kontynuuj naukę", outline: "Zobacz ścieżkę nauki",
+    focus: "Tryb skupienia", unfocus: "Zakończ skupienie", home: "Pulpit",
+    intro: "Rozwiąż zadanie na kartce, a wynik wpisz w aplikacji.",
+    resume: "Kontynuuj naukę", outline: "Ścieżka nauki",
     prototype: "Podgląd prototypu", planned: "Planowane",
     reviewInfo: "Automatyczna kolejka powtórek jest planowana. Możesz samodzielnie wrócić do ćwiczeń.",
     noCourse: "Ścieżka nauki od podstaw jest planowana dla tego przedmiotu.",
@@ -23,9 +23,9 @@ export const studioCopy = {
   },
   en: {
     learn: "Learn from scratch", lab: "Laboratory", review: "Review", catalog: "Subject catalogue",
-    focus: "Focus mode", unfocus: "Exit focus mode", home: "Learn at your own pace",
-    intro: "Choose a topic, solve a problem on paper and check your result.",
-    resume: "Continue learning", outline: "Explore the learning path",
+    focus: "Focus mode", unfocus: "Exit focus mode", home: "Overview",
+    intro: "Work out the problem on paper, then enter your answer.",
+    resume: "Continue learning", outline: "Learning path",
     prototype: "Prototype preview", planned: "Planned",
     reviewInfo: "A review queue is planned. You can return to practice whenever you like.",
     noCourse: "A beginner learning path is planned for this subject.",
@@ -56,7 +56,7 @@ export function StudioPanels({ route, locale, bookmark, onNavigate }: PanelProps
   if (view === "home") {
     return <section className="studio-hero" aria-labelledby="studio-title">
       <div>
-        <p className="studio-kicker">Focus Studio · {subjectDetails.label}</p>
+        <p className="studio-kicker">{subjectDetails.label}</p>
         <h1 id="studio-title" tabIndex={-1}>{c.home}</h1>
         <p>{c.intro}</p>
         <div className="studio-actions">

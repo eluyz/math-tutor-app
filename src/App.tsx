@@ -593,7 +593,7 @@ export default function App() {
           </span>
           <span>
             math<span className="brand-accent">tutor</span>
-            <small>{a.tagline}</small>
+            <small>Focus Studio</small>
           </span>
         </a>
         <LanguagePicker />
@@ -967,7 +967,7 @@ export default function App() {
           math<span className="brand-accent">tutor</span>
         </span>
         <p>
-          {a.footer} © {new Date().getFullYear()} Math Tutor · MIT
+          © {new Date().getFullYear()} Math Tutor · MIT
         </p>
       </footer>
     </div>

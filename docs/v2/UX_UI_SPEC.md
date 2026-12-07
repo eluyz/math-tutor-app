@@ -27,3 +27,7 @@ The home view pairs a Focus Studio introduction with a sequence figure on wider 
 The mobile shell wraps the modes in a grid and moves quick start above the practice introduction. Focus mode hides the subject and mode navigation while keeping the exit, language picker and workspace reachable. Accepted route changes focus the destination heading, and the short panel transition respects reduced motion. The lab retains the prototype's keyboard-operable range controls and numeric readings.
 
 [Desktop home](screenshots/navigation/home-1280-pl.png) · [Mobile home](screenshots/navigation/home-390-en.png) · [Laboratory](screenshots/navigation/lab-1280-pl.png)
+
+### Interface copy standard
+
+Name views and controls by their function. Use short, specific labels and state what an action does. Use the same standard in Polish and English. Omit marketing slogans, motivational filler, decorative labels and copy that repeats information already visible. Keep complete mathematical explanations, instructions for calculations and feedback that helps learners diagnose an error or choose a method.

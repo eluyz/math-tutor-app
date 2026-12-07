@@ -18,21 +18,8 @@ const pl = {
   studyCategories,
   app: {
     skipContent: "Przejdź do treści",
-    pageTitle: "Math Tutor — Matematyka krok po kroku",
+    pageTitle: "Math Tutor · Focus Studio",
     home: "Math Tutor — strona startowa",
-    tagline: "UCZ SIĘ WE WŁASNYM TEMPIE",
-    eyebrow: "BEZ PRESJI. KROK PO KROKU.",
-    hero1: "Matematyka",
-    hero2: "zaczyna się",
-    hero3: "od nowa.",
-    heroText:
-      "Wracasz do matematyki po przerwie? Jesteś w dobrym miejscu. Ćwicz podstawy, sprawdzaj odpowiedzi i ucz się na błędach — spokojnie, we własnym tempie.",
-    families: "RODZIN",
-    basicStudy: "PODSTAWY I MATEMATYKA NA STUDIA",
-    smallSteps: "MAŁE KROKI. DUŻY POSTĘP.",
-    understanding: "ZROZUMIENIE",
-    confidence: "PEWNOŚĆ SIEBIE",
-    learnSteps: "UCZ SIĘ KROK PO KROKU",
     chooseTopic: "Wybierz temat",
     chooseDescription:
       "Wyszukaj rodzinę w całym katalogu albo wybierz dział i temat. Po pomyłce możesz skorzystać ze wskazówek i spróbować ponownie.",
@@ -91,7 +78,6 @@ const pl = {
     emptyDescription:
       "Wyszukaj rodzinę lub wybierz temat z listy, aby rozpocząć krótkie ćwiczenie.",
     startFirst: "Zacznij od pierwszego zadania",
-    footer: "Matematyka jest dla każdego.",
     language: "Język aplikacji",
   },
   answers: {
@@ -274,21 +260,8 @@ const en: UiCopy = {
   })),
   app: {
     skipContent: "Skip to content",
-    pageTitle: "Math Tutor — Mathematics step by step",
+    pageTitle: "Math Tutor · Focus Studio",
     home: "Math Tutor — home",
-    tagline: "LEARN AT YOUR OWN PACE",
-    eyebrow: "NO PRESSURE. STEP BY STEP.",
-    hero1: "Mathematics",
-    hero2: "starts",
-    hero3: "again.",
-    heroText:
-      "Returning to mathematics after a break? Practise the basics, check your answers and learn from mistakes, calmly and at your own pace.",
-    families: "FAMILIES",
-    basicStudy: "BASICS AND UNIVERSITY MATHEMATICS",
-    smallSteps: "SMALL STEPS. REAL PROGRESS.",
-    understanding: "UNDERSTANDING",
-    confidence: "CONFIDENCE",
-    learnSteps: "LEARN STEP BY STEP",
     chooseTopic: "Choose a topic",
     chooseDescription:
       "Search the full catalog or choose a subject and exercise family. After a mistake, use the hints and try again.",
@@ -345,7 +318,6 @@ const en: UiCopy = {
     firstStep: "the first step?",
     emptyDescription: "Search for a family or choose a topic from the list to start a short exercise.",
     startFirst: "Start with the first exercise",
-    footer: "Mathematics is for everyone.",
     language: "Application language",
   },
   answers: {

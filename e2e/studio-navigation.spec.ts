@@ -22,7 +22,8 @@ for (const width of widths) for (const locale of ["pl", "en"] as const) {
     if (en) await page.getByRole("button", { name: "English", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     const heading = page.locator("#studio-title");
-    await expect(heading).toHaveText(en ? "Learn at your own pace" : "Ucz się we własnym tempie");
+    await expect(heading).toHaveText(en ? "Overview" : "Pulpit");
+    await expect(page.locator("body")).not.toContainText(/własnym tempie|own pace|odkryj świat|your journey/i);
     const paragraph = page.locator(".studio-hero p").last();
     const [fg, bg] = await paragraph.evaluate(el => [
       getComputedStyle(el).color, getComputedStyle(el.closest(".studio-hero")!).backgroundColor,

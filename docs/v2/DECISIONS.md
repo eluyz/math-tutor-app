@@ -12,3 +12,7 @@
 | Keep Focus Studio tokens and the existing sum wordmark | Approved visual language and accessibility treatments already exist. | No web fonts, theme dependencies or external graph service. Use native inputs, MathML and parameterized vector plots. |
 | Retire entry points in a later task | Removing an editor during a live session can lose unsaved notes. | Paper-first prototype now. Future retirement follows both practice and exam dependencies. |
 | Deliver one draft against main | Discovery is a review milestone. | Future release, deployment and full curriculum acceptance have separate decisions. |
+
+## Interface copy (MT-V2-003)
+
+Use concise, functional wording in both PL and EN. Titles identify the destination and buttons identify the action. Remove promotional and motivational slogans, filler and redundant explanations from the shell. Preserve the instructional detail required to understand a concept, perform a calculation or learn from feedback. Apply this standard to new and revised views.
