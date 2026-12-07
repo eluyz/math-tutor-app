@@ -442,22 +442,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "signed-i1",
-              "prompt": {
-                "pl": "Oblicz −8+3.",
-                "en": "Calculate −8+3."
-              },
-              "answer": {
-                "pl": "−5",
-                "en": "−5"
-              },
-              "solution": {
-                "pl": "Od −8 przesuń się o 3 w prawo.",
-                "en": "Move 3 right from −8."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "signed-i2",
               "prompt": {
                 "pl": "Oblicz 12÷(−4).",
@@ -477,7 +461,8 @@
           "methodPrompt": {
             "pl": "Rozróżnij znak liczby od znaku działania.",
             "en": "Distinguish a number sign from an operation sign."
-          }
+          },
+          "replacedQuestionId": "signed-i1"
         },
         {
           "id": "retention",
@@ -614,22 +599,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "order-i1",
-              "prompt": {
-                "pl": "Oblicz (5+1)·3.",
-                "en": "Calculate (5+1)·3."
-              },
-              "answer": {
-                "pl": "18",
-                "en": "18"
-              },
-              "solution": {
-                "pl": "Najpierw 6, potem 6·3.",
-                "en": "First 6, then 6·3."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "order-i2",
               "prompt": {
                 "pl": "Oblicz 24÷4·2.",
@@ -649,7 +618,8 @@
           "methodPrompt": {
             "pl": "Wskaż, które działania są równorzędne i w jakiej kolejności je wykonujesz.",
             "en": "Identify equal-precedence operations and explain their evaluation order."
-          }
+          },
+          "replacedQuestionId": "order-i1"
         },
         {
           "id": "retention",
@@ -951,22 +921,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "fraction-operations-i1",
-              "prompt": {
-                "pl": "Oblicz 3/4+1/6.",
-                "en": "Calculate 3/4+1/6."
-              },
-              "answer": {
-                "pl": "11/12",
-                "en": "11/12"
-              },
-              "solution": {
-                "pl": "9/12+2/12=11/12.",
-                "en": "9/12+2/12=11/12."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "fraction-operations-i2",
               "prompt": {
                 "pl": "Oblicz (−2/5)·(15/4).",
@@ -986,7 +940,8 @@
           "methodPrompt": {
             "pl": "Wskaż, kiedy potrzebujesz wspólnego mianownika, a kiedy odwrotności.",
             "en": "Explain when a common denominator or reciprocal is needed."
-          }
+          },
+          "replacedQuestionId": "fraction-operations-i1"
         },
         {
           "id": "retention",
@@ -1456,22 +1411,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "symbols-i1",
-              "prompt": {
-                "pl": "Oblicz x²+1 dla x=−4.",
-                "en": "Evaluate x²+1 at x=−4."
-              },
-              "answer": {
-                "pl": "17",
-                "en": "17"
-              },
-              "solution": {
-                "pl": "(−4)²+1=16+1=17.",
-                "en": "(−4)²+1=16+1=17."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "symbols-i2",
               "prompt": {
                 "pl": "Czy −2∈ℕ przy przyjętej konwencji?",
@@ -1491,7 +1430,8 @@
           "methodPrompt": {
             "pl": "Wskaż współczynnik, podstawę i wykładnik w 3x².",
             "en": "Identify coefficient, base and exponent in 3x²."
-          }
+          },
+          "replacedQuestionId": "symbols-i1"
         },
         {
           "id": "retention",
@@ -1621,22 +1561,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "brackets-i1",
-              "prompt": {
-                "pl": "Rozwiń 3(x−4).",
-                "en": "Expand 3(x−4)."
-              },
-              "answer": {
-                "pl": "3x−12",
-                "en": "3x−12"
-              },
-              "solution": {
-                "pl": "Pomnóż 3 przez x i przez −4.",
-                "en": "Multiply 3 by x and by −4."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "brackets-i2",
               "prompt": {
                 "pl": "Rozwiń −(2x+5).",
@@ -1656,7 +1580,8 @@
           "methodPrompt": {
             "pl": "Uzasadnij każdy znak po rozwinięciu nawiasu.",
             "en": "Justify every sign after expanding parentheses."
-          }
+          },
+          "replacedQuestionId": "brackets-i1"
         },
         {
           "id": "retention",
@@ -1794,22 +1719,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "like-terms-i1",
-              "prompt": {
-                "pl": "Uprość 3x·2x.",
-                "en": "Simplify 3x·2x."
-              },
-              "answer": {
-                "pl": "6x²",
-                "en": "6x²"
-              },
-              "solution": {
-                "pl": "3·2=6 i x·x=x².",
-                "en": "3·2=6 and x·x=x²."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "like-terms-i2",
               "prompt": {
                 "pl": "Uprość 7x²−4x²+2x.",
@@ -1829,7 +1738,8 @@
           "methodPrompt": {
             "pl": "Wyjaśnij różnicę między 2x+x a 2x·x.",
             "en": "Explain the difference between 2x+x and 2x·x."
-          }
+          },
+          "replacedQuestionId": "like-terms-i1"
         },
         {
           "id": "retention",
@@ -2140,22 +2050,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "equations-i1",
-              "prompt": {
-                "pl": "Rozwiąż −3x≤6.",
-                "en": "Solve −3x≤6."
-              },
-              "answer": {
-                "pl": "x≥−2",
-                "en": "x≥−2"
-              },
-              "solution": {
-                "pl": "Podziel przez −3 i odwróć ≤ na ≥.",
-                "en": "Divide by −3 and reverse ≤ to ≥."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "equations-i2",
               "prompt": {
                 "pl": "Zapisz |x−5|<2 jako przedział.",
@@ -2175,7 +2069,8 @@
           "methodPrompt": {
             "pl": "Wyjaśnij, które operacje są odwracalne i kiedy trzeba odwrócić nierówność.",
             "en": "Explain which operations are reversible and when to reverse an inequality."
-          }
+          },
+          "replacedQuestionId": "equations-i1"
         },
         {
           "id": "retention",
@@ -2314,22 +2209,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "functions-i1",
-              "prompt": {
-                "pl": "Wyznacz dziedzinę f(x)=1/(x+2).",
-                "en": "Find the domain of f(x)=1/(x+2)."
-              },
-              "answer": {
-                "pl": "ℝ∖{−2}",
-                "en": "ℝ∖{−2}"
-              },
-              "solution": {
-                "pl": "x+2≠0, więc wyklucz −2.",
-                "en": "x+2≠0, so exclude −2."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "functions-i2",
               "prompt": {
                 "pl": "Dla f(x)=3x−2 podaj punkt wykresu przy x=2.",
@@ -2349,7 +2228,8 @@
           "methodPrompt": {
             "pl": "Wyjaśnij różnicę między argumentem, wartością i dziedziną.",
             "en": "Explain the distinction between input, output and domain."
-          }
+          },
+          "replacedQuestionId": "functions-i1"
         },
         {
           "id": "retention",
@@ -2661,22 +2541,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "sequence-properties-i1",
-              "prompt": {
-                "pl": "Podaj największe ograniczenie dolne i najmniejsze ograniczenie górne dla 2+1/n.",
-                "en": "Give the greatest lower bound and least upper bound for 2+1/n."
-              },
-              "answer": {
-                "pl": "2; 3",
-                "en": "2; 3"
-              },
-              "solution": {
-                "pl": "0<1/n≤1, więc 2<aₙ≤3. Pierwszy wyraz wynosi 3, a wyrazy dążą do 2.",
-                "en": "0<1/n≤1, so 2<aₙ≤3. The first term equals 3 and the terms tend to 2."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "sequence-properties-i2",
               "prompt": {
                 "pl": "Określ monotoniczność aₙ=−2n.",
@@ -2696,7 +2560,8 @@
           "methodPrompt": {
             "pl": "Uzasadnij monotoniczność dla każdego n, nie tylko dla kilku wartości.",
             "en": "Justify monotonicity for every n, not just a few values."
-          }
+          },
+          "replacedQuestionId": "sequence-properties-i1"
         },
         {
           "id": "retention",
@@ -3021,22 +2886,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "linear-ratio-i1",
-              "prompt": {
-                "pl": "Oblicz lim (5n+1)/(3n+2) przy n→∞.",
-                "en": "Calculate lim (5n+1)/(3n+2) as n→∞."
-              },
-              "answer": {
-                "pl": "5/3",
-                "en": "5/3"
-              },
-              "solution": {
-                "pl": "Podziel przez n; (5+1/n)/(3+2/n)→5/3, bo 3≠0.",
-                "en": "Divide by n; (5+1/n)/(3+2/n)→5/3 since 3≠0."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "linear-ratio-i2",
               "prompt": {
                 "pl": "Oblicz lim (−2n+7)/(n+4) przy n→∞.",
@@ -3056,7 +2905,8 @@
           "methodPrompt": {
             "pl": "Powiedz, czemu wolno dzielić przez n i kiedy wolno zastosować regułę granicy ilorazu.",
             "en": "Explain why division by n is valid and when the quotient limit rule applies."
-          }
+          },
+          "replacedQuestionId": "linear-ratio-i1"
         },
         {
           "id": "retention",
@@ -3195,22 +3045,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "polynomial-limits-i1",
-              "prompt": {
-                "pl": "Oblicz lim (4n²−3)/(−2n²+n) przy n→∞.",
-                "en": "Calculate lim (4n²−3)/(−2n²+n) as n→∞."
-              },
-              "answer": {
-                "pl": "−2",
-                "en": "−2"
-              },
-              "solution": {
-                "pl": "Równe stopnie, 4/(−2)=−2; granica mianownika po normalizacji −2.",
-                "en": "Equal degrees, 4/(−2)=−2; normalized denominator limit −2."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "polynomial-limits-i2",
               "prompt": {
                 "pl": "Oblicz lim (3n³−n²+2) przy n→∞.",
@@ -3230,7 +3064,8 @@
           "methodPrompt": {
             "pl": "Wyjaśnij wybór potęgi i znak granicy niewłaściwej.",
             "en": "Explain the chosen power and sign of an infinite limit."
-          }
+          },
+          "replacedQuestionId": "polynomial-limits-i1"
         },
         {
           "id": "retention",
@@ -3375,22 +3210,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "radical-ratio-i1",
-              "prompt": {
-                "pl": "Oblicz lim (−√(n²+2n))/(n+1) przy n→∞.",
-                "en": "Calculate lim (−√(n²+2n))/(n+1) as n→∞."
-              },
-              "answer": {
-                "pl": "−1",
-                "en": "−1"
-              },
-              "solution": {
-                "pl": "−√(1+2/n)/(1+1/n)→−1.",
-                "en": "−√(1+2/n)/(1+1/n)→−1."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "radical-ratio-i2",
               "prompt": {
                 "pl": "Oblicz lim (3n²+1)/√(4n⁴+2) przy n→∞.",
@@ -3410,7 +3229,8 @@
           "methodPrompt": {
             "pl": "Wyjaśnij, dlaczego √(n⁴)=n² i √(n²)=n dla n≥1.",
             "en": "Explain why √(n⁴)=n² and √(n²)=n for n≥1."
-          }
+          },
+          "replacedQuestionId": "radical-ratio-i1"
         },
         {
           "id": "retention",
@@ -3555,22 +3375,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "conjugate-i1",
-              "prompt": {
-                "pl": "Oblicz lim [√(n²+9)−n] przy n→∞.",
-                "en": "Calculate lim [√(n²+9)−n] as n→∞."
-              },
-              "answer": {
-                "pl": "0",
-                "en": "0"
-              },
-              "solution": {
-                "pl": "Sprzężenie daje 9/[√(n²+9)+n]; mianownik rośnie bez ograniczenia.",
-                "en": "Conjugation gives 9/[√(n²+9)+n]; the denominator grows without bound."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "conjugate-i2",
               "prompt": {
                 "pl": "Oblicz lim [√(4n²+n)−2n] przy n→∞.",
@@ -3590,7 +3394,8 @@
           "methodPrompt": {
             "pl": "Uzasadnij, dlaczego mnożenie przez sprzężenie nie zmienia wartości.",
             "en": "Explain why multiplying by the conjugate ratio preserves the value."
-          }
+          },
+          "replacedQuestionId": "conjugate-i1"
         },
         {
           "id": "retention",
@@ -3728,22 +3533,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "geometric-exponential-i1",
-              "prompt": {
-                "pl": "Oblicz lim (3^n+2·4^n)/(5·4^n) przy n→∞.",
-                "en": "Calculate lim (3^n+2·4^n)/(5·4^n) as n→∞."
-              },
-              "answer": {
-                "pl": "2/5",
-                "en": "2/5"
-              },
-              "solution": {
-                "pl": "Po podzieleniu przez 4^n mamy ((3/4)^n+2)/5→2/5.",
-                "en": "After division by 4^n, ((3/4)^n+2)/5→2/5."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "geometric-exponential-i2",
               "prompt": {
                 "pl": "Oblicz lim n²/2^n przy n→∞.",
@@ -3763,7 +3552,8 @@
           "methodPrompt": {
             "pl": "Uzasadnij wybór największej podstawy, a nie największego współczynnika.",
             "en": "Justify choosing the largest base rather than the largest coefficient."
-          }
+          },
+          "replacedQuestionId": "geometric-exponential-i1"
         },
         {
           "id": "retention",
@@ -3894,22 +3684,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "logarithms-i1",
-              "prompt": {
-                "pl": "Oblicz ln(e^(−4)).",
-                "en": "Calculate ln(e^(−4))."
-              },
-              "answer": {
-                "pl": "−4",
-                "en": "−4"
-              },
-              "solution": {
-                "pl": "ln i e^x są funkcjami odwrotnymi; odczytaj wykładnik −4.",
-                "en": "ln and e^x are inverse functions; read exponent −4."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "logarithms-i2",
               "prompt": {
                 "pl": "Oblicz 16^(1/2).",
@@ -3929,7 +3703,8 @@
           "methodPrompt": {
             "pl": "Wyjaśnij zależność między wykładnikiem, potęgą a logarytmem i sprawdź dodatniość argumentu.",
             "en": "Explain the relationship between exponent, power and logarithm and check positivity of the argument."
-          }
+          },
+          "replacedQuestionId": "logarithms-i1"
         },
         {
           "id": "retention",
@@ -4076,22 +3851,6 @@
           "id": "independent",
           "questions": [
             {
-              "id": "euler-i1",
-              "prompt": {
-                "pl": "Oblicz lim (1−2/n)^n przy n→∞ (n≥3).",
-                "en": "Calculate lim (1−2/n)^n as n→∞ (n≥3)."
-              },
-              "answer": {
-                "pl": "e^(−2)",
-                "en": "e^(−2)"
-              },
-              "solution": {
-                "pl": "Podstawa dodatnia dla n≥3; (−2/n)n=−2.",
-                "en": "Base positive for n≥3; (−2/n)n=−2."
-              },
-              "assessment": "paper-review"
-            },
-            {
               "id": "euler-i2",
               "prompt": {
                 "pl": "Oblicz lim (1+5/n²)^(2n²) przy n→∞.",
@@ -4111,7 +3870,8 @@
           "methodPrompt": {
             "pl": "Wskaż uₙ i vₙ, sprawdź dodatniość i uzasadnij wartość wykładnika.",
             "en": "Identify uₙ and vₙ, check positivity and justify the exponent."
-          }
+          },
+          "replacedQuestionId": "euler-i1"
         },
         {
           "id": "retention",

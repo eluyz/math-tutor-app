@@ -43,3 +43,13 @@ The registry resolves authored content identifiers to stable lesson and skill ID
 A lesson route adds `lesson` and `stage` to the subject/view query. Bookmarks persist only the available route, never an answer or result. The guarded router treats same-document Back and Forward like interface navigation. A dirty lesson response requires confirmation before leaving the stage, and the native unload warning covers reload or close. Language changes neither navigate nor reset the keyed stage. Active exams retain the global route lock.
 
 The lab browser renders the three registry presets. Sequence exploration is also reachable inside the limit intuition stages. All lab controls and observations remain local to the mounted demo.
+
+## Integrated course, evidence and review pilot
+
+The catalogue is generated from the two content paths. Route validation imports metadata, while the lesson module loads both content paths when needed. The reference adapter renders an existing task, its supplied matrices, assessment fields, hints and complete solution. Exact matrix practice uses the registered family and level only. Related coverage opens an existing worked example and leaves the target method for paper work.
+
+In database `math-tutor-learning-evidence` version 1, `meta/state` holds the current projection and `events` holds committed receipts. Exposure reservation and result receipts commit atomically with the projection. Commands have opaque IDs, payload hashes and monotonically allocated sequence numbers. BroadcastChannel messages are invalidations and focus refresh reads from storage. This phase excludes legacy exercise, exam and statistics interactions from the fresh-key namespace. The projection deliberately holds one active review policy. There is no assessed cross-form transfer rubric or demonstrated-mastery state in this pilot.
+
+A first fresh independent linear ratio result pins the review zone and date. The due sequence consists of four absolute offsets. Each successful review needs the existing exact grader and a separate closed justification. Late completions move only the next eligible date and never close more than one offset. Fresh qualifying errors or help on a current review lapse the cycle. Invalid syntax and stale review IDs cannot complete it. Reservation or storage failure suppresses credit. A failed initial reservation leaves the authored theory and paper activities usable. Local data is intentionally scoped to the current browser and device clock.
+
+Explicit learning reset atomically replaces the evidence epoch and clears its receipts and queue. Open attempts keep the epoch they reserved against and cannot submit after reset. The confirmation names the browser-local learning data being deleted.

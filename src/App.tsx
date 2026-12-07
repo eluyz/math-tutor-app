@@ -65,7 +65,9 @@ import { PracticeSelectorPanel } from "./ui/PracticeSelectorPanel";
 import { hasUnsubmittedAnswer } from "./navigation/unsavedWork";
 import { useUnloadWarning } from "./navigation/useUnloadWarning";
 import { studioModes, useStudioRoute, type StudioRoute } from "./navigation/studioRoute";
-import { LessonRunner, lessonCopy } from "./learning/LessonRunner";
+import { lazy, Suspense } from "react";
+import { lessonCopy } from "./learning/lessonCopy";
+const LessonRunner = lazy(() => import("./learning/LessonRunner").then(module => ({ default: module.LessonRunner })));
 import { studioCopy, StudioPanels } from "./studio/StudioPanels";
 
 function focusStudioHeading({ subject, view }: StudioRoute) {
@@ -621,10 +623,10 @@ export default function App() {
         <button type="button" aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}>{focusMode ? studio.unfocus : studio.focus}</button>
       </div>
       {route.lesson
-        ? <LessonRunner key={`${route.lesson.lessonId}:${route.lesson.stageId}`}
+        ? <Suspense fallback={null}><LessonRunner key={`${route.lesson.lessonId}:${route.lesson.stageId}`}
             point={route.lesson} onDraftChange={setLessonDraft}
-            onNavigate={point => navigate(subject, "learn", point)} />
-        : <StudioPanels route={route} bookmark={bookmark} locale={locale} onNavigate={navigate} />}
+            onNavigate={point => navigate(subject, "learn", point)} /></Suspense>
+        : <StudioPanels route={route} bookmark={bookmark} locale={locale} onNavigate={navigate} onDraftChange={setLessonDraft} />}
       <div hidden={subject !== "mathematics"}>
       {progress.issue && <p className="storage-notice" role="status">{copy.progress.issues[progress.issue]}</p>}
 

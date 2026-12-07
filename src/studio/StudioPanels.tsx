@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { learningRegistry } from "../learning/registry";
 import { labPresetIds, type ResumePoint } from "../learning/contracts";
 import { categoryTitle } from "../catalogSearch";
@@ -6,7 +6,9 @@ import type { Locale } from "../locales/types";
 import { subjectCopy, type SubjectId } from "../subjectRoadmap";
 import type { StudioRoute, StudioView } from "../navigation/studioRoute";
 import { labNames } from "./LabPreview";
-import { MathematicsLab } from "../learning/labs";
+const MathematicsLab = lazy(() => import("../learning/labs").then(module => ({ default: module.MathematicsLab })));
+
+const ReviewQueue = lazy(() => import("../learning/evidence/ReviewQueue"));
 
 export const studioCopy = {
   pl: {
@@ -39,10 +41,11 @@ type PanelProps = {
   route: StudioRoute;
   locale: Locale;
   bookmark: StudioRoute | null;
+  onDraftChange: (dirty: boolean) => void;
   onNavigate: (subject: SubjectId, view: StudioView, point?: ResumePoint) => void;
 };
 
-export function StudioPanels({ route, locale, bookmark, onNavigate }: PanelProps) {
+export function StudioPanels({ route, locale, bookmark, onNavigate, onDraftChange }: PanelProps) {
   const { subject, view } = route;
   const c = studioCopy[locale];
   const subjectDetails = subjectCopy[locale].subjects[subject];
@@ -94,11 +97,11 @@ export function StudioPanels({ route, locale, bookmark, onNavigate }: PanelProps
       <div className="studio-actions">
         {labPresetIds.map((id, index) => <button key={id} aria-pressed={labIndex === index} onClick={() => selectLab(index)}>{labNames[index][locale === "en" ? 1 : 0]}</button>)}
       </div>
-      <MathematicsLab key={labPresetIds[labIndex]} preset={labPresetIds[labIndex]} locale={locale} />
+      <Suspense fallback={null}><MathematicsLab key={labPresetIds[labIndex]} preset={labPresetIds[labIndex]} locale={locale} /></Suspense>
     </> : <p>{c.noLab}</p>)}
-    {view === "review" && <>
+    {view === "review" && (subject === "mathematics" ? <Suspense fallback={null}><ReviewQueue onDraftChange={onDraftChange} /></Suspense> : <>
       <p>{c.reviewInfo}</p>
       {!plannedSubject && <div className="studio-actions"><button className="studio-primary" onClick={practice}>{c.practice}</button></div>}
-    </>}
+    </>)}
   </section>;
 }
