@@ -1,0 +1,43 @@
+/* Scoped to isolated V2 labs; consume Focus Studio variables with matching fallbacks. */
+.mt-lab {
+  box-sizing: border-box;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--ui-line, #dce3e7);
+  border-radius: 12px;
+  background: var(--ui-surface, #fff);
+  color: var(--ui-text, #172b35);
+  overflow-wrap: anywhere;
+}
+.mt-lab *, .mt-lab *::before, .mt-lab *::after { box-sizing: border-box; }
+.mt-lab :is(h2,h3,p,dl,dd) { margin: 0; }
+.mt-lab h2 { font-size: 1.4rem; line-height: 1.25; }
+.mt-lab h3 { font-size: 1.05rem; }
+.mt-lab p, .mt-lab dt { color: var(--ui-muted, #52636d); line-height: 1.5; }
+.mt-lab .mt-lab-formula { color: var(--ui-text, #172b35); font-weight: 650; }
+.mt-lab-control { display: grid; gap: 4px; min-width: 0; font-weight: 600; }
+.mt-lab-control input[type="range"] { width: 100%; min-width: 0; min-height: 44px; margin: 0; accent-color: var(--ui-accent, #17634b); }
+.mt-lab-control select { min-width: 0; max-width: 100%; width: fit-content; min-height: 44px; font: inherit; background: var(--ui-surface, #fff); color: inherit; border: 1px solid var(--ui-control, #7d8d96); border-radius: 8px; padding: 6px 12px; }
+.mt-lab :is(input,select,summary):focus-visible { outline: 3px solid var(--ui-focus, #245ec7); outline-offset: 3px; }
+.mt-lab-plot { display: block; width: 100%; max-width: 640px; height: auto; margin-inline: auto; }
+.mt-lab-plot text { font-size: 12px; fill: var(--ui-text, #172b35); }
+.mt-lab-plot :is(path,circle,rect) { vector-effect: non-scaling-stroke; }
+.mt-lab-border { fill: none; stroke: var(--ui-control, #7d8d96); }
+.mt-lab-grid { fill: none; stroke: var(--ui-line, #dce3e7); }
+.mt-lab-axis { fill: none; stroke: var(--ui-control, #7d8d96); }
+.mt-lab-curve { fill: none; stroke: var(--ui-accent, #17634b); stroke-width: 2; }
+.mt-lab-reference { fill: none; stroke: var(--ui-text, #172b35); stroke-width: 2; stroke-dasharray: 6 4; }
+.mt-lab-secant { fill: none; stroke: var(--ui-focus, #245ec7); stroke-width: 2; stroke-dasharray: 1 4; stroke-linecap: round; }
+.mt-lab-point { fill: var(--ui-accent, #17634b); }
+.mt-lab-halo { fill: var(--ui-surface, #fff); stroke: var(--ui-text, #172b35); stroke-width: 2; }
+.mt-lab-secondary-point { fill: var(--ui-focus, #245ec7); }
+.mt-lab-area { fill: var(--ui-selected, #e8f3ed); stroke: var(--ui-accent, #17634b); stroke-dasharray: 3 3; }
+.mt-lab-rectangle { fill: var(--ui-accent, #17634b); fill-opacity: .18; stroke: var(--ui-accent, #17634b); }
+.mt-lab .mt-lab-legend { font-size: .875rem; }
+.mt-lab-readings { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 130px),1fr)); gap: 8px; }
+.mt-lab-readings > div { min-width: 0; border: 1px solid var(--ui-line, #dce3e7); border-radius: 8px; padding: 8px; }
+.mt-lab-readings dd { font-weight: 650; font-variant-numeric: tabular-nums; }
+.mt-lab-check { display: grid; gap: 8px; border-top: 1px solid var(--ui-line, #dce3e7); padding-top: 12px; }
+.mt-lab-check summary { min-height: 44px; cursor: pointer; color: var(--ui-accent, #17634b); padding-block: 8px; }
