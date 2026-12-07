@@ -1,0 +1,4088 @@
+{
+  "schemaVersion": 1,
+  "language": [
+    "pl",
+    "en"
+  ],
+  "subject": "mathematics",
+  "status": "authored-not-published",
+  "sourceBase": "1bf1483265475261d0c5fe8f13819de3192411e2",
+  "notationConvention": {
+    "pl": "Wzory są wspólne dla PL/EN; ^ oznacza potęgę, / kreskę ułamkową, · mnożenie, indeks dolny numer wyrazu. Wszystkie granice ciągów dotyczą n→+∞, n∈{1,2,…}.",
+    "en": "Formulas are shared between PL/EN; ^ means exponentiation, / a fraction bar, · multiplication, subscript the term index. All sequence limits are as n→+∞, n∈{1,2,…}."
+  },
+  "lessons": [
+    {
+      "id": "mathematics.beginner-number-sense",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.first-numbers",
+      "skillId": "mathematics.number-sense",
+      "prerequisites": [],
+      "title": {
+        "pl": "Liczby, zero i porównywanie",
+        "en": "Numbers, zero and comparison"
+      },
+      "objective": {
+        "pl": "Odczytaj i uporządkuj liczby naturalne oraz odróżnij liczbę od jej zapisu.",
+        "en": "Read and order natural numbers; distinguish a number from its notation."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Liczba mówi, ile elementów jest w zbiorze. Cyfra to znak używany do zapisu liczby: 24 ma dwie cyfry. Zero oznacza brak elementów; na osi liczbowej jest punktem odniesienia. Znak < oznacza „mniejsze niż”, > „większe niż”, = „równe”. Przyjmujemy N={1,2,3,…}, a N₀ obejmuje także zero. Na osi liczbowej większe liczby są na prawo.",
+            "en": "A number tells how many objects are in a set. A digit is a symbol used to write a number: 24 has two digits. Zero means no objects and is a reference point on a number line. < means less than, > means greater than, = means equal. We use N={1,2,3,…}, with N₀ also containing zero. Larger numbers lie to the right."
+          },
+          "typicalError": {
+            "incorrect": "12 < 4",
+            "correction": {
+              "pl": "Porównujemy wartości, nie pierwsze cyfry. 12 ma jedną dziesiątkę i dwie jedności.",
+              "en": "Compare values, not first digits. 12 has one ten and two ones."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Zaznacz 0, 3 i 7 na osi o równych odstępach. Która liczba leży najdalej od zera? Dlaczego?",
+            "en": "Mark 0, 3 and 7 on an equally spaced number line. Which is farthest from zero? Why?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Uporządkuj 12, 0, 4.",
+            "en": "Order 12, 0, 4."
+          },
+          "steps": [
+            {
+              "calculation": "0 < 4",
+              "reason": {
+                "pl": "Zero leży na lewo od czterech.",
+                "en": "Zero lies to the left of four."
+              }
+            },
+            {
+              "calculation": "4 < 12",
+              "reason": {
+                "pl": "Po czterech występuje dwanaście.",
+                "en": "Twelve comes after four."
+              }
+            },
+            {
+              "calculation": "0 < 4 < 12",
+              "reason": {
+                "pl": "Łączymy obie prawdziwe nierówności.",
+                "en": "Combine both true inequalities."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "number-sense-g",
+            "prompt": {
+              "pl": "Wstaw <, > lub =: 8 ? 5.",
+              "en": "Insert <, > or =: 8 ? 5."
+            },
+            "answer": {
+              "pl": ">",
+              "en": ">"
+            },
+            "solution": {
+              "pl": "8 leży dalej na prawo niż 5.",
+              "en": "8 lies farther right than 5."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "number-sense-i1",
+              "prompt": {
+                "pl": "Wstaw znak: 0 ? 9.",
+                "en": "Insert the sign: 0 ? 9."
+              },
+              "answer": {
+                "pl": "<",
+                "en": "<"
+              },
+              "solution": {
+                "pl": "Zero jest mniejsze od dziewięciu.",
+                "en": "Zero is less than nine."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "number-sense-i2",
+              "prompt": {
+                "pl": "Uporządkuj 20, 2, 11 rosnąco.",
+                "en": "Order 20, 2, 11 from smallest to largest."
+              },
+              "answer": {
+                "pl": "2 < 11 < 20",
+                "en": "2 < 11 < 20"
+              },
+              "solution": {
+                "pl": "Porównaj liczby według wartości pozycyjnej.",
+                "en": "Compare numbers by place value."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij kierunek znaków < i > na osi.",
+            "en": "Explain the direction of < and > on the number line."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "number-sense-r",
+            "prompt": {
+              "pl": "Wstaw znak: 13 ? 13.",
+              "en": "Insert the sign: 13 ? 13."
+            },
+            "answer": {
+              "pl": "=",
+              "en": "="
+            },
+            "solution": {
+              "pl": "Obie strony mają tę samą wartość.",
+              "en": "Both sides have the same value."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-arithmetic",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-arithmetic",
+      "skillId": "mathematics.beginner-arithmetic",
+      "prerequisites": [
+        "mathematics.beginner-number-sense"
+      ],
+      "title": {
+        "pl": "Cztery działania",
+        "en": "Four operations"
+      },
+      "objective": {
+        "pl": "Rozpoznaj dodawanie, odejmowanie, mnożenie i dzielenie oraz ich odwrotności.",
+        "en": "Recognize addition, subtraction, multiplication and division and their inverse relationships."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Dodawanie łączy ilości, odejmowanie określa różnicę. Mnożenie liczb naturalnych to powtarzanie jednakowych grup. Dzielenie rozdziela na równe grupy lub pyta o ich liczbę. 12÷3=4, ponieważ 3·4=12. Dzielenie przez zero nie jest określone: nie ma jednoznacznego wyniku spełniającego warunek odwrotny. Znak ·, × i zapis z nawiasem mogą oznaczać mnożenie.",
+            "en": "Addition combines quantities; subtraction finds a difference. Multiplication of natural numbers repeats equal groups. Division splits into equal groups or asks how many groups fit. 12÷3=4 because 3·4=12. Division by zero is undefined: there is no unique result satisfying the inverse condition. The signs ·, × and juxtaposition with parentheses may indicate multiplication."
+          },
+          "typicalError": {
+            "incorrect": "5÷0=0",
+            "correction": {
+              "pl": "Nie wolno dzielić przez zero; 0·q nie może dać 5 dla żadnego q.",
+              "en": "Never divide by zero; 0·q cannot equal 5 for any q."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Narysuj 3 grupy po 4 kropki; odczytaj mnożenie i oba dzielenia.",
+            "en": "Draw 3 groups of 4 dots; read the multiplication and both divisions."
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz 18÷6 i sprawdź wynik.",
+            "en": "Calculate 18÷6 and check the result."
+          },
+          "steps": [
+            {
+              "calculation": "18÷6 = 3",
+              "reason": {
+                "pl": "18 można podzielić na sześć równych grup po trzy.",
+                "en": "18 can be split into six equal groups of three."
+              }
+            },
+            {
+              "calculation": "6·3 = 18",
+              "reason": {
+                "pl": "Mnożenie sprawdza dzielenie.",
+                "en": "Multiplication checks division."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "arithmetic-g",
+            "prompt": {
+              "pl": "Oblicz 7·4.",
+              "en": "Calculate 7·4."
+            },
+            "answer": {
+              "pl": "28",
+              "en": "28"
+            },
+            "solution": {
+              "pl": "Dodaj cztery siódemki: 7+7+7+7=28.",
+              "en": "Add four sevens: 7+7+7+7=28."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "arithmetic-i1",
+              "prompt": {
+                "pl": "Oblicz 16−7.",
+                "en": "Calculate 16−7."
+              },
+              "answer": {
+                "pl": "9",
+                "en": "9"
+              },
+              "solution": {
+                "pl": "Sprawdź: 9+7=16.",
+                "en": "Check: 9+7=16."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "arithmetic-i2",
+              "prompt": {
+                "pl": "Oblicz 35÷5.",
+                "en": "Calculate 35÷5."
+              },
+              "answer": {
+                "pl": "7",
+                "en": "7"
+              },
+              "solution": {
+                "pl": "Sprawdź: 5·7=35.",
+                "en": "Check: 5·7=35."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Uzasadnij dzielenie za pomocą mnożenia.",
+            "en": "Justify division using multiplication."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "arithmetic-r",
+            "prompt": {
+              "pl": "Oblicz 9·6.",
+              "en": "Calculate 9·6."
+            },
+            "answer": {
+              "pl": "54",
+              "en": "54"
+            },
+            "solution": {
+              "pl": "Sześć dziewiątek daje 54.",
+              "en": "Six nines give 54."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-signed",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-signed",
+      "skillId": "mathematics.beginner-signed",
+      "prerequisites": [
+        "mathematics.beginner-arithmetic"
+      ],
+      "title": {
+        "pl": "Liczby ze znakiem",
+        "en": "Signed numbers"
+      },
+      "objective": {
+        "pl": "Wykonuj działania na liczbach dodatnich i ujemnych, interpretuj zero.",
+        "en": "Compute with positive and negative numbers and interpret zero."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Liczby ujemne leżą na lewo od zera, dodatnie na prawo; zero nie jest ani dodatnie, ani ujemne. −a jest liczbą przeciwną do a. Dodawanie liczby ujemnej oznacza przesunięcie w lewo; odejmowanie liczby to dodawanie jej przeciwnej. Iloczyn i iloraz niezerowych liczb mają znak + przy zgodnych znakach i − przy różnych. Przy mnożeniu przez zero wynik to zero.",
+            "en": "Negative numbers lie to the left of zero, positive ones to the right; zero is neither positive nor negative. −a is the opposite of a. Adding a negative moves left; subtracting a number means adding its opposite. Products and quotients of nonzero numbers are positive for equal signs and negative for different signs. Multiplying by zero gives zero."
+          },
+          "typicalError": {
+            "incorrect": "−3−(−5)=−8",
+            "correction": {
+              "pl": "Drugi minus należy do liczby −5; odejmujemy ją, a nie dodajemy.",
+              "en": "The second minus belongs to −5; we subtract it rather than add it."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Zacznij na −3 i przesuń się o 5 w prawo. Porównaj z odjęciem −5.",
+            "en": "Start at −3 and move 5 to the right. Compare with subtracting −5."
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz −3−(−5).",
+            "en": "Calculate −3−(−5)."
+          },
+          "steps": [
+            {
+              "calculation": "−3−(−5)=−3+5",
+              "reason": {
+                "pl": "Odejmowanie oznacza dodanie liczby przeciwnej; przeciwna do −5 to 5.",
+                "en": "Subtraction adds the opposite; the opposite of −5 is 5."
+              }
+            },
+            {
+              "calculation": "−3+5=2",
+              "reason": {
+                "pl": "Przesunięcie o 5 w prawo z −3 kończy się w 2.",
+                "en": "Moving 5 right from −3 ends at 2."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "signed-g",
+            "prompt": {
+              "pl": "Oblicz (−4)·(−3).",
+              "en": "Calculate (−4)·(−3)."
+            },
+            "answer": {
+              "pl": "12",
+              "en": "12"
+            },
+            "solution": {
+              "pl": "Dwa ujemne czynniki dają dodatni iloczyn; 4·3=12.",
+              "en": "Two negative factors give a positive product; 4·3=12."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "signed-i1",
+              "prompt": {
+                "pl": "Oblicz −8+3.",
+                "en": "Calculate −8+3."
+              },
+              "answer": {
+                "pl": "−5",
+                "en": "−5"
+              },
+              "solution": {
+                "pl": "Od −8 przesuń się o 3 w prawo.",
+                "en": "Move 3 right from −8."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "signed-i2",
+              "prompt": {
+                "pl": "Oblicz 12÷(−4).",
+                "en": "Calculate 12÷(−4)."
+              },
+              "answer": {
+                "pl": "−3",
+                "en": "−3"
+              },
+              "solution": {
+                "pl": "Znaki różne; 12÷4=3, a (−4)(−3)=12.",
+                "en": "Different signs; 12÷4=3, and (−4)(−3)=12."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Rozróżnij znak liczby od znaku działania.",
+            "en": "Distinguish a number sign from an operation sign."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "signed-r",
+            "prompt": {
+              "pl": "Oblicz −7−(−9).",
+              "en": "Calculate −7−(−9)."
+            },
+            "answer": {
+              "pl": "2",
+              "en": "2"
+            },
+            "solution": {
+              "pl": "Zamień odejmowanie na −7+9=2.",
+              "en": "Replace subtraction with −7+9=2."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-order",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-order",
+      "skillId": "mathematics.beginner-order",
+      "prerequisites": [
+        "mathematics.beginner-signed"
+      ],
+      "title": {
+        "pl": "Kolejność działań i grupowanie",
+        "en": "Order of operations and grouping"
+      },
+      "objective": {
+        "pl": "Odczytaj zakres działania i wykonaj rachunek we właściwej kolejności.",
+        "en": "Read the scope of each operation and compute in the correct order."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Najpierw oblicz wyrażenia w nawiasach, następnie potęgi i pierwiastki (rozwinięte później), potem mnożenie i dzielenie od lewej do prawej, na końcu dodawanie i odejmowanie od lewej do prawej. Kreska ułamkowa grupuje cały licznik i mianownik. Nawias nie oznacza sam w sobie mnożenia, ale 2(3+4) oznacza 2·(3+4).",
+            "en": "Evaluate parentheses first, then powers and roots (expanded later), then multiplication and division from left to right, then addition and subtraction from left to right. A fraction bar groups the entire numerator and denominator. Parentheses themselves are not multiplication, but 2(3+4) means 2·(3+4)."
+          },
+          "typicalError": {
+            "incorrect": "18÷3·2=3",
+            "correction": {
+              "pl": "Nie mnożymy 3·2 przed dzieleniem bez nawiasu.",
+              "en": "Do not multiply 3·2 before division without grouping."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Porównaj 2+3·4 i (2+3)·4. Dlaczego wynik się zmienia?",
+            "en": "Compare 2+3·4 and (2+3)·4. Why do the results differ?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz 18÷3·2−(4−1).",
+            "en": "Calculate 18÷3·2−(4−1)."
+          },
+          "steps": [
+            {
+              "calculation": "18÷3·2−3",
+              "reason": {
+                "pl": "Najpierw oblicz nawias: 4−1=3.",
+                "en": "Evaluate the parentheses first: 4−1=3."
+              }
+            },
+            {
+              "calculation": "6·2−3",
+              "reason": {
+                "pl": "Dzielenie i mnożenie są równorzędne; idziemy od lewej.",
+                "en": "Division and multiplication have equal priority; go left to right."
+              }
+            },
+            {
+              "calculation": "12−3=9",
+              "reason": {
+                "pl": "Po mnożeniu zostaje odejmowanie.",
+                "en": "Subtraction remains after multiplication."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "order-g",
+            "prompt": {
+              "pl": "Oblicz 2+3·4.",
+              "en": "Calculate 2+3·4."
+            },
+            "answer": {
+              "pl": "14",
+              "en": "14"
+            },
+            "solution": {
+              "pl": "3·4=12, następnie 2+12=14.",
+              "en": "3·4=12, then 2+12=14."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "order-i1",
+              "prompt": {
+                "pl": "Oblicz (5+1)·3.",
+                "en": "Calculate (5+1)·3."
+              },
+              "answer": {
+                "pl": "18",
+                "en": "18"
+              },
+              "solution": {
+                "pl": "Najpierw 6, potem 6·3.",
+                "en": "First 6, then 6·3."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "order-i2",
+              "prompt": {
+                "pl": "Oblicz 24÷4·2.",
+                "en": "Calculate 24÷4·2."
+              },
+              "answer": {
+                "pl": "12",
+                "en": "12"
+              },
+              "solution": {
+                "pl": "24÷4=6, potem 6·2.",
+                "en": "24÷4=6, then 6·2."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wskaż, które działania są równorzędne i w jakiej kolejności je wykonujesz.",
+            "en": "Identify equal-precedence operations and explain their evaluation order."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "order-r",
+            "prompt": {
+              "pl": "Oblicz 10−3+2.",
+              "en": "Calculate 10−3+2."
+            },
+            "answer": {
+              "pl": "9",
+              "en": "9"
+            },
+            "solution": {
+              "pl": "Od lewej: 7+2=9.",
+              "en": "From the left: 7+2=9."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-fraction-meaning",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.first-fractions",
+      "skillId": "mathematics.beginner-fraction-meaning",
+      "prerequisites": [
+        "mathematics.beginner-order"
+      ],
+      "title": {
+        "pl": "Ułamek i ułamki równoważne",
+        "en": "Fractions and equivalent fractions"
+      },
+      "objective": {
+        "pl": "Odczytaj licznik, mianownik, skróć i rozszerz ułamek z zachowaniem wartości.",
+        "en": "Read numerator and denominator; simplify and expand fractions without changing value."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Ułamek a/b to iloraz a przez b, przy b≠0. Dla dodatniego całkowitego b można myśleć o b równych częściach całości; a jest liczbą części. Mnożenie lub dzielenie obu części ułamka przez tę samą niezerową liczbę nie zmienia ilorazu. Znak minus może stać przed ułamkiem lub przy jednej z jego części. Liczby dziesiętne można zapisywać jako ułamki, np. 0,25=25/100=1/4 (EN: 0.25).",
+            "en": "A fraction a/b is a divided by b, with b≠0. For a positive integer b, picture b equal parts of a whole; a counts parts. Multiplying or dividing both parts by the same nonzero number preserves the quotient. A negative sign may appear before the fraction or on one of its parts. Decimals can be written as fractions, e.g. 0.25=25/100=1/4."
+          },
+          "typicalError": {
+            "incorrect": "18/24=3/24",
+            "correction": {
+              "pl": "Jeśli dzielisz tylko licznik, zmieniasz wartość ułamka.",
+              "en": "Dividing only the numerator changes the fraction."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Narysuj połowę koła, a potem dwie ćwiartki. Czy powierzchnia się zmienia?",
+            "en": "Draw half a circle, then two quarters. Does the area change?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Skróć 18/24.",
+            "en": "Simplify 18/24."
+          },
+          "steps": [
+            {
+              "calculation": "18/24=(6·3)/(6·4)",
+              "reason": {
+                "pl": "Rozkładamy obie liczby na wspólny czynnik 6.",
+                "en": "Factor out the common factor 6."
+              }
+            },
+            {
+              "calculation": "(6·3)/(6·4)=3/4",
+              "reason": {
+                "pl": "Dzielimy licznik i mianownik przez 6≠0; iloraz pozostaje ten sam.",
+                "en": "Divide numerator and denominator by 6≠0; the quotient is unchanged."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "fraction-meaning-g",
+            "prompt": {
+              "pl": "Rozszerz 2/3 do mianownika 12.",
+              "en": "Expand 2/3 to denominator 12."
+            },
+            "answer": {
+              "pl": "8/12",
+              "en": "8/12"
+            },
+            "solution": {
+              "pl": "3·4=12, więc także 2·4=8.",
+              "en": "3·4=12, so also 2·4=8."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "fraction-meaning-i1",
+              "prompt": {
+                "pl": "Skróć 15/25.",
+                "en": "Simplify 15/25."
+              },
+              "answer": {
+                "pl": "3/5",
+                "en": "3/5"
+              },
+              "solution": {
+                "pl": "Podziel obie części przez 5.",
+                "en": "Divide both parts by 5."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "fraction-meaning-i2",
+              "prompt": {
+                "pl": "Zapisz 0,6 jako ułamek nieskracalny.",
+                "en": "Write 0.6 as a reduced fraction."
+              },
+              "answer": {
+                "pl": "3/5",
+                "en": "3/5"
+              },
+              "solution": {
+                "pl": "0,6=6/10; skróć przez 2.",
+                "en": "0.6=6/10; divide both parts by 2."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij, dlaczego wolno zmieniać obie części, ale nie tylko jedną.",
+            "en": "Explain why both parts may change but not just one."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "fraction-meaning-r",
+            "prompt": {
+              "pl": "Skróć −14/21.",
+              "en": "Simplify −14/21."
+            },
+            "answer": {
+              "pl": "−2/3",
+              "en": "−2/3"
+            },
+            "solution": {
+              "pl": "Podziel obie części przez 7; zachowaj minus.",
+              "en": "Divide both parts by 7; keep the negative sign."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-fraction-operations",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-fraction-operations",
+      "skillId": "mathematics.beginner-fraction-operations",
+      "prerequisites": [
+        "mathematics.beginner-fraction-meaning"
+      ],
+      "title": {
+        "pl": "Działania na ułamkach",
+        "en": "Fraction operations"
+      },
+      "objective": {
+        "pl": "Dodawaj, odejmuj, mnóż i dziel ułamki, również ze znakami.",
+        "en": "Add, subtract, multiply and divide fractions, including signed fractions."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Dodawanie i odejmowanie wymagają wspólnego mianownika, bo dodajemy części tej samej wielkości. a/b+c/d=(ad+bc)/(bd), przy b,d≠0. Mnożenie: (a/b)(c/d)=ac/bd. Dzielenie przez niezerowy ułamek: (a/b)÷(c/d)=(a/b)(d/c), przy b,c,d≠0. Odwrotność c/d to d/c, bo ich iloczyn wynosi 1. Porównuj ułamki po uzyskaniu dodatnich wspólnych mianowników.",
+            "en": "Addition and subtraction require a common denominator because the parts must be the same size. a/b+c/d=(ad+bc)/(bd), for b,d≠0. Multiplication: (a/b)(c/d)=ac/bd. Division by a nonzero fraction: (a/b)÷(c/d)=(a/b)(d/c), for b,c,d≠0. The reciprocal of c/d is d/c because their product is 1. Compare fractions after obtaining positive common denominators."
+          },
+          "typicalError": {
+            "incorrect": "1/2+1/3=2/5",
+            "correction": {
+              "pl": "Nie dodawaj mianowników; połowy i trzecie części mają różne rozmiary.",
+              "en": "Do not add denominators; halves and thirds have different sizes."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Porównaj połowę z jedną trzecią, dzieląc całość na sześć części.",
+            "en": "Compare one half and one third by dividing a whole into six parts."
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz 1/2−1/3.",
+            "en": "Calculate 1/2−1/3."
+          },
+          "steps": [
+            {
+              "calculation": "1/2=3/6; 1/3=2/6",
+              "reason": {
+                "pl": "Szóstki to części tej samej wielkości.",
+                "en": "Sixths are equal-sized parts."
+              }
+            },
+            {
+              "calculation": "3/6−2/6=(3−2)/6",
+              "reason": {
+                "pl": "Odejmujemy liczbę części, nie ich wielkość.",
+                "en": "Subtract the count of parts, not their size."
+              }
+            },
+            {
+              "calculation": "(3−2)/6=1/6",
+              "reason": {
+                "pl": "Jedna szósta pozostaje.",
+                "en": "One sixth remains."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "fraction-operations-g",
+            "prompt": {
+              "pl": "Oblicz (2/3)÷(4/5).",
+              "en": "Calculate (2/3)÷(4/5)."
+            },
+            "answer": {
+              "pl": "5/6",
+              "en": "5/6"
+            },
+            "solution": {
+              "pl": "Pomnóż przez odwrotność: (2·5)/(3·4)=10/12=5/6.",
+              "en": "Multiply by the reciprocal: (2·5)/(3·4)=10/12=5/6."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "fraction-operations-i1",
+              "prompt": {
+                "pl": "Oblicz 3/4+1/6.",
+                "en": "Calculate 3/4+1/6."
+              },
+              "answer": {
+                "pl": "11/12",
+                "en": "11/12"
+              },
+              "solution": {
+                "pl": "9/12+2/12=11/12.",
+                "en": "9/12+2/12=11/12."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "fraction-operations-i2",
+              "prompt": {
+                "pl": "Oblicz (−2/5)·(15/4).",
+                "en": "Calculate (−2/5)·(15/4)."
+              },
+              "answer": {
+                "pl": "−3/2",
+                "en": "−3/2"
+              },
+              "solution": {
+                "pl": "Iloczyn to −30/20, skróć przez 10.",
+                "en": "The product is −30/20; divide both parts by 10."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wskaż, kiedy potrzebujesz wspólnego mianownika, a kiedy odwrotności.",
+            "en": "Explain when a common denominator or reciprocal is needed."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "fraction-operations-r",
+            "prompt": {
+              "pl": "Oblicz 3/7÷(−6/7).",
+              "en": "Calculate 3/7÷(−6/7)."
+            },
+            "answer": {
+              "pl": "−1/2",
+              "en": "−1/2"
+            },
+            "solution": {
+              "pl": "3/7·(−7/6)=−3/6=−1/2.",
+              "en": "3/7·(−7/6)=−3/6=−1/2."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-powers",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-powers",
+      "skillId": "mathematics.beginner-powers",
+      "prerequisites": [
+        "mathematics.beginner-fraction-operations"
+      ],
+      "title": {
+        "pl": "Potęgi i wykładniki",
+        "en": "Powers and exponents"
+      },
+      "objective": {
+        "pl": "Rozpoznaj podstawę, wykładnik oraz stosuj reguły dla całkowitych wykładników.",
+        "en": "Identify base and exponent and apply rules for integer exponents."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "a^k dla dodatniego całkowitego k oznacza iloczyn k czynników a. Dla a≠0: a^0=1 oraz a^(−k)=1/a^k. Przy tej samej podstawie a^p·a^q=a^(p+q), a^p/a^q=a^(p−q) (a≠0); (a^p)^q=a^(pq), jeśli wyrażenia są określone. (ab)^k=a^k b^k. Reguła nie dotyczy dodawania: (a+b)^2 zwykle nie równa się a²+b². Bez nawiasu −3² oznacza −(3²), a (−3)² ma ujemną podstawę. Nie używamy 0^0.",
+            "en": "For positive integer k, a^k is a product of k factors a. For a≠0: a^0=1 and a^(−k)=1/a^k. For the same base, a^p·a^q=a^(p+q), a^p/a^q=a^(p−q) (a≠0); (a^p)^q=a^(pq) where defined. (ab)^k=a^k b^k. The rule does not apply to addition: (a+b)^2 generally differs from a²+b². Without parentheses −3² means −(3²), while (−3)² has a negative base. We do not use 0^0."
+          },
+          "typicalError": {
+            "incorrect": "2³+2²=2^5",
+            "correction": {
+              "pl": "Dodawanie nie łączy wykładników; 8+4=12.",
+              "en": "Addition does not combine exponents; 8+4=12."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Rozpisz 2³·2² jako pięć czynników 2. Co oznacza wykładnik wyniku?",
+            "en": "Expand 2³·2² into five factors of 2. What does the resulting exponent mean?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Uprość 2^5/2^3.",
+            "en": "Simplify 2^5/2^3."
+          },
+          "steps": [
+            {
+              "calculation": "2^5/2^3=(2·2·2·2·2)/(2·2·2)",
+              "reason": {
+                "pl": "Potęga to powtarzane mnożenie.",
+                "en": "A power is repeated multiplication."
+              }
+            },
+            {
+              "calculation": "=2·2=2²=4",
+              "reason": {
+                "pl": "Skracamy trzy wspólne czynniki 2≠0.",
+                "en": "Cancel three common nonzero factors of 2."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "powers-g",
+            "prompt": {
+              "pl": "Oblicz −2² i (−2)².",
+              "en": "Calculate −2² and (−2)²."
+            },
+            "answer": {
+              "pl": "−4; 4",
+              "en": "−4; 4"
+            },
+            "solution": {
+              "pl": "Pierwszy minus jest poza potęgą; w drugim przykładzie podstawą jest −2.",
+              "en": "The first minus is outside the power; the second base is −2."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "powers-i1",
+              "prompt": {
+                "pl": "Oblicz 3^(−2).",
+                "en": "Calculate 3^(−2)."
+              },
+              "answer": {
+                "pl": "1/9",
+                "en": "1/9"
+              },
+              "solution": {
+                "pl": "Ujemny wykładnik oznacza odwrotność 3².",
+                "en": "The negative exponent means the reciprocal of 3²."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "powers-i2",
+              "prompt": {
+                "pl": "Uprość (2³)².",
+                "en": "Simplify (2³)²."
+              },
+              "answer": {
+                "pl": "64",
+                "en": "64"
+              },
+              "solution": {
+                "pl": "(2³)²=2^6=64.",
+                "en": "(2³)²=2^6=64."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij regułę ilorazu, rozpisując czynniki.",
+            "en": "Explain the quotient rule by expanding factors."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "powers-r",
+            "prompt": {
+              "pl": "Uprość 5^4/5^6.",
+              "en": "Simplify 5^4/5^6."
+            },
+            "answer": {
+              "pl": "1/25",
+              "en": "1/25"
+            },
+            "solution": {
+              "pl": "Odejmij wykładniki: 5^(−2)=1/25.",
+              "en": "Subtract exponents: 5^(−2)=1/25."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-roots",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-roots",
+      "skillId": "mathematics.beginner-roots",
+      "prerequisites": [
+        "mathematics.beginner-powers"
+      ],
+      "title": {
+        "pl": "Pierwiastki, wartość bezwzględna",
+        "en": "Roots and absolute value"
+      },
+      "objective": {
+        "pl": "Oblicz pierwiastek kwadratowy i rozpoznaj, kiedy √(x²)=|x|.",
+        "en": "Evaluate a square root and recognize when √(x²)=|x|."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "√a oznacza jedyną nieujemną liczbę, której kwadrat jest a; w liczbach rzeczywistych wymaga a≥0. √9=3, nie ±3; równanie x²=9 ma dwa rozwiązania. |x| to odległość od zera: x gdy x≥0, −x gdy x<0. Dlatego √(x²)=|x|. Dla a,b≥0 mamy √(ab)=√a·√b; dla b>0 także √(a/b)=√a/√b. Pierwiastek trzeciego stopnia może mieć ujemny argument. Dla a>0, a^(1/2)=√a i a^(1/3)=∛a.",
+            "en": "√a is the unique nonnegative number whose square is a; over the reals it requires a≥0. √9=3, not ±3; the equation x²=9 has two solutions. |x| is distance from zero: x if x≥0 and −x if x<0. Hence √(x²)=|x|. For a,b≥0, √(ab)=√a·√b; for b>0 also √(a/b)=√a/√b. A cube root may have a negative argument. For a>0, a^(1/2)=√a and a^(1/3)=∛a."
+          },
+          "typicalError": {
+            "incorrect": "√(9+16)=3+4",
+            "correction": {
+              "pl": "Pierwiastek nie rozdziela się na sumę; √25=5, a 3+4=7.",
+              "en": "A root does not distribute over addition; √25=5, but 3+4=7."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Porównaj odległości −5 i 5 od zera. Która z nich jest ujemna?",
+            "en": "Compare the distances of −5 and 5 from zero. Is either distance negative?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz √((−6)²).",
+            "en": "Calculate √((−6)²)."
+          },
+          "steps": [
+            {
+              "calculation": "(−6)²=36",
+              "reason": {
+                "pl": "Iloczyn dwóch liczb ujemnych jest dodatni.",
+                "en": "The product of two negatives is positive."
+              }
+            },
+            {
+              "calculation": "√36=6",
+              "reason": {
+                "pl": "Pierwiastek główny jest nieujemny i 6²=36.",
+                "en": "The principal root is nonnegative and 6²=36."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "roots-g",
+            "prompt": {
+              "pl": "Oblicz |−7|.",
+              "en": "Calculate |−7|."
+            },
+            "answer": {
+              "pl": "7",
+              "en": "7"
+            },
+            "solution": {
+              "pl": "Odległość od zera wynosi 7.",
+              "en": "The distance from zero is 7."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "roots-i1",
+              "prompt": {
+                "pl": "Oblicz √81.",
+                "en": "Calculate √81."
+              },
+              "answer": {
+                "pl": "9",
+                "en": "9"
+              },
+              "solution": {
+                "pl": "9²=81 i 9≥0.",
+                "en": "9²=81 and 9≥0."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "roots-i2",
+              "prompt": {
+                "pl": "Oblicz ∛(−27).",
+                "en": "Calculate ∛(−27)."
+              },
+              "answer": {
+                "pl": "−3",
+                "en": "−3"
+              },
+              "solution": {
+                "pl": "(−3)³=−27.",
+                "en": "(−3)³=−27."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij, dlaczego √(x²) nie zawsze jest x.",
+            "en": "Explain why √(x²) is not always x."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "roots-r",
+            "prompt": {
+              "pl": "Oblicz √(49/4).",
+              "en": "Calculate √(49/4)."
+            },
+            "answer": {
+              "pl": "7/2",
+              "en": "7/2"
+            },
+            "solution": {
+              "pl": "Obie liczby są dodatnie: √49/√4=7/2.",
+              "en": "Both numbers are positive: √49/√4=7/2."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-symbols",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-symbols",
+      "skillId": "mathematics.beginner-symbols",
+      "prerequisites": [
+        "mathematics.beginner-order",
+        "mathematics.beginner-fraction-operations",
+        "mathematics.beginner-powers",
+        "mathematics.beginner-roots"
+      ],
+      "title": {
+        "pl": "Litery i zapis matematyczny",
+        "en": "Letters and mathematical notation"
+      },
+      "objective": {
+        "pl": "Czytaj symbole, podstawiaj liczby i odróżniaj wyrażenie od równania.",
+        "en": "Read symbols, substitute numbers and distinguish expressions from equations."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Litera x oznacza zmienną, czyli liczbę, której wartość może się zmieniać. W 3x liczba 3 jest współczynnikiem; zapis oznacza 3·x. W x² wykładnik 2 oznacza x·x. Wyraz to składnik sumy, np. 3x i −2 w 3x−2. Równanie zawiera = i nakłada warunek; tożsamość jest prawdziwa dla wszystkich dozwolonych wartości. ≠ oznacza nierówność wartości, ≈ przybliżenie, ≤ i ≥ dopuszczają równość. ∈ oznacza przynależność do zbioru; ℤ to liczby całkowite, ℚ wymierne, ℝ rzeczywiste. Strzałka ⇒ oznacza wniosek, ⇔ równoważność. ∀ oznacza „dla każdego”, ∃ „istnieje”.",
+            "en": "A letter x is a variable, a number whose value may change. In 3x, 3 is the coefficient; the notation means 3·x. In x² the exponent 2 means x·x. A term is a summand, e.g. 3x and −2 in 3x−2. An equation contains = and imposes a condition; an identity holds for all allowed values. ≠ means unequal, ≈ approximate, ≤ and ≥ allow equality. ∈ means membership; ℤ is integers, ℚ rationals, ℝ reals. ⇒ means implication, ⇔ equivalence. ∀ means for all and ∃ means there exists."
+          },
+          "typicalError": {
+            "incorrect": "3x=x³",
+            "correction": {
+              "pl": "Współczynnik 3 to mnożnik, wykładnik 3 to liczba czynników x.",
+              "en": "Coefficient 3 is a multiplier; exponent 3 counts factors of x."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Przy x=2 porównaj 3x z x³. Czy przestawienie współczynnika i wykładnika zachowuje wartość?",
+            "en": "At x=2 compare 3x with x³. Does swapping coefficient and exponent preserve the value?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz 2x²−3x dla x=−2.",
+            "en": "Evaluate 2x²−3x at x=−2."
+          },
+          "steps": [
+            {
+              "calculation": "2(−2)²−3(−2)",
+              "reason": {
+                "pl": "Wstaw −2 w każde miejsce x; nawias zachowuje znak podstawy.",
+                "en": "Replace every x with −2; parentheses preserve the base sign."
+              }
+            },
+            {
+              "calculation": "2·4+6",
+              "reason": {
+                "pl": "Potęga przed mnożeniem; odjęcie −6 daje +6.",
+                "en": "Evaluate the power before multiplication; subtracting −6 adds 6."
+              }
+            },
+            {
+              "calculation": "8+6=14",
+              "reason": {
+                "pl": "Wykonaj pozostałe działania.",
+                "en": "Complete the remaining operations."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "symbols-g",
+            "prompt": {
+              "pl": "Ile wynosi 4x dla x=−3?",
+              "en": "What is 4x at x=−3?"
+            },
+            "answer": {
+              "pl": "−12",
+              "en": "−12"
+            },
+            "solution": {
+              "pl": "4x=4·(−3)=−12.",
+              "en": "4x=4·(−3)=−12."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "symbols-i1",
+              "prompt": {
+                "pl": "Oblicz x²+1 dla x=−4.",
+                "en": "Evaluate x²+1 at x=−4."
+              },
+              "answer": {
+                "pl": "17",
+                "en": "17"
+              },
+              "solution": {
+                "pl": "(−4)²+1=16+1=17.",
+                "en": "(−4)²+1=16+1=17."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "symbols-i2",
+              "prompt": {
+                "pl": "Czy −2∈ℕ przy przyjętej konwencji?",
+                "en": "Is −2∈ℕ under our convention?"
+              },
+              "answer": {
+                "pl": "Nie",
+                "en": "No"
+              },
+              "solution": {
+                "pl": "−2 jest całkowite, lecz nie należy do {1,2,…}.",
+                "en": "−2 is an integer but is not in {1,2,…}."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wskaż współczynnik, podstawę i wykładnik w 3x².",
+            "en": "Identify coefficient, base and exponent in 3x²."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "symbols-r",
+            "prompt": {
+              "pl": "Oblicz 5−2x dla x=−1.",
+              "en": "Evaluate 5−2x at x=−1."
+            },
+            "answer": {
+              "pl": "7",
+              "en": "7"
+            },
+            "solution": {
+              "pl": "5−2(−1)=5+2=7.",
+              "en": "5−2(−1)=5+2=7."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-brackets",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-brackets",
+      "skillId": "mathematics.beginner-brackets",
+      "prerequisites": [
+        "mathematics.beginner-symbols"
+      ],
+      "title": {
+        "pl": "Nawiasy i rozdzielność",
+        "en": "Parentheses and distributivity"
+      },
+      "objective": {
+        "pl": "Usuwaj nawiasy z zachowaniem znaków i mnożenia każdego składnika.",
+        "en": "Remove parentheses while preserving signs and multiplying every term."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "a(b+c)=ab+ac: mnożenie rozdziela się na dodawanie, bo a grup po b+c zawiera a grup b i a grup c. W liczbach rzeczywistych obowiązuje też dla odejmowania i liczb ujemnych. Minus przed nawiasem to mnożnik −1. Dla dwóch nawiasów każdy składnik pierwszego mnożymy przez każdy składnik drugiego. (a+b)²=(a+b)(a+b)=a²+2ab+b²; (a−b)(a+b)=a²−b².",
+            "en": "a(b+c)=ab+ac: multiplication distributes over addition because a groups of b+c contain a groups of b and a groups of c. Over the reals the rule also applies to subtraction and negative numbers. A minus before parentheses is the factor −1. For two parentheses multiply each term in the first by each term in the second. (a+b)²=(a+b)(a+b)=a²+2ab+b²; (a−b)(a+b)=a²−b²."
+          },
+          "typicalError": {
+            "incorrect": "−(x−3)=−x−3",
+            "correction": {
+              "pl": "Minus działa na −3, więc powstaje +3.",
+              "en": "The outer minus acts on −3, producing +3."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Zobacz prostokąt o bokach 3 i x+2. Podziel go na dwa prostokąty o szerokości x oraz 2 (dla x≥0).",
+            "en": "Picture a rectangle with sides 3 and x+2. Split it into two rectangles of widths x and 2 (for x≥0)."
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Rozwiń −2(x−3).",
+            "en": "Expand −2(x−3)."
+          },
+          "steps": [
+            {
+              "calculation": "−2(x−3)=(−2)·x+(−2)·(−3)",
+              "reason": {
+                "pl": "Mnożnik działa na oba składniki, z ich znakami.",
+                "en": "The factor acts on both terms, including their signs."
+              }
+            },
+            {
+              "calculation": "=−2x+6",
+              "reason": {
+                "pl": "Dwa minusy w iloczynie dają plus.",
+                "en": "Two negative factors give a positive product."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "brackets-g",
+            "prompt": {
+              "pl": "Rozwiń (x+2)(x−2).",
+              "en": "Expand (x+2)(x−2)."
+            },
+            "answer": {
+              "pl": "x²−4",
+              "en": "x²−4"
+            },
+            "solution": {
+              "pl": "x²−2x+2x−4; środkowe wyrazy się znoszą.",
+              "en": "x²−2x+2x−4; middle terms cancel."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "brackets-i1",
+              "prompt": {
+                "pl": "Rozwiń 3(x−4).",
+                "en": "Expand 3(x−4)."
+              },
+              "answer": {
+                "pl": "3x−12",
+                "en": "3x−12"
+              },
+              "solution": {
+                "pl": "Pomnóż 3 przez x i przez −4.",
+                "en": "Multiply 3 by x and by −4."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "brackets-i2",
+              "prompt": {
+                "pl": "Rozwiń −(2x+5).",
+                "en": "Expand −(2x+5)."
+              },
+              "answer": {
+                "pl": "−2x−5",
+                "en": "−2x−5"
+              },
+              "solution": {
+                "pl": "Mnożnik −1 zmienia oba znaki.",
+                "en": "Factor −1 reverses both signs."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Uzasadnij każdy znak po rozwinięciu nawiasu.",
+            "en": "Justify every sign after expanding parentheses."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "brackets-r",
+            "prompt": {
+              "pl": "Rozwiń (x+3)².",
+              "en": "Expand (x+3)²."
+            },
+            "answer": {
+              "pl": "x²+6x+9",
+              "en": "x²+6x+9"
+            },
+            "solution": {
+              "pl": "x²+3x+3x+9=x²+6x+9.",
+              "en": "x²+3x+3x+9=x²+6x+9."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-like-terms",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-like-terms",
+      "skillId": "mathematics.beginner-like-terms",
+      "prerequisites": [
+        "mathematics.beginner-brackets",
+        "mathematics.beginner-powers"
+      ],
+      "title": {
+        "pl": "Wyrazy podobne i iloczyny algebraiczne",
+        "en": "Like terms and algebraic products"
+      },
+      "objective": {
+        "pl": "Zredukuj wyrazy podobne i odróżnij dodawanie od mnożenia zmiennych.",
+        "en": "Combine like terms and distinguish addition from multiplication of variables."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Wyrazy podobne mają tę samą część literową z tymi samymi wykładnikami. 2x+3x=(2+3)x=5x, lecz 2x+x² nie da się tak zredukować. W iloczynie mnożymy współczynniki i dodajemy wykładniki tej samej podstawy. x=x¹, więc 2x·x=2x², nie 2x ani 2x+x. Wielomian to suma skończonej liczby wyrazów z nieujemnymi całkowitymi wykładnikami zmiennej. Stopień niezerowego wielomianu to najwyższy wykładnik po redukcji.",
+            "en": "Like terms have the same variable part with identical exponents. 2x+3x=(2+3)x=5x, but 2x+x² cannot be combined this way. For products multiply coefficients and add exponents of the same base. x=x¹, so 2x·x=2x², not 2x or 2x+x. A polynomial is a finite sum of terms with nonnegative integer powers of the variable. The degree of a nonzero polynomial is the highest exponent after combining terms."
+          },
+          "typicalError": {
+            "incorrect": "2x·x=2x",
+            "correction": {
+              "pl": "Drugi czynnik x zwiększa wykładnik: x¹·x¹=x².",
+              "en": "The second x factor increases the exponent: x¹·x¹=x²."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Podstaw x=3 do 2x+x oraz 2x·x. Porównaj 9 i 18.",
+            "en": "Substitute x=3 into 2x+x and 2x·x. Compare 9 and 18."
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Uprość 2x·x+3x²−x+4x.",
+            "en": "Simplify 2x·x+3x²−x+4x."
+          },
+          "steps": [
+            {
+              "calculation": "2x²+3x²−x+4x",
+              "reason": {
+                "pl": "x·x=x², współczynnik 2 pozostaje.",
+                "en": "x·x=x²; coefficient 2 remains."
+              }
+            },
+            {
+              "calculation": "(2+3)x²+(−1+4)x",
+              "reason": {
+                "pl": "Grupuj tylko te same części literowe.",
+                "en": "Group only identical variable parts."
+              }
+            },
+            {
+              "calculation": "5x²+3x",
+              "reason": {
+                "pl": "Zsumuj współczynniki; stopień wynosi 2.",
+                "en": "Add coefficients; the degree is 2."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "like-terms-g",
+            "prompt": {
+              "pl": "Uprość 4x−x+2x².",
+              "en": "Simplify 4x−x+2x²."
+            },
+            "answer": {
+              "pl": "2x²+3x",
+              "en": "2x²+3x"
+            },
+            "solution": {
+              "pl": "4x−x=3x; x² ma inny wykładnik.",
+              "en": "4x−x=3x; x² has a different exponent."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "like-terms-i1",
+              "prompt": {
+                "pl": "Uprość 3x·2x.",
+                "en": "Simplify 3x·2x."
+              },
+              "answer": {
+                "pl": "6x²",
+                "en": "6x²"
+              },
+              "solution": {
+                "pl": "3·2=6 i x·x=x².",
+                "en": "3·2=6 and x·x=x²."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "like-terms-i2",
+              "prompt": {
+                "pl": "Uprość 7x²−4x²+2x.",
+                "en": "Simplify 7x²−4x²+2x."
+              },
+              "answer": {
+                "pl": "3x²+2x",
+                "en": "3x²+2x"
+              },
+              "solution": {
+                "pl": "Odejmij współczynniki przy x²; zostaw 2x.",
+                "en": "Subtract the coefficients of x²; leave 2x."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij różnicę między 2x+x a 2x·x.",
+            "en": "Explain the difference between 2x+x and 2x·x."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "like-terms-r",
+            "prompt": {
+              "pl": "Podaj stopień x³−x³+4x²−1.",
+              "en": "Give the degree of x³−x³+4x²−1."
+            },
+            "answer": {
+              "pl": "2",
+              "en": "2"
+            },
+            "solution": {
+              "pl": "Wyrazy sześcienne znoszą się; najwyższy pozostały wykładnik to 2.",
+              "en": "The cubic terms cancel; the largest remaining exponent is 2."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-factor-cancel",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-factor-cancel",
+      "skillId": "mathematics.beginner-factor-cancel",
+      "prerequisites": [
+        "mathematics.beginner-like-terms",
+        "mathematics.beginner-fraction-operations"
+      ],
+      "title": {
+        "pl": "Czynniki, skracanie i dziedzina",
+        "en": "Factors, cancellation and domain restrictions"
+      },
+      "objective": {
+        "pl": "Wyłącz wspólny czynnik i skracaj tylko czynniki niezerowe.",
+        "en": "Factor out a common factor and cancel only nonzero factors."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Rozkład na czynniki odwraca rozdzielność: ax+ay=a(x+y). Skracanie polega na podzieleniu licznika i mianownika przez ten sam niezerowy czynnik. W (x²+x)/x można wyłączyć x, ale tylko dla x≠0 można skrócić. Nie wolno usuwać pojedynczego składnika sumy, np. (x+2)/x nie równa się 2. Po uproszczeniu zachowujemy wykluczenia z pierwotnego wyrażenia. Przy dzieleniu wielomianu przez jednomian można podzielić każdy składnik licznika.",
+            "en": "Factoring reverses distributivity: ax+ay=a(x+y). Cancellation divides numerator and denominator by the same nonzero factor. In (x²+x)/x, factor out x, but cancel only for x≠0. A single summand cannot be removed: (x+2)/x is not 2. After simplification retain exclusions from the original expression. When dividing a polynomial by a monomial, divide every numerator term."
+          },
+          "typicalError": {
+            "incorrect": "(x+2)/x=2",
+            "correction": {
+              "pl": "W liczniku jest suma, nie iloczyn. Poprawnie: 1+2/x dla x≠0.",
+              "en": "The numerator is a sum, not a product. Correct: 1+2/x for x≠0."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Sprawdź dla x=2, czy (x+4)/x i 4 mają tę samą wartość. Co zostało błędnie skrócone?",
+            "en": "At x=2, check whether (x+4)/x equals 4. What was incorrectly cancelled?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Uprość (x²−9)/(x−3).",
+            "en": "Simplify (x²−9)/(x−3)."
+          },
+          "steps": [
+            {
+              "calculation": "x≠3",
+              "reason": {
+                "pl": "Mianownik x−3 nie może być zerem.",
+                "en": "The denominator x−3 must not be zero."
+              }
+            },
+            {
+              "calculation": "(x²−9)/(x−3)=(x−3)(x+3)/(x−3)",
+              "reason": {
+                "pl": "Używamy różnicy kwadratów.",
+                "en": "Use the difference of squares."
+              }
+            },
+            {
+              "calculation": "=x+3, x≠3",
+              "reason": {
+                "pl": "Skracamy niezerowy czynnik x−3, zachowujemy wykluczenie.",
+                "en": "Cancel the nonzero factor x−3 and retain the exclusion."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "factor-cancel-g",
+            "prompt": {
+              "pl": "Uprość (6x+9)/3.",
+              "en": "Simplify (6x+9)/3."
+            },
+            "answer": {
+              "pl": "2x+3",
+              "en": "2x+3"
+            },
+            "solution": {
+              "pl": "Podziel każdy składnik: 6x/3+9/3.",
+              "en": "Divide every term: 6x/3+9/3."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "factor-cancel-i1",
+              "prompt": {
+                "pl": "Uprość (4x²+2x)/(2x), podaj warunek.",
+                "en": "Simplify (4x²+2x)/(2x), state the condition."
+              },
+              "answer": {
+                "pl": "2x+1; x≠0",
+                "en": "2x+1; x≠0"
+              },
+              "solution": {
+                "pl": "Wyłącz 2x; skróć tylko dla x≠0.",
+                "en": "Factor out 2x; cancel only for x≠0."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "factor-cancel-i2",
+              "prompt": {
+                "pl": "Uprość (x²−16)/(x+4), podaj warunek.",
+                "en": "Simplify (x²−16)/(x+4), state the condition."
+              },
+              "answer": {
+                "pl": "x−4; x≠−4",
+                "en": "x−4; x≠−4"
+              },
+              "solution": {
+                "pl": "(x−4)(x+4)/(x+4); wyklucz −4.",
+                "en": "(x−4)(x+4)/(x+4); exclude −4."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij, dlaczego skracanie wymaga czynnika i warunku niezerowości.",
+            "en": "Explain why cancellation requires a factor and a nonzero condition."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "factor-cancel-r",
+            "prompt": {
+              "pl": "Uprość (5n²+2n)/n² dla n≥1.",
+              "en": "Simplify (5n²+2n)/n² for n≥1."
+            },
+            "answer": {
+              "pl": "5+2/n",
+              "en": "5+2/n"
+            },
+            "solution": {
+              "pl": "Dziel każdy składnik przez n²; n²>0.",
+              "en": "Divide each term by n²; n²>0."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-equations",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-equations",
+      "skillId": "mathematics.beginner-equations",
+      "prerequisites": [
+        "mathematics.beginner-factor-cancel",
+        "mathematics.beginner-signed"
+      ],
+      "title": {
+        "pl": "Równania, nierówności i odległość",
+        "en": "Equations, inequalities and distance"
+      },
+      "objective": {
+        "pl": "Rozwiązuj równania liniowe, proste nierówności i warunki odległości.",
+        "en": "Solve linear equations, simple inequalities and distance conditions."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Równanie jest warunkiem, a rozwiązanie to wartość, która go spełnia. Możesz dodać tę samą liczbę do obu stron, pomnożyć lub podzielić przez tę samą niezerową liczbę; te operacje są odwracalne. W nierównościach mnożenie lub dzielenie przez liczbę ujemną odwraca znak. |x−a| to odległość x od a. Dla ε>0 warunek |x−a|<ε oznacza a−ε<x<a+ε. Przedział (a,b) nie zawiera końców, [a,b] zawiera oba; przy ∞ stosujemy zawsze nawias otwarty.",
+            "en": "An equation is a condition; a solution is a value satisfying it. Add the same number to both sides, multiply or divide both sides by the same nonzero number; these operations are reversible. In inequalities multiplication or division by a negative reverses the inequality sign. |x−a| is the distance from x to a. For ε>0, |x−a|<ε means a−ε<x<a+ε. Interval (a,b) excludes endpoints, [a,b] includes both; ∞ always has an open endpoint."
+          },
+          "typicalError": {
+            "incorrect": "−2x>4 ⇒ x>−2",
+            "correction": {
+              "pl": "Przy dzieleniu przez liczbę ujemną kolejność liczb się odwraca.",
+              "en": "Division by a negative reverses number order."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Na osi liczbowej zaznacz liczby odległe od 2 o mniej niż 1. Czy 1 i 3 należą?",
+            "en": "On a number line mark numbers less than 1 away from 2. Are 1 and 3 included?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Rozwiąż −2x+3>7.",
+            "en": "Solve −2x+3>7."
+          },
+          "steps": [
+            {
+              "calculation": "−2x>4",
+              "reason": {
+                "pl": "Odejmij 3 od obu stron, zachowując nierówność.",
+                "en": "Subtract 3 from both sides, preserving the inequality."
+              }
+            },
+            {
+              "calculation": "x<−2",
+              "reason": {
+                "pl": "Dzielimy obie strony przez −2, odwracając znak nierówności.",
+                "en": "Divide both sides by −2, reversing the inequality."
+              }
+            },
+            {
+              "calculation": "x=−3: 9>7",
+              "reason": {
+                "pl": "Przykładowe sprawdzenie rozwiązania; granica −2 nie spełnia ostrej nierówności.",
+                "en": "Check a sample solution; the boundary −2 fails the strict inequality."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "equations-g",
+            "prompt": {
+              "pl": "Rozwiąż 3x+2=14.",
+              "en": "Solve 3x+2=14."
+            },
+            "answer": {
+              "pl": "x=4",
+              "en": "x=4"
+            },
+            "solution": {
+              "pl": "Odejmij 2: 3x=12; podziel przez 3; sprawdź 14.",
+              "en": "Subtract 2: 3x=12; divide by 3; check 14."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "equations-i1",
+              "prompt": {
+                "pl": "Rozwiąż −3x≤6.",
+                "en": "Solve −3x≤6."
+              },
+              "answer": {
+                "pl": "x≥−2",
+                "en": "x≥−2"
+              },
+              "solution": {
+                "pl": "Podziel przez −3 i odwróć ≤ na ≥.",
+                "en": "Divide by −3 and reverse ≤ to ≥."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "equations-i2",
+              "prompt": {
+                "pl": "Zapisz |x−5|<2 jako przedział.",
+                "en": "Write |x−5|<2 as an interval."
+              },
+              "answer": {
+                "pl": "(3,7)",
+                "en": "(3,7)"
+              },
+              "solution": {
+                "pl": "5−2<x<5+2, oba końce wykluczone.",
+                "en": "5−2<x<5+2, both endpoints excluded."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij, które operacje są odwracalne i kiedy trzeba odwrócić nierówność.",
+            "en": "Explain which operations are reversible and when to reverse an inequality."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "equations-r",
+            "prompt": {
+              "pl": "Rozwiąż 2(x−1)=8.",
+              "en": "Solve 2(x−1)=8."
+            },
+            "answer": {
+              "pl": "x=5",
+              "en": "x=5"
+            },
+            "solution": {
+              "pl": "Podziel przez 2: x−1=4; dodaj 1.",
+              "en": "Divide by 2: x−1=4; add 1."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-functions",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-functions",
+      "skillId": "mathematics.beginner-functions",
+      "prerequisites": [
+        "mathematics.beginner-equations",
+        "mathematics.beginner-roots",
+        "mathematics.beginner-symbols"
+      ],
+      "title": {
+        "pl": "Funkcja, argument i dziedzina",
+        "en": "Function, input and domain"
+      },
+      "objective": {
+        "pl": "Oblicz wartość funkcji, odczytaj punkt wykresu i wyklucz niedozwolone argumenty.",
+        "en": "Evaluate a function, read a graph point and exclude invalid inputs."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Funkcja f przypisuje każdemu dozwolonemu argumentowi x dokładnie jedną wartość f(x). Zapis f(x) nie oznacza f·x. Dziedzina D to zbiór dozwolonych argumentów, zbiór wartości to rzeczywiście otrzymywane wyniki. Punkt wykresu ma współrzędne (x,f(x)), x na osi poziomej. Przy wzorze rzeczywistym sprawdzamy mianowniki ≠0 i argumenty pierwiastków parzystych ≥0. Dla logarytmu argument musi być >0; podstawy logarytmów są dodatnie i różne od 1. Warunki łączymy jednocześnie. Wykres prostej f(x)=ax+b ma nachylenie a i przecina oś y w (0,b).",
+            "en": "A function f assigns exactly one output f(x) to each allowed input x. f(x) does not mean f·x. The domain D is the set of allowed inputs; the range is the set of actual outputs. A graph point has coordinates (x,f(x)), with x on the horizontal axis. For real formulas check denominators ≠0 and even-root arguments ≥0. A logarithm requires a positive argument and a positive base not equal to 1. All conditions must hold simultaneously. The graph of f(x)=ax+b is a line with slope a and y-intercept (0,b)."
+          },
+          "typicalError": {
+            "incorrect": "f(3)=3f",
+            "correction": {
+              "pl": "f(3) to wartość funkcji przy argumencie 3, nie mnożenie.",
+              "en": "f(3) is the function value at input 3, not multiplication."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Dla f(x)=2x+1 utwórz tabelę dla x=−1,0,1. Zaznacz trzy punkty.",
+            "en": "For f(x)=2x+1 make a table at x=−1,0,1. Plot the three points."
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Wyznacz dziedzinę f(x)=√(x−2)/(x−3).",
+            "en": "Find the domain of f(x)=√(x−2)/(x−3)."
+          },
+          "steps": [
+            {
+              "calculation": "x−2≥0 ⇒ x≥2",
+              "reason": {
+                "pl": "Pierwiastek kwadratowy wymaga nieujemnego argumentu.",
+                "en": "A square root requires a nonnegative argument."
+              }
+            },
+            {
+              "calculation": "x−3≠0 ⇒ x≠3",
+              "reason": {
+                "pl": "Mianownik nie może być zerem.",
+                "en": "A denominator cannot be zero."
+              }
+            },
+            {
+              "calculation": "D=[2,3)∪(3,∞)",
+              "reason": {
+                "pl": "Przecięcie warunków zachowuje 2, usuwa 3; ∪ oznacza sumę zbiorów.",
+                "en": "The intersection of conditions retains 2 and removes 3; ∪ denotes union."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "functions-g",
+            "prompt": {
+              "pl": "Dla f(x)=x²−1 oblicz f(−2).",
+              "en": "For f(x)=x²−1 calculate f(−2)."
+            },
+            "answer": {
+              "pl": "3",
+              "en": "3"
+            },
+            "solution": {
+              "pl": "(−2)²−1=4−1=3.",
+              "en": "(−2)²−1=4−1=3."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "functions-i1",
+              "prompt": {
+                "pl": "Wyznacz dziedzinę f(x)=1/(x+2).",
+                "en": "Find the domain of f(x)=1/(x+2)."
+              },
+              "answer": {
+                "pl": "ℝ∖{−2}",
+                "en": "ℝ∖{−2}"
+              },
+              "solution": {
+                "pl": "x+2≠0, więc wyklucz −2.",
+                "en": "x+2≠0, so exclude −2."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "functions-i2",
+              "prompt": {
+                "pl": "Dla f(x)=3x−2 podaj punkt wykresu przy x=2.",
+                "en": "For f(x)=3x−2 give the graph point at x=2."
+              },
+              "answer": {
+                "pl": "(2,4)",
+                "en": "(2,4)"
+              },
+              "solution": {
+                "pl": "f(2)=3·2−2=4; punkt ma argument jako pierwszą współrzędną.",
+                "en": "f(2)=3·2−2=4; the input is the first coordinate."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij różnicę między argumentem, wartością i dziedziną.",
+            "en": "Explain the distinction between input, output and domain."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "functions-r",
+            "prompt": {
+              "pl": "Wyznacz dziedzinę √(x+1).",
+              "en": "Find the domain of √(x+1)."
+            },
+            "answer": {
+              "pl": "[−1,∞)",
+              "en": "[−1,∞)"
+            },
+            "solution": {
+              "pl": "x+1≥0, czyli x≥−1.",
+              "en": "x+1≥0, so x≥−1."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-sequence-notation",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-sequence-notation",
+      "skillId": "mathematics.sequence-notation",
+      "prerequisites": [
+        "mathematics.beginner-functions",
+        "mathematics.beginner-powers",
+        "mathematics.beginner-fraction-operations"
+      ],
+      "title": {
+        "pl": "Ciąg i indeks wyrazu",
+        "en": "Sequences and term indices"
+      },
+      "objective": {
+        "pl": "Odczytaj aₙ, oblicz wyrazy, rozróżnij indeks od wartości i opisz wykres dyskretny.",
+        "en": "Read aₙ, compute terms, distinguish index from value and describe a discrete graph."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Ciąg liczbowy jest funkcją z N={1,2,…} do ℝ (w tym kursie zaczynamy od 1; inne konwencje mogą zaczynać od 0). n oznacza numer wyrazu, aₙ jego wartość; aₙ nie jest a·n ani a^n. Wzór jawny podaje wyraz wprost, rekurencyjny wymaga wartości początkowej i reguły kolejnego wyrazu. Ciąg arytmetyczny ma stałą różnicę d: aₙ=a₁+(n−1)d; geometryczny ma stały mnożnik q: aₙ=a₁q^(n−1), gdzie przypadek q=0 interpretujemy przez rekurencję. Wykres tworzą osobne punkty (n,aₙ), nie ciągła krzywa. W obliczeniach granic dopuszczamy wzory określone od pewnego indeksu.",
+            "en": "A numerical sequence is a function from N={1,2,…} to ℝ (we start at 1; other conventions may start at 0). n is the term index, aₙ its value; aₙ is neither a·n nor a^n. An explicit formula gives the term directly; a recursive rule requires an initial value and a rule for the next term. An arithmetic sequence has constant difference d: aₙ=a₁+(n−1)d; a geometric sequence has constant multiplier q: aₙ=a₁q^(n−1), interpreting q=0 through recursion. Its graph consists of discrete points (n,aₙ), not a continuous curve. In limit calculations we allow formulas defined from some index onward."
+          },
+          "typicalError": {
+            "incorrect": "a₄=4",
+            "correction": {
+              "pl": "Indeks jest wejściem; wartość wynika ze wzoru.",
+              "en": "The index is the input; the value comes from the formula."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Dla aₙ=1/n wypisz n=1,2,4,10. Czy indeks i wartość rosną razem?",
+            "en": "For aₙ=1/n list n=1,2,4,10. Do the index and value increase together?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Dla aₙ=(n+1)/n oblicz a₁, a₂ i a₄.",
+            "en": "For aₙ=(n+1)/n calculate a₁, a₂ and a₄."
+          },
+          "steps": [
+            {
+              "calculation": "a₁=(1+1)/1=2",
+              "reason": {
+                "pl": "Indeks 1 oznacza podstawienie n=1.",
+                "en": "Index 1 means substitute n=1."
+              }
+            },
+            {
+              "calculation": "a₂=(2+1)/2=3/2",
+              "reason": {
+                "pl": "Zmieniamy każde wystąpienie n na 2.",
+                "en": "Replace every occurrence of n by 2."
+              }
+            },
+            {
+              "calculation": "a₄=(4+1)/4=5/4",
+              "reason": {
+                "pl": "Wartość wyrazu nie jest jego numerem.",
+                "en": "The term value is not its index."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "sequence-notation-g",
+            "prompt": {
+              "pl": "Dla aₙ=2n+1 oblicz a₃.",
+              "en": "For aₙ=2n+1 calculate a₃."
+            },
+            "answer": {
+              "pl": "7",
+              "en": "7"
+            },
+            "solution": {
+              "pl": "2·3+1=7.",
+              "en": "2·3+1=7."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "sequence-notation-i1",
+              "prompt": {
+                "pl": "Dla aₙ=3/n oblicz a₆.",
+                "en": "For aₙ=3/n calculate a₆."
+              },
+              "answer": {
+                "pl": "1/2",
+                "en": "1/2"
+              },
+              "solution": {
+                "pl": "3/6=1/2.",
+                "en": "3/6=1/2."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "sequence-notation-i2",
+              "prompt": {
+                "pl": "a₁=2, aₙ₊₁=aₙ+3. Oblicz a₄.",
+                "en": "a₁=2, aₙ₊₁=aₙ+3. Calculate a₄."
+              },
+              "answer": {
+                "pl": "11",
+                "en": "11"
+              },
+              "solution": {
+                "pl": "a₂=5, a₃=8, a₄=11.",
+                "en": "a₂=5, a₃=8, a₄=11."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij, co oznacza dolny indeks i dlaczego wykres ma osobne punkty.",
+            "en": "Explain the subscript and why the graph has separate points."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "sequence-notation-r",
+            "prompt": {
+              "pl": "Dla aₙ=(−1)^n oblicz a₅.",
+              "en": "For aₙ=(−1)^n calculate a₅."
+            },
+            "answer": {
+              "pl": "−1",
+              "en": "−1"
+            },
+            "solution": {
+              "pl": "Nieparzysta potęga −1 daje −1.",
+              "en": "An odd power of −1 equals −1."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-sequence-properties",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-sequence-properties",
+      "skillId": "mathematics.beginner-sequence-properties",
+      "prerequisites": [
+        "mathematics.beginner-sequence-notation",
+        "mathematics.beginner-equations"
+      ],
+      "title": {
+        "pl": "Monotoniczność i ograniczoność",
+        "en": "Monotonicity and boundedness"
+      },
+      "objective": {
+        "pl": "Rozróżnij wzrost, spadek, stałość i ograniczenia ciągu oraz sprawdź znak różnicy.",
+        "en": "Distinguish increasing, decreasing, constant and bounded sequences and check the difference sign."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Ciąg jest rosnący, gdy aₙ₊₁>aₙ dla każdego n, malejący gdy aₙ₊₁<aₙ; niemalejący i nierosnący dopuszczają równość. Ciąg stały jest jednocześnie niemalejący i nierosnący. Można badać znak aₙ₊₁−aₙ. Ograniczony z dołu: istnieje m takie, że m≤aₙ dla każdego n; z góry analogicznie aₙ≤M. Oba warunki dają ograniczoność. Granice ograniczeń nie muszą być wyrazami. Kilka wyrazów nie wystarcza do dowodu dla wszystkich n.",
+            "en": "A sequence is strictly increasing if aₙ₊₁>aₙ for every n and strictly decreasing if aₙ₊₁<aₙ; nondecreasing and nonincreasing allow equality. A constant sequence is both nondecreasing and nonincreasing. Check the sign of aₙ₊₁−aₙ. A lower bound m satisfies m≤aₙ for every n; an upper bound M satisfies aₙ≤M. Both give boundedness. Bounds need not be attained. A few terms do not prove a claim for all n."
+          },
+          "typicalError": {
+            "incorrect": "Ograniczony ⇒ zawsze zbieżny",
+            "correction": {
+              "pl": "(−1)^n jest ograniczony, lecz oscyluje między −1 i 1.",
+              "en": "(−1)^n is bounded but oscillates between −1 and 1."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Porównaj 1/n i (−1)^n: oba pozostają w [−1,1], ale czy zmieniają się w jednym kierunku?",
+            "en": "Compare 1/n and (−1)^n: both stay in [−1,1], but do they move in one direction?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Uzasadnij monotoniczność i ograniczoność aₙ=1/n.",
+            "en": "Justify monotonicity and boundedness of aₙ=1/n."
+          },
+          "steps": [
+            {
+              "calculation": "aₙ₊₁−aₙ=1/(n+1)−1/n",
+              "reason": {
+                "pl": "Różnica porównuje kolejne wyrazy.",
+                "en": "The difference compares consecutive terms."
+              }
+            },
+            {
+              "calculation": "=[n−(n+1)]/[n(n+1)]=−1/[n(n+1)]<0",
+              "reason": {
+                "pl": "Wspólny mianownik jest dodatni dla n≥1, licznik ujemny.",
+                "en": "The common denominator is positive for n≥1, the numerator negative."
+              }
+            },
+            {
+              "calculation": "0<1/n≤1",
+              "reason": {
+                "pl": "n≥1, więc 0 i 1 są odpowiednio dolnym i górnym ograniczeniem.",
+                "en": "Since n≥1, 0 and 1 are lower and upper bounds."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "sequence-properties-g",
+            "prompt": {
+              "pl": "Czy aₙ=3n+1 jest rosnący?",
+              "en": "Is aₙ=3n+1 strictly increasing?"
+            },
+            "answer": {
+              "pl": "Tak",
+              "en": "Yes"
+            },
+            "solution": {
+              "pl": "aₙ₊₁−aₙ=3>0 dla każdego n.",
+              "en": "aₙ₊₁−aₙ=3>0 for all n."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "sequence-properties-i1",
+              "prompt": {
+                "pl": "Podaj dolne i górne ograniczenie dla 2+1/n.",
+                "en": "Give a lower and upper bound for 2+1/n."
+              },
+              "answer": {
+                "pl": "2; 3",
+                "en": "2; 3"
+              },
+              "solution": {
+                "pl": "0<1/n≤1, więc 2<aₙ≤3.",
+                "en": "0<1/n≤1, so 2<aₙ≤3."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "sequence-properties-i2",
+              "prompt": {
+                "pl": "Określ monotoniczność aₙ=−2n.",
+                "en": "Classify the monotonicity of aₙ=−2n."
+              },
+              "answer": {
+                "pl": "Ściśle malejący",
+                "en": "Strictly decreasing"
+              },
+              "solution": {
+                "pl": "Różnica kolejnych wyrazów wynosi −2<0.",
+                "en": "The consecutive difference is −2<0."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Uzasadnij monotoniczność dla każdego n, nie tylko dla kilku wartości.",
+            "en": "Justify monotonicity for every n, not just a few values."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "sequence-properties-r",
+            "prompt": {
+              "pl": "Czy aₙ=4 jest niemalejący i nierosnący?",
+              "en": "Is aₙ=4 both nondecreasing and nonincreasing?"
+            },
+            "answer": {
+              "pl": "Tak, oba",
+              "en": "Yes, both"
+            },
+            "solution": {
+              "pl": "Kolejne wyrazy są równe; spełnione są obie słabe nierówności.",
+              "en": "Consecutive terms are equal; both weak inequalities hold."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-limit-meaning",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-limit-meaning",
+      "skillId": "mathematics.beginner-limit-meaning",
+      "prerequisites": [
+        "mathematics.beginner-sequence-properties",
+        "mathematics.beginner-equations"
+      ],
+      "title": {
+        "pl": "Co oznacza granica ciągu",
+        "en": "What a sequence limit means"
+      },
+      "objective": {
+        "pl": "Czytaj zapis granicy i rozróżnij skończoną granicę, rozbieżność do nieskończoności i oscylację.",
+        "en": "Read limit notation and distinguish finite convergence, divergence to infinity and oscillation."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "lim(n→∞) aₙ=L oznacza: dla każdej dokładności ε>0 istnieje N∈ℕ takie, że dla każdego n≥N zachodzi |aₙ−L|<ε. ε to dodatnia tolerancja, N próg indeksu; ∞ nie jest liczbą do podstawienia. Równoważny zapis z n>n₀ różni się przesunięciem progu. Granica nie musi być osiągnięta. Zbieżność do liczby jest jednoznaczna i implikuje ograniczoność. aₙ→+∞ oznacza, że dla każdego M∈ℝ od pewnego indeksu aₙ>M; dla −∞ analogicznie aₙ<M. Ciąg oscylujący może nie mieć nawet granicy niewłaściwej.",
+            "en": "lim(n→∞) aₙ=L means: for every tolerance ε>0 there exists N∈ℕ such that for every n≥N, |aₙ−L|<ε. ε is positive tolerance and N an index threshold; ∞ is not a number to substitute. The equivalent form n>n₀ shifts the threshold. A limit need not be attained. Finite convergence is unique and implies boundedness. aₙ→+∞ means for every M∈ℝ, eventually aₙ>M; for −∞, eventually aₙ<M. An oscillating sequence may have no limit even in the extended sense."
+          },
+          "typicalError": {
+            "incorrect": "1/∞=0",
+            "correction": {
+              "pl": "Nie podstawiamy ∞. Poprawnie lim(n→∞) 1/n=0; dla każdego skończonego n wartość jest dodatnia.",
+              "en": "Do not substitute ∞. Correct: lim(n→∞) 1/n=0; every finite term is positive."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Dla 2+1/n porównaj odległość od 2 przy n=10 i n=100. Czy w którymkolwiek wyrazie musi wystąpić dokładnie 2?",
+            "en": "For 2+1/n compare the distance from 2 at n=10 and n=100. Must any term equal exactly 2?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Udowodnij, że aₙ=2+1/n dąży do 2.",
+            "en": "Prove aₙ=2+1/n tends to 2."
+          },
+          "steps": [
+            {
+              "calculation": "|aₙ−2|=|1/n|=1/n",
+              "reason": {
+                "pl": "Odległość jest dodatnia, bo n≥1.",
+                "en": "The distance is positive because n≥1."
+              }
+            },
+            {
+              "calculation": "1/n<ε ⇔ n>1/ε",
+              "reason": {
+                "pl": "Mnożymy przez dodatnie n i dzielimy przez dodatnie ε.",
+                "en": "Multiply by positive n and divide by positive ε."
+              }
+            },
+            {
+              "calculation": "N=⌊1/ε⌋+1",
+              "reason": {
+                "pl": "⌊t⌋ oznacza największą liczbę całkowitą ≤t; N jest ściśle większe od 1/ε.",
+                "en": "⌊t⌋ is the greatest integer ≤t; N is strictly greater than 1/ε."
+              }
+            },
+            {
+              "calculation": "n≥N ⇒ 1/n<ε",
+              "reason": {
+                "pl": "Każdy kolejny indeks spełnia warunek, więc granica wynosi 2.",
+                "en": "Every subsequent index meets the condition, so the limit is 2."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "limit-meaning-g",
+            "prompt": {
+              "pl": "Dla 1/n i ε=1/10 podaj najmniejsze N z warunkiem dla wszystkich n≥N.",
+              "en": "For 1/n and ε=1/10 give the smallest N satisfying the condition for all n≥N."
+            },
+            "answer": {
+              "pl": "11",
+              "en": "11"
+            },
+            "solution": {
+              "pl": "1/n<1/10 ⇔ n>10, więc 11.",
+              "en": "1/n<1/10 ⇔ n>10, so 11."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "limit-meaning-i1",
+              "prompt": {
+                "pl": "Podaj granicę ciągu 5+1/n.",
+                "en": "Give the limit of 5+1/n."
+              },
+              "answer": {
+                "pl": "5",
+                "en": "5"
+              },
+              "solution": {
+                "pl": "Odległość od 5 to 1/n, która jest dowolnie mała od pewnego indeksu.",
+                "en": "Distance from 5 is 1/n, eventually arbitrarily small."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "limit-meaning-i2",
+              "prompt": {
+                "pl": "Czy (−1)^n ma granicę skończoną lub niewłaściwą?",
+                "en": "Does (−1)^n have a finite or infinite limit?"
+              },
+              "answer": {
+                "pl": "Nie",
+                "en": "No"
+              },
+              "solution": {
+                "pl": "Wyrazy parzyste to 1, nieparzyste −1; obie podgrupy występują dowolnie daleko i są ograniczone.",
+                "en": "Even terms are 1, odd terms −1; both occur arbitrarily late and are bounded."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij, dlaczego wykres skończonej liczby wyrazów ilustruje granicę, ale jej nie dowodzi.",
+            "en": "Explain why a finite plot illustrates a limit but does not prove it."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "limit-meaning-r",
+            "prompt": {
+              "pl": "Dla 3/n i ε=1/4 znajdź najmniejsze N.",
+              "en": "For 3/n and ε=1/4 find the smallest N."
+            },
+            "answer": {
+              "pl": "13",
+              "en": "13"
+            },
+            "solution": {
+              "pl": "3/n<1/4 ⇔ n>12, więc 13.",
+              "en": "3/n<1/4 ⇔ n>12, so 13."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-linear-ratio",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.first-sequence-limit",
+      "skillId": "mathematics.finite-rational-limit",
+      "prerequisites": [
+        "mathematics.beginner-limit-meaning",
+        "mathematics.beginner-factor-cancel"
+      ],
+      "title": {
+        "pl": "Granica ilorazu liniowego",
+        "en": "Limit of a linear ratio"
+      },
+      "objective": {
+        "pl": "Dziel licznik i mianownik przez n, uzasadnij każdy krok i sprawdź niezerową granicę mianownika.",
+        "en": "Divide numerator and denominator by n, justify each step and check the nonzero denominator limit."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Dla n≥1 mamy n≠0, więc podzielenie licznika i mianownika przez n zachowuje iloraz. Jeśli uₙ→U i vₙ→V≠0, to uₙ/vₙ→U/V (mianownik jest niezerowy od pewnego indeksu). Sumy i iloczyny ciągów o skończonych granicach mają granicę odpowiednio sumy i iloczynu. Dla (an+b)/(cn+d), c≠0, dostajemy (a+b/n)/(c+d/n); 1/n→0, więc granica a/c. Symbol ∞/∞ jest postacią nieoznaczoną, nie odpowiedzią.",
+            "en": "For n≥1, n≠0, so dividing numerator and denominator by n preserves the ratio. If uₙ→U and vₙ→V≠0, then uₙ/vₙ→U/V (the denominator is eventually nonzero). Sums and products of sequences with finite limits have the corresponding sum and product limits. For (an+b)/(cn+d), c≠0, obtain (a+b/n)/(c+d/n); 1/n→0, so the limit is a/c. ∞/∞ is an indeterminate form, not an answer."
+          },
+          "typicalError": {
+            "incorrect": "(3n+2)/(2n+1)=3/2 dla każdego n",
+            "correction": {
+              "pl": "3/2 to granica, nie ogólna równość; poprawnie pozostają 2/n i 1/n.",
+              "en": "3/2 is the limit, not a general equality; 2/n and 1/n remain."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Porównaj (3n+2)/(2n+1) dla n=10 i 100. Które składniki maleją po podzieleniu przez n?",
+            "en": "Compare (3n+2)/(2n+1) at n=10 and 100. Which terms shrink after division by n?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz lim(n→∞) (3n+2)/(2n+1).",
+            "en": "Calculate lim(n→∞) (3n+2)/(2n+1)."
+          },
+          "steps": [
+            {
+              "calculation": "(3n+2)/(2n+1)=[(3n+2)/n]/[(2n+1)/n]",
+              "reason": {
+                "pl": "Dzielimy cały licznik i mianownik przez to samo n≠0.",
+                "en": "Divide the entire numerator and denominator by the same n≠0."
+              }
+            },
+            {
+              "calculation": "=(3+2/n)/(2+1/n)",
+              "reason": {
+                "pl": "Rozdzielamy dzielenie na każdy składnik; n/n=1.",
+                "en": "Distribute division over every term; n/n=1."
+              }
+            },
+            {
+              "calculation": "2/n→0; 1/n→0",
+              "reason": {
+                "pl": "Stałe podzielone przez coraz większe n dążą do zera.",
+                "en": "Constants divided by growing n tend to zero."
+              }
+            },
+            {
+              "calculation": "lim=(3+0)/(2+0)=3/2",
+              "reason": {
+                "pl": "Granica mianownika to 2≠0, zatem twierdzenie o ilorazie ma zastosowanie.",
+                "en": "The denominator limit is 2≠0, so the quotient theorem applies."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "linear-ratio-g",
+            "prompt": {
+              "pl": "Oblicz lim (4n−1)/(2n+3) przy n→∞.",
+              "en": "Calculate lim (4n−1)/(2n+3) as n→∞."
+            },
+            "answer": {
+              "pl": "2",
+              "en": "2"
+            },
+            "solution": {
+              "pl": "(4−1/n)/(2+3/n)→4/2=2.",
+              "en": "(4−1/n)/(2+3/n)→4/2=2."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "linear-ratio-i1",
+              "prompt": {
+                "pl": "Oblicz lim (5n+1)/(3n+2) przy n→∞.",
+                "en": "Calculate lim (5n+1)/(3n+2) as n→∞."
+              },
+              "answer": {
+                "pl": "5/3",
+                "en": "5/3"
+              },
+              "solution": {
+                "pl": "Podziel przez n; (5+1/n)/(3+2/n)→5/3, bo 3≠0.",
+                "en": "Divide by n; (5+1/n)/(3+2/n)→5/3 since 3≠0."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "linear-ratio-i2",
+              "prompt": {
+                "pl": "Oblicz lim (−2n+7)/(n+4) przy n→∞.",
+                "en": "Calculate lim (−2n+7)/(n+4) as n→∞."
+              },
+              "answer": {
+                "pl": "−2",
+                "en": "−2"
+              },
+              "solution": {
+                "pl": "Po podzieleniu przez n licznik dąży do −2, mianownik do 1.",
+                "en": "After division by n, the numerator tends to −2 and denominator to 1."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Powiedz, czemu wolno dzielić przez n i kiedy wolno zastosować regułę granicy ilorazu.",
+            "en": "Explain why division by n is valid and when the quotient limit rule applies."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "linear-ratio-r",
+            "prompt": {
+              "pl": "Oblicz lim (7n−2)/(4n+5) przy n→∞.",
+              "en": "Calculate lim (7n−2)/(4n+5) as n→∞."
+            },
+            "answer": {
+              "pl": "7/4",
+              "en": "7/4"
+            },
+            "solution": {
+              "pl": "(7−2/n)/(4+5/n)→7/4; mianownik graniczny 4≠0.",
+              "en": "(7−2/n)/(4+5/n)→7/4; denominator limit 4≠0."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-polynomial-limits",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-polynomial-limits",
+      "skillId": "mathematics.beginner-polynomial-limits",
+      "prerequisites": [
+        "mathematics.beginner-linear-ratio",
+        "mathematics.beginner-like-terms",
+        "mathematics.beginner-powers"
+      ],
+      "title": {
+        "pl": "Wielomiany i ilorazy różnych stopni",
+        "en": "Polynomials and ratios of different degrees"
+      },
+      "objective": {
+        "pl": "Rozpoznaj najwyższy niezerowy wyraz i ustal granicę 0, skończoną, +∞ lub −∞.",
+        "en": "Identify the highest nonzero term and determine zero, finite, +∞ or −∞ limits."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Po redukcji niezerowych wielomianów P,Q o stopniach p,q i współczynnikach wiodących A,B≠0, P(n)/Q(n) można zapisać n^(p−q)·(A+małe składniki)/(B+małe składniki). Dla dodatniego n i k>0, 1/n^k→0 oraz n^k→+∞. Gdy p<q, granica 0; p=q, A/B; p>q, iloraz rośnie co do modułu bez ograniczeń ze znakiem A/B. Nie dziel przez najwyższą potęgę bez rozdzielenia na wszystkie składniki. Wielomian niezerowy stopnia dodatniego dąży do ±∞ według znaku współczynnika wiodącego; stała ma granicę równą sobie. Wielomian zerowy w liczniku daje 0, a zerowy w mianowniku jest niedozwolony.",
+            "en": "After combining terms of nonzero polynomials P,Q with degrees p,q and leading coefficients A,B≠0, P(n)/Q(n) can be written as n^(p−q)·(A+small terms)/(B+small terms). For positive n and k>0, 1/n^k→0 and n^k→+∞. If p<q, the limit is 0; if p=q, A/B; if p>q, magnitude grows without bound with sign A/B. Divide every term by the selected highest power. A nonzero polynomial of positive degree tends to ±∞ according to its leading coefficient; a constant tends to itself. A zero numerator polynomial gives 0, a zero denominator polynomial is invalid."
+          },
+          "typicalError": {
+            "incorrect": "Każde ∞/∞ daje iloraz współczynników",
+            "correction": {
+              "pl": "Tylko równe stopnie dają ten skrót; różne stopnie zmieniają wynik.",
+              "en": "Only equal degrees allow this shortcut; unequal degrees change the result."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Porównaj n, n² i n³ dla n=10,100. Czy najwyższy wykładnik zawsze pozostaje po uproszczeniu?",
+            "en": "Compare n, n² and n³ at n=10,100. Does the highest written power always survive simplification?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz lim(n→∞) (−3n²+n)/(2n+1).",
+            "en": "Calculate lim(n→∞) (−3n²+n)/(2n+1)."
+          },
+          "steps": [
+            {
+              "calculation": "(−3n²+n)/(2n+1)=n·(−3+1/n)/(2+1/n)",
+              "reason": {
+                "pl": "Wyłącz n² z licznika i n z mianownika; n²/n=n.",
+                "en": "Factor n² from the numerator and n from the denominator; n²/n=n."
+              }
+            },
+            {
+              "calculation": "(−3+1/n)/(2+1/n)→−3/2",
+              "reason": {
+                "pl": "Składniki 1/n zanikają, mianownik graniczny 2≠0.",
+                "en": "The 1/n terms vanish; the denominator limit 2≠0."
+              }
+            },
+            {
+              "calculation": "n·(−3+1/n)/(2+1/n)→−∞",
+              "reason": {
+                "pl": "Czynnik w nawiasie od pewnego n pozostaje ujemny i oddalony od zera; dodatnie n rośnie bez ograniczenia.",
+                "en": "The ratio is eventually negative and bounded away from zero; positive n grows without bound."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "polynomial-limits-g",
+            "prompt": {
+              "pl": "Oblicz lim (2n+1)/(n²+4) przy n→∞.",
+              "en": "Calculate lim (2n+1)/(n²+4) as n→∞."
+            },
+            "answer": {
+              "pl": "0",
+              "en": "0"
+            },
+            "solution": {
+              "pl": "Dziel przez n²: (2/n+1/n²)/(1+4/n²)→0/1.",
+              "en": "Divide by n²: (2/n+1/n²)/(1+4/n²)→0/1."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "polynomial-limits-i1",
+              "prompt": {
+                "pl": "Oblicz lim (4n²−3)/(−2n²+n) przy n→∞.",
+                "en": "Calculate lim (4n²−3)/(−2n²+n) as n→∞."
+              },
+              "answer": {
+                "pl": "−2",
+                "en": "−2"
+              },
+              "solution": {
+                "pl": "Równe stopnie, 4/(−2)=−2; granica mianownika po normalizacji −2.",
+                "en": "Equal degrees, 4/(−2)=−2; normalized denominator limit −2."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "polynomial-limits-i2",
+              "prompt": {
+                "pl": "Oblicz lim (3n³−n²+2) przy n→∞.",
+                "en": "Calculate lim (3n³−n²+2) as n→∞."
+              },
+              "answer": {
+                "pl": "+∞",
+                "en": "+∞"
+              },
+              "solution": {
+                "pl": "n³(3−1/n+2/n³), dodatni czynnik dąży do 3.",
+                "en": "n³(3−1/n+2/n³), positive factor tends to 3."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij wybór potęgi i znak granicy niewłaściwej.",
+            "en": "Explain the chosen power and sign of an infinite limit."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "polynomial-limits-r",
+            "prompt": {
+              "pl": "Oblicz lim (n³−n³+2n)/(n²+1) przy n→∞.",
+              "en": "Calculate lim (n³−n³+2n)/(n²+1) as n→∞."
+            },
+            "answer": {
+              "pl": "0",
+              "en": "0"
+            },
+            "solution": {
+              "pl": "Najpierw zredukuj n³−n³. Stopnie 1 i 2, więc granica 0.",
+              "en": "First cancel n³−n³. Degrees 1 and 2, so the limit is 0."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-radical-ratio",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-radical-ratio",
+      "skillId": "mathematics.beginner-radical-ratio",
+      "prerequisites": [
+        "mathematics.beginner-polynomial-limits",
+        "mathematics.beginner-roots"
+      ],
+      "title": {
+        "pl": "Granice ilorazów z pierwiastkami",
+        "en": "Limits of ratios involving roots"
+      },
+      "objective": {
+        "pl": "Wyłącz potęgę spod pierwiastka, zachowaj znak i warunki dziedziny.",
+        "en": "Factor powers from a root, retaining signs and domain conditions."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Dla n≥1, √(n²)=n. Jeśli A>0, √(An²+Bn+C)=n√(A+B/n+C/n²), gdy wyrażenie jest określone; dodatni A gwarantuje to od pewnego indeksu. Podobnie √(An⁴+…)=n²√(A+…). Pierwiastek jest ciągły na [0,∞): gdy uₙ≥0 i uₙ→U≥0, to √uₙ→√U. Przed skracaniem sprawdź znak pierwiastka i współczynnik wiodący. Zewnętrzny minus pozostaje poza pierwiastkiem. Nie rozdzielaj pierwiastka na składniki sumy.",
+            "en": "For n≥1, √(n²)=n. If A>0, √(An²+Bn+C)=n√(A+B/n+C/n²), where defined; positive A guarantees this eventually. Similarly √(An⁴+…)=n²√(A+…). The square root is continuous on [0,∞): if uₙ≥0 and uₙ→U≥0, then √uₙ→√U. Before cancelling, check the sign and leading coefficient of the radicand. An external minus stays outside the root. Do not distribute a root over summands."
+          },
+          "typicalError": {
+            "incorrect": "√(4n²+3n)=2n+√(3n)",
+            "correction": {
+              "pl": "Pierwiastka nie można rozdzielać na sumę.",
+              "en": "A square root cannot be distributed over a sum."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Porównaj √(4n²+1)/n dla n=1 i n=10. Jaką rolę pełni n² pod pierwiastkiem?",
+            "en": "Compare √(4n²+1)/n at n=1 and n=10. What is the role of n² inside the root?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz lim(n→∞) √(4n²+3n)/(n+1).",
+            "en": "Calculate lim(n→∞) √(4n²+3n)/(n+1)."
+          },
+          "steps": [
+            {
+              "calculation": "√(4n²+3n)=√(n²(4+3/n))",
+              "reason": {
+                "pl": "Wyłącz najwyższą potęgę n² z wyrażenia pod pierwiastkiem.",
+                "en": "Factor the highest power n² from the radicand."
+              }
+            },
+            {
+              "calculation": "=n√(4+3/n)",
+              "reason": {
+                "pl": "Oba czynniki są nieujemne, a √(n²)=n dla n≥1.",
+                "en": "Both factors are nonnegative, and √(n²)=n for n≥1."
+              }
+            },
+            {
+              "calculation": "n+1=n(1+1/n)",
+              "reason": {
+                "pl": "Rozkładamy mianownik, aby mieć wspólny czynnik n.",
+                "en": "Factor the denominator to obtain common factor n."
+              }
+            },
+            {
+              "calculation": "√(4+3/n)/(1+1/n)→2",
+              "reason": {
+                "pl": "Skracamy n≠0; ciągłość pierwiastka i niezerowa granica mianownika pozwalają obliczyć √4/1.",
+                "en": "Cancel n≠0; root continuity and nonzero denominator limit give √4/1."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "radical-ratio-g",
+            "prompt": {
+              "pl": "Oblicz lim √(9n²+1)/n przy n→∞.",
+              "en": "Calculate lim √(9n²+1)/n as n→∞."
+            },
+            "answer": {
+              "pl": "3",
+              "en": "3"
+            },
+            "solution": {
+              "pl": "√(9+1/n²)→√9=3.",
+              "en": "√(9+1/n²)→√9=3."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "radical-ratio-i1",
+              "prompt": {
+                "pl": "Oblicz lim (−√(n²+2n))/(n+1) przy n→∞.",
+                "en": "Calculate lim (−√(n²+2n))/(n+1) as n→∞."
+              },
+              "answer": {
+                "pl": "−1",
+                "en": "−1"
+              },
+              "solution": {
+                "pl": "−√(1+2/n)/(1+1/n)→−1.",
+                "en": "−√(1+2/n)/(1+1/n)→−1."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "radical-ratio-i2",
+              "prompt": {
+                "pl": "Oblicz lim (3n²+1)/√(4n⁴+2) przy n→∞.",
+                "en": "Calculate lim (3n²+1)/√(4n⁴+2) as n→∞."
+              },
+              "answer": {
+                "pl": "3/2",
+                "en": "3/2"
+              },
+              "solution": {
+                "pl": "Dziel przez n²: (3+1/n²)/√(4+2/n⁴)→3/2.",
+                "en": "Divide by n²: (3+1/n²)/√(4+2/n⁴)→3/2."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wyjaśnij, dlaczego √(n⁴)=n² i √(n²)=n dla n≥1.",
+            "en": "Explain why √(n⁴)=n² and √(n²)=n for n≥1."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "radical-ratio-r",
+            "prompt": {
+              "pl": "Oblicz lim √(25n²−1)/(2n) przy n→∞.",
+              "en": "Calculate lim √(25n²−1)/(2n) as n→∞."
+            },
+            "answer": {
+              "pl": "5/2",
+              "en": "5/2"
+            },
+            "solution": {
+              "pl": "n≥1: argument dodatni; po skróceniu √(25−1/n²)/2→5/2.",
+              "en": "n≥1: positive radicand; after cancellation √(25−1/n²)/2→5/2."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-conjugate",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-conjugate",
+      "skillId": "mathematics.beginner-conjugate",
+      "prerequisites": [
+        "mathematics.beginner-radical-ratio",
+        "mathematics.beginner-brackets"
+      ],
+      "title": {
+        "pl": "Sprzężenie i postać ∞−∞",
+        "en": "Conjugates and the ∞−∞ form"
+      },
+      "objective": {
+        "pl": "Rozpoznaj różnicę pierwiastków lub pierwiastka i wyrażenia, użyj sprzężenia.",
+        "en": "Recognize a difference of roots or a root and expression; apply conjugation."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "∞−∞ jest postacią nieoznaczoną. Nie odejmujemy nieskończoności jak liczb. Dla A−B mnożymy przez (A+B)/(A+B), jeżeli A+B≠0; wynik to (A²−B²)/(A+B), ponieważ (A−B)(A+B)=A²−B². Przy pierwiastkach A=√P, B=√Q lub B=cn≥0 sprawdzamy, czy sprzężenie jest niezerowe i pierwiastki istnieją od pewnego n. W dalszym kroku normalizujemy mianownik i licznik. Gdy znak przed pierwiastkami jest inny, najpierw sprawdź, czy w ogóle występuje odejmowanie dwóch rosnących składników.",
+            "en": "∞−∞ is indeterminate. Do not subtract infinities as numbers. For A−B multiply by (A+B)/(A+B) when A+B≠0; the result is (A²−B²)/(A+B) because (A−B)(A+B)=A²−B². For roots A=√P, B=√Q or B=cn≥0, verify that the conjugate is nonzero and the roots are eventually defined. Then normalize numerator and denominator. If the sign between roots differs, first check whether there is actually subtraction of two growing terms."
+          },
+          "typicalError": {
+            "incorrect": "∞−∞=0",
+            "correction": {
+              "pl": "Różnica dwóch rosnących ciągów może mieć dowolną granicę lub nie mieć jej wcale.",
+              "en": "The difference of two growing sequences may have any limit or no limit at all."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Dla dużego n porównaj √(n²+2n) i n. Czy ich różnica musi dążyć do zera, skoro obie rosną?",
+            "en": "For large n compare √(n²+2n) and n. Must their difference tend to zero because both grow?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz lim(n→∞) [√(n²+2n)−n].",
+            "en": "Calculate lim(n→∞) [√(n²+2n)−n]."
+          },
+          "steps": [
+            {
+              "calculation": "[√(n²+2n)−n]·[√(n²+2n)+n]/[√(n²+2n)+n]",
+              "reason": {
+                "pl": "Mnożymy przez 1, bo suma dodatnia dla n≥1.",
+                "en": "Multiply by 1 because the sum is positive for n≥1."
+              }
+            },
+            {
+              "calculation": "=[(n²+2n)−n²]/[√(n²+2n)+n]=2n/[√(n²+2n)+n]",
+              "reason": {
+                "pl": "Wzór na różnicę kwadratów usuwa pierwiastek z licznika.",
+                "en": "The difference-of-squares identity removes the root from the numerator."
+              }
+            },
+            {
+              "calculation": "=2/[√(1+2/n)+1]",
+              "reason": {
+                "pl": "Wyłączamy n z mianownika i skracamy n≠0.",
+                "en": "Factor n from the denominator and cancel n≠0."
+              }
+            },
+            {
+              "calculation": "→2/(1+1)=1",
+              "reason": {
+                "pl": "Granica mianownika 2≠0, więc iloraz ma granicę 1.",
+                "en": "The denominator limit is 2≠0, so the ratio tends to 1."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "conjugate-g",
+            "prompt": {
+              "pl": "Oblicz lim [√(n²+4n)−n] przy n→∞.",
+              "en": "Calculate lim [√(n²+4n)−n] as n→∞."
+            },
+            "answer": {
+              "pl": "2",
+              "en": "2"
+            },
+            "solution": {
+              "pl": "Sprzężenie daje 4n/[√(n²+4n)+n]; po podzieleniu przez n: 4/(1+1)=2.",
+              "en": "Conjugation gives 4n/[√(n²+4n)+n]; divide by n: 4/(1+1)=2."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "conjugate-i1",
+              "prompt": {
+                "pl": "Oblicz lim [√(n²+9)−n] przy n→∞.",
+                "en": "Calculate lim [√(n²+9)−n] as n→∞."
+              },
+              "answer": {
+                "pl": "0",
+                "en": "0"
+              },
+              "solution": {
+                "pl": "Sprzężenie daje 9/[√(n²+9)+n]; mianownik rośnie bez ograniczenia.",
+                "en": "Conjugation gives 9/[√(n²+9)+n]; the denominator grows without bound."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "conjugate-i2",
+              "prompt": {
+                "pl": "Oblicz lim [√(4n²+n)−2n] przy n→∞.",
+                "en": "Calculate lim [√(4n²+n)−2n] as n→∞."
+              },
+              "answer": {
+                "pl": "1/4",
+                "en": "1/4"
+              },
+              "solution": {
+                "pl": "Sprzężenie daje n/[√(4n²+n)+2n]=1/[√(4+1/n)+2]→1/4.",
+                "en": "Conjugation gives n/[√(4n²+n)+2n]=1/[√(4+1/n)+2]→1/4."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Uzasadnij, dlaczego mnożenie przez sprzężenie nie zmienia wartości.",
+            "en": "Explain why multiplying by the conjugate ratio preserves the value."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "conjugate-r",
+            "prompt": {
+              "pl": "Oblicz lim [n−√(n²+6n)] przy n→∞.",
+              "en": "Calculate lim [n−√(n²+6n)] as n→∞."
+            },
+            "answer": {
+              "pl": "−3",
+              "en": "−3"
+            },
+            "solution": {
+              "pl": "Sprzężenie daje −6n/[n+√(n²+6n)]; po skróceniu −6/(1+1)=−3.",
+              "en": "Conjugation gives −6n/[n+√(n²+6n)]; after cancellation −6/(1+1)=−3."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-geometric-exponential",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-geometric-exponential",
+      "skillId": "mathematics.beginner-geometric-exponential",
+      "prerequisites": [
+        "mathematics.beginner-polynomial-limits",
+        "mathematics.beginner-sequence-notation"
+      ],
+      "title": {
+        "pl": "Ciągi geometryczne i ilorazy wykładnicze",
+        "en": "Geometric sequences and exponential ratios"
+      },
+      "objective": {
+        "pl": "Rozpoznaj zachowanie q^n i normalizuj sumy potęg o różnych dodatnich podstawach.",
+        "en": "Recognize q^n behavior and normalize sums of powers with different positive bases."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Dla n≥1: gdy |q|<1, q^n→0 (także q=0 i ujemne q o małym module); q=1 daje 1; q>1 daje +∞. q=−1 oscyluje; q<−1 zmienia znak i rośnie co do modułu, więc nie ma granicy skończonej ani niewłaściwej. Zapis 3^n oznacza iloczyn n czynników 3, nie 3n. W ilorazie sum potęg o dodatnich podstawach wybierz największą rzeczywiście występującą podstawę po redukcji; dziel przez jej potęgę. Dla 0<a<b, (a/b)^n→0; współczynniki przy dominujących potęgach muszą być niezerowe. Wielomian względem n rośnie wolniej niż b^n dla b>1: n^k/b^n→0 dla stałego całkowitego k≥0 (twierdzenie o wzroście wykładniczym).",
+            "en": "For n≥1: if |q|<1, q^n→0 (including q=0 and negative q of small magnitude); q=1 gives 1; q>1 gives +∞. q=−1 oscillates; q<−1 alternates sign and grows in magnitude, so it has no finite or infinite limit. 3^n means a product of n factors of 3, not 3n. In ratios of sums of powers with positive bases, choose the largest base actually present after combining terms; divide by its power. If 0<a<b, (a/b)^n→0; dominant coefficients must be nonzero. A polynomial in n grows more slowly than b^n for b>1: n^k/b^n→0 for fixed integer k≥0 (exponential growth theorem)."
+          },
+          "typicalError": {
+            "incorrect": "(−2)^n→−∞",
+            "correction": {
+              "pl": "Parzyste wyrazy są dodatnie i rosną co do modułu; nieparzyste są ujemne.",
+              "en": "Even terms are positive and grow in magnitude; odd terms are negative."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Oblicz (1/2)^n dla n=1,2,3 i porównaj z 2^n oraz (−1)^n.",
+            "en": "Calculate (1/2)^n at n=1,2,3 and compare with 2^n and (−1)^n."
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz lim(n→∞) (2^n+3·5^n)/(4^n+2·5^n).",
+            "en": "Calculate lim(n→∞) (2^n+3·5^n)/(4^n+2·5^n)."
+          },
+          "steps": [
+            {
+              "calculation": "=[(2/5)^n+3]/[(4/5)^n+2]",
+              "reason": {
+                "pl": "Dzielimy każdy składnik przez 5^n>0; a^n/5^n=(a/5)^n.",
+                "en": "Divide every term by 5^n>0; a^n/5^n=(a/5)^n."
+              }
+            },
+            {
+              "calculation": "(2/5)^n→0; (4/5)^n→0",
+              "reason": {
+                "pl": "Obie podstawy mają moduł mniejszy od 1.",
+                "en": "Both bases have magnitude less than 1."
+              }
+            },
+            {
+              "calculation": "lim=3/2",
+              "reason": {
+                "pl": "Granica mianownika 2≠0.",
+                "en": "The denominator limit is 2≠0."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "geometric-exponential-g",
+            "prompt": {
+              "pl": "Podaj granicę (−1/3)^n.",
+              "en": "Give the limit of (−1/3)^n."
+            },
+            "answer": {
+              "pl": "0",
+              "en": "0"
+            },
+            "solution": {
+              "pl": "Moduł podstawy 1/3<1, więc moduły wyrazów dążą do 0.",
+              "en": "The base magnitude 1/3<1, so term magnitudes tend to 0."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "geometric-exponential-i1",
+              "prompt": {
+                "pl": "Oblicz lim (3^n+2·4^n)/(5·4^n) przy n→∞.",
+                "en": "Calculate lim (3^n+2·4^n)/(5·4^n) as n→∞."
+              },
+              "answer": {
+                "pl": "2/5",
+                "en": "2/5"
+              },
+              "solution": {
+                "pl": "Po podzieleniu przez 4^n mamy ((3/4)^n+2)/5→2/5.",
+                "en": "After division by 4^n, ((3/4)^n+2)/5→2/5."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "geometric-exponential-i2",
+              "prompt": {
+                "pl": "Oblicz lim n²/2^n przy n→∞.",
+                "en": "Calculate lim n²/2^n as n→∞."
+              },
+              "answer": {
+                "pl": "0",
+                "en": "0"
+              },
+              "solution": {
+                "pl": "Twierdzenie o wzroście: 2^n dominuje każdą stałą potęgę n.",
+                "en": "Growth theorem: 2^n dominates any fixed power of n."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Uzasadnij wybór największej podstawy, a nie największego współczynnika.",
+            "en": "Justify choosing the largest base rather than the largest coefficient."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "geometric-exponential-r",
+            "prompt": {
+              "pl": "Czy (−3)^n ma granicę skończoną lub niewłaściwą?",
+              "en": "Does (−3)^n have a finite or infinite limit?"
+            },
+            "answer": {
+              "pl": "Nie",
+              "en": "No"
+            },
+            "solution": {
+              "pl": "Dwa podciągi mają przeciwne znaki i nieograniczone moduły.",
+              "en": "Two subsequences have opposite signs and unbounded magnitudes."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-euler",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-euler",
+      "skillId": "mathematics.beginner-euler",
+      "prerequisites": [
+        "mathematics.beginner-geometric-exponential",
+        "mathematics.beginner-functions",
+        "mathematics.beginner-factor-cancel"
+      ],
+      "title": {
+        "pl": "Liczba e i granice typu 1^∞",
+        "en": "Euler's number and 1^∞ limits"
+      },
+      "objective": {
+        "pl": "Rozpoznaj standardową postać Eulera i oblicz wykładnik graniczny po normalizacji.",
+        "en": "Recognize the standard Euler form and compute the limiting exponent after normalization."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "e≈2,71828 jest dodatnią stałą: lim(1+1/n)^n=e. Dla ciągów uₙ→0, vₙ rzeczywistych oraz 1+uₙ>0 od pewnego n, jeśli uₙvₙ→L∈ℝ, to (1+uₙ)^vₙ→e^L. Jest to twierdzenie, nie reguła podstawiania: wynika z ln(1+t)/t→1 dla t→0 i ciągłości funkcji wykładniczej; dla uₙ=0 używa się ciągłego przedłużenia tego ilorazu. ln jest logarytmem naturalnym: ln(e^x)=x; e^x jest ciągła. 1^∞ samo nie daje 1. Najpierw zapisz podstawę jako 1+uₙ, sprawdź dodatniość, uₙ→0 i oblicz iloczyn uₙvₙ. Przypadki z iloczynem ±∞ wymagają osobnego uzasadnienia i nie są oceniane w tej lekcji.",
+            "en": "e≈2.71828 is a positive constant: lim(1+1/n)^n=e. For sequences uₙ→0, real vₙ and 1+uₙ>0 eventually, if uₙvₙ→L∈ℝ then (1+uₙ)^vₙ→e^L. This is a theorem, not substitution: it follows from ln(1+t)/t→1 as t→0 and continuity of the exponential; at uₙ=0 use the continuous extension of this ratio. ln is the natural logarithm: ln(e^x)=x; e^x is continuous. 1^∞ alone does not give 1. First write the base as 1+uₙ, check positivity and uₙ→0, and compute uₙvₙ. Cases with product ±∞ need separate justification and are not assessed here."
+          },
+          "typicalError": {
+            "incorrect": "(1+2/n)^n→1",
+            "correction": {
+              "pl": "Zmienia się również wykładnik; iloczyn (2/n)·n=2 daje e².",
+              "en": "The exponent changes too; product (2/n)·n=2 gives e²."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Dla n=10 i 100 porównaj (1+1/n)^n z (1+2/n)^n. Dlaczego podstawa bliska 1 nie wystarcza?",
+            "en": "At n=10 and 100 compare (1+1/n)^n and (1+2/n)^n. Why is a base near 1 not sufficient?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Oblicz lim(n→∞) [(n+3)/(n+1)]^(2n).",
+            "en": "Calculate lim(n→∞) [(n+3)/(n+1)]^(2n)."
+          },
+          "steps": [
+            {
+              "calculation": "(n+3)/(n+1)=1+2/(n+1)",
+              "reason": {
+                "pl": "n+3=(n+1)+2; rozdziel iloraz.",
+                "en": "n+3=(n+1)+2; split the ratio."
+              }
+            },
+            {
+              "calculation": "uₙ=2/(n+1)→0; vₙ=2n; 1+uₙ>0",
+              "reason": {
+                "pl": "Sprawdź założenia twierdzenia Eulera.",
+                "en": "Check the hypotheses of the Euler theorem."
+              }
+            },
+            {
+              "calculation": "uₙvₙ=4n/(n+1)=4/(1+1/n)→4",
+              "reason": {
+                "pl": "Granica ilorazu liniowego jest 4.",
+                "en": "The linear ratio tends to 4."
+              }
+            },
+            {
+              "calculation": "lim (1+uₙ)^vₙ=e^4",
+              "reason": {
+                "pl": "Z twierdzenia dla skończonego L=4.",
+                "en": "By the theorem for finite L=4."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "euler-g",
+            "prompt": {
+              "pl": "Oblicz lim (1+3/n)^n przy n→∞.",
+              "en": "Calculate lim (1+3/n)^n as n→∞."
+            },
+            "answer": {
+              "pl": "e^3",
+              "en": "e^3"
+            },
+            "solution": {
+              "pl": "uₙ=3/n→0, podstawa dodatnia, uₙn=3.",
+              "en": "uₙ=3/n→0, base positive, uₙn=3."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "euler-i1",
+              "prompt": {
+                "pl": "Oblicz lim (1−2/n)^n przy n→∞ (n≥3).",
+                "en": "Calculate lim (1−2/n)^n as n→∞ (n≥3)."
+              },
+              "answer": {
+                "pl": "e^(−2)",
+                "en": "e^(−2)"
+              },
+              "solution": {
+                "pl": "Podstawa dodatnia dla n≥3; (−2/n)n=−2.",
+                "en": "Base positive for n≥3; (−2/n)n=−2."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "euler-i2",
+              "prompt": {
+                "pl": "Oblicz lim (1+5/n²)^(2n²) przy n→∞.",
+                "en": "Calculate lim (1+5/n²)^(2n²) as n→∞."
+              },
+              "answer": {
+                "pl": "e^10",
+                "en": "e^10"
+              },
+              "solution": {
+                "pl": "uₙ→0, podstawa dodatnia; uₙvₙ=10.",
+                "en": "uₙ→0, base positive; uₙvₙ=10."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Wskaż uₙ i vₙ, sprawdź dodatniość i uzasadnij wartość wykładnika.",
+            "en": "Identify uₙ and vₙ, check positivity and justify the exponent."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "euler-r",
+            "prompt": {
+              "pl": "Oblicz lim [(2n+1)/(2n+3)]^n przy n→∞.",
+              "en": "Calculate lim [(2n+1)/(2n+3)]^n as n→∞."
+            },
+            "answer": {
+              "pl": "e^(−1)",
+              "en": "e^(−1)"
+            },
+            "solution": {
+              "pl": "Podstawa 1−2/(2n+3)>0; uₙn=−2n/(2n+3)→−1.",
+              "en": "Base 1−2/(2n+3)>0; uₙn=−2n/(2n+3)→−1."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-convergence-theorems",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-convergence-theorems",
+      "skillId": "mathematics.beginner-convergence-theorems",
+      "prerequisites": [
+        "mathematics.beginner-limit-meaning",
+        "mathematics.beginner-sequence-properties",
+        "mathematics.beginner-geometric-exponential"
+      ],
+      "title": {
+        "pl": "Twierdzenia o zbieżności i podciągi",
+        "en": "Convergence theorems and subsequences"
+      },
+      "objective": {
+        "pl": "Stosuj twierdzenie o trzech ciągach, kryterium monotoniczności i test podciągów z rozróżnieniem istnienia od wartości granicy.",
+        "en": "Apply the squeeze theorem, monotone convergence and subsequence test while distinguishing existence from limit value."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Twierdzenie o trzech ciągach: jeśli lₙ≤aₙ≤uₙ od pewnego n oraz lₙ→L i uₙ→L, to aₙ→L. Ciąg niemalejący ograniczony z góry albo nierosnący ograniczony z dołu ma skończoną granicę (twierdzenie o zbieżności monotonicznej); samo twierdzenie nie podaje jej wartości. Jeśli aₙ→L, każdy jego podciąg o ściśle rosnących indeksach też dąży do L. Dwa podciągi z różnymi granicami wykluczają wspólną granicę. Samo ograniczenie nie wystarcza. Przykład rekurencji: jeśli a₁=0 i aₙ₊₁=(aₙ+2)/2, indukcyjnie 0≤aₙ≤2; różnica (2−aₙ)/2≥0, więc istnieje L; z ciągłości działań L=(L+2)/2, stąd L=2.",
+            "en": "Squeeze theorem: if lₙ≤aₙ≤uₙ eventually and lₙ→L and uₙ→L, then aₙ→L. A nondecreasing sequence bounded above or nonincreasing sequence bounded below has a finite limit (monotone convergence); the theorem alone does not specify its value. If aₙ→L, every subsequence with strictly increasing indices also tends to L. Two subsequences with different limits rule out a common limit. Boundedness alone is insufficient. Recursive example: if a₁=0 and aₙ₊₁=(aₙ+2)/2, induction gives 0≤aₙ≤2; difference (2−aₙ)/2≥0, hence L exists; by limit laws L=(L+2)/2, so L=2."
+          },
+          "typicalError": {
+            "incorrect": "Ciąg ma granicę, bo jest ograniczony",
+            "correction": {
+              "pl": "Potrzeba np. monotoniczności z odpowiednim ograniczeniem lub dwóch zbieżnych ograniczeń o tej samej granicy.",
+              "en": "Need e.g. monotonicity with the appropriate bound or two bounding sequences converging to the same limit."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Porównaj (−1)^n i (−1)^n/n. Co dzieje się z szerokością przedziału, w którym leżą wyrazy?",
+            "en": "Compare (−1)^n and (−1)^n/n. What happens to the width of the interval containing the terms?"
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Udowodnij lim(n→∞) (−1)^n/n=0.",
+            "en": "Prove lim(n→∞) (−1)^n/n=0."
+          },
+          "steps": [
+            {
+              "calculation": "−1≤(−1)^n≤1",
+              "reason": {
+                "pl": "Każdy wyraz licznika to −1 lub 1.",
+                "en": "Each numerator term is −1 or 1."
+              }
+            },
+            {
+              "calculation": "−1/n≤(−1)^n/n≤1/n",
+              "reason": {
+                "pl": "Dzielimy nierówności przez n>0, nie zmieniając znaków.",
+                "en": "Divide inequalities by n>0 without reversing them."
+              }
+            },
+            {
+              "calculation": "−1/n→0; 1/n→0",
+              "reason": {
+                "pl": "Skrajne ciągi mają wspólną granicę.",
+                "en": "The bounding sequences have a common limit."
+              }
+            },
+            {
+              "calculation": "(−1)^n/n→0",
+              "reason": {
+                "pl": "Twierdzenie o trzech ciągach.",
+                "en": "Apply the squeeze theorem."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "convergence-theorems-g",
+            "prompt": {
+              "pl": "Oblicz lim [2+(−1)^n/n] przy n→∞.",
+              "en": "Calculate lim [2+(−1)^n/n] as n→∞."
+            },
+            "answer": {
+              "pl": "2",
+              "en": "2"
+            },
+            "solution": {
+              "pl": "Ogranicz przez 2±1/n; obie granice to 2.",
+              "en": "Bound by 2±1/n; both limits are 2."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "convergence-theorems-i1",
+              "prompt": {
+                "pl": "Czy ciąg niemalejący ograniczony z góry musi mieć skończoną granicę?",
+                "en": "Must a nondecreasing sequence bounded above have a finite limit?"
+              },
+              "answer": {
+                "pl": "Tak",
+                "en": "Yes"
+              },
+              "solution": {
+                "pl": "To dokładnie twierdzenie o zbieżności monotonicznej.",
+                "en": "This is precisely the monotone convergence theorem."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "convergence-theorems-i2",
+              "prompt": {
+                "pl": "Podaj granicę aₙ=3+(-1)^n/(n+1).",
+                "en": "Give the limit of aₙ=3+(-1)^n/(n+1)."
+              },
+              "answer": {
+                "pl": "3",
+                "en": "3"
+              },
+              "solution": {
+                "pl": "3−1/(n+1)≤aₙ≤3+1/(n+1); skrajne granice 3.",
+                "en": "3−1/(n+1)≤aₙ≤3+1/(n+1); both bounding limits are 3."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Podaj założenia zastosowanego twierdzenia i sprawdź je dla wszystkich dostatecznie dużych n.",
+            "en": "State the hypotheses of the theorem used and check them for all sufficiently large n."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "convergence-theorems-r",
+            "prompt": {
+              "pl": "Czy aₙ=2+(−1)^n jest zbieżny?",
+              "en": "Is aₙ=2+(−1)^n convergent?"
+            },
+            "answer": {
+              "pl": "Nie",
+              "en": "No"
+            },
+            "solution": {
+              "pl": "Podciągi parzysty i nieparzysty są stałe 3 i 1; nie mają wspólnej granicy.",
+              "en": "Even and odd subsequences are constant 3 and 1; they have no common limit."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    },
+    {
+      "id": "mathematics.beginner-mixed-limits",
+      "subject": "mathematics",
+      "contentStatus": "authored",
+      "registryLessonId": "mathematics.beginner-mixed-limits",
+      "skillId": "mathematics.beginner-mixed-limits",
+      "prerequisites": [
+        "mathematics.beginner-conjugate",
+        "mathematics.beginner-euler",
+        "mathematics.beginner-convergence-theorems"
+      ],
+      "title": {
+        "pl": "Dobór metody granicy – zadania mieszane",
+        "en": "Choosing a limit method – mixed problems"
+      },
+      "objective": {
+        "pl": "Samodzielnie wybierz metodę na podstawie struktury wzoru, a nie etykiety zadania.",
+        "en": "Choose a method independently based on formula structure, not the exercise label."
+      },
+      "stages": [
+        {
+          "id": "foundations",
+          "explanation": {
+            "pl": "Najpierw odczytaj, do czego dąży indeks i jakie są warunki dziedziny. Uprość wyrazy podobne, sprawdź największe potęgi. Jeżeli iloraz ma niezerową granicę mianownika, stosuj regułę ilorazu. Dla ∞/∞ wielomianów normalizuj potęgi; przy pierwiastku w ilorazie wyłącz potęgę spod pierwiastka, a przy różnicy ∞−∞ rozważ sprzężenie. Przy sumach potęg o różnych podstawach normalizuj przez największą podstawę. Dla (1+uₙ)^vₙ sprawdź twierdzenie Eulera. Przy czynniku oscylującym ograniczonym i drugim dążącym do zera rozważ trzy ciągi; dla oscylacji niezanikającej porównaj podciągi. Jeśli metoda nie spełnia założeń, nie wyciągaj wniosku. Zapisz metodę przed obliczeniami.",
+            "en": "First read what the index approaches and check domain conditions. Combine like terms and check highest powers. If a quotient has a nonzero denominator limit, use the quotient rule. For ∞/∞ polynomial ratios normalize powers; for roots in ratios factor a power from the radical; for ∞−∞ differences consider conjugation. For sums of powers with different bases normalize by the largest base. For (1+uₙ)^vₙ check the Euler theorem. For bounded oscillation times a factor tending to zero consider the squeeze theorem; for persistent oscillation compare subsequences. If hypotheses fail, do not draw a conclusion. State your method before calculating."
+          },
+          "typicalError": {
+            "incorrect": "Metoda zawsze: dziel przez n",
+            "correction": {
+              "pl": "Wybór zależy od struktury; sama normalizacja różnicy nie rozstrzyga ∞−∞.",
+              "en": "Method depends on structure; normalizing a difference alone does not resolve ∞−∞."
+            }
+          }
+        },
+        {
+          "id": "intuition",
+          "prompt": {
+            "pl": "Zapisz obok siebie (n+1)/(2n+1), √(n²+2n)−n i (1+1/n)^n. Wskaż różnicę w strukturze bez liczenia.",
+            "en": "Write (n+1)/(2n+1), √(n²+2n)−n and (1+1/n)^n side by side. Identify their structural differences without calculating."
+          }
+        },
+        {
+          "id": "example",
+          "prompt": {
+            "pl": "Wybierz metodę i oblicz lim(n→∞) (√(9n²+2n)−3n).",
+            "en": "Choose a method and calculate lim(n→∞) (√(9n²+2n)−3n)."
+          },
+          "steps": [
+            {
+              "calculation": "√(9n²+2n)−3n: ∞−∞",
+              "reason": {
+                "pl": "Różnica dwóch dodatnich rosnących składników wskazuje na sprzężenie.",
+                "en": "A difference of two positive growing terms suggests conjugation."
+              }
+            },
+            {
+              "calculation": "=2n/[√(9n²+2n)+3n]",
+              "reason": {
+                "pl": "Mnożymy przez sprzężenie podzielone przez siebie; suma dodatnia dla n≥1.",
+                "en": "Multiply by conjugate divided by itself; the sum is positive for n≥1."
+              }
+            },
+            {
+              "calculation": "=2/[√(9+2/n)+3]→1/3",
+              "reason": {
+                "pl": "Wyłącz n>0; mianownik dąży do 6, zatem 2/6=1/3.",
+                "en": "Factor n>0; denominator tends to 6, hence 2/6=1/3."
+              }
+            }
+          ]
+        },
+        {
+          "id": "guided",
+          "question": {
+            "id": "mixed-limits-g",
+            "prompt": {
+              "pl": "Wybierz metodę i oblicz lim (n²+1)/(3n²−2) przy n→∞.",
+              "en": "Choose a method and calculate lim (n²+1)/(3n²−2) as n→∞."
+            },
+            "answer": {
+              "pl": "1/3",
+              "en": "1/3"
+            },
+            "solution": {
+              "pl": "Iloraz wielomianów równych stopni; dziel przez n², granica mianownika 3≠0.",
+              "en": "Equal-degree polynomial ratio; divide by n², denominator limit 3≠0."
+            },
+            "assessment": "paper-review"
+          }
+        },
+        {
+          "id": "independent",
+          "questions": [
+            {
+              "id": "mixed-limits-i1",
+              "prompt": {
+                "pl": "Oblicz lim [(n+2)/(n+1)]^(3n) przy n→∞; podaj metodę.",
+                "en": "Calculate lim [(n+2)/(n+1)]^(3n) as n→∞; state the method."
+              },
+              "answer": {
+                "pl": "e^3",
+                "en": "e^3"
+              },
+              "solution": {
+                "pl": "Euler: podstawa 1+1/(n+1)>0; uₙvₙ=3n/(n+1)→3.",
+                "en": "Euler: base 1+1/(n+1)>0; uₙvₙ=3n/(n+1)→3."
+              },
+              "assessment": "paper-review"
+            },
+            {
+              "id": "mixed-limits-i2",
+              "prompt": {
+                "pl": "Oblicz lim [√(n²+8)−n] przy n→∞; podaj metodę.",
+                "en": "Calculate lim [√(n²+8)−n] as n→∞; state the method."
+              },
+              "answer": {
+                "pl": "0",
+                "en": "0"
+              },
+              "solution": {
+                "pl": "Sprzężenie: 8/[√(n²+8)+n]→0.",
+                "en": "Conjugation: 8/[√(n²+8)+n]→0."
+              },
+              "assessment": "paper-review"
+            }
+          ],
+          "methodPrompt": {
+            "pl": "Podaj formę graniczną, metodę i warunki legalności kluczowego przekształcenia.",
+            "en": "State the limiting form, method and conditions for the key transformation."
+          }
+        },
+        {
+          "id": "retention",
+          "question": {
+            "id": "mixed-limits-r",
+            "prompt": {
+              "pl": "Oblicz lim (2^n+3^n)/(4^n+1) przy n→∞; podaj metodę.",
+              "en": "Calculate lim (2^n+3^n)/(4^n+1) as n→∞; state the method."
+            },
+            "answer": {
+              "pl": "0",
+              "en": "0"
+            },
+            "solution": {
+              "pl": "Dziel przez 4^n; licznik (1/2)^n+(3/4)^n→0, mianownik 1+1/4^n→1.",
+              "en": "Divide by 4^n; numerator (1/2)^n+(3/4)^n→0, denominator 1+1/4^n→1."
+            },
+            "assessment": "paper-review"
+          }
+        }
+      ],
+      "mastery": {
+        "minimumDistinctUnseenFirstAttemptUnaided": 2,
+        "requiresJustifiedMethod": true,
+        "requiresDelayedUnaidedTransfer": true,
+        "evidenceStatus": "proposal-paper-review-only",
+        "reviewOffsetsDays": [
+          1,
+          3,
+          7,
+          14
+        ]
+      }
+    }
+  ]
+}
