@@ -127,3 +127,19 @@ for (const width of [320, 375, 390, 430, 768, 1280, 1920]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
+
+test("explicit reset changes the epoch and rejects an open attempt in another tab", async ({ page, context }) => {
+  const other = await context.newPage();
+  await page.goto(lesson);
+  await expect(page.locator(".lesson-prompt")).toBeVisible();
+  const before = await read(page);
+  await other.goto("./?view=review");
+  await other.evaluate(() => localStorage.setItem("math-tutor.progress.v1", "[]"));
+  other.once("dialog", dialog => dialog.accept());
+  await other.getByRole("button", { name: "Usuń dowody nauki" }).click();
+  await expect.poll(async () => (await read(other)).epoch).not.toBe(before.epoch);
+  await submit(page, "5/3");
+  await expect(page.getByText("Nie zapisano postępu.", { exact: true })).toBeVisible();
+  expect((await read(other)).skills[skill]).toBeUndefined();
+  expect(await other.evaluate(() => localStorage.getItem("math-tutor.progress.v1"))).toBe("[]");
+});

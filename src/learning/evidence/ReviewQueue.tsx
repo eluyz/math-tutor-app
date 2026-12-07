@@ -5,7 +5,7 @@ import { EvidencePractice } from "../LessonRunner";
 import { calendarDate, nextReview } from "./calendar";
 import { evidenceKey, type Snapshot } from "./model";
 import { reviewSkill, reviewVariants } from "./reviewPolicy";
-import { readEvidence, subscribeEvidence } from "./storage";
+import { readEvidence, resetEvidence, subscribeEvidence } from "./storage";
 
 export default function ReviewQueue({ onDraftChange }: { onDraftChange: (dirty: boolean) => void }) {
   const { locale } = useLocale();
@@ -15,6 +15,7 @@ export default function ReviewQueue({ onDraftChange }: { onDraftChange: (dirty: 
   const [now, setNow] = useState(Date.now);
   const [opened, setOpened] = useState<string>();
   const [dirty, setDirty] = useState(false);
+  const [resetting, setResetting] = useState(false);
   useEffect(() => {
     let mounted = true;
     const refresh = () => {
@@ -34,6 +35,15 @@ export default function ReviewQueue({ onDraftChange }: { onDraftChange: (dirty: 
   const variants = reviewVariants();
   const hasFresh = state && variants.some(task => !Object.hasOwn(state.seen, evidenceKey(task.contentKey)));
   const clockError = Boolean(state && now < state.lastAt);
+  async function clear() {
+    if (!state || resetting || !window.confirm(en
+      ? "Delete the learning evidence and review queue in this browser?"
+      : "Usunąć dowody nauki i kolejkę powtórek w tej przeglądarce?")) return;
+    setResetting(true);
+    try { setState(await resetEvidence(state.epoch)); }
+    catch { setFailed(true); }
+    finally { setResetting(false); }
+  }
   return <section aria-label={en ? "Review queue" : "Kolejka powtórek"}>
     {failed && <p role="status">{en ? "Learning storage unavailable." : "Zapis nauki niedostępny."}</p>}
     {clockError && <p role="status">{en ? "Check the device clock before reviewing." : "Sprawdź zegar urządzenia przed powtórką."}</p>}
@@ -59,6 +69,9 @@ export default function ReviewQueue({ onDraftChange }: { onDraftChange: (dirty: 
       setOpened(undefined); onDraftChange(false);
     }}>
       {en ? "Back to review queue" : "Wróć do kolejki"}
+    </button>}
+    {!opened && state && state.seq > 0 && !failed && <button type="button" disabled={resetting} onClick={clear}>
+      {en ? "Delete learning evidence" : "Usuń dowody nauki"}
     </button>}
     <p>{en ? "Pilot based on this device’s clock. Method transfer is not yet verified."
       : "Pilotaż korzysta z zegara urządzenia. Transfer metody nie jest jeszcze weryfikowany."}</p>

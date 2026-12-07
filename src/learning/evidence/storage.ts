@@ -15,7 +15,7 @@ function connect(): Promise<IDBDatabase> {
     const request = indexedDB.open(databaseName, 1);
     let blocked = false;
     request.onupgradeneeded = () => {
-      request.result.createObjectStore("meta");
+      request.result.createObjectStore("meta").put(initialEvidence(crypto.randomUUID()), "state");
       request.result.createObjectStore("events");
     };
     request.onblocked = () => { blocked = true; reject(new Error("Learning evidence upgrade blocked")); };
@@ -31,7 +31,6 @@ function connect(): Promise<IDBDatabase> {
 }
 
 function readState(value: unknown): Snapshot {
-  if (value === undefined) return initialEvidence(crypto.randomUUID());
   const state = value as Snapshot | null;
   if (!state || state.version !== 1 || typeof state.epoch !== "string" ||
       !Number.isSafeInteger(state.seq) || state.seq < 0 || !Number.isFinite(state.lastAt) ||
@@ -89,6 +88,7 @@ export async function readEvidence(): Promise<Snapshot> {
 /** All connections contend on the same pair of stores. A result is published only on commit. */
 export async function commitEvidence(id: string, command: Command, at = Date.now(), epoch?: string): Promise<Committed> {
   const db = await connect();
+  const expectedEpoch = epoch ?? (await readEvidence()).epoch;
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(command)));
   const canonical = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
   return new Promise((resolve, reject) => {
@@ -102,7 +102,7 @@ export async function commitEvidence(id: string, command: Command, at = Date.now
     replay.onsuccess = () => {
       try {
         const state = readState(read.result);
-        if (epoch && epoch !== state.epoch) throw new Error("Stale evidence epoch");
+        if (expectedEpoch !== state.epoch) throw new Error("Stale evidence epoch");
         const receipt = replay.result as Receipt | undefined;
         if (receipt) {
           if (receipt.command !== canonical) throw new Error("Conflicting command");
@@ -133,8 +133,34 @@ export async function commitEvidence(id: string, command: Command, at = Date.now
     tx.onabort = () => reject(failure ?? tx.error ?? new Error("Learning evidence transaction aborted"));
     tx.oncomplete = () => {
       resolve(committed);
-      notify();
-      channel?.postMessage({ revision: committed.state.seq });
+      announce(committed.state);
     };
+  });
+}
+
+
+function announce(state: Snapshot) {
+  notify();
+  channel?.postMessage({ epoch: state.epoch, revision: state.seq });
+}
+
+export async function resetEvidence(expectedEpoch: string): Promise<Snapshot> {
+  const db = await connect();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(["meta", "events"], "readwrite");
+    const meta = tx.objectStore("meta");
+    const request = meta.get("state");
+    let next: Snapshot;
+    let failure: unknown;
+    request.onsuccess = () => {
+      try {
+        if (readState(request.result).epoch !== expectedEpoch) throw new Error("Stale evidence epoch");
+        next = initialEvidence(crypto.randomUUID());
+        meta.put(next, "state");
+        tx.objectStore("events").clear();
+      } catch (error) { failure = error; tx.abort(); }
+    };
+    tx.onabort = () => reject(failure ?? tx.error ?? new Error("Learning evidence reset aborted"));
+    tx.oncomplete = () => { resolve(next); announce(next); };
   });
 }
