@@ -13,7 +13,7 @@ export type ReferenceLesson = Readonly<{
   objective: LocalizedText;
   prerequisites: readonly LessonId[];
   stages: readonly { id: StageId; explanation?: LocalizedText; prompt?: LocalizedText }[];
-  practice: readonly ReferencePractice[];
+  practice: readonly MathPractice[];
   coverage: { practiceScope: "direct-candidate" | "supported-subset" | "related-only" };
 }>;
 

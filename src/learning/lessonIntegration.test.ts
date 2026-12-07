@@ -10,7 +10,7 @@ import { validateRegistry } from "./validateRegistry";
 
 test("the 26 audited bilingual lessons preserve IDs, all six stages and prerequisite skill edges", () => {
   expect(validateRegistry(learningRegistry)).toEqual([]);
-  expect(learningRegistry.lessons).toHaveLength(60);
+  expect(learningRegistry.lessons).toHaveLength(112);
   expect(beginnerByContentId.size).toBe(26);
   expect(new Set(beginnerLessons.map(lesson => lesson.skillId)).size).toBe(26);
   for (const lesson of beginnerLessons) {

@@ -37,7 +37,7 @@ for (const width of [375,390,768,1280,1440]) for (const en of [false,true]) {
     await panel.getByRole('button',{name:en?'Show solution':'Pokaż rozwiązanie',exact:true}).click();
     const original=await question.innerText();
     await subjects.getByRole('button').filter({has:page.getByText(en?'Mathematics':'Matematyka',{exact:true})}).click();
-    await page.getByRole('button',{name:en?'My progress':'Moje postępy',exact:true}).click();
+    await page.getByRole('button',{name:en?'Progress':'Postępy',exact:true}).click();
     await expect.poll(()=>protectedOnUnload(page)).toBe(true);
     await statsButton.click();
     await expect(answer).toHaveValue('7/3');

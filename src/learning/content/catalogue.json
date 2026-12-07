@@ -8,7 +8,10 @@
       "pl": "Liczby, zero i porównywanie",
       "en": "Numbers, zero and comparison"
     },
-    "prerequisites": []
+    "prerequisites": [],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-arithmetic",
@@ -21,7 +24,10 @@
     },
     "prerequisites": [
       "mathematics.beginner-number-sense"
-    ]
+    ],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-signed",
@@ -34,7 +40,24 @@
     },
     "prerequisites": [
       "mathematics.beginner-arithmetic"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "signed-add"
+      },
+      {
+        "familyId": "signed-subtract-negative"
+      },
+      {
+        "familyId": "signed-product"
+      }
+    ],
+    "primaryFamilies": [
+      "signed-add",
+      "signed-subtract-negative",
+      "signed-product"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-order",
@@ -47,7 +70,24 @@
     },
     "prerequisites": [
       "mathematics.beginner-signed"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "order-add-product"
+      },
+      {
+        "familyId": "order-subtract-product"
+      },
+      {
+        "familyId": "order-parentheses"
+      }
+    ],
+    "primaryFamilies": [
+      "order-add-product",
+      "order-subtract-product",
+      "order-parentheses"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-fraction-meaning",
@@ -60,7 +100,10 @@
     },
     "prerequisites": [
       "mathematics.beginner-order"
-    ]
+    ],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-fraction-operations",
@@ -73,7 +116,24 @@
     },
     "prerequisites": [
       "mathematics.beginner-fraction-meaning"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "fraction-add"
+      },
+      {
+        "familyId": "fraction-subtract"
+      },
+      {
+        "familyId": "fraction-product"
+      }
+    ],
+    "primaryFamilies": [
+      "fraction-add",
+      "fraction-subtract",
+      "fraction-product"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-powers",
@@ -86,7 +146,10 @@
     },
     "prerequisites": [
       "mathematics.beginner-fraction-operations"
-    ]
+    ],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-roots",
@@ -99,7 +162,10 @@
     },
     "prerequisites": [
       "mathematics.beginner-powers"
-    ]
+    ],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-symbols",
@@ -115,7 +181,16 @@
       "mathematics.beginner-fraction-operations",
       "mathematics.beginner-powers",
       "mathematics.beginner-roots"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "algebra-substitute"
+      }
+    ],
+    "primaryFamilies": [
+      "algebra-substitute"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-brackets",
@@ -128,7 +203,36 @@
     },
     "prerequisites": [
       "mathematics.beginner-symbols"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "algebra-distribute"
+      },
+      {
+        "familyId": "algebra-negative-brackets"
+      },
+      {
+        "familyId": "algebra-polynomial-product"
+      },
+      {
+        "familyId": "quadratic-square-sum"
+      },
+      {
+        "familyId": "quadratic-square-difference"
+      },
+      {
+        "familyId": "quadratic-difference-squares"
+      }
+    ],
+    "primaryFamilies": [
+      "algebra-distribute",
+      "algebra-negative-brackets",
+      "algebra-polynomial-product",
+      "quadratic-square-sum",
+      "quadratic-square-difference",
+      "quadratic-difference-squares"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-like-terms",
@@ -142,7 +246,20 @@
     "prerequisites": [
       "mathematics.beginner-brackets",
       "mathematics.beginner-powers"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "algebra-like-terms"
+      },
+      {
+        "familyId": "algebra-monomials"
+      }
+    ],
+    "primaryFamilies": [
+      "algebra-like-terms",
+      "algebra-monomials"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-factor-cancel",
@@ -156,7 +273,10 @@
     "prerequisites": [
       "mathematics.beginner-like-terms",
       "mathematics.beginner-fraction-operations"
-    ]
+    ],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-equations",
@@ -170,7 +290,28 @@
     "prerequisites": [
       "mathematics.beginner-factor-cancel",
       "mathematics.beginner-signed"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "equation-add"
+      },
+      {
+        "familyId": "equation-subtract"
+      },
+      {
+        "familyId": "equation-fraction"
+      },
+      {
+        "familyId": "equation-fraction-balance"
+      }
+    ],
+    "primaryFamilies": [
+      "equation-add",
+      "equation-subtract",
+      "equation-fraction",
+      "equation-fraction-balance"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-functions",
@@ -185,7 +326,25 @@
       "mathematics.beginner-equations",
       "mathematics.beginner-roots",
       "mathematics.beginner-symbols"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "function-value"
+      },
+      {
+        "familyId": "function-domain"
+      },
+      {
+        "familyId": "function-radical-over-linear-domain"
+      },
+      {
+        "familyId": "function-linear"
+      }
+    ],
+    "primaryFamilies": [
+      "function-value"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-sequence-notation",
@@ -200,7 +359,10 @@
       "mathematics.beginner-functions",
       "mathematics.beginner-powers",
       "mathematics.beginner-fraction-operations"
-    ]
+    ],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-sequence-properties",
@@ -214,7 +376,16 @@
     "prerequisites": [
       "mathematics.beginner-sequence-notation",
       "mathematics.beginner-equations"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "sequence-monotonic-bounded"
+      }
+    ],
+    "primaryFamilies": [
+      "sequence-monotonic-bounded"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-limit-meaning",
@@ -228,7 +399,10 @@
     "prerequisites": [
       "mathematics.beginner-sequence-properties",
       "mathematics.beginner-equations"
-    ]
+    ],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-linear-ratio",
@@ -242,7 +416,16 @@
     "prerequisites": [
       "mathematics.beginner-limit-meaning",
       "mathematics.beginner-factor-cancel"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "sequence-rational"
+      }
+    ],
+    "primaryFamilies": [
+      "sequence-rational"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-polynomial-limits",
@@ -257,7 +440,19 @@
       "mathematics.beginner-linear-ratio",
       "mathematics.beginner-like-terms",
       "mathematics.beginner-powers"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "sequence-rational"
+      },
+      {
+        "familyId": "sequence-polynomial-source-shapes"
+      }
+    ],
+    "primaryFamilies": [
+      "sequence-polynomial-source-shapes"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-radical-ratio",
@@ -271,7 +466,24 @@
     "prerequisites": [
       "mathematics.beginner-polynomial-limits",
       "mathematics.beginner-roots"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "sequence-radical-ratio"
+      },
+      {
+        "familyId": "sequence-root-quartic"
+      },
+      {
+        "familyId": "sequence-negative-root-linear"
+      }
+    ],
+    "primaryFamilies": [
+      "sequence-radical-ratio",
+      "sequence-root-quartic",
+      "sequence-negative-root-linear"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-conjugate",
@@ -285,7 +497,20 @@
     "prerequisites": [
       "mathematics.beginner-radical-ratio",
       "mathematics.beginner-brackets"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "sequence-conjugate"
+      },
+      {
+        "familyId": "sequence-conjugate-source-shapes"
+      }
+    ],
+    "primaryFamilies": [
+      "sequence-conjugate",
+      "sequence-conjugate-source-shapes"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.beginner-geometric-exponential",
@@ -299,7 +524,24 @@
     "prerequisites": [
       "mathematics.beginner-polynomial-limits",
       "mathematics.beginner-sequence-notation"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "sequence-geometric"
+      },
+      {
+        "familyId": "sequence-exponential-ratio"
+      },
+      {
+        "familyId": "sequence-power-exponential"
+      }
+    ],
+    "primaryFamilies": [
+      "sequence-geometric",
+      "sequence-exponential-ratio",
+      "sequence-power-exponential"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-logarithms",
@@ -313,7 +555,16 @@
     "prerequisites": [
       "mathematics.beginner-geometric-exponential",
       "mathematics.beginner-functions"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "analysis-power-law"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-power-law"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-euler",
@@ -329,7 +580,24 @@
       "mathematics.beginner-functions",
       "mathematics.beginner-factor-cancel",
       "mathematics.beginner-logarithms"
-    ]
+    ],
+    "familyRefs": [
+      {
+        "familyId": "analysis-euler-sequence"
+      },
+      {
+        "familyId": "sequence-euler-product"
+      },
+      {
+        "familyId": "sequence-euler-quadratic"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-euler-sequence",
+      "sequence-euler-product",
+      "sequence-euler-quadratic"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.beginner-convergence-theorems",
@@ -344,7 +612,10 @@
       "mathematics.beginner-limit-meaning",
       "mathematics.beginner-sequence-properties",
       "mathematics.beginner-geometric-exponential"
-    ]
+    ],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "existing-theory-only"
   },
   {
     "id": "mathematics.beginner-mixed-limits",
@@ -359,7 +630,10 @@
       "mathematics.beginner-conjugate",
       "mathematics.beginner-euler",
       "mathematics.beginner-convergence-theorems"
-    ]
+    ],
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "mixed-no-mastery"
   },
   {
     "id": "mathematics.matrix-path-read-matrix",
@@ -388,7 +662,26 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-dimensions",
+        "levels": [
+          "easy"
+        ]
+      },
+      {
+        "familyId": "matrix-entry",
+        "levels": [
+          "easy"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-dimensions",
+      "matrix-entry"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-special-matrices",
@@ -416,7 +709,10 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "related-only"
+    "practiceScope": "related-only",
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-scale",
@@ -445,7 +741,20 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-scale",
+        "levels": [
+          "easy",
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-scale"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-add-subtract",
@@ -486,7 +795,28 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-add",
+        "levels": [
+          "easy",
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-subtract",
+        "levels": [
+          "easy",
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-add",
+      "matrix-subtract"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-transpose",
@@ -514,7 +844,20 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-transpose",
+        "levels": [
+          "easy",
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-transpose"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-compatibility",
@@ -543,7 +886,25 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-compatibility",
+        "levels": [
+          "easy"
+        ]
+      },
+      {
+        "familyId": "matrix-dimensions",
+        "levels": [
+          "easy"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-compatibility"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-product",
@@ -578,7 +939,21 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-product",
+        "levels": [
+          "easy",
+          "medium",
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-product"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-matrix-laws",
@@ -619,7 +994,38 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "supported-subset"
+    "practiceScope": "supported-subset",
+    "familyRefs": [
+      {
+        "familyId": "matrix-worksheet-composites",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-composite-operations",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-transpose-dimensions",
+        "levels": [
+          "easy"
+        ]
+      },
+      {
+        "familyId": "matrix-rectangular-evaluation",
+        "levels": [
+          "easy"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-worksheet-composites",
+      "matrix-composite-operations"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-chains",
@@ -659,7 +1065,40 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-chained-dimensions",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-transpose-dimensions",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-four-factor-dimensions",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-rectangular-evaluation",
+        "levels": [
+          "medium"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-chained-dimensions",
+      "matrix-transpose-dimensions",
+      "matrix-four-factor-dimensions",
+      "matrix-rectangular-evaluation"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-powers-commutator",
@@ -695,7 +1134,27 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-powers",
+        "levels": [
+          "medium",
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-commutator-three",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-powers",
+      "matrix-commutator-three"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-determinant-two",
@@ -724,7 +1183,20 @@
         "category": "determinants"
       }
     ],
-    "practiceScope": "supported-subset"
+    "practiceScope": "supported-subset",
+    "familyRefs": [
+      {
+        "familyId": "determinant-two",
+        "levels": [
+          "easy",
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "determinant-two"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-radical-determinants",
@@ -754,7 +1226,26 @@
         "category": "determinants"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "determinant-radical-two",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "determinant-radical-mixed-two",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "determinant-radical-two",
+      "determinant-radical-mixed-two"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-sarrus",
@@ -782,7 +1273,20 @@
         "category": "determinants"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "determinant-sarrus",
+        "levels": [
+          "easy",
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "determinant-sarrus"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-laplace",
@@ -817,7 +1321,33 @@
         "category": "determinants"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "determinant-laplace-column-three",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "determinant-laplace-four",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "determinant-dense-four",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "determinant-laplace-column-three",
+      "determinant-laplace-four",
+      "determinant-dense-four"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-determinant-laws",
@@ -852,7 +1382,32 @@
         "category": "determinants"
       }
     ],
-    "practiceScope": "supported-subset"
+    "practiceScope": "supported-subset",
+    "familyRefs": [
+      {
+        "familyId": "determinant-zero-row",
+        "levels": [
+          "easy"
+        ]
+      },
+      {
+        "familyId": "determinant-properties",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "determinant-row-operations",
+        "levels": [
+          "advanced"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "determinant-zero-row",
+      "determinant-properties"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-gaussian-four",
@@ -887,7 +1442,32 @@
         "category": "determinants"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "determinant-gaussian-pivot-four",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "determinant-row-operations",
+        "levels": [
+          "advanced"
+        ]
+      },
+      {
+        "familyId": "determinant-dense-four",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "determinant-gaussian-pivot-four",
+      "determinant-row-operations"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-determinant-five",
@@ -922,7 +1502,33 @@
         "category": "determinants"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "determinant-laplace-five",
+        "levels": [
+          "advanced"
+        ]
+      },
+      {
+        "familyId": "determinant-dense-five",
+        "levels": [
+          "advanced"
+        ]
+      },
+      {
+        "familyId": "determinant-gaussian-pivot-five",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "determinant-laplace-five",
+      "determinant-dense-five",
+      "determinant-gaussian-pivot-five"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-determinant-strategy",
@@ -962,7 +1568,38 @@
         "category": "determinants"
       }
     ],
-    "practiceScope": "supported-subset"
+    "practiceScope": "supported-subset",
+    "familyRefs": [
+      {
+        "familyId": "determinant-strategy-four",
+        "levels": [
+          "easy"
+        ]
+      },
+      {
+        "familyId": "determinant-strategy-five",
+        "levels": [
+          "easy"
+        ]
+      },
+      {
+        "familyId": "determinant-dense-four",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "determinant-gaussian-pivot-five",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "determinant-strategy-four",
+      "determinant-strategy-five"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-rank-elimination",
@@ -1020,7 +1657,61 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-rank",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-rank-four-square",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-rank-four-rectangular",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-rank-four-two",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-rank-four-three",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-rank-five-four",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-rank-six-three",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-rank",
+      "matrix-rank-four-square",
+      "matrix-rank-four-rectangular",
+      "matrix-rank-four-two",
+      "matrix-rank-four-three",
+      "matrix-rank-five-four",
+      "matrix-rank-six-three"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-rank-minors",
@@ -1061,7 +1752,10 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "related-only"
+    "practiceScope": "related-only",
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-inverse-two",
@@ -1097,7 +1791,27 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "inverse-two",
+        "levels": [
+          "easy",
+          "hard"
+        ]
+      },
+      {
+        "familyId": "inverse-existence",
+        "levels": [
+          "medium"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "inverse-two",
+      "inverse-existence"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-inverse-gauss-jordan",
@@ -1126,7 +1840,26 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "inverse-three",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "inverse-four-gauss-jordan",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "inverse-three",
+      "inverse-four-gauss-jordan"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-inverse-adjugate",
@@ -1162,7 +1895,10 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "related-only"
+    "practiceScope": "related-only",
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-inverse-laws",
@@ -1203,7 +1939,40 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "supported-subset"
+    "practiceScope": "supported-subset",
+    "familyRefs": [
+      {
+        "familyId": "matrix-negative-square-two",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-negative-square-three",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-conjugation-two",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-conjugation-three",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-negative-square-two",
+      "matrix-negative-square-three",
+      "matrix-conjugation-two",
+      "matrix-conjugation-three"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-equation-scalar",
@@ -1244,7 +2013,10 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "related-only"
+    "practiceScope": "related-only",
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-equation-left-right",
@@ -1291,7 +2063,47 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "inverse-applications",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "inverse-right-applications",
+        "levels": [
+          "advanced"
+        ]
+      },
+      {
+        "familyId": "inverse-right-source-three",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "inverse-four-ax-equation",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "inverse-four-xa-equation",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "inverse-applications",
+      "inverse-right-applications",
+      "inverse-right-source-three",
+      "inverse-four-ax-equation",
+      "inverse-four-xa-equation"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-equation-shift",
@@ -1332,7 +2144,40 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-ax-shift",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-bx-shift",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-ax-shift-three",
+        "levels": [
+          "medium"
+        ]
+      },
+      {
+        "familyId": "matrix-ax-shift-four",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-ax-shift",
+      "matrix-bx-shift",
+      "matrix-ax-shift-three",
+      "matrix-ax-shift-four"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-equation-right-factor",
@@ -1367,7 +2212,10 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "related-only"
+    "practiceScope": "related-only",
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "related-only"
   },
   {
     "id": "mathematics.matrix-path-equation-two-sided",
@@ -1396,7 +2244,26 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-axb",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "matrix-axb-three",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-axb",
+      "matrix-axb-three"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-equation-inverse-expression",
@@ -1419,7 +2286,19 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "supported-subset"
+    "practiceScope": "supported-subset",
+    "familyRefs": [
+      {
+        "familyId": "matrix-inverse-plus",
+        "levels": [
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-inverse-plus"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-coupled-scalar",
@@ -1454,7 +2333,21 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "supported-subset"
+    "practiceScope": "supported-subset",
+    "familyRefs": [
+      {
+        "familyId": "matrix-coupled-equations",
+        "levels": [
+          "medium",
+          "hard",
+          "expert"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-coupled-equations"
+    ],
+    "assessment": "supported-subset"
   },
   {
     "id": "mathematics.matrix-path-coupled-matrix",
@@ -1483,7 +2376,20 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "matrix-coefficient-coupled-equations",
+        "levels": [
+          "medium",
+          "hard"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "matrix-coefficient-coupled-equations"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-rank-capelli",
@@ -1518,7 +2424,33 @@
         "category": "systems"
       }
     ],
-    "practiceScope": "direct-candidate"
+    "practiceScope": "direct-candidate",
+    "familyRefs": [
+      {
+        "familyId": "capelli-matrices",
+        "levels": [
+          "hard"
+        ]
+      },
+      {
+        "familyId": "capelli-given-ranks",
+        "levels": [
+          "easy"
+        ]
+      },
+      {
+        "familyId": "capelli-free-parameters",
+        "levels": [
+          "easy"
+        ]
+      }
+    ],
+    "primaryFamilies": [
+      "capelli-matrices",
+      "capelli-given-ranks",
+      "capelli-free-parameters"
+    ],
+    "assessment": "existing-family-candidate"
   },
   {
     "id": "mathematics.matrix-path-mixed",
@@ -1592,6 +2524,1885 @@
         "category": "matrices"
       }
     ],
-    "practiceScope": "supported-subset"
+    "practiceScope": "supported-subset",
+    "familyRefs": [],
+    "primaryFamilies": [],
+    "assessment": "mixed-no-mastery"
+  },
+  {
+    "id": "mathematics.integration-quadratic-equations",
+    "registryLessonId": "mathematics.integration-quadratic-equations",
+    "skillId": "mathematics.integration-quadratic-equations",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Równania kwadratowe",
+      "en": "Quadratic equations"
+    },
+    "prerequisites": [
+      "mathematics.beginner-equations",
+      "mathematics.beginner-roots",
+      "mathematics.beginner-brackets"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "quadratic-discriminant"
+      },
+      {
+        "familyId": "quadratic-delta-sign"
+      },
+      {
+        "familyId": "quadratic-roots"
+      }
+    ],
+    "primaryFamilies": [
+      "quadratic-discriminant",
+      "quadratic-delta-sign",
+      "quadratic-roots"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-system-classification",
+    "registryLessonId": "mathematics.integration-system-classification",
+    "skillId": "mathematics.integration-system-classification",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Układ liniowy 2×2 i liczba rozwiązań",
+      "en": "2×2 linear systems and solution counts"
+    },
+    "prerequisites": [
+      "mathematics.beginner-equations",
+      "mathematics.beginner-functions"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "system-classification"
+      }
+    ],
+    "primaryFamilies": [
+      "system-classification"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Klasyfikacja i wartości przy rozwiązaniu jednoznacznym; nie jest to ocena rysunku prostych.",
+      "en": "Classification and values for a unique solution; this does not grade a line sketch."
+    }
+  },
+  {
+    "id": "mathematics.integration-system-substitution",
+    "registryLessonId": "mathematics.integration-system-substitution",
+    "skillId": "mathematics.integration-system-substitution",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Metoda podstawiania",
+      "en": "Substitution"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-classification"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "system-substitution"
+      }
+    ],
+    "primaryFamilies": [
+      "system-substitution"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-system-elimination",
+    "registryLessonId": "mathematics.integration-system-elimination",
+    "skillId": "mathematics.integration-system-elimination",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Eliminacja równań",
+      "en": "Elimination of equations"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-classification",
+      "mathematics.beginner-brackets",
+      "mathematics.integration-system-substitution"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "system-elimination"
+      }
+    ],
+    "primaryFamilies": [
+      "system-elimination"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-system-chains",
+    "registryLessonId": "mathematics.integration-system-chains",
+    "skillId": "mathematics.integration-system-chains",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Łańcuchy równości i eliminacja niewiadomych",
+      "en": "Equality chains and elimination of unknowns"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-substitution",
+      "mathematics.integration-system-elimination"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "system-chain-five"
+      },
+      {
+        "familyId": "system-chain-five-unknowns"
+      }
+    ],
+    "primaryFamilies": [
+      "system-chain-five",
+      "system-chain-five-unknowns"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Silnik sprawdza wskazaną niewiadomą, a nie automatycznie każdą wartość pośrednią.",
+      "en": "The engine checks the requested unknown, not automatically every intermediate value."
+    }
+  },
+  {
+    "id": "mathematics.integration-system-cramer-two",
+    "registryLessonId": "mathematics.integration-system-cramer-two",
+    "skillId": "mathematics.integration-system-cramer-two",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Cramer — warunek stosowalności i 2×2",
+      "en": "Cramer's rule — eligibility and 2×2"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-elimination",
+      "mathematics.matrix-path-determinant-two"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "cramer-applicability"
+      },
+      {
+        "familyId": "system-cramer-two"
+      }
+    ],
+    "primaryFamilies": [
+      "cramer-applicability",
+      "system-cramer-two"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Istniejąca diagnostyka Cramera używa macierzy kwadratowych. Warunek kwadratowości połącz z lekcjami wymiarów i rzędu; nie zaliczaj oceny prostokątnych przypadków na podstawie tych zadań.",
+      "en": "Existing Cramer diagnostics use square matrices. Link the square-matrix condition to dimensions and rank lessons; these tasks do not assess rectangular cases."
+    }
+  },
+  {
+    "id": "mathematics.integration-system-cramer-three",
+    "registryLessonId": "mathematics.integration-system-cramer-three",
+    "skillId": "mathematics.integration-system-cramer-three",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Cramer 3×3 — wyznaczniki i rozwiązanie",
+      "en": "3×3 Cramer — determinants and solution"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-cramer-two",
+      "mathematics.matrix-path-sarrus"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "system-cramer-three"
+      },
+      {
+        "familyId": "cramer-determinants-three"
+      },
+      {
+        "familyId": "cramer-eligibility-solve-three"
+      }
+    ],
+    "primaryFamilies": [
+      "system-cramer-three",
+      "cramer-determinants-three",
+      "cramer-eligibility-solve-three"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Rodzina determinantów sprawdza D i Dᵢ, nie wszystkie xᵢ; do rozwiązania użyj rodziny solve.",
+      "en": "The determinants family checks D and Dᵢ, not all xᵢ; use the solve family for the solution."
+    }
+  },
+  {
+    "id": "mathematics.integration-system-cramer-four",
+    "registryLessonId": "mathematics.integration-system-cramer-four",
+    "skillId": "mathematics.integration-system-cramer-four",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Cramer 4×4 — Laplace, pivot i przypadek osobliwy",
+      "en": "4×4 Cramer — Laplace, pivot and singular case"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-cramer-three",
+      "mathematics.matrix-path-laplace",
+      "mathematics.matrix-path-gaussian-four",
+      "mathematics.matrix-path-rank-capelli"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "cramer-four"
+      },
+      {
+        "familyId": "cramer-determinants-four"
+      },
+      {
+        "familyId": "cramer-four-singular-minors"
+      },
+      {
+        "familyId": "cramer-four-forced-pivot"
+      }
+    ],
+    "primaryFamilies": [
+      "cramer-four",
+      "cramer-determinants-four",
+      "cramer-four-singular-minors",
+      "cramer-four-forced-pivot"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "D=0 wymaga klasyfikacji rzędem; zadania determinantów nie zastępują pełnego rozwiązania.",
+      "en": "D=0 requires rank classification; determinant-only tasks do not replace a full solution."
+    }
+  },
+  {
+    "id": "mathematics.integration-system-gauss-unique",
+    "registryLessonId": "mathematics.integration-system-gauss-unique",
+    "skillId": "mathematics.integration-system-gauss-unique",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Gauss — rozwiązanie jednoznaczne, pivot i podstawienie wsteczne",
+      "en": "Gauss — unique solution, pivot and back substitution"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-elimination",
+      "mathematics.matrix-path-rank-elimination"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "gauss-unique"
+      },
+      {
+        "familyId": "gauss-four-forced-pivot"
+      },
+      {
+        "familyId": "gauss-overdetermined-4x3-unique"
+      }
+    ],
+    "primaryFamilies": [
+      "gauss-unique",
+      "gauss-four-forced-pivot",
+      "gauss-overdetermined-4x3-unique"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-system-rank-classification",
+    "registryLessonId": "mathematics.integration-system-rank-classification",
+    "skillId": "mathematics.integration-system-rank-classification",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Kronecker–Capelli i klasyfikacja z obliczonych rang",
+      "en": "Kronecker–Capelli and classification from computed ranks"
+    },
+    "prerequisites": [
+      "mathematics.matrix-path-rank-capelli",
+      "mathematics.integration-system-gauss-unique"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "capelli-matrices"
+      },
+      {
+        "familyId": "gauss-classification"
+      },
+      {
+        "familyId": "system-rectangular-3x2"
+      },
+      {
+        "familyId": "system-rectangular-4x3"
+      },
+      {
+        "familyId": "gauss-four-dependent-diagnostic"
+      }
+    ],
+    "primaryFamilies": [
+      "gauss-classification",
+      "system-rectangular-3x2",
+      "system-rectangular-4x3",
+      "gauss-four-dependent-diagnostic"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Odpowiedź klasyfikacyjna nie ocenia dowolnego symbolicznego opisu całej rodziny rozwiązań.",
+      "en": "A classification response does not grade arbitrary symbolic representations of an entire solution family."
+    }
+  },
+  {
+    "id": "mathematics.integration-system-inverse",
+    "registryLessonId": "mathematics.integration-system-inverse",
+    "skillId": "mathematics.integration-system-inverse",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Metoda macierzowa Ax=b",
+      "en": "Inverse-matrix method Ax=b"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-elimination",
+      "mathematics.matrix-path-equation-left-right",
+      "mathematics.matrix-path-inverse-two",
+      "mathematics.integration-system-rank-classification"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "inverse-applications",
+        "levels": [
+          "medium"
+        ]
+      }
+    ],
+    "primaryFamilies": [],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Wybierz medium z jedną kolumną b; nie utożsamiaj wielokolumnowych równań AX=B z jednym układem.",
+      "en": "Choose medium with one right-hand-side column; do not equate multi-column AX=B with a single system."
+    }
+  },
+  {
+    "id": "mathematics.integration-system-gauss-parameters",
+    "registryLessonId": "mathematics.integration-system-gauss-parameters",
+    "skillId": "mathematics.integration-system-gauss-parameters",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Gauss — pełne rozwiązanie z jednym lub dwoma parametrami",
+      "en": "Gauss — full solution with one or two parameters"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-rank-classification"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "gauss-parameters-one"
+      },
+      {
+        "familyId": "gauss-parameters-two"
+      },
+      {
+        "familyId": "gauss-rectangular-3x2-parameters"
+      },
+      {
+        "familyId": "gauss-rectangular-4x3-parameters"
+      },
+      {
+        "familyId": "gauss-rectangular-2x3-parameters"
+      }
+    ],
+    "primaryFamilies": [
+      "gauss-parameters-one",
+      "gauss-parameters-two",
+      "gauss-rectangular-3x2-parameters",
+      "gauss-rectangular-4x3-parameters",
+      "gauss-rectangular-2x3-parameters"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Oceniaj kanoniczne współczynniki parametrów z istniejącego formularza, nie dowolne równoważne zapisy symboliczne.",
+      "en": "Assess canonical parameter coefficients using the existing form, not arbitrary equivalent symbolic representations."
+    }
+  },
+  {
+    "id": "mathematics.integration-system-five-unknowns",
+    "registryLessonId": "mathematics.integration-system-five-unknowns",
+    "skillId": "mathematics.integration-system-five-unknowns",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Układy 3×5 i 4×5, do trzech parametrów",
+      "en": "3×5 and 4×5 systems, up to three parameters"
+    },
+    "prerequisites": [
+      "mathematics.integration-system-gauss-parameters"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "gauss-five-3x5"
+      },
+      {
+        "familyId": "gauss-five-4x5"
+      },
+      {
+        "familyId": "gauss-three-by-five-three-parameters"
+      },
+      {
+        "familyId": "gauss-five-three-parameters"
+      }
+    ],
+    "primaryFamilies": [
+      "gauss-five-3x5",
+      "gauss-five-4x5",
+      "gauss-three-by-five-three-parameters",
+      "gauss-five-three-parameters"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Rozróżnij warianty sprzeczne (klasyfikacja) od parametrycznych (pełne współczynniki).",
+      "en": "Distinguish inconsistent variants (classification) from parametric variants (full coefficients)."
+    }
+  },
+  {
+    "id": "mathematics.integration-function-linear-quadratic",
+    "registryLessonId": "mathematics.integration-function-linear-quadratic",
+    "skillId": "mathematics.integration-function-linear-quadratic",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Funkcja liniowa i kwadratowa — zera, wierzchołek, przebieg",
+      "en": "Linear and quadratic functions — zeros, vertex, behaviour"
+    },
+    "prerequisites": [
+      "mathematics.beginner-functions",
+      "mathematics.integration-quadratic-equations"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "function-zeros"
+      },
+      {
+        "familyId": "function-linear"
+      },
+      {
+        "familyId": "function-vertex"
+      },
+      {
+        "familyId": "function-monotonicity"
+      },
+      {
+        "familyId": "function-range"
+      }
+    ],
+    "primaryFamilies": [
+      "function-zeros",
+      "function-linear",
+      "function-vertex",
+      "function-monotonicity",
+      "function-range"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-function-domain",
+    "registryLessonId": "mathematics.integration-function-domain",
+    "skillId": "mathematics.integration-function-domain",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Dziedzina — ułamki, pierwiastki i warunki",
+      "en": "Domain — fractions, roots and conditions"
+    },
+    "prerequisites": [
+      "mathematics.beginner-functions",
+      "mathematics.beginner-factor-cancel"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "function-domain"
+      },
+      {
+        "familyId": "function-radical-over-linear-domain"
+      }
+    ],
+    "primaryFamilies": [
+      "function-domain",
+      "function-radical-over-linear-domain"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-function-log-domain",
+    "registryLessonId": "mathematics.integration-function-log-domain",
+    "skillId": "mathematics.integration-function-log-domain",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Dziedzina logarytmów",
+      "en": "Logarithmic domains"
+    },
+    "prerequisites": [
+      "mathematics.integration-function-domain",
+      "mathematics.beginner-logarithms"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "analysis-log-domain"
+      },
+      {
+        "familyId": "function-log-rational-domain"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-log-domain",
+      "function-log-rational-domain"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-function-absolute",
+    "registryLessonId": "mathematics.integration-function-absolute",
+    "skillId": "mathematics.integration-function-absolute",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wartość bezwzględna — równania, nierówności i dziedzina",
+      "en": "Absolute value — equations, inequalities and domain"
+    },
+    "prerequisites": [
+      "mathematics.beginner-roots",
+      "mathematics.integration-function-domain"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "analysis-absolute"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-absolute"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-function-mixed-domain",
+    "registryLessonId": "mathematics.integration-function-mixed-domain",
+    "skillId": "mathematics.integration-function-mixed-domain",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Dziedzina z kilkoma warunkami",
+      "en": "Domains with multiple conditions"
+    },
+    "prerequisites": [
+      "mathematics.integration-function-domain",
+      "mathematics.integration-function-log-domain",
+      "mathematics.integration-function-absolute"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "function-domain"
+      },
+      {
+        "familyId": "analysis-log-domain"
+      },
+      {
+        "familyId": "function-tangent-domain"
+      },
+      {
+        "familyId": "function-mixed-domain"
+      }
+    ],
+    "primaryFamilies": [
+      "function-tangent-domain",
+      "function-mixed-domain"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-function-graph-basic",
+    "registryLessonId": "mathematics.integration-function-graph-basic",
+    "skillId": "mathematics.integration-function-graph-basic",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Odczyt wykresu — dziedzina, zbiór wartości, zera i własności",
+      "en": "Graph reading — domain, range, zeros and properties"
+    },
+    "prerequisites": [
+      "mathematics.integration-function-linear-quadratic",
+      "mathematics.integration-function-domain"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "function-graph-domain-range"
+      },
+      {
+        "familyId": "function-graph-zeros"
+      },
+      {
+        "familyId": "function-graph-monotonicity"
+      },
+      {
+        "familyId": "function-graph-extrema"
+      },
+      {
+        "familyId": "function-graph-symmetry"
+      },
+      {
+        "familyId": "function-graph-injectivity"
+      }
+    ],
+    "primaryFamilies": [
+      "function-graph-domain-range",
+      "function-graph-zeros",
+      "function-graph-monotonicity",
+      "function-graph-extrema",
+      "function-graph-symmetry",
+      "function-graph-injectivity"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-function-graph-gaps",
+    "registryLessonId": "mathematics.integration-function-graph-gaps",
+    "skillId": "mathematics.integration-function-graph-gaps",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Wykresy z przerwami, końcami otwartymi i asymptotami",
+      "en": "Graphs with gaps, open endpoints and asymptotes"
+    },
+    "prerequisites": [
+      "mathematics.integration-function-graph-basic"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "function-disconnected-domain"
+      },
+      {
+        "familyId": "function-disconnected-range"
+      },
+      {
+        "familyId": "function-disconnected-injectivity"
+      },
+      {
+        "familyId": "function-disconnected-monotonicity"
+      },
+      {
+        "familyId": "function-punctured-symmetry"
+      },
+      {
+        "familyId": "function-asymptote-range"
+      }
+    ],
+    "primaryFamilies": [
+      "function-disconnected-domain",
+      "function-disconnected-range",
+      "function-disconnected-injectivity",
+      "function-disconnected-monotonicity",
+      "function-punctured-symmetry",
+      "function-asymptote-range"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-function-graph-integrated",
+    "registryLessonId": "mathematics.integration-function-graph-integrated",
+    "skillId": "mathematics.integration-function-graph-integrated",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Własności złożonych wykresów",
+      "en": "Integrated graph properties"
+    },
+    "prerequisites": [
+      "mathematics.integration-function-graph-gaps"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "function-integrated-properties"
+      },
+      {
+        "familyId": "function-integrated-jump"
+      },
+      {
+        "familyId": "function-jump-gap-unbounded"
+      },
+      {
+        "familyId": "function-integrated-punctures"
+      },
+      {
+        "familyId": "function-integrated-asymptotes"
+      },
+      {
+        "familyId": "function-even-open-range"
+      },
+      {
+        "familyId": "function-single-hole-recovery"
+      }
+    ],
+    "primaryFamilies": [
+      "function-integrated-properties",
+      "function-integrated-jump",
+      "function-jump-gap-unbounded",
+      "function-integrated-punctures",
+      "function-integrated-asymptotes",
+      "function-even-open-range",
+      "function-single-hole-recovery"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-function-composition",
+    "registryLessonId": "mathematics.integration-function-composition",
+    "skillId": "mathematics.integration-function-composition",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Złożenia, parzystość i funkcja odwrotna",
+      "en": "Composition, parity and inverse functions"
+    },
+    "prerequisites": [
+      "mathematics.integration-function-domain",
+      "mathematics.integration-function-graph-basic"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "function-composition"
+      },
+      {
+        "familyId": "function-parity"
+      },
+      {
+        "familyId": "function-affine-inverse"
+      },
+      {
+        "familyId": "function-graph-symmetry"
+      },
+      {
+        "familyId": "function-mobius-inverse-point"
+      }
+    ],
+    "primaryFamilies": [
+      "function-composition",
+      "function-parity",
+      "function-affine-inverse",
+      "function-mobius-inverse-point"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-function-exp-log-equations",
+    "registryLessonId": "mathematics.integration-function-exp-log-equations",
+    "skillId": "mathematics.integration-function-exp-log-equations",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Potęgi, logarytmy, równania i nierówności",
+      "en": "Powers, logarithms, equations and inequalities"
+    },
+    "prerequisites": [
+      "mathematics.beginner-logarithms",
+      "mathematics.integration-function-log-domain",
+      "mathematics.beginner-equations"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "analysis-power-law"
+      },
+      {
+        "familyId": "analysis-elementary-equation"
+      },
+      {
+        "familyId": "analysis-log-inequality"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-elementary-equation",
+      "analysis-log-inequality"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-limit-point",
+    "registryLessonId": "mathematics.integration-limit-point",
+    "skillId": "mathematics.integration-limit-point",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Granica w punkcie — podstawienie i granice jednostronne",
+      "en": "Point limits — substitution and one-sided limits"
+    },
+    "prerequisites": [
+      "mathematics.integration-function-domain",
+      "mathematics.beginner-limit-meaning"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "limit-point"
+      },
+      {
+        "familyId": "limit-quadratic-ratio-point"
+      }
+    ],
+    "primaryFamilies": [
+      "limit-point",
+      "limit-quadratic-ratio-point"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Rodzina limit-point ma różne kształty; przypisuj konkretną metodę dopiero po weryfikacji wariantu.",
+      "en": "The limit-point family has different shapes; attribute a specific method only after verifying the variant."
+    }
+  },
+  {
+    "id": "mathematics.integration-limit-cancellation",
+    "registryLessonId": "mathematics.integration-limit-cancellation",
+    "skillId": "mathematics.integration-limit-cancellation",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Granice 0/0, skracanie i biegun po skróceniu",
+      "en": "0/0 limits, cancellation and remaining poles"
+    },
+    "prerequisites": [
+      "mathematics.integration-limit-point",
+      "mathematics.beginner-factor-cancel"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "limit-point"
+      },
+      {
+        "familyId": "limit-cancelled-quadratic-ratio"
+      },
+      {
+        "familyId": "limit-cancelled-pole"
+      }
+    ],
+    "primaryFamilies": [
+      "limit-cancelled-quadratic-ratio",
+      "limit-cancelled-pole"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Nie utożsamiaj usuwalnej nieciągłości z pozostałym biegunem. Współdzielona rodzina limit-point wymaga dopasowania wariantu.",
+      "en": "Do not equate removable discontinuities with remaining poles. The shared limit-point family requires variant matching."
+    }
+  },
+  {
+    "id": "mathematics.integration-limit-conjugate",
+    "registryLessonId": "mathematics.integration-limit-conjugate",
+    "skillId": "mathematics.integration-limit-conjugate",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Granice funkcji — sprzężenie",
+      "en": "Function limits by conjugation"
+    },
+    "prerequisites": [
+      "mathematics.integration-limit-cancellation",
+      "mathematics.beginner-conjugate"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "limit-conjugate"
+      }
+    ],
+    "primaryFamilies": [
+      "limit-conjugate"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-limit-infinity",
+    "registryLessonId": "mathematics.integration-limit-infinity",
+    "skillId": "mathematics.integration-limit-infinity",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Granice przy ±∞ — potęgi, pierwiastki i funkcje wykładnicze",
+      "en": "Limits at ±∞ — powers, roots and exponentials"
+    },
+    "prerequisites": [
+      "mathematics.integration-limit-point",
+      "mathematics.beginner-radical-ratio",
+      "mathematics.beginner-geometric-exponential"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "limit-infinity"
+      },
+      {
+        "familyId": "limit-radical-infinity"
+      },
+      {
+        "familyId": "limit-mixed-fractional-roots"
+      },
+      {
+        "familyId": "limit-exponential-function-ratio"
+      },
+      {
+        "familyId": "limit-root-infinity-conjugates"
+      }
+    ],
+    "primaryFamilies": [
+      "limit-infinity",
+      "limit-radical-infinity",
+      "limit-mixed-fractional-roots",
+      "limit-exponential-function-ratio",
+      "limit-root-infinity-conjugates"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-limit-euler",
+    "registryLessonId": "mathematics.integration-limit-euler",
+    "skillId": "mathematics.integration-limit-euler",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Granice Eulera funkcji",
+      "en": "Euler-type function limits"
+    },
+    "prerequisites": [
+      "mathematics.integration-limit-point",
+      "mathematics.beginner-euler"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "analysis-euler-function"
+      },
+      {
+        "familyId": "analysis-euler-function-infinity"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-euler-function",
+      "analysis-euler-function-infinity"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-limit-asymptotes",
+    "registryLessonId": "mathematics.integration-limit-asymptotes",
+    "skillId": "mathematics.integration-limit-asymptotes",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Asymptoty pionowe, poziome i ukośne",
+      "en": "Vertical, horizontal and oblique asymptotes"
+    },
+    "prerequisites": [
+      "mathematics.integration-limit-cancellation",
+      "mathematics.integration-limit-infinity"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "analysis-asymptote-vertical"
+      },
+      {
+        "familyId": "analysis-asymptote-horizontal"
+      },
+      {
+        "familyId": "analysis-asymptote-oblique"
+      },
+      {
+        "familyId": "analysis-asymptotes-combined-rational"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-asymptote-vertical",
+      "analysis-asymptote-horizontal",
+      "analysis-asymptote-oblique",
+      "analysis-asymptotes-combined-rational"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-limit-continuity",
+    "registryLessonId": "mathematics.integration-limit-continuity",
+    "skillId": "mathematics.integration-limit-continuity",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Ciągłość, granice jednostronne i kryterium Heinego",
+      "en": "Continuity, one-sided limits and Heine's criterion"
+    },
+    "prerequisites": [
+      "mathematics.integration-limit-point",
+      "mathematics.integration-limit-cancellation",
+      "mathematics.beginner-convergence-theorems"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "limit-point"
+      },
+      {
+        "familyId": "limit-piecewise-heine"
+      },
+      {
+        "familyId": "limit-oscillatory-heine"
+      }
+    ],
+    "primaryFamilies": [
+      "limit-piecewise-heine",
+      "limit-oscillatory-heine"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Zachowaj istniejące argumenty Heinego; odpowiedź klasyfikacyjna nie jest oceną dowodu ogólnego.",
+      "en": "Retain existing Heine arguments; a classification answer does not grade a general proof."
+    }
+  },
+  {
+    "id": "mathematics.integration-derivative-basics",
+    "registryLessonId": "mathematics.integration-derivative-basics",
+    "skillId": "mathematics.integration-derivative-basics",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Pochodna, nachylenie i potęgi",
+      "en": "Derivative, slope and powers"
+    },
+    "prerequisites": [
+      "mathematics.integration-limit-point",
+      "mathematics.beginner-powers",
+      "mathematics.beginner-like-terms"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "derivative-formula"
+      },
+      {
+        "familyId": "derivative-point"
+      },
+      {
+        "familyId": "derivative-tangent"
+      },
+      {
+        "familyId": "derivative-fractional-powers"
+      },
+      {
+        "familyId": "derivative-higher-root-powers"
+      }
+    ],
+    "primaryFamilies": [
+      "derivative-formula",
+      "derivative-point",
+      "derivative-tangent",
+      "derivative-fractional-powers",
+      "derivative-higher-root-powers"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Wykorzystaj istniejące laboratorium x² i rozwiązania. Nie deklaruj sprawdzania ogólnego dowodu definicji pochodnej.",
+      "en": "Use the existing x² lab and solutions. Do not claim assessment of a general derivative-definition proof."
+    },
+    "labPresetId": "parabola-tangent"
+  },
+  {
+    "id": "mathematics.integration-derivative-product-quotient",
+    "registryLessonId": "mathematics.integration-derivative-product-quotient",
+    "skillId": "mathematics.integration-derivative-product-quotient",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Pochodne iloczynu i ilorazu",
+      "en": "Product and quotient differentiation"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-basics",
+      "mathematics.integration-function-domain"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "derivative-formula"
+      },
+      {
+        "familyId": "derivative-rational-point"
+      },
+      {
+        "familyId": "derivative-product-point"
+      },
+      {
+        "familyId": "derivative-quotient-point"
+      },
+      {
+        "familyId": "derivative-quadratic-quotient"
+      }
+    ],
+    "primaryFamilies": [
+      "derivative-rational-point",
+      "derivative-product-point",
+      "derivative-quotient-point",
+      "derivative-quadratic-quotient"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-derivative-chain",
+    "registryLessonId": "mathematics.integration-derivative-chain",
+    "skillId": "mathematics.integration-derivative-chain",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Pochodna złożenia, logarytmy, wykładnicze i trygonometria",
+      "en": "Chain rule, logarithms, exponentials and trigonometry"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-basics",
+      "mathematics.integration-function-composition",
+      "mathematics.integration-function-exp-log-equations"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "derivative-formula"
+      },
+      {
+        "familyId": "analysis-log-exp-derivative"
+      },
+      {
+        "familyId": "derivative-trig-chain"
+      },
+      {
+        "familyId": "derivative-trig-special-point"
+      },
+      {
+        "familyId": "derivative-log-quadratic"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-log-exp-derivative",
+      "derivative-trig-chain",
+      "derivative-trig-special-point",
+      "derivative-log-quadratic"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-limit-lhospital",
+    "registryLessonId": "mathematics.integration-limit-lhospital",
+    "skillId": "mathematics.integration-limit-lhospital",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Reguła de l’Hospitala",
+      "en": "L’Hôpital's rule"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-product-quotient",
+      "mathematics.integration-derivative-chain",
+      "mathematics.integration-limit-infinity"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "analysis-lhospital"
+      },
+      {
+        "familyId": "analysis-lhospital-infinity"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-lhospital",
+      "analysis-lhospital-infinity"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Katalog objaśnia warunki stosowalności dla swoich wariantów. Wynik liczbowy nie zalicza ogólnego dowodu warunków.",
+      "en": "The catalog explains applicability conditions for its variants. A numerical result does not assess a general proof of the conditions."
+    }
+  },
+  {
+    "id": "mathematics.integration-derivative-extrema",
+    "registryLessonId": "mathematics.integration-derivative-extrema",
+    "skillId": "mathematics.integration-derivative-extrema",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Punkty stacjonarne, monotoniczność i ekstrema lokalne",
+      "en": "Stationary points, monotonicity and local extrema"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-product-quotient"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "derivative-monotonicity"
+      },
+      {
+        "familyId": "derivative-extrema"
+      },
+      {
+        "familyId": "analysis-study-quartic"
+      },
+      {
+        "familyId": "analysis-study-rational-shift"
+      },
+      {
+        "familyId": "derivative-stationary"
+      }
+    ],
+    "primaryFamilies": [
+      "derivative-monotonicity",
+      "derivative-extrema",
+      "analysis-study-quartic",
+      "analysis-study-rational-shift",
+      "derivative-stationary"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-derivative-nondifferentiability",
+    "registryLessonId": "mathematics.integration-derivative-nondifferentiability",
+    "skillId": "mathematics.integration-derivative-nondifferentiability",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Nieróżniczkowalność, naroża i ostrza",
+      "en": "Nondifferentiability, corners and cusps"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-basics",
+      "mathematics.integration-limit-continuity"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "derivative-absolute-one-sided"
+      },
+      {
+        "familyId": "derivative-piecewise-point"
+      },
+      {
+        "familyId": "derivative-vertical-cusp"
+      }
+    ],
+    "primaryFamilies": [
+      "derivative-absolute-one-sided",
+      "derivative-piecewise-point",
+      "derivative-vertical-cusp"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-derivative-concavity",
+    "registryLessonId": "mathematics.integration-derivative-concavity",
+    "skillId": "mathematics.integration-derivative-concavity",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Druga pochodna, wklęsłość i przegięcia",
+      "en": "Second derivative, concavity and inflection"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-extrema",
+      "mathematics.integration-derivative-chain"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "analysis-concavity"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-concavity"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-derivative-function-study",
+    "registryLessonId": "mathematics.integration-derivative-function-study",
+    "skillId": "mathematics.integration-derivative-function-study",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Badanie funkcji — pełna analiza",
+      "en": "Complete function study"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-extrema",
+      "mathematics.integration-derivative-nondifferentiability",
+      "mathematics.integration-derivative-concavity",
+      "mathematics.integration-limit-asymptotes"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "analysis-study-polynomial"
+      },
+      {
+        "familyId": "analysis-study-rational"
+      },
+      {
+        "familyId": "analysis-study-smooth-rational"
+      },
+      {
+        "familyId": "analysis-study-hole-pole"
+      }
+    ],
+    "primaryFamilies": [
+      "analysis-study-polynomial",
+      "analysis-study-rational",
+      "analysis-study-smooth-rational",
+      "analysis-study-hole-pole"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Istniejące rozwiązania analizują funkcję, ale formularze wybranych rodzin oceniają współrzędne punktów lub wartości ekstremów, nie wszystkie elementy badania.",
+      "en": "Existing solutions study the function, but selected family forms grade coordinates or extremum values, not every analysis component."
+    }
+  },
+  {
+    "id": "mathematics.integration-derivative-sketch",
+    "registryLessonId": "mathematics.integration-derivative-sketch",
+    "skillId": "mathematics.integration-derivative-sketch",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Szkic wykresu z tabeli znaków",
+      "en": "Sketching from sign tables"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-function-study",
+      "mathematics.integration-function-graph-integrated"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "analysis-study-polynomial"
+      },
+      {
+        "familyId": "analysis-study-rational"
+      },
+      {
+        "familyId": "derivative-sign-sketch"
+      }
+    ],
+    "primaryFamilies": [
+      "derivative-sign-sketch"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "derivative-sign-sketch ocenia cztery współrzędne, nie sam rysunek. Pozostaw szkic i uzasadnienie do oceny na papierze.",
+      "en": "derivative-sign-sketch grades four coordinates, not the sketch itself. Leave sketch and justification to paper review."
+    }
+  },
+  {
+    "id": "mathematics.integration-derivative-global",
+    "registryLessonId": "mathematics.integration-derivative-global",
+    "skillId": "mathematics.integration-derivative-global",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Ekstrema globalne i zastosowania ekonomiczne",
+      "en": "Global extrema and economic applications"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-extrema",
+      "mathematics.integration-derivative-function-study"
+    ],
+    "practiceScope": "supported-subset",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "derivative-profit-maximum"
+      },
+      {
+        "familyId": "derivative-economics"
+      },
+      {
+        "familyId": "analysis-study-polynomial"
+      },
+      {
+        "familyId": "analysis-study-rational"
+      }
+    ],
+    "primaryFamilies": [
+      "derivative-profit-maximum",
+      "derivative-economics"
+    ],
+    "assessment": "supported-subset",
+    "boundary": {
+      "pl": "Zastosowania i pełne badanie mają różne cele odpowiedzi; wybieraj wariant globalny z właściwego poziomu.",
+      "en": "Applications and full studies have different answer targets; select a global-extremum variant at its actual supported level."
+    }
+  },
+  {
+    "id": "mathematics.integration-integral-direct",
+    "registryLessonId": "mathematics.integration-integral-direct",
+    "skillId": "mathematics.integration-integral-direct",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Funkcja pierwotna i całkowanie bezpośrednie",
+      "en": "Antiderivative and direct integration"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-basics",
+      "mathematics.beginner-brackets"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-direct"
+      },
+      {
+        "familyId": "integral-direct-product"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-direct",
+      "integral-direct-product"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-integral-table",
+    "registryLessonId": "mathematics.integration-integral-table",
+    "skillId": "mathematics.integration-integral-table",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Całki tablicowe i trygonometryczne",
+      "en": "Table-based and trigonometric integrals"
+    },
+    "prerequisites": [
+      "mathematics.integration-integral-direct",
+      "mathematics.integration-derivative-chain"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-table"
+      },
+      {
+        "familyId": "integral-table-arctan"
+      },
+      {
+        "familyId": "integral-table-i02-stage"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-table",
+      "integral-table-arctan",
+      "integral-table-i02-stage"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-integral-definite",
+    "registryLessonId": "mathematics.integration-integral-definite",
+    "skillId": "mathematics.integration-integral-definite",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Całka oznaczona, sumy i pole ze znakiem",
+      "en": "Definite integral, sums and signed area"
+    },
+    "prerequisites": [
+      "mathematics.integration-integral-direct",
+      "mathematics.integration-limit-continuity",
+      "mathematics.integration-integral-table"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-definite"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-definite"
+    ],
+    "assessment": "existing-family-candidate",
+    "labPresetId": "linear-left-sum"
+  },
+  {
+    "id": "mathematics.integration-integral-substitution",
+    "registryLessonId": "mathematics.integration-integral-substitution",
+    "skillId": "mathematics.integration-integral-substitution",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Całkowanie przez podstawienie",
+      "en": "Integration by substitution"
+    },
+    "prerequisites": [
+      "mathematics.integration-integral-table",
+      "mathematics.integration-derivative-chain"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-substitution"
+      },
+      {
+        "familyId": "integral-substitution-definite"
+      },
+      {
+        "familyId": "integral-log-substitution"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-substitution",
+      "integral-substitution-definite",
+      "integral-log-substitution"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-integral-parts",
+    "registryLessonId": "mathematics.integration-integral-parts",
+    "skillId": "mathematics.integration-integral-parts",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Całkowanie przez części",
+      "en": "Integration by parts"
+    },
+    "prerequisites": [
+      "mathematics.integration-integral-table",
+      "mathematics.integration-derivative-product-quotient"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-parts"
+      },
+      {
+        "familyId": "integral-parts-definite"
+      },
+      {
+        "familyId": "integral-parts-trig-linear"
+      },
+      {
+        "familyId": "integral-parts-trig-quadratic"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-parts",
+      "integral-parts-definite",
+      "integral-parts-trig-linear",
+      "integral-parts-trig-quadratic"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-integral-recurring",
+    "registryLessonId": "mathematics.integration-integral-recurring",
+    "skillId": "mathematics.integration-integral-recurring",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Całki powracające",
+      "en": "Recurring integrals"
+    },
+    "prerequisites": [
+      "mathematics.integration-integral-parts"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-recurring"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-recurring"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-integral-improper",
+    "registryLessonId": "mathematics.integration-integral-improper",
+    "skillId": "mathematics.integration-integral-improper",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Całki niewłaściwe i wartość główna",
+      "en": "Improper integrals and principal value"
+    },
+    "prerequisites": [
+      "mathematics.integration-integral-definite",
+      "mathematics.integration-limit-infinity",
+      "mathematics.integration-integral-substitution"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-improper-infinity"
+      },
+      {
+        "familyId": "integral-improper-endpoint"
+      },
+      {
+        "familyId": "integral-improper-interior-power"
+      },
+      {
+        "familyId": "integral-improper-interior-pv"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-improper-infinity",
+      "integral-improper-endpoint",
+      "integral-improper-interior-power",
+      "integral-improper-interior-pv"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-integral-area",
+    "registryLessonId": "mathematics.integration-integral-area",
+    "skillId": "mathematics.integration-integral-area",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Pole między krzywymi, przekroje pionowe i poziome",
+      "en": "Area between curves, vertical and horizontal slices"
+    },
+    "prerequisites": [
+      "mathematics.integration-integral-definite",
+      "mathematics.integration-function-linear-quadratic",
+      "mathematics.integration-system-substitution"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-area-between"
+      },
+      {
+        "familyId": "integral-area-parabolas"
+      },
+      {
+        "familyId": "integral-area-horizontal-slices"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-area-between",
+      "integral-area-parabolas",
+      "integral-area-horizontal-slices"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-integral-arc",
+    "registryLessonId": "mathematics.integration-integral-arc",
+    "skillId": "mathematics.integration-integral-arc",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Długość łuku, także parametrycznego",
+      "en": "Arc length including parametric curves"
+    },
+    "prerequisites": [
+      "mathematics.integration-integral-definite",
+      "mathematics.integration-derivative-chain",
+      "mathematics.integration-integral-substitution"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "integral-arc-length"
+      },
+      {
+        "familyId": "integral-arc-parametric"
+      }
+    ],
+    "primaryFamilies": [
+      "integral-arc-length",
+      "integral-arc-parametric"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-multivar-limits",
+    "registryLessonId": "mathematics.integration-multivar-limits",
+    "skillId": "mathematics.integration-multivar-limits",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Granice i ciągłość funkcji dwóch zmiennych",
+      "en": "Two-variable limits and continuity"
+    },
+    "prerequisites": [
+      "mathematics.integration-limit-continuity",
+      "mathematics.integration-function-domain"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "multivar-path-limit"
+      },
+      {
+        "familyId": "multivar-continuity-point"
+      },
+      {
+        "familyId": "multivar-polar-homogeneous-limit"
+      },
+      {
+        "familyId": "multivar-angular-continuity"
+      },
+      {
+        "familyId": "multivar-anisotropic-limit"
+      }
+    ],
+    "primaryFamilies": [
+      "multivar-path-limit",
+      "multivar-continuity-point",
+      "multivar-polar-homogeneous-limit",
+      "multivar-angular-continuity",
+      "multivar-anisotropic-limit"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-multivar-partials",
+    "registryLessonId": "mathematics.integration-multivar-partials",
+    "skillId": "mathematics.integration-multivar-partials",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Pochodne cząstkowe, mieszane i gradient",
+      "en": "Partial and mixed derivatives, gradient"
+    },
+    "prerequisites": [
+      "mathematics.integration-derivative-chain",
+      "mathematics.integration-multivar-limits"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "multivar-partial-point"
+      },
+      {
+        "familyId": "multivar-gradient-point"
+      },
+      {
+        "familyId": "multivar-cubic-partial"
+      },
+      {
+        "familyId": "multivar-chain-gradient"
+      },
+      {
+        "familyId": "multivar-elementary-partial"
+      },
+      {
+        "familyId": "multivar-trig-partial"
+      },
+      {
+        "familyId": "multivar-rational-partial"
+      },
+      {
+        "familyId": "multivar-source-shape-partial"
+      }
+    ],
+    "primaryFamilies": [
+      "multivar-partial-point",
+      "multivar-gradient-point",
+      "multivar-cubic-partial",
+      "multivar-chain-gradient",
+      "multivar-elementary-partial",
+      "multivar-trig-partial",
+      "multivar-rational-partial",
+      "multivar-source-shape-partial"
+    ],
+    "assessment": "existing-family-candidate"
+  },
+  {
+    "id": "mathematics.integration-multivar-extrema",
+    "registryLessonId": "mathematics.integration-multivar-extrema",
+    "skillId": "mathematics.integration-multivar-extrema",
+    "subject": "mathematics",
+    "title": {
+      "pl": "Punkty stacjonarne, Hessian i ekstrema na obszarze",
+      "en": "Stationary points, Hessian and extrema on a region"
+    },
+    "prerequisites": [
+      "mathematics.integration-multivar-partials",
+      "mathematics.matrix-path-determinant-two",
+      "mathematics.integration-system-elimination",
+      "mathematics.integration-derivative-global"
+    ],
+    "practiceScope": "existing-family-candidate",
+    "catalogBacked": true,
+    "familyRefs": [
+      {
+        "familyId": "multivar-stationary-point"
+      },
+      {
+        "familyId": "multivar-hessian-classify"
+      },
+      {
+        "familyId": "multivar-rectangle-extrema"
+      },
+      {
+        "familyId": "multivar-disk-linear-extrema"
+      },
+      {
+        "familyId": "multivar-degenerate-quartic"
+      },
+      {
+        "familyId": "multivar-diagonal-quadratic-disk"
+      },
+      {
+        "familyId": "multivar-bilinear-extrema"
+      },
+      {
+        "familyId": "multivar-cubic-extrema-full"
+      },
+      {
+        "familyId": "multivar-quadratic-cubic-extrema"
+      }
+    ],
+    "primaryFamilies": [
+      "multivar-stationary-point",
+      "multivar-hessian-classify",
+      "multivar-rectangle-extrema",
+      "multivar-disk-linear-extrema",
+      "multivar-degenerate-quartic",
+      "multivar-diagonal-quadratic-disk",
+      "multivar-bilinear-extrema",
+      "multivar-cubic-extrema-full",
+      "multivar-quadratic-cubic-extrema"
+    ],
+    "assessment": "existing-family-candidate"
   }
 ]

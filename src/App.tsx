@@ -23,24 +23,8 @@ import {
   type GeneratedTask,
 } from "./generators";
 import { emptyAnswer, describeInput, type AnswerInput } from "./answers";
-import { IntegratedGraphDisplay } from "./IntegratedGraphDisplay";
-import { IntegratedJumpDisplay } from "./IntegratedJumpDisplay";
-import { JumpGapUnboundedDisplay } from "./university/graphJumpGapUnboundedDisplay";
+import { TaskVisuals } from "./TaskVisuals";
 import { AnswerFields } from "./AnswerFields";
-import { MatrixDisplay } from "./MatrixDisplay";
-import { DeterminantDisplay } from "./DeterminantDisplay";
-import { RadicalDeterminantDisplay } from "./RadicalDeterminantDisplay";
-import { FunctionGraphDisplay } from "./FunctionGraphDisplay";
-import { GraphGapDisplay } from "./GraphGapDisplay";
-import { PuncturedSymmetryDisplay } from "./PuncturedSymmetryDisplay";
-import { AsymptoteRangeDisplay } from "./AsymptoteRangeDisplay";
-import { IntegratedAsymptoteDisplay } from "./IntegratedAsymptoteDisplay";
-import { EvenOpenRangeDisplay } from "./university/graphEvenOpenRangeDisplay";
-import { SingleHoleRecoveryDisplay } from "./university/graphSingleHoleRecoveryDisplay";
-import { DerivativeSketchDisplay } from "./DerivativeSketchDisplay";
-import { isUniversityTask } from "./university/catalog";
-import { LinearAlgebraDisplay } from "./LinearAlgebraDisplay";
-import { isLinearAlgebraProblem, isFunctionGraphProblem } from "./university/schema";
 import {
   advanceSession,
   createSession,
@@ -60,6 +44,7 @@ import { ExamMode } from "./exam/ExamMode";
 import { examCopy } from "./exam/copy";
 import { PlannedSubjectPanel, SubjectNavigation } from "./SubjectNavigation";
 import type { SubjectId } from "./subjectRoadmap";
+import { statisticsPracticeCopy } from "./locales/statistics";
 import { StatisticsPractice } from "./statistics/StatisticsPractice";
 import { PracticeSelectorPanel } from "./ui/PracticeSelectorPanel";
 import { hasUnsubmittedAnswer } from "./navigation/unsavedWork";
@@ -67,6 +52,7 @@ import { useUnloadWarning } from "./navigation/useUnloadWarning";
 import { studioModes, useStudioRoute, type StudioRoute } from "./navigation/studioRoute";
 import { lazy, Suspense } from "react";
 import { lessonCopy } from "./learning/lessonCopy";
+const LearningProgress = lazy(() => import("./learning/evidence/LearningProgress"));
 const LessonRunner = lazy(() => import("./learning/LessonRunner").then(module => ({ default: module.LessonRunner })));
 import { studioCopy, StudioPanels } from "./studio/StudioPanels";
 
@@ -142,16 +128,18 @@ export default function App() {
     (checkedStep === null && stepAnswer.trim().length > 0);
   useUnloadWarning(sessionNumber > 0 || examLocked || statisticsDraft || mathDraft || lessonDraft);
 
-  const { route, bookmark, navigate } = useStudioRoute(target =>
+  const { route, bookmark, lastLesson, navigate } = useStudioRoute(target =>
     !examLocked && !(target.view === "exam" && sessionRef.current && !sessionRef.current.completed) &&
-    (!lessonDraft || window.confirm(lessonCopy[locale].discard)),
+    (!lessonDraft || window.confirm(lessonCopy[locale].discard)) &&
+    (!statisticsDraft || !target.topic || target.topic === route.topic || window.confirm(statisticsPracticeCopy[locale].discard)),
   );
   const { subject, view } = route;
+  const [menuOpen, setMenuOpen] = useState(false);
   const practiceVisible = view === "home" || view === "practice";
   const studio = studioCopy[locale];
   const modeLabels = {
     learn: studio.learn, practice: copy.progress.learn, lab: studio.lab,
-    review: studio.review, progress: copy.progress.title, exam: examCopy[locale].navigation,
+    review: studio.review, progress: studio.progress, exam: examCopy[locale].navigation,
   };
   const lastRoute = useRef(route);
 
@@ -198,6 +186,7 @@ export default function App() {
     if (subject === "statistics" && practiceVisible) setStatisticsVisited(true);
     if (lastRoute.current === route) return;
     lastRoute.current = route;
+    setMenuOpen(false);
     focusStudioHeading(route);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [route, subject, practiceVisible]);
@@ -571,7 +560,7 @@ export default function App() {
 
   const PracticeHeading = view === "home" ? "h2" : "h1";
   return (
-    <div className="site-shell studio-shell" data-focus-mode={focusMode}>
+    <div className={route.lesson ? "site-shell studio-shell studio-in-lesson" : "site-shell studio-shell"} data-focus-mode={focusMode}>
       <a className="skip-link" href="#main-content" onClick={event => {
         event.preventDefault();
         document.getElementById("main-content")?.focus();
@@ -598,10 +587,12 @@ export default function App() {
             <small>Focus Studio</small>
           </span>
         </a>
+        {route.lesson && !focusMode && <button className="studio-mobile-menu" type="button" aria-controls="studio-navigation"
+          aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{studio.menu}</button>}
         <LanguagePicker />
       </header>
 
-      <div className="studio-navigation" hidden={focusMode}>
+      <div id="studio-navigation" className="studio-navigation" data-menu-open={menuOpen} hidden={focusMode}>
         <SubjectNavigation locale={locale} subject={subject} onSelect={selectSubject} disabled={examLocked} />
         <nav className="view-navigation" aria-label={copy.progress.navigation} aria-description={subject !== "mathematics" ? studio.noRecords : undefined}>
           {studioModes.map(mode => (
@@ -619,14 +610,14 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
       <div className="studio-toolbar" hidden={view === "home" && !focusMode}>
         <button type="button" disabled={examLocked} onClick={() => navigate(subject, "catalog")}
-          aria-current={view === "catalog" ? "page" : undefined} hidden={focusMode || view === "home"}>{studio.catalog}</button>
+          hidden={focusMode || view === "home" || view === "catalog" || Boolean(route.lesson)}>{studio.catalog}</button>
         <button type="button" aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}>{focusMode ? studio.unfocus : studio.focus}</button>
       </div>
       {route.lesson
-        ? <Suspense fallback={null}><LessonRunner key={`${route.lesson.lessonId}:${route.lesson.stageId}`}
+        ? <Suspense fallback={null}><LessonRunner key={route.lesson.lessonId}
             point={route.lesson} onDraftChange={setLessonDraft}
             onNavigate={point => navigate(subject, "learn", point)} /></Suspense>
-        : <StudioPanels route={route} bookmark={bookmark} locale={locale} onNavigate={navigate} onDraftChange={setLessonDraft} />}
+        : <StudioPanels route={route} bookmark={bookmark} lastLesson={lastLesson} locale={locale} onNavigate={navigate} onDraftChange={setLessonDraft} />}
       <div hidden={subject !== "mathematics"}>
       {progress.issue && <p className="storage-notice" role="status">{copy.progress.issues[progress.issue]}</p>}
 
@@ -696,64 +687,7 @@ export default function App() {
                   >
                     {active.question}
                   </div>
-                  {isUniversityTask(active) && (isFunctionGraphProblem(active.university)) && (
-                    <FunctionGraphDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-integrated-jump" && (
-                    <IntegratedJumpDisplay problem={active.university} locale={locale}/>
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-jump-gap-unbounded" && (
-                    <JumpGapUnboundedDisplay problem={active.university} locale={locale}/>
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-integrated-properties" && (
-                    <IntegratedGraphDisplay problem={active.university} locale={locale}/>
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-integrated-asymptotes" && (
-                    <IntegratedAsymptoteDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-even-open-range" && (
-                    <EvenOpenRangeDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-single-hole-recovery" && (
-                    <SingleHoleRecoveryDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-asymptote-range" && (
-                    <AsymptoteRangeDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && (active.university.kind === "function-punctured-symmetry" || active.university.kind === "function-integrated-punctures") && (
-                    <PuncturedSymmetryDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-disconnected-injectivity" && (
-                    <GraphGapDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-disconnected-monotonicity" && (
-                    <GraphGapDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-disconnected-range" && (
-                    <GraphGapDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "function-disconnected-domain" && (
-                    <GraphGapDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "derivative-sign-sketch" && (
-                    <DerivativeSketchDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "determinant" && (
-                    <DeterminantDisplay matrix={active.university.matrix} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && active.university.kind === "determinant-radical-two" && (
-                    <RadicalDeterminantDisplay problem={active.university} locale={locale} />
-                  )}
-                  {isUniversityTask(active) && isLinearAlgebraProblem(active.university) && (
-                    <LinearAlgebraDisplay problem={active.university} />
-                  )}
-                  {"matrices" in active && active.matrices && (
-                    <div className="given-matrices">
-                      {active.matrices.map((matrix) => (
-                        <MatrixDisplay key={matrix.label} {...matrix} />
-                      ))}
-                    </div>
-                  )}
+                  <TaskVisuals task={active} locale={locale} />
                   {"startingHint" in active && (
                     <p className="starting-hint">
                       <strong>{a.starting}</strong> {active.startingHint}
@@ -960,11 +894,15 @@ export default function App() {
           issue={progress.issue}
           onDelete={progress.clear}
           onLearn={() => navigate(subject, "practice")}
+          learning={view === "progress" && subject === "mathematics" && <Suspense fallback={null}>
+            <LearningProgress lastLesson={lastLesson} onLesson={point => navigate("mathematics", "learn", point)}
+              onReview={() => navigate("mathematics", "review")} onExam={() => navigate("mathematics", "exam")} />
+          </Suspense>}
         />
         {view === "exam" && <ExamMode onLockedChange={setExamLocked} />}
       </div>
       {(statisticsVisited || (subject === "statistics" && practiceVisible)) && <div hidden={subject !== "statistics" || !practiceVisible}>
-        <StatisticsPractice locale={locale} onDraftChange={setStatisticsDraft} />
+        <StatisticsPractice locale={locale} topic={route.topic} onDraftChange={setStatisticsDraft} />
       </div>}
       {practiceVisible && subject !== "mathematics" && subject !== "statistics" && <PlannedSubjectPanel locale={locale} subject={subject} />}
       </main>

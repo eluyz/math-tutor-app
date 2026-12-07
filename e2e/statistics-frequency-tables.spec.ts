@@ -374,7 +374,7 @@ test("ST-106 preserves ST-101–105, Mathematics progress and exam lock", async 
 
   await mathematics(page).click();
   expect(await history()).toBe(saved);
-  await button(page, "My progress").click();
+  await button(page, "Progress").click();
   await expect(page.locator("#progress-title")).toBeFocused();
   await expect(page.locator('.progress-totals [data-stat="sessions"]')).toHaveText("1");
   await button(page, "Exam").click();

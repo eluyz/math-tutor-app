@@ -92,10 +92,12 @@ export function SolutionPanel({
   inSession,
   onReveal,
   notation = plainNotation,
+  fullReveal = false,
 }: {
   task: GeneratedTask;
   inSession: boolean;
   onReveal: () => void;
+  fullReveal?: boolean;
   notation?: (text: string) => ReactNode;
 }) {
   const { copy, locale } = useLocale();
@@ -116,17 +118,27 @@ export function SolutionPanel({
       {!solution ? (
         <>
           {inSession && <p id="solution-warning">{c.warning}</p>}
-          <button
-            type="button"
-            aria-describedby={inSession ? "solution-warning" : undefined}
-            onClick={() => {
+          <div className="solution-reveal-options">
+            <button
+              type="button"
+              aria-describedby={inSession ? "solution-warning" : undefined}
+              onClick={() => {
+                onReveal();
+                setOpened(true);
+                setVisible(1);
+              }}
+            >
+              {c.show}
+            </button>
+            {fullReveal && <button type="button" onClick={() => {
+              const total = solutionFor(task).length;
               onReveal();
               setOpened(true);
-              setVisible(1);
-            }}
-          >
-            {c.show}
-          </button>
+              setVisible(total);
+            }}>
+              {locale === "pl" ? "Pokaż pełne rozwiązanie" : "Show full solution"}
+            </button>}
+          </div>
         </>
       ) : (
         <>

@@ -1,20 +1,32 @@
 import { lazy, Suspense, useState } from "react";
 import { learningRegistry } from "../learning/registry";
-import { labPresetIds, type ResumePoint } from "../learning/contracts";
+import { labPresetIds, type LabPresetId, type LocalizedText, type ResumePoint } from "../learning/contracts";
+import { courseGroups } from "../learning/content/courseCatalogue";
+import type { CategoryId } from "../exercises";
 import { categoryTitle } from "../catalogSearch";
 import type { Locale } from "../locales/types";
 import { subjectCopy, type SubjectId } from "../subjectRoadmap";
 import type { StudioRoute, StudioView } from "../navigation/studioRoute";
-import { labNames } from "./LabPreview";
+const labNames: Record<LabPresetId, LocalizedText> = {
+  "sequence-approach": { pl: "Granice ciągów", en: "Sequence limits" },
+  "parabola-tangent": { pl: "Pochodna i styczna", en: "Derivative and tangent" },
+  "linear-left-sum": { pl: "Całka i pole", en: "Integral and area" },
+  "determinant-orientation": { pl: "Macierze i wyznaczniki", en: "Matrices and determinants" },
+  "line-intersections": { pl: "Układy równań", en: "Systems of equations" },
+  "graph-domain-range": { pl: "Funkcje i wykresy", en: "Functions and graphs" },
+  "one-sided-hole": { pl: "Granice funkcji i ciągłość", en: "Function limits and continuity" },
+  "bowl-saddle-slices": { pl: "Funkcje dwóch zmiennych i ekstrema", en: "Two-variable functions and extrema" },
+  "outlier-and-frequency": { pl: "Wartości odstające i statystyki", en: "Outliers and statistics" },
+};
 const MathematicsLab = lazy(() => import("../learning/labs").then(module => ({ default: module.MathematicsLab })));
 
 const ReviewQueue = lazy(() => import("../learning/evidence/ReviewQueue"));
 
 export const studioCopy = {
   pl: {
-    learn: "Nauka od zera", lab: "Laboratorium", review: "Powtórki", catalog: "Katalog działów",
+    learn: "Nauka", lab: "Laboratorium", review: "Powtórki", catalog: "Katalog",
     focus: "Tryb skupienia", unfocus: "Zakończ skupienie", home: "Pulpit",
-    intro: "Rozwiąż zadanie na kartce, a wynik wpisz w aplikacji.",
+    progress: "Postępy", menu: "Menu", recent: "Ostatni widok",
     resume: "Kontynuuj naukę", outline: "Ścieżka nauki",
     planned: "Planowane",
     reviewInfo: "Automatyczna kolejka powtórek jest planowana. Możesz samodzielnie wrócić do ćwiczeń.",
@@ -24,9 +36,9 @@ export const studioCopy = {
     practice: "Przejdź do ćwiczeń", available: "Ćwiczenia dostępne",
   },
   en: {
-    learn: "Learn from scratch", lab: "Laboratory", review: "Review", catalog: "Subject catalogue",
+    learn: "Learn", lab: "Laboratory", review: "Review", catalog: "Catalogue",
     focus: "Focus mode", unfocus: "Exit focus mode", home: "Overview",
-    intro: "Work out the problem on paper, then enter your answer.",
+    progress: "Progress", menu: "Menu", recent: "Last view",
     resume: "Continue learning", outline: "Learning path",
     planned: "Planned",
     reviewInfo: "A review queue is planned. You can return to practice whenever you like.",
@@ -37,33 +49,39 @@ export const studioCopy = {
   },
 };
 
+import type { StatisticsTopic } from "../statistics/curriculum";
+
 type PanelProps = {
   route: StudioRoute;
   locale: Locale;
   bookmark: StudioRoute | null;
+  lastLesson?: ResumePoint;
   onDraftChange: (dirty: boolean) => void;
-  onNavigate: (subject: SubjectId, view: StudioView, point?: ResumePoint) => void;
+  onNavigate: (subject: SubjectId, view: StudioView, point?: ResumePoint, topic?: StatisticsTopic) => void;
 };
 
-export function StudioPanels({ route, locale, bookmark, onNavigate, onDraftChange }: PanelProps) {
+export function StudioPanels({ route, locale, bookmark, lastLesson, onNavigate, onDraftChange }: PanelProps) {
   const { subject, view } = route;
   const c = studioCopy[locale];
   const subjectDetails = subjectCopy[locale].subjects[subject];
   const plannedSubject = learningRegistry.subjects[subject] === "planned";
-  const lessons = learningRegistry.lessons.filter(lesson => lesson.subject === subject);
-  const categories = [...new Set(learningRegistry.mathematicsPractice.map(family => family.category))];
-  const [labIndex, selectLab] = useState(0);
+
+  const [selectedLab, selectLab] = useState<LabPresetId>("sequence-approach");
+  const presets = labPresetIds.filter(id => subject === "statistics" ? id === "outlier-and-frequency" : id !== "outlier-and-frequency");
+  const lab = presets.find(id => id === selectedLab) ?? presets[0];
   const practice = () => onNavigate(subject, "practice");
 
   if (view === "home") {
+    const resume = learningRegistry.lessons.find(item => item.id === lastLesson?.lessonId);
+    const stage = resume?.stages.find(item => item.id === lastLesson?.stageId);
     return <section className="studio-dashboard" aria-labelledby="studio-title">
       <div>
         <p className="studio-kicker">{subjectDetails.label}</p>
         <h1 id="studio-title" tabIndex={-1}>{c.home}</h1>
-        <p>{c.intro}</p>
+        {resume && stage && <p className="studio-resume-name">{resume.title[locale]} · {stage.title[locale]}</p>}
         <div className="studio-actions">
-          {bookmark && <button className="studio-primary" onClick={() => onNavigate(bookmark.subject, bookmark.view, bookmark.lesson)}>{c.resume}</button>}
-          <button onClick={() => onNavigate(subject, "learn")}>{c.outline}</button>
+          {resume && <button className="studio-primary" onClick={() => onNavigate("mathematics", "learn", lastLesson)}>{c.resume}</button>}
+          {!resume && bookmark && <button onClick={() => onNavigate(bookmark.subject, bookmark.view, bookmark.lesson, bookmark.topic)}>{c.recent}</button>}
           <button onClick={() => onNavigate(subject, "catalog")}>{c.catalog}</button>
         </div>
       </div>
@@ -75,29 +93,39 @@ export function StudioPanels({ route, locale, bookmark, onNavigate, onDraftChang
     <p className="studio-kicker">{subjectDetails.label}</p>
     <h1 id="studio-title" tabIndex={-1}>{c[view]}</h1>
     {view === "catalog" && <>
-      {subject === "mathematics" && <ul className="studio-topics">
-        {categories.map(category => <li key={category}>{categoryTitle(category, locale)}</li>)}
-      </ul>}
       {subject === "statistics" && <ul className="studio-topics">
         {learningRegistry.statisticsTopics.map(topic => <li key={topic.topicId}>
-          {topic.title[locale]} <small>{topic.practice ? c.available : c.planned}</small>
+          {topic.practice ? <button type="button" onClick={() => onNavigate("statistics", "practice", undefined, topic.topicId)}>{topic.title[locale]}</button>
+            : <>{topic.title[locale]} <small>{c.planned}</small></>}
         </li>)}
       </ul>}
       {plannedSubject && <ul className="studio-topics">{subjectDetails.topics.map(topic => <li key={topic}>{topic}<small>{c.planned}</small></li>)}</ul>}
       {!plannedSubject && <button className="studio-primary" onClick={practice}>{c.practice}</button>}
     </>}
-    {view === "learn" && (lessons.length ? <ul className="studio-topics studio-lessons">
-      {lessons.map(lesson => <li key={lesson.id}>
-        {lesson.availability === "published"
-          ? <button type="button" onClick={() => onNavigate(subject, "learn", { lessonId: lesson.id, stageId: "foundations" })}>{lesson.title[locale]}</button>
-          : <><strong>{lesson.title[locale]}</strong><small>{c.planned}</small></>}
-      </li>)}
-    </ul> : <p>{c.noCourse}</p>)}
-    {view === "lab" && (subject === "mathematics" ? <>
-      <div className="studio-actions">
-        {labPresetIds.map((id, index) => <button key={id} aria-pressed={labIndex === index} onClick={() => selectLab(index)}>{labNames[index][locale === "en" ? 1 : 0]}</button>)}
-      </div>
-      <Suspense fallback={null}><MathematicsLab key={labPresetIds[labIndex]} preset={labPresetIds[labIndex]} locale={locale} /></Suspense>
+    {(view === "learn" || view === "catalog") && subject === "mathematics" && <div className="studio-lessons">
+      {[...courseGroups].map(([group, entries]) => <section key={group}>
+        <h2>{group === "foundations" ? locale === "pl" ? "Podstawy" : "Foundations"
+          : group === "matrices-and-determinants" ? locale === "pl" ? "Macierze i wyznaczniki" : "Matrices and determinants"
+          : group === "multivariable" ? locale === "pl" ? "Funkcje wielu zmiennych" : "Multivariable calculus"
+          : categoryTitle(group as CategoryId, locale)}</h2>
+        <ul className="studio-topics">{entries.map(lesson => <li key={lesson.registryLessonId}>
+          <button type="button" onClick={() => onNavigate(subject, "learn", { lessonId: lesson.registryLessonId, stageId: "foundations" })}>
+            {lesson.title[locale]}
+          </button>
+        </li>)}</ul>
+      </section>)}
+    </div>}
+    {view === "learn" && subject !== "mathematics" && (subject === "statistics"
+      ? <ul className="studio-topics">{learningRegistry.statisticsTopics.map(topic => <li key={topic.topicId}>
+          {topic.practice ? <button type="button" onClick={() => onNavigate("statistics", "practice", undefined, topic.topicId)}>{topic.title[locale]}</button>
+            : <>{topic.title[locale]} <small>{c.planned}</small></>}
+        </li>)}</ul>
+      : <p>{c.noCourse}</p>)}
+    {view === "lab" && (!plannedSubject ? <>
+      {presets.length > 1 && <div className="studio-actions">
+        {presets.map(id => <button key={id} aria-pressed={lab === id} onClick={() => selectLab(id)}>{labNames[id][locale]}</button>)}
+      </div>}
+      <Suspense fallback={null}><MathematicsLab key={lab} preset={lab} locale={locale} /></Suspense>
     </> : <p>{c.noLab}</p>)}
     {view === "review" && (subject === "mathematics" ? <Suspense fallback={null}><ReviewQueue onDraftChange={onDraftChange} /></Suspense> : <>
       <p>{c.reviewInfo}</p>

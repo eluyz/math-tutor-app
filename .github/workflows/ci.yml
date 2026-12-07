@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, qa/batch-c-controlled-acceptance]
   push:
-    branches: [main, mt-v2-002-registry, mt-v2-003-navigation, mt-v2-005-integration, mt-v2-006-007-learning]
+    branches: [main, mt-v2-002-registry, mt-v2-003-navigation, mt-v2-005-integration, mt-v2-006-007-learning, mt-v2-009-full-catalogue]
 
 permissions:
   contents: read
@@ -35,6 +35,7 @@ jobs:
           node docs/v2/education/check-content.mjs
           node docs/v2/education/matrices/check-content.mjs
           node docs/v2/education/generate-catalogue.mjs --check
+          node docs/v2/education/integration/check-content.mjs --require-matrices
 
       - name: Build production app
         run: npm run build

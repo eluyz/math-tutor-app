@@ -39,7 +39,7 @@ for (const width of [375, 1280]) for (const en of [false, true]) {
     await expect(page.locator(".exam-review > li")).toHaveCount(5);
     await expect(page.locator(".exam-score")).toContainText("0 / 5");
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
-    await page.getByRole("button", { name: en ? "My progress" : "Moje postępy", exact: true }).click();
+    await page.getByRole("button", { name: en ? "Progress" : "Postępy", exact: true }).click();
     await expect(page.locator(".progress-empty")).toBeVisible();
     await expect(page.locator(".progress-filters select")).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);

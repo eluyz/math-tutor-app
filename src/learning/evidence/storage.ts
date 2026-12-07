@@ -34,6 +34,7 @@ function readState(value: unknown): Snapshot {
   const state = value as Snapshot | null;
   if (!state || state.version !== 1 || typeof state.epoch !== "string" ||
       !Number.isSafeInteger(state.seq) || state.seq < 0 || !Number.isFinite(state.lastAt) ||
+      (state.lastActivity !== undefined && !Number.isFinite(state.lastActivity)) ||
       ![state.viewed, state.seen, state.attempts, state.skills].every(item => item && typeof item === "object" && !Array.isArray(item)) ||
       Object.values(state.attempts).some(attempt => !attempt?.target?.key || !Object.hasOwn(state.seen, attempt.target.key))) {
     throw new Error("Invalid learning evidence schema");
@@ -121,6 +122,7 @@ export async function commitEvidence(id: string, command: Command, at = Date.now
         const previousCycle = JSON.stringify(state.cycle);
         updateReview(state, command, attempt, at, zone, previous);
         state.seq++;
+        state.lastActivity = Math.max(state.lastActivity ?? state.lastAt, at);
         if (command.kind === "answer" && command.outcome !== "invalid") state.lastAt = Math.max(state.lastAt, at);
         // Keep only the selected variant in the append-only event; the pool is neither evidence nor user data.
         const payload = command.kind === "start" ? { ...command, choices: undefined, target: attempt?.target } : command;

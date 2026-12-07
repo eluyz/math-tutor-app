@@ -35,3 +35,7 @@ Name views and controls by their function. Use short, specific labels and state 
 ## Lesson runner acceptance
 
 A compact home keeps the first learning and practice actions visible. The lesson header shows the current stage and a keyboard-operable selector. At 375×812 a simple exercise presents its prompt, answer and Check together. Complex forms and worked steps can scroll naturally. Use structural MathML for displayed fractions, roots, powers and limit notation, with readable linear wording for authored prose. Check hints and worked solutions appear on explicit action. Offer a whole-solution view along with step-by-step explanation. Keep paper self-check labels explicit in both languages, preserve the current response on language changes and keep focus and reduced motion behavior testable.
+
+## Catalogue and progress refinement
+
+Use **Learn**, **Progress**, **Catalogue**, **Task types** and **Result** on the appropriate controls, with matching concise Polish labels. Keep the compact lesson menu and language switch available at mobile widths. Show the problem, result field and Check on a simple 375×812 lesson. Give principal formulas 24–32 px and contain any horizontal movement inside very wide mathematical content. Keep explicit solution reveal and assistance recording. Show the last lesson title and stage independently of the most recent view. Catalogue entries open their actual route or show planned status. The progress view puts learning evidence ahead of separate session and exam histories.

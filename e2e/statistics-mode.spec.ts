@@ -11,7 +11,7 @@ const labels = {
     noMode: "Brak dominanty", caption: "Tabela liczebności", columns: ["Wartość", "Liczebność"],
     empty: "Wybierz odpowiedź, aby ją sprawdzić.", invalid: "Wybierz jedną z odpowiedzi podanych w tym pytaniu.",
     correct: "Poprawna odpowiedź.", incorrect: "Odpowiedź jest inna.",
-    progress: "Moje postępy", finish: "Zakończ sesję", session: "Rozpocznij sesję (10 zadań)",
+    progress: "Postępy", finish: "Zakończ sesję", session: "Rozpocznij sesję (10 zadań)",
     exam: "Sprawdzian", startExam: "Rozpocznij sprawdzian",
   },
   en: {
@@ -22,7 +22,7 @@ const labels = {
     noMode: "No mode", caption: "Frequency table", columns: ["Value", "Frequency"],
     empty: "Choose an answer before checking it.", invalid: "Choose one of the answers offered for this question.",
     correct: "Correct answer.", incorrect: "The answer differs.",
-    progress: "My progress", finish: "Finish session", session: "Start a session (10 exercises)",
+    progress: "Progress", finish: "Finish session", session: "Start a session (10 exercises)",
     exam: "Exam", startExam: "Start exam",
   },
 } as const;
