@@ -64,8 +64,17 @@ import { StatisticsPractice } from "./statistics/StatisticsPractice";
 import { PracticeSelectorPanel } from "./ui/PracticeSelectorPanel";
 import { hasUnsubmittedAnswer } from "./navigation/unsavedWork";
 import { useUnloadWarning } from "./navigation/useUnloadWarning";
-import { studioModes, useStudioRoute } from "./navigation/studioRoute";
+import { studioModes, useStudioRoute, type StudioRoute } from "./navigation/studioRoute";
 import { studioCopy, StudioPanels } from "./studio/StudioPanels";
+
+function focusStudioHeading({ subject, view }: StudioRoute) {
+  const id = view === "progress" ? "progress-title"
+    : view === "exam" ? "exam-title"
+    : view !== "practice" ? "studio-title"
+    : subject === "mathematics" ? "practice-title"
+    : subject === "statistics" ? "statistics-title" : "subject-roadmap-title";
+  document.getElementById(id)?.focus({ preventScroll: true });
+}
 
 export default function App() {
   const { copy, locale, difficultyLabels } = useLocale();
@@ -187,10 +196,7 @@ export default function App() {
     if (subject === "statistics" && practiceVisible) setStatisticsVisited(true);
     if (lastRoute.current === route) return;
     lastRoute.current = route;
-    const target = document.querySelector<HTMLElement>(
-      "main :is(#studio-title, #practice-title, #statistics-title, #subject-roadmap-title, #progress-title, #exam-title):not([hidden] *)",
-    );
-    target?.focus({ preventScroll: true });
+    focusStudioHeading(route);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [route, subject, practiceVisible]);
 
@@ -601,7 +607,10 @@ export default function App() {
               disabled={examLocked || ((mode === "exam" || mode === "progress") && subject !== "mathematics") ||
                 (mode === "exam" && sessionNumber > 0)}
               aria-current={mode === view ? "page" : undefined}
-              onClick={() => navigate(subject, mode)}>{modeLabels[mode]}</button>
+              onClick={() => {
+                if (view === mode) focusStudioHeading(route);
+                else navigate(subject, mode);
+              }}>{modeLabels[mode]}</button>
           ))}
         </nav>
       </div>

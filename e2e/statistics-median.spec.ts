@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { learnerStorage } from "./helpers/progress";
 import { HISTORY_KEY } from "../src/progress/model";
 
 for(const width of [375,1280]) for(const locale of ["pl","en"] as const) {
@@ -112,7 +113,7 @@ for(const width of [375,1280]) for(const locale of ["pl","en"] as const) {
    await page.locator("#answer").fill("17");
    const question=await page.locator(".practice .question").innerText();
    const position=await page.locator(".session-progress").first().innerText();
-   const snapshot=()=>page.evaluate(()=>({local:Object.fromEntries(Object.entries(localStorage)),session:Object.fromEntries(Object.entries(sessionStorage))}));
+   const snapshot = () => learnerStorage(page);
    const before=await snapshot();await enter(page);await submit(page,"2");
    await panel(page).getByRole("button",{name:copy.solution,exact:true}).click();
    expect(await snapshot()).toEqual(before);

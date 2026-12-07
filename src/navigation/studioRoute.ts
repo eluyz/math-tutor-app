@@ -7,7 +7,7 @@ export type StudioView = StudioMode | "home" | "catalog";
 export type StudioRoute = Readonly<{ subject: SubjectId; view: StudioView }>;
 
 export const studioHome: StudioRoute = { subject: "mathematics", view: "home" };
-const bookmarkKey = "math-tutor.studio-route.v1";
+export const STUDIO_BOOKMARK_KEY = "math-tutor.studio-route.v1";
 const historyPosition = "mathTutorStudioPosition";
 
 export function resolveStudioRoute(subject: string | null, view: string | null): StudioRoute {
@@ -36,7 +36,7 @@ function routeUrl(route: StudioRoute, keepAnchor = false) {
 
 function readBookmark(): StudioRoute | null {
   try {
-    const value: { subject?: unknown; view?: unknown } | null = JSON.parse(localStorage.getItem(bookmarkKey) ?? "null");
+    const value: { subject?: unknown; view?: unknown } | null = JSON.parse(localStorage.getItem(STUDIO_BOOKMARK_KEY) ?? "null");
     const subject = subjectOrder.find(id => id === value?.subject);
     if (!subject || subjectStatus[subject] === "planned" || typeof value?.view !== "string") return null;
     const route = resolveStudioRoute(subject, value.view);
@@ -67,7 +67,7 @@ export function useStudioRoute(canNavigate: (target: StudioRoute) => boolean) {
     setRoute(target);
     if (target.view !== "home" && target.view !== "exam" && subjectStatus[target.subject] !== "planned") {
       setBookmark(target);
-      try { localStorage.setItem(bookmarkKey, JSON.stringify(target)); } catch { /* Continue in memory. */ }
+      try { localStorage.setItem(STUDIO_BOOKMARK_KEY, JSON.stringify(target)); } catch { /* Continue in memory. */ }
     }
   }
 
