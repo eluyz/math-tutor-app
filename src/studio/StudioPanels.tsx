@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { learningRegistry } from "../learning/registry";
 import { labPresetIds, type ResumePoint } from "../learning/contracts";
 import { categoryTitle } from "../catalogSearch";
@@ -7,6 +7,8 @@ import { subjectCopy, type SubjectId } from "../subjectRoadmap";
 import type { StudioRoute, StudioView } from "../navigation/studioRoute";
 import { labNames } from "./LabPreview";
 import { MathematicsLab } from "../learning/labs";
+
+const ReviewQueue = lazy(() => import("../learning/evidence/ReviewQueue"));
 
 export const studioCopy = {
   pl: {
@@ -39,10 +41,11 @@ type PanelProps = {
   route: StudioRoute;
   locale: Locale;
   bookmark: StudioRoute | null;
+  onDraftChange: (dirty: boolean) => void;
   onNavigate: (subject: SubjectId, view: StudioView, point?: ResumePoint) => void;
 };
 
-export function StudioPanels({ route, locale, bookmark, onNavigate }: PanelProps) {
+export function StudioPanels({ route, locale, bookmark, onNavigate, onDraftChange }: PanelProps) {
   const { subject, view } = route;
   const c = studioCopy[locale];
   const subjectDetails = subjectCopy[locale].subjects[subject];
@@ -96,9 +99,9 @@ export function StudioPanels({ route, locale, bookmark, onNavigate }: PanelProps
       </div>
       <MathematicsLab key={labPresetIds[labIndex]} preset={labPresetIds[labIndex]} locale={locale} />
     </> : <p>{c.noLab}</p>)}
-    {view === "review" && <>
+    {view === "review" && (subject === "mathematics" ? <Suspense fallback={null}><ReviewQueue onDraftChange={onDraftChange} /></Suspense> : <>
       <p>{c.reviewInfo}</p>
       {!plannedSubject && <div className="studio-actions"><button className="studio-primary" onClick={practice}>{c.practice}</button></div>}
-    </>}
+    </>)}
   </section>;
 }

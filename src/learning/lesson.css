@@ -40,3 +40,6 @@
   .lesson-generated .answer-row .check-button span { margin-inline-start: 4px; }
   .lesson-runner .structured-answer fieldset { margin-block: 4px; padding-block: 4px; }
 }
+.review-method { margin: 8px 0; border: 1px solid var(--ui-control); border-radius: 8px; }
+.lesson-generated .review-method label { display: flex; align-items: center; gap: 8px; }
+.review-method input[type="radio"] { min-height: 44px; min-width: 20px; accent-color: var(--ui-accent); }

@@ -624,7 +624,7 @@ export default function App() {
         ? <LessonRunner key={`${route.lesson.lessonId}:${route.lesson.stageId}`}
             point={route.lesson} onDraftChange={setLessonDraft}
             onNavigate={point => navigate(subject, "learn", point)} />
-        : <StudioPanels route={route} bookmark={bookmark} locale={locale} onNavigate={navigate} />}
+        : <StudioPanels route={route} bookmark={bookmark} locale={locale} onNavigate={navigate} onDraftChange={setLessonDraft} />}
       <div hidden={subject !== "mathematics"}>
       {progress.issue && <p className="storage-notice" role="status">{copy.progress.issues[progress.issue]}</p>}
 

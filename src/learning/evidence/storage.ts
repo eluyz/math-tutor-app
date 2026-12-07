@@ -1,3 +1,5 @@
+import { calendarDate, deviceZone } from "./calendar";
+import { canApplyReview, updateReview } from "./review";
 import { applyEvidence, initialEvidence, type Attempt, type Command, type Snapshot } from "./model";
 
 export const databaseName = "math-tutor-learning-evidence";
@@ -95,12 +97,17 @@ export async function commitEvidence(id: string, command: Command, at = Date.now
           committed = { state, attempt: receipt.attempt };
           return;
         }
+        if (!canApplyReview(state, command, at)) throw new Error("Review is no longer available");
+        const before = "attemptId" in command && state.attempts[command.attemptId];
+        const previous = before ? { first: before.first, credited: before.credited } : undefined;
         const attempt = applyEvidence(state, command, at);
+        const zone = deviceZone();
+        updateReview(state, command, attempt, at, zone, previous);
         state.seq++;
         state.lastAt = Math.max(state.lastAt, at);
         // Keep only the selected variant in the append-only event; the pool is neither evidence nor user data.
         const payload = command.kind === "start" ? { ...command, choices: undefined, target: attempt?.target } : command;
-        events.add({ command: canonical, attempt, payload, at, seq: state.seq }, id);
+        events.add({ command: canonical, attempt, payload, at, zone, localDate: calendarDate(at, zone), seq: state.seq }, id);
         meta.put(state, "state");
         committed = { state, attempt };
       } catch (error) { failure = error; tx.abort(); }

@@ -1,3 +1,4 @@
+import type { ReviewCycle } from "./calendar";
 import type { LessonId, SkillId, StageId } from "../contracts";
 
 export type Outcome = "correct" | "incorrect" | "invalid";
@@ -23,6 +24,7 @@ export type Snapshot = {
   epoch: string;
   seq: number;
   lastAt: number;
+  cycle?: ReviewCycle;
   viewed: Record<string, true>;
   seen: Record<string, true>;
   attempts: Record<string, Attempt>;
@@ -53,12 +55,12 @@ export function applyEvidence(state: Snapshot, command: Command, at: number): At
   if (command.kind === "start") {
     if (state.attempts[command.attemptId]) throw new Error("Conflicting attempt");
     const unseen = command.choices.find(target => !Object.hasOwn(state.seen, target.key));
-    const target = unseen ?? command.choices[0];
+    const target = unseen ?? (command.context === "review" ? undefined : command.choices[0]);
     if (!target) return;
     state.seen[target.key] = true;
     const attempt: Attempt = {
       id: command.attemptId, skillId: command.skillId, context: command.context,
-      target, fresh: Boolean(unseen), help: false, first: null, credited: null, method: "unassessed", at,
+      target, fresh: Boolean(unseen) && at >= state.lastAt, help: false, first: null, credited: null, method: "unassessed", at,
       reviewId: command.reviewId,
     };
     state.attempts[attempt.id] = attempt;
@@ -79,7 +81,7 @@ export function applyEvidence(state: Snapshot, command: Command, at: number): At
     attempt.method = command.method;
   }
   if (command.outcome === "correct") {
-    if (attempt.first === "correct" && !attempt.help && attempt.fresh && attempt.context !== "guided") {
+    if (attempt.first === "correct" && !attempt.help && attempt.fresh && attempt.context !== "guided" && at >= state.lastAt) {
       attempt.credited = "independent";
       skill.independent++;
     } else {

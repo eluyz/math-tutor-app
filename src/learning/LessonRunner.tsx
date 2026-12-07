@@ -17,6 +17,7 @@ import { courseByContent, courseByLesson, type CourseLesson } from "./content/ad
 import { lessonPractice, lessonVariants } from "./lessonPractice";
 import { commitEvidence } from "./evidence/storage";
 import { useEvidenceTask } from "./evidence/useEvidenceTask";
+import { methodCopy } from "./evidence/reviewPolicy";
 import type { Attempt, Context, Method } from "./evidence/model";
 import type { SkillId } from "./contracts";
 import "./lesson.css";
@@ -151,6 +152,8 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
   const spec = getAnswerSpec(localized);
   const [answer, setAnswer] = useState(() => emptyAnswer(spec));
   const [submitted, setSubmitted] = useState(false);
+  const [reason, setReason] = useState("");
+  const [methodWrong, setMethodWrong] = useState(false);
   const [result, setResult] = useState<CheckResult["kind"] | null>(null);
   const [hints, setHints] = useState(0);
   const [storageFailed, setStorageFailed] = useState(false);
@@ -174,7 +177,7 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
     draftHandler.current(dirty);
     return () => draftHandler.current(false);
   }, [dirty]);
-  const message = result === "correct" ? c.correct : result === "incorrect" ? c.wrong : result === "invalid" ? checkAnswer(localized, answer, copy.feedback).message : "";
+  const message = result === "correct" && methodWrong ? methodCopy[locale].wrong : result === "correct" ? c.correct : result === "incorrect" ? c.wrong : result === "invalid" ? checkAnswer(localized, answer, copy.feedback).message : "";
   return <section className="lesson-question lesson-generated">
     <h3>{c.exact}</h3>
     <TaskPrompt task={localized} />
@@ -183,7 +186,7 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
       if (busy.current) return;
       busy.current = true;
       const checked = checkAnswer(localized, answer, copy.feedback);
-      const method: Method = "unassessed";
+      const method: Method = attempt.context !== "review" ? "unassessed" : reason === "normalize" ? "justified" : "needs-work";
       try {
         await pendingHelp.current;
         if (!unsaved.current) await commitEvidence(crypto.randomUUID(), {
@@ -193,9 +196,18 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
         unsaved.current = true;
         setStorageFailed(true);
       } finally { busy.current = false; }
+      setMethodWrong(method === "needs-work");
       setSubmitted(checked.kind !== "invalid");
       setResult(checked.kind);
     }}>
+      {attempt.context === "review" && <fieldset className="review-method">
+        <legend>{methodCopy[locale].label}</legend>
+        {(["substitute", "normalize", "drop"] as const).map(option => <label key={option}>
+          <input type="radio" name="review-method" value={option} checked={reason === option} required
+            onChange={() => { setReason(option); setSubmitted(false); setResult(null); }} />
+          {methodCopy[locale][option]}
+        </label>)}
+      </fieldset>}
       <AnswerFields spec={spec} value={answer} idPrefix="lesson-" fractionInput
         invalid={result === "invalid"} feedbackId="lesson-feedback"
         onChange={value => {
