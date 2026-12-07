@@ -33,8 +33,13 @@ Load lesson bodies, the runner and laboratories on demand. Check that the genera
 
 Treat the #359 manifest as the route and family reference map. Preserve the 60 existing lesson identities, original narrow assessments and all existing generator identities. Use catalog-backed routes for the other 52 topics. A route can label partial assessment and draw practice from the same existing families as another route. Shared question keys keep their existing evidence identity. Statistics keeps its native adapter and six playable topics.
 
-Share lab frames and numeric readings across all five labs. Keep their mathematical models and separate plot geometry. Store the last lesson and last view separately. Resume names the lesson and stage even after a catalogue or lab visit.
+Share lab frames and numeric readings across all nine labs. Keep their mathematical models and separate plot geometry. Store the last lesson and last view separately. Resume names the lesson and stage even after a catalogue or lab visit.
 
 Use native MathML for supported formulas, overflow containment within large formulas and local matrix tables. Bound the principal formula size to 24–32 px. Complete solutions require deliberate action and follow the existing help protocol.
 
 Read learning evidence from the existing database. Count assisted and independent results separately. Repeat practice without independent credit cannot inflate the assisted count unless guidance, help or correction occurred. Keep historical practice and exams separate. Verified mastery requires a validated transfer policy and sufficient evidence.
+
+
+## Assisted study and worked variants
+
+Anchor the foundation, intuition and example stages of a reference lesson to one existing task ID. Reserve its exposure and exclude that content key from independent practice. A learner can open help before a valid response by explicitly switching to guided study. Ordinary retention and mixed practice are recorded as practice. Verified review keeps its own policy and due clock. Share native task visuals, localized matrix hints and diagnoses with the practice app.

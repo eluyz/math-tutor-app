@@ -1,5 +1,7 @@
 # MT-V2-EDU-ALL — existing content integration
 
+Current implementation and runtime counts are recorded in [INT-03 implementation against #358](#int-03-implementation-against-358). Sections 1–6 retain the reference-map handoff from #359, including its original open gates.
+
 **Base:** integrated Draft #355 at `78d729cfbc1ddc3330f347ca2968128756100f18`.  
 **Scope:** reference map, integration plan and checks only. No lesson runner, registry, navigation, generator, answer engine, localization, CSS, CI, existing path or deployment is changed.
 
@@ -139,3 +141,5 @@ Approve the central reference-map contract as the sole integration handoff; acce
 This handoff above records the #359 design. The runtime has reconciled its references with #358, including 34 matrix lessons and the pruned beginner content. The generated registry catalogue contains 112 mathematics routes with existing stable lesson and skill IDs. In reference routes, family and level selectors resolve actual task pools. The original course scope retains its reviewed defaults. Supplementary families already in the map can be practised with a numeric grader and bounded evidence. Mixed and related-only references retain their existing purpose. Statistics opens the six native bindings and keeps ten topics planned.
 
 The 64 competency associations and their original 14 bounded / 50 partial classifications retain the source index status. Numeric grading, a catalog-backed route and written-method mastery are distinct. The map contains no exercise copies. V2 review eligibility remains the existing linear sequence pilot.
+
+The live inventory contains 20,157 task-pool entries, 266 distinct families, and 857 supported family/level pairs. The 112 lesson routes expose 734 distinct pairs. Method and separate-variant gates exclude nine route/pair combinations for six pairs, all of which are eligible on another mapped route. The remaining 123 inventory pairs are served by Exercises. The runtime contract samples the bilingual native presenter, solution and hints at every supported pair. These counts measure inventory availability.

@@ -1,6 +1,6 @@
 # Math Tutor V2 handoff
 
-MT-V2-INT-03 stacks the full catalogue, five labs and the MT-V2-009 dashboard on PR #358. Focus Studio presents 112 mathematics routes, comprising 60 previously integrated lessons and 52 routes backed by existing practice. Statistics opens six native topics and labels ten planned topics. The catalogue resolves 266 families and preserves the 64 competency mappings. Counts describe runtime availability and retain the original syllabus and assessment boundaries.
+MT-V2-INT-03 stacks the full catalogue, nine labs and the MT-V2-009 dashboard on PR #358. Focus Studio presents 112 mathematics routes, comprising 60 previously integrated lessons and 52 routes backed by existing practice. Statistics opens six native topics and labels ten planned topics. The catalogue resolves 266 families and preserves the 64 competency mappings. Counts describe runtime availability and retain the original syllabus and assessment boundaries.
 
 | Reader needs | Start here |
 | --- | --- |
@@ -15,6 +15,6 @@ MT-V2-INT-03 stacks the full catalogue, five labs and the MT-V2-009 dashboard on
 
 **Learning evidence.** The dashboard reads existing IndexedDB snapshots and shows lesson views, assisted and independent results, activity by section, next action and review dates. Exercise and exam histories remain separate. The active review policy covers linear sequence limits. Transfer and demonstrated mastery remain unconfirmed until a validated policy and evidence exist.
 
-**Verification.** Use the exact PR head and its Checks tab for full CI. Browser tests cover seven viewport widths in both languages and the stored evidence, draft and exam guards. Mobile captures use Chromium emulation. [Catalogue handoff](education/integration/INTEGRATION_PLAN.md) · [Integrated captures](screenshots/full-catalogue/)
+**Verification.** Use the exact PR head and its Checks tab for full CI. Browser tests cover seven viewport widths in both languages and the stored evidence, draft and exam guards. Mobile captures use Chromium emulation. [Acceptance findings](QA_FINDINGS.md) · [Catalogue handoff](education/integration/INTEGRATION_PLAN.md) · [Integrated captures](screenshots/full-catalogue/)
 
 **Next.** MT-V2-010 owns further cross-subject practice and exam integration. MT-V2-011 owns scratchpad retirement.

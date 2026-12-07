@@ -1,0 +1,40 @@
+# MT-V2-INT-03 acceptance findings
+
+The baseline is #358 at `e6bd2650577b4c9b777d47d2e7adf89cf6144364`. Reference sources are #359, #357 and #360. Browser acceptance uses Chromium with seven viewport widths. Command exit results and the exact-HEAD CI run in the draft PR are the source for execution status.
+
+## Closed implementation findings
+
+| Finding | Regression evidence | Closure |
+| --- | --- | --- |
+| EDU-QA-01 · Explanations in foundations and intuition | `referencePedagogy.test.ts` checks both languages, theory and worked reasoning for all 86 reference routes. The beginner content checker covers the 26 authored routes. F05 has a browser scenario. | The original authored explanations remain in place. Reference routes combine a conceptual introduction, a prediction or interpretation, and a reason from the existing localized solution. |
+| EDU-QA-02 · One worked variant and a separate independent item | F05 browser scenario checks task identity across stages, locale change and the independent form. Vitest verifies a distinct content key in every reference path. The authored browser scenario checks the stable example across the first three stages. | One deterministic worked task spans the three teaching stages. The worked key is excluded from independent candidates. Authored paths carry the original worked prompt across the same stages and keep separate practice. |
+| EDU-QA-03 · Protect an independent attempt | Full-solution browser scenario proves reveal is initially unavailable and that choosing guided study records assistance. The authored paper scenario checks deliberate comparison. Existing tests cover exact input, redraw, drafts and duplicate writes. | An explicit switch to guided study records help before exposing graded hints and solutions. Paper self-check requires an explicit comparison or switch to help and records no independent credit. A valid graded submission locks the earlier evidence. |
+| EDU-QA-04 · Native F05 graph | F05 Playwright case checks the existing plotted figure in both the worked and independent tasks. | The practice and lesson views share native visuals, including graph, discontinuity, matrix and determinant renderers. |
+| EDU-QA-05 · Result, help, method and transfer | Evidence and review Vitest tests plus two-tab and calendar browser scenarios. | Numeric results, assistance and verified review method remain distinct. Retention uses current practice. The review queue continues to apply its original policy and calendar gates. |
+| EDU-QA-06 · Mixed practice scope | Manifest verification retains related and mixed entries. Evidence reducer accepts independent credit only from independent or approved review contexts. | Mixed lessons use ordinary practice with no new mastery or review eligibility. |
+| EDU-P1 · Sequence, prerequisites, method and diagnostics | Manifest checker validates order and cycles. Method tests verify inverse right-hand-side shape and chain formula kind. The browser test opens a reference prerequisite. Existing matrix display and feedback regression cover native hints and diagnostics. | Substitution precedes elimination and rank precedes the inverse-system route. Definite integrals follow primitives and precede later definite methods. Case-specific structural checks narrow shared-family variants. The lesson runner uses existing matrix hint presentation and answer diagnoses. |
+| LAB-QA-01–04 · IDs, intuition, Statistics and sharing | Nine-preset browser sweep and authored/reference lab links. Both imported browser harnesses and original lab test files are still executable. | Stable preset IDs, a typed selector, a native Statistics lab, and shared frame, slider and readings. Existing plots and exact engines keep their own geometry and math. |
+| LAB-QA-05 · Boundary and reading clarity | Original lab math, #357 and #360 exhaustive tests, plus the small-secant/zero-area/endpoint/hole browser test. The browser sweep checks variance units. | Index 1–120 is explicit. Secant rise and endpoint markers, zero-height rectangles, signed determinants, out-of-frame intersections, open endpoints, removable holes, contours and aligned slices have labeled visual or numerical counterparts. Variance uses squared units. |
+| UX refinement · Layout, language, resume and progress | Seven widths, mobile capture, formula/contrast assertions, history, locale and focus tests. | The compact lesson header, separate resume bookmark, direct catalogue, MathML display and real learning dashboard replace the earlier navigation and presentation gaps. |
+
+## UAT scenarios
+
+| Scenario | Automated verification |
+| --- | --- |
+| UAT-01 Dashboard | Mobile resume scenario preserves the last lesson and stage when the last visited view is a lab. |
+| UAT-02 Learn | Authored stage sweep, F05 identity and display, prerequisite links, explicit assistance and exact checking. |
+| UAT-03 Practice | Full Playwright practice suite, native Statistics paths and Batch B–G. |
+| UAT-04 Labs | All nine in the integrated selector, two standalone browser harnesses, model oracles and boundary probes. |
+| UAT-05 Reviews | Existing calendar, method, late completion and duplicate-write tests. |
+| UAT-06 Exams | Existing exam lock, history navigation, scoring and data retention tests. |
+| UAT-07 Progress | Assisted and independent results verified from real transactions, reload, multi-tab and reset guards, and separate histories. |
+
+## Open items
+
+| Item | Status | Remaining acceptance |
+| --- | --- | --- |
+| Physical phone | NOT VERIFIED | Safari/iOS and Android hardware checks. Chromium viewport emulation covers layout only. |
+| Screen reader | NOT VERIFIED | Real assistive-technology announcement, mathematical speech and landmark checks. Automation covers accessibility roles, focus, contrast and controls. |
+| Owner acceptance | NOT VERIFIED | PM walkthrough of UAT-01–07. |
+| Full syllabus and method mastery | OPEN | Existing graded results do not certify every method or written proof. Shared and partially covered competencies retain their original scope, and only the validated linear-sequence pilot creates scheduled reviews. |
+| Scratchpad retirement | MT-V2-011 | Separate migration and regression scope. |
