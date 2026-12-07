@@ -23,7 +23,7 @@ export function updateReview(
 
   if (previous?.credited) return;
   if ((command.kind === "help" && attempt.context === "review") ||
-      (command.kind === "answer" && previous?.first === null &&
+      (command.kind === "answer" && !attempt.help && previous?.first === null &&
         (command.outcome === "incorrect" || (command.outcome === "correct" && command.method === "needs-work")))) {
     delete state.cycle;
     return;

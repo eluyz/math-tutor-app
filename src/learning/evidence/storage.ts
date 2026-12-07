@@ -109,8 +109,12 @@ export async function commitEvidence(id: string, command: Command, at = Date.now
           committed = { state, attempt: receipt.attempt };
           return;
         }
-        if (!canApplyReview(state, command, at)) throw new Error("Review is no longer available");
         const before = "attemptId" in command && state.attempts[command.attemptId];
+        if (command.kind === "answer" && before && before.credited) {
+          committed = { state, attempt: before };
+          return;
+        }
+        if (!canApplyReview(state, command, at)) throw new Error("Review is no longer available");
         const previous = before ? { first: before.first, credited: before.credited } : undefined;
         const attempt = applyEvidence(state, command, at);
         const zone = deviceZone();

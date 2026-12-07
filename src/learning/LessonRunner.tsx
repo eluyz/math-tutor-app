@@ -137,6 +137,7 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
   const spec = getAnswerSpec(localized);
   const [answer, setAnswer] = useState(() => emptyAnswer(spec));
   const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [reason, setReason] = useState("");
   const [methodWrong, setMethodWrong] = useState(false);
   const [result, setResult] = useState<CheckResult["kind"] | null>(null);
@@ -167,10 +168,11 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
   return <section className="lesson-question lesson-generated">
     <h3>{c.exact}</h3>
     <TaskPrompt task={localized} />
-    <form onSubmit={async event => {
+    <form aria-busy={saving} onSubmit={async event => {
       event.preventDefault();
       if (busy.current) return;
       busy.current = true;
+      setSaving(true);
       const checked = checkAnswer(localized, answer, copy.feedback);
       const method: Method = attempt.context !== "review" ? "unassessed" : reason === "normalize" ? "justified" : "needs-work";
       try {
@@ -184,7 +186,7 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
       } catch {
         unsaved.current = true;
         setStorageFailed(true);
-      } finally { busy.current = false; }
+      } finally { busy.current = false; setSaving(false); }
       setMethodWrong(method === "needs-work");
       setSubmitted(checked.kind !== "invalid");
       setResult(checked.kind);
@@ -193,13 +195,14 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
         <legend>{methodCopy[locale].label}</legend>
         {(["substitute", "normalize", "drop"] as const).map(option => <label key={option}>
           <input type="radio" name="review-method" value={option} checked={reason === option} required
-            onChange={() => { setReason(option); setSubmitted(false); setResult(null); }} />
+            onChange={() => { if (busy.current) return; setReason(option); setSubmitted(false); setResult(null); }} />
           {methodCopy[locale][option]}
         </label>)}
       </fieldset>}
       <AnswerFields spec={spec} value={answer} idPrefix="lesson-" fractionInput
         invalid={result === "invalid"} feedbackId="lesson-feedback"
         onChange={value => {
+          if (busy.current) return;
           setAnswer(value);
           setSubmitted(false);
           setResult(null);
@@ -212,8 +215,8 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
     {storageFailed && <p role="status">{locale === "en" ? "Progress not saved." : "Nie zapisano postępu."}</p>}
     {hints > 0 && <p>{localized.hint}</p>}
     {hints > 1 && <p>{localized.nextHint}</p>}
-    {hints < 2 && <div className="studio-actions"><button type="button" onClick={() => { markHelp(); setHints(hints + 1); }}>{c.showHint} {hints + 1}</button></div>}
-    <SolutionPanel task={localized} inSession={false} onReveal={markHelp} notation={text => <MathNotation text={text} />} />
+    {hints < 2 && <div className="studio-actions"><button type="button" disabled={saving} onClick={() => { markHelp(); setHints(hints + 1); }}>{c.showHint} {hints + 1}</button></div>}
+    <div inert={saving}><SolutionPanel task={localized} inSession={false} onReveal={markHelp} notation={text => <MathNotation text={text} />} /></div>
   </section>;
 }
 

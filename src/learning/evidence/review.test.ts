@@ -91,3 +91,14 @@ test("each pilot task independently reduces to the leading coefficient quotient"
     expect(assessAnswer(getAnswerSpec(task), { kind: "limit", classification: "finite", value })).toEqual({ kind: "correct" });
   }
 });
+
+test("an ordinary assisted wrong answer leaves the scheduled cycle intact", () => {
+  const state = initialEvidence("epoch");
+  const at = time("2026-12-07");
+  commit(state, start("anchor"), at);
+  commit(state, solve("anchor"), at);
+  commit(state, start("assisted"), at);
+  commit(state, { kind: "help", attemptId: "assisted" }, at);
+  commit(state, solve("assisted", "incorrect"), at);
+  expect(state.cycle?.id).toBe("anchor");
+});
