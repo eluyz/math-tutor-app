@@ -1,4 +1,4 @@
-import { expectNotationSources, notationSource } from "./helpers/notation";
+import { expectNotationSources, notationReading, notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { learnerStorage } from "./helpers/progress";
 import { HISTORY_KEY } from "../src/progress/model";
@@ -42,6 +42,7 @@ for(const width of [375,1280]) for(const locale of ["pl","en"] as const) {
    await expect(p.locator(".question")).toContainText("1, 6, 9, 4, 5");
    await submit(page,"9");await expect(p.locator(".feedback")).toContainText(copy.wrong);
    await submit(page,"5");await expect(p.locator(".feedback")).toContainText(copy.right);
+   await expect(explanations.nth(1).locator("mfrac")).toBeVisible();
    await p.getByRole("button",{name:copy.medium,exact:true}).click();
    await expect(p.locator(".question")).toHaveAttribute("data-seed","0");
    await submit(page,"43/6");await expect(p.locator(".feedback")).toContainText(copy.wrong);
@@ -67,7 +68,8 @@ for(const width of [375,1280]) for(const locale of ["pl","en"] as const) {
    ]:["Uporządkuj obserwacje rosnąco; zachowaj wszystkie powtórzenia.","Sprawdź parzystość liczby obserwacji. Wybierz środkową wartość lub średnią dwóch środkowych."]);
    await p.getByRole("button",{name:copy.solution,exact:true}).click();
    await expectNotationSources(p.locator(".solution-calculation"), ["x↑ = [1, 4, 5, 6, 9]","n = 5; k = 3","Me = x[3] = 5"]);
-   await expect(p.locator(".solution-step-explanation")).toHaveText(en?[
+   const explanations = p.locator(".solution-step-explanation");
+   await expect.poll(async () => Promise.all((await explanations.all()).map(notationReading))).toEqual(en?[
     "Sort every observation without removing repeated values.","For odd n, the middle position is (n+1)/2. Positions start at 1.","The median is the observation at the middle position.",
    ]:["Sortujemy wszystkie obserwacje, nie usuwając powtórzeń.","Dla nieparzystego n środkowa pozycja to (n+1)/2. Liczymy od 1.","Mediana jest wartością obserwacji na środkowej pozycji."]);
    await p.getByRole("button",{name:copy.medium,exact:true}).click();

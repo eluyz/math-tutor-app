@@ -1,4 +1,4 @@
-import { expectNotationSources, notationCells, notationSource, notationSources } from "./helpers/notation";
+import { expectNotationReading, expectNotationSources, notationCells, notationSource, notationSources } from "./helpers/notation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { HISTORY_KEY } from "../src/progress/model";
 import { numeric } from "./helpers/arithmetic";
@@ -181,7 +181,9 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
           await button(panel, c.show).click();
           await expect(panel.locator(".solution-calculation").first()).toHaveAttribute("data-notation", `N = ${result.frequencies.join(" + ")} = ${result.total}`);
           await expect(panel.locator(".solution-calculation").nth(1)).toHaveAttribute("data-notation", new RegExp(`(?:^| = )${result.selected}$`));
-          await expect(panel.locator(".solution-answer")).toContainText(`${result.answer}.`);
+          const conclusion = panel.locator(".solution-answer");
+          await expectNotationReading(conclusion, `${result.answer}.`);
+          if (result.answer.includes("/")) await expect(conclusion.locator("mfrac")).toBeVisible();
           await expectNoOverflow(page, table);
           if (seed + 1 < families.length) {
             await button(panel, c.next).click();
