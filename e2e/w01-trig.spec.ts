@@ -13,6 +13,6 @@ for(const width of [375,1280])for(const locale of ["pl","en"] as const)
     },{inspectPinned:async(page,task)=>{
       if(task.university.kind!=="multivar-trig-partial")throw Error("Incorrect pinned family");
       await expectNotationReading(page.locator(".solution-panel"), "D(f)=ℝ²");
-      await expect(page.locator(".solution-panel")).toContainText("f_ij=");
+      await expectNotationReading(page.locator(".solution-panel"), "f_ij=");
     }});
   });

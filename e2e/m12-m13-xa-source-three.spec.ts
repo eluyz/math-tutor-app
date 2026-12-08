@@ -1,4 +1,4 @@
-import { notationCells } from "./helpers/notation";
+import { expectNotationReading, notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {a,m,d,laplace,q} from "../src/university/audit";
 import {shownFraction} from "./helpers/functions";
@@ -44,7 +44,7 @@ async function verify(page:Page,en:boolean,ans:Matrix,step:string){
   await expect(page.locator(".feedback")).toHaveClass("feedback correct");
   await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
   await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-  await expect(page.locator(".solution-panel")).toContainText(step);
+  await expectNotationReading(page.locator(".solution-panel"), step);
 }
 for(const width of [375,1280])for(const en of [false,true])
 test("M12+M13 source-shaped 3x3 inverse and XA=B "+width+" "+(en?"EN":"PL"),async({page})=>{
