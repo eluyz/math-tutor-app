@@ -73,6 +73,8 @@ test("audits all learning routes and renders the nine labs and six Statistics to
       const rendered = renderToStaticMarkup(createElement(MathematicsLab, { preset, locale }));
       expect(rendered).toContain("mt-lab");
       expect(rendered, preset).not.toContain("data-math-fallback");
+      if (preset === "bowl-saddle-slices") expect(rendered).toContain("<mtable><mtr>");
+      if (preset === "outlier-and-frequency") expect(rendered).toContain("<mfrac>");
       if (preset === "line-intersections") expect(rendered).toContain('<mo>{</mo><mtable columnalign="right left">');
     }
     for (const topic of topics) expect(renderToStaticMarkup(createElement(StatisticsPractice, { locale, topic }))).toContain('id="statistics-question"');

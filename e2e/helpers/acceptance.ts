@@ -98,7 +98,7 @@ export async function runPinnedAcceptance(
         // Read all operands in one browser call: some families put their data
         // entirely outside .question. Match both shapes and every exact entry.
         const tables = await page.locator(".linear-algebra-matrices .given-matrix, .determinant-display:not(.determinant-radical)").evaluateAll(nodes => nodes.map(table =>
-          Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent ?? ""))));
+          Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.getAttribute("data-math-value") ?? cell.textContent ?? ""))));
         matches = matches.filter(task => {
           const expected = rationalMatrices(task);
           return expected.length === tables.length && expected.every((matrix, i) => matrix.length === tables[i].length && matrix.every((row, j) => row.length === tables[i][j].length && row.every((value, k) => {

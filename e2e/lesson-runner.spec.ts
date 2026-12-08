@@ -154,7 +154,7 @@ test("all three integrated labs support keyboard, analytic readings and PL/EN", 
   const slider = lab.getByRole("slider");
   await slider.focus();
   await page.keyboard.press("End");
-  await expect(lab.locator("dl")).toContainText("1/120");
+  await expect(lab.locator("dl").getByRole("math", { name: "1/120", exact: true }).locator("mfrac")).toBeVisible();
   await page.getByRole("button", { name: "Pochodna i styczna", exact: true }).click();
   await slider.focus();
   await page.keyboard.press("Home");

@@ -16,7 +16,7 @@ try {
     await range(sequence).focus();
     await page.keyboard.press("End");
     assert.equal(await range(sequence).inputValue(),"120");
-    assert.match(await sequence.locator("dl").innerText(),/1\/120/);
+    assert.equal(await sequence.locator("dl").getByRole("math", { name: "1/120", exact: true }).locator("mfrac").count(), 1);
     await page.keyboard.press("Home");
     assert.equal(await range(sequence).inputValue(),"1");
     assert.match(await sequence.locator("dl").innerText(),/≈ 3/);

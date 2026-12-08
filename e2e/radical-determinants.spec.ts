@@ -42,7 +42,8 @@ for (const width of [375, 1280])
             d=Number(radicand);
             expect([2,3,5,7]).toContain(d);
             expect(Number.isSafeInteger(n) && Number.isSafeInteger(root)).toBe(true);
-            expect(await cell.innerText()).toContain(root===0?String(n).replace("-","−"):"√"+d);
+            if (root === 0) await expect(cell).toHaveText(String(n).replace("-", "−"));
+            else await expect(cell.locator("msqrt")).toHaveText(String(d));
             output.push([n,root]);
           }
           A.push(output);
@@ -99,7 +100,7 @@ for (const width of [375, 1280])
           const radicand = Number(await cell.getAttribute("data-radicand"));
           expect(Number.isSafeInteger(whole) && Number.isSafeInteger(root)).toBe(true);
           expect([2, 3, 5, 7]).toContain(radicand);
-          expect(await cell.innerText()).toContain("√" + radicand);
+          await expect(cell.locator("msqrt")).toHaveText(String(radicand));
           values.push({ whole, root, radicand });
         }
         expect(new Set(values.map(v => v.radicand)).size).toBe(2);

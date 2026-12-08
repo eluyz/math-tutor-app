@@ -1,3 +1,4 @@
+import { MathNotation } from "../../MathNotation";
 import { useState } from "react";
 import { formatRational } from "../../../answers";
 import { distances,limitAt,num,type Side } from "./model";
@@ -35,7 +36,7 @@ export function LimitLab({locale}:LabProps){
         </Plot>
         <p className="mt-lab-legend">{t("Ciągła linia: lewa gałąź; przerywana: prawa. Puste kółko: granica gałęzi; pełne: f(0). Wyróżniony punkt: aktualne przybliżenie.","Solid line: left branch; dashed: right. Open circle: branch limit; filled: f(0). Highlighted point: current approximation.")}</p>
       </div>
-      <Readings items={[["x",fmt(locale,m.x)],["f(x)",formatRational(m.value)],[t("Granica lewostronna","Left limit"),m.left],[t("Granica prawostronna","Right limit"),m.right],[t("Granica obustronna","Two-sided limit"),m.limit??t("Nie istnieje","Does not exist")],["f(0)",p??t("Nieokreślona","Undefined")],[t("Ciągłość","Continuity"),classification]]}/>
+      <Readings items={[["x",fmt(locale,m.x)],["f(x)",<MathNotation text={formatRational(m.value)} />],[t("Granica lewostronna","Left limit"),m.left],[t("Granica prawostronna","Right limit"),m.right],[t("Granica obustronna","Two-sided limit"),m.limit??t("Nie istnieje","Does not exist")],["f(0)",p??t("Nieokreślona","Undefined")],[t("Ciągłość","Continuity"),classification]]}/>
     </div>
   </Frame>;
 }
