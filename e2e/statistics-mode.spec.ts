@@ -1,4 +1,4 @@
-import { expectNotationSources, notationSources } from "./helpers/notation";
+import { expectNotationSources, notationSource, notationSources } from "./helpers/notation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { HISTORY_KEY } from "../src/progress/model";
 import { numeric } from "./helpers/arithmetic";
@@ -291,7 +291,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
     test("keeps existing Statistics lessons, Mathematics history and exam navigation working", async ({ page }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie|Multiplication first/ }).click();
       await button(page, c.session).click();
-      const answer = numeric(await page.locator(".practice .question").innerText());
+      const answer = numeric(await notationSource(page.locator(".practice .question")));
       await page.locator("#answer").fill(`${answer.numerator}/${answer.denominator}`);
       await button(page, c.check).click();
       await expect(page.locator(".practice .feedback")).toHaveClass(/\bcorrect\b/);

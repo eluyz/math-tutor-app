@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import {expect,test,type Page} from "@playwright/test";
 import {readSystem,fillSystem} from "./helpers/systems";
 import {polishLearningText} from "./helpers/localization";
@@ -50,7 +51,7 @@ for(const width of [375,1280])
         await expect(page.locator(".feedback")).toHaveClass("feedback correct");
         await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
         await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-        await expect(page.locator(".solution-panel")).toContainText("rank(A)");
+        await expectNotationReading(page.locator(".solution-panel"), "rank(A)");
         await expect(page.locator(".solution-panel")).toContainText("rank([A|b])");
         if(en)expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
         expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);

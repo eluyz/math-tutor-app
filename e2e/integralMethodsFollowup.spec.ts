@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -26,7 +27,7 @@ test("MT-EDU-024 P2F-B "+width+"px "+(en?"EN":"PL")+" "+level,async({page})=>{
    await expect(choice).toHaveCount(1);
    await choice.click();
    await expect(page.locator(".question")).toHaveAttribute("data-template-id",entry.id);
-   const question=await page.locator(".question").innerText();
+   const question=await notationSource(page.locator(".question"));
    const task=taskPool("integrals",level).filter(x=>x.templateId===entry.id)
      .map(x=>localizeTask(x,en?"en":"pl")).find(x=>x.question===question);
    expect(task,"Displayed task must match exactly the expected generated exercise").toBeDefined();

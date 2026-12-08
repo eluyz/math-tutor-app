@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -13,7 +14,7 @@ const families=[
 ] as const;
 async function check(page:Page,level:"easy"|"medium"|"hard",en:boolean,id:string) {
   await expect(page.locator(".question")).toHaveAttribute("data-template-id",id);
-  const question=await page.locator(".question").innerText();
+  const question=await notationSource(page.locator(".question"));
   const task=taskPool("derivatives",level)
     .filter(t=>t.templateId===id)
     .map(t=>localizeTask(t,en?"en":"pl"))

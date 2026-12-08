@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -22,7 +23,7 @@ test("MT-EDU-028 P3B "+width+"px "+(en?"EN":"PL")+" "+level,async({page})=>{
   const entry=page.locator("button.exercise-item").filter({has:page.locator("strong").getByText(en?item.en:item.pl,{exact:true})});
   await expect(entry).toHaveCount(1);await entry.click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id",item.id);
-  const question=await page.locator(".question").innerText();
+  const question=await notationSource(page.locator(".question"));
   const task=taskPool("integrals",level).filter(x=>x.templateId===item.id)
     .map(x=>localizeTask(x,en?"en":"pl")).find(x=>x.question===question);
   expect(task,"Rendered task should match the deterministic generator").toBeDefined();

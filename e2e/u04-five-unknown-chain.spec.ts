@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { createGenerator } from "../src/generators";
 import { HISTORY_KEY } from "../src/progress/model";
@@ -39,7 +40,7 @@ for (const width of [375, 1280])
         await family.click();
         const question = page.locator(".question");
         await expect(question).toHaveAttribute("data-template-id", familyId);
-        const text = await question.innerText();
+        const text = await notationSource(question);
         const computed = readFiveUnknownChain(text);
         expect(computed.expressions).toHaveLength(6);
         expect(computed.expressions.every(e => e.coefficients.length === 5)).toBe(true);
@@ -81,13 +82,13 @@ for (const en of [false, true])
       name: en ? "Start a session (10 exercises)" : "Rozpocznij sesję (10 zadań)", exact: true,
     }).click();
     await expect(page.locator(".question")).toHaveAttribute("data-template-id", familyId);
-    const first = readFiveUnknownChain(await page.locator(".question").innerText());
+    const first = readFiveUnknownChain(await notationSource(page.locator(".question")));
     await page.locator("#answer").fill(fractionText(first.answer));
     await page.getByRole("button", { name: en ? "Check" : "Sprawdź", exact: true }).click();
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     const seen = new Set<string>();
     for (let i = 0; i < 10; i++) {
-      const question = await page.locator(".question").innerText();
+      const question = await notationSource(page.locator(".question"));
       expect(seen.has(question)).toBe(false);
       seen.add(question);
       await page.getByRole("button", {

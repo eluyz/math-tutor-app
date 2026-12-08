@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {polishLearningText} from "./helpers/localization";
 const btn=(page:Page,name:string)=>page.getByRole("button",{name,exact:true});
@@ -82,7 +83,7 @@ test("F05 P0B disconnected holey range "+level+" "+width+"px "+(pl?"PL":"EN"),as
   await expect(page.locator(".feedback")).toHaveClass("feedback correct");
   await btn(page,pl?"Pokaż rozwiązanie":"Show solution").click();
   await btn(page,pl?"Pokaż wszystkie kroki":"Show all steps").click();
-  await expect(page.locator(".solution-panel")).toContainText(correctText);
+  await expectNotationReading(page.locator(".solution-panel"), correctText);
   await fig.locator("summary").click();
   await expect(fig.locator(".function-graph-text p")).toContainText(pl?"dziura":"hole");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);

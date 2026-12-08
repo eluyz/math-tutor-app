@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import { q, a, s, m, d, eq } from "../src/university/audit";
 import { shownFraction } from "./helpers/functions";
@@ -92,7 +93,7 @@ for (const width of [375, 768, 1280])
         const matrix: Fraction[][] = [];
         for (const row of rows)
           matrix.push(
-            (await row.locator("td").allTextContents()).map(shownFraction),
+            (await notationCells(row.locator("td"))).map(shownFraction),
           );
         expect(matrix.every((row) => row.length === size)).toBe(true);
         const expected = independentGaussian(matrix);

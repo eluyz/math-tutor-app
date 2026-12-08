@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test } from "@playwright/test";
 import { HISTORY_KEY } from "../src/progress/model";
 import { EXAM_HISTORY_KEY } from "../src/exam/history";
@@ -19,7 +20,7 @@ for (const width of [375, 768, 1280]) for (const en of [false, true])
     await expect(page.locator(".exam-work .learning-hint, .exam-work .feedback, .exam-work .solution-panel")).toHaveCount(0);
     await expect(page.getByText(en ? "Hints, scoring and solutions" : "Podpowiedzi, ocena i rozwiązania", { exact: false })).toBeVisible();
     const first = page.locator(".exam-work .question");
-    const question = await first.innerText();
+    const question = await notationSource(first);
     const selected = taskPool("order", "easy").map((task) => localizeTask(task, en ? "en" : "pl"))
       .find((task) => task.question === question);
     expect(selected).toBeDefined();
@@ -32,7 +33,7 @@ for (const width of [375, 768, 1280]) for (const en of [false, true])
     await page.getByRole("button", { name: en ? "Previous question" : "Poprzednie zadanie" }).click();
     await expect(page.locator(".exam-work #exam-answer")).toHaveValue("99999");
     await page.locator(".exam-work #exam-answer").fill(formatRational(spec.value));
-    await expect(page.locator(".exam-work .question")).toHaveText(question);
+    await expect(page.locator(".exam-work .question")).toHaveAttribute("data-statement", question);
     await page.getByRole("button", { name: en ? "Question 3 of 5" : "Zadanie 3 z 5" }).click();
     await page.locator(".exam-work #exam-answer").fill("99999");
     await page.getByRole("button", { name: en ? "Submit exam" : "Oddaj sprawdzian" }).click();
@@ -148,7 +149,7 @@ test("MT-EXAM-001: returning to learning preserves exercise and search without t
   await search.fill("mnozenie przez nawias");
   await page.locator(".catalog-search-list button").click();
   await page.locator("#answer").fill("17");
-  const question = await page.locator(".practice .question").innerText();
+  const question = await notationSource(page.locator(".practice .question"));
   await search.fill("calki");
   await page.getByRole("button", { name: "Sprawdzian", exact: true }).click();
   await page.getByRole("button", { name: "Rozpocznij sprawdzian" }).click();
@@ -156,7 +157,7 @@ test("MT-EXAM-001: returning to learning preserves exercise and search without t
   await page.getByRole("button", { name: "Oddaj sprawdzian" }).click();
   await page.getByRole("button", { name: "Potwierdź oddanie" }).click();
   await page.getByRole("link", { name: "Math Tutor — strona startowa" }).click();
-  await expect(page.locator(".practice .question")).toHaveText(question);
+  await expect(page.locator(".practice .question")).toHaveAttribute("data-statement", question);
   await expect(page.locator("#answer")).toHaveValue("17");
   await expect(search).toHaveValue("calki");
   expect(await page.evaluate((key) => localStorage.getItem(key), HISTORY_KEY)).toBeNull();

@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -19,7 +20,7 @@ for(const width of [375,768,1280]) for(const en of [false,true]) test(`MT-EDU-00
     await button(page,en?"Derivatives":"Pochodne").click();
     await button(page,item.level==="expert"?en?"Expert":"Ekspert":en?"Advanced":"Zaawansowany").click();
     await page.locator("button.exercise-item").filter({has:page.locator("strong").getByText(item[en?"en":"pl"],{exact:true})}).click();
-    const question=await page.locator(".question").innerText();
+    const question=await notationSource(page.locator(".question"));
     const task=taskPool("derivatives",item.level).filter(candidate=>candidate.templateId===item.id).map(candidate=>localizeTask(candidate,en?"en":"pl")).find(candidate=>candidate.question===question);
     expect(task).toBeDefined();const spec=getAnswerSpec(task!);expect(spec.kind).toBe("list");if(spec.kind!=="list")throw Error("List expected");
     await button(page,en?"Check":"Sprawdź").click();await expect(page.locator(".feedback")).toHaveClass("feedback invalid");

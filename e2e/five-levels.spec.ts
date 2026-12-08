@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { parse, numeric } from "./helpers/arithmetic";
 import { test, expect, type Page } from "@playwright/test";
 import {
@@ -19,7 +20,7 @@ async function matrix(page: Page, name: string) {
   for (const row of rows) {
     const values: Rational[] = [];
     for (const cell of await row.getByRole("cell").all()) {
-      const v = parseAnswer(await cell.innerText());
+      const v = parseAnswer(await notationSource(cell));
       if (v.kind !== "valid") throw new Error("Invalid cell");
       values.push(v.value);
     }
@@ -79,7 +80,7 @@ for (const viewport of [
         );
         await page
           .getByLabel("Twoja odpowiedź", { exact: true })
-          .fill(text(numeric(await page.locator(".question").innerText())));
+          .fill(text(numeric(await notationSource(page.locator(".question")))));
         await page
           .getByRole("button", { name: "Sprawdź", exact: true })
           .click();
@@ -192,7 +193,7 @@ for (const viewport of [
         .click();
       await page.getByRole("button", { name: /Równanie z ułamkiem/ }).click();
       await page.getByRole("button", { name: "Ekspert", exact: true }).click();
-      const sides = (await page.locator(".question").innerText())
+      const sides = (await notationSource(page.locator(".question")))
         .split(":")[1]
         .replace(/\.$/, "")
         .split("=");
@@ -213,7 +214,7 @@ for (const viewport of [
         .click();
       const seen = new Set<string>();
       for (let i = 0; i < 24 && seen.size < 3; i++) {
-        const [left, right] = (await page.locator(".question").innerText())
+        const [left, right] = (await notationSource(page.locator(".question")))
           .split(":")[1]
           .replace(/\.$/, "")
           .split("=");
@@ -289,7 +290,7 @@ for (const viewport of [
             "data-difficulty",
             low ? "expert" : /advanced|expert/,
           );
-          const right = numeric(await page.locator(".question").innerText());
+          const right = numeric(await notationSource(page.locator(".question")));
           if (i < (low ? 4 : 8)) {
             await page
               .getByLabel("Twoja odpowiedź", { exact: true })

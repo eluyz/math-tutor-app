@@ -19,7 +19,7 @@ export function FinalAnswer({ answer, notation = plainNotation }: { answer: Answ
       : c;
   switch (answer.kind) {
     case "primitive":
-      return <p className="solution-answer">{answer.terms.map((term) => `${f(term.coefficient)}·${term.basis}`).join(" + ")} + C</p>;
+      return <p className="solution-answer">{notation(`${answer.terms.map((term) => `${f(term.coefficient)}·${term.basis}`).join(" + ")} + C`)}</p>;
     case "system":
       return (
         <>
@@ -30,8 +30,8 @@ export function FinalAnswer({ answer, notation = plainNotation }: { answer: Answ
             <dl>
               {answer.values.map((value, i) => (
                 <div key={i}>
-                  <dt>{answer.variables[i]}</dt>
-                  <dd>{f(value)}</dd>
+                  <dt>{notation(answer.variables[i])}</dt>
+                  <dd>{notation(f(value))}</dd>
                 </div>
               ))}
             </dl>
@@ -53,8 +53,8 @@ export function FinalAnswer({ answer, notation = plainNotation }: { answer: Answ
         <dl>
           {answer.values.map((value, i) => (
             <div key={i}>
-              <dt>{answer.labels[i]}</dt>
-              <dd>{f(value)}</dd>
+              <dt>{notation(answer.labels[i])}</dt>
+              <dd>{notation(f(value))}</dd>
             </div>
           ))}
         </dl>
@@ -65,15 +65,14 @@ export function FinalAnswer({ answer, notation = plainNotation }: { answer: Answ
       return (
         <p className="solution-answer">
           {
-            answer.options.find((option) => option.value === answer.value)
-              ?.label
+            notation(answer.options.find((option) => option.value === answer.value)?.label ?? "")
           }
         </p>
       );
     case "multi-choice":
       return <dl className="graph-properties-solution">{answer.fields.map(field=><div key={field.id}>
-        <dt>{field.label}</dt>
-        <dd>{field.options.find(option=>option.value===field.value)?.label}</dd>
+        <dt>{notation(field.label)}</dt>
+        <dd>{notation(field.options.find(option=>option.value===field.value)?.label ?? "")}</dd>
       </div>)}</dl>;
     case "roots":
       return (
@@ -81,8 +80,8 @@ export function FinalAnswer({ answer, notation = plainNotation }: { answer: Answ
           {answer.values.length === 0
             ? roots.none
             : answer.values.length === 1
-              ? `${roots.double}: x₀ = ${f(answer.values[0])}`
-              : `${roots.two}: x₁ = ${f(answer.values[0])}; x₂ = ${f(answer.values[1])}`}
+              ? notation(`${roots.double}: x₀ = ${f(answer.values[0])}`)
+              : notation(`${roots.two}: x₁ = ${f(answer.values[0])}; x₂ = ${f(answer.values[1])}`)}
         </p>
       );
   }
@@ -157,9 +156,9 @@ export function SolutionPanel({
                 }
               >
                 <h5 tabIndex={-1}>
-                  {c.step(i + 1)} {step.action}
+                  {c.step(i + 1)} {notation(step.action)}
                 </h5>
-                <p>{step.reason}</p>
+                <p>{notation(step.reason)}</p>
                 {step.kind === "working" ? (
                   step.calculations.map((calculation, j) => (
                     <p className="solution-calculation" key={j}>

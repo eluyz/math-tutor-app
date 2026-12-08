@@ -1,3 +1,4 @@
+import { notationCells, notationSource } from "./notation";
 import { test, expect, type Page, type TestInfo } from "@playwright/test";
 import { makeUniversityTask, localizeUniversity } from "../../src/university/catalog";
 import type { AnswerInput } from "../../src/answers";
@@ -78,7 +79,7 @@ export async function runPinnedAcceptance(
     for (let attempt = 0; attempt < 24 && pending.size; attempt++) {
       await expect(page.locator(".question")).toHaveAttribute("data-template-id", row.family);
       await expect(page.locator(".question")).toHaveAttribute("data-difficulty", row.level);
-      const displayed = await page.locator(".question").innerText();
+      const displayed = await notationSource(page.locator(".question"));
       // innerText collapses whitespace at line breaks; retain exact mathematical
       // text while normalizing that browser-only rendering difference.
       const normalized = (text:string) => text.replace(/\s+/g," ").trim();
@@ -107,7 +108,7 @@ export async function runPinnedAcceptance(
         });
       }
       if (matches.some(task => task.university.kind === "determinant-radical-two")) {
-        const shown = await page.locator(".determinant-radical td").allTextContents();
+        const shown = await notationCells(page.locator(".determinant-radical td"));
         // Parse visible a+b√d independently of the production radical formatter.
         const read = (text: string) => {
           const clean = text.replaceAll("−", "-").replaceAll(/\s/g, "");

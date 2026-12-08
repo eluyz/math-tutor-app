@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -36,7 +37,7 @@ for (const width of [375, 768, 1280]) for (const en of [false, true])
       await page.getByRole("group", { name: en ? "Difficulty level" : "Poziom trudności" })
         .getByRole("button", { name: levelNames[item.level][en ? 1 : 0], exact: true }).click();
       await page.locator(".exercise-item").filter({ has: page.getByText(item[en ? "en" : "pl"], { exact: true }) }).click();
-      const question = await page.locator(".question").innerText();
+      const question = await notationSource(page.locator(".question"));
       const task = taskPool("integrals", item.level).filter((candidate) => candidate.templateId === item.id)
         .map((candidate) => localizeTask(candidate, en ? "en" : "pl")).find((candidate) => candidate.question === question);
       expect(task, `${item.id} must be in its declared pool`).toBeDefined();
@@ -85,7 +86,7 @@ test("MT-EDU-008: active integral session locks category/level and preserves not
   await expect(page.locator(".session-progress")).toHaveText("Session: exercise 1 of 10");
   const sessionQuestions = new Set<string>();
   for (let i = 0; i < 10; i++) {
-    sessionQuestions.add(await page.locator(".question").innerText());
+    sessionQuestions.add(await notationSource(page.locator(".question")));
     if (i === 0) page.once("dialog", dialog => { expect(dialog.type()).toBe("confirm"); return dialog.accept(); });
     await page.getByRole("button", { name: i === 9 ? "Finish session" : "Next exercise" }).click();
   }

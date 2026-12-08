@@ -1,6 +1,21 @@
 .lesson-linear { white-space: pre-wrap; overflow-wrap: anywhere; }
 .lesson-math { font-size: 1.05em; max-width: 100%; overflow-x: auto; }
+.lesson-math:not([display="block"]) { display: inline-block; vertical-align: middle; }
 .lesson-equation { display: block; min-width: 0; max-width: 100%; overflow-x: auto; }
-.lesson-equation .lesson-math { font-size: clamp(24px, 3.2vw, 32px); margin-block: 4px; }
+.lesson-equation .lesson-math { font-size: clamp(24px, 3.2vw, 32px); margin-block: 4px; width: max-content; min-width: 100%; max-width: none; overflow: visible; }
 .task-notation-line { display: block; }
 .paper-work { margin-block: 4px 8px; }
+.given-matrix tbody td:nth-child(2), .given-matrix tbody td:last-child { position: relative; }
+.given-matrix tbody td:nth-child(2) { border-inline-start: 2px solid currentColor; }
+.given-matrix tbody td:last-child { border-inline-end: 2px solid currentColor; }
+.given-matrix tbody tr:is(:first-child, :last-child) td:is(:nth-child(2), :last-child)::after {
+  content: "";
+  position: absolute;
+  width: .45em;
+  height: 2px;
+  background: currentColor;
+}
+.given-matrix tbody tr:first-child td::after { top: 0; }
+.given-matrix tbody tr:last-child td::after { bottom: 0; }
+.given-matrix tbody td:nth-child(2)::after { left: 0; }
+.given-matrix tbody td:last-child::after { right: 0; }

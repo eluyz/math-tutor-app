@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 
 import {test,expect,type Page} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
@@ -26,7 +27,7 @@ test("MT-EDU-020 P1B "+width+"px "+(en?"EN":"PL"),async({page})=>{
  const domainName=en?"Domain of a logarithm with three critical points":"Dziedzina logarytmu ilorazu trzech czynników";
  await page.locator("button.exercise-item").filter({hasText:domainName}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","function-log-rational-domain");
- const question=await page.locator(".question").innerText();
+ const question=await notationSource(page.locator(".question"));
  const matches=[...question.matchAll(/x−\(([^()]+)\)/g)].map(z=>shownFraction(z[1]));
  expect(matches).toHaveLength(3);
  const sorted=[...matches].sort(cmp);
@@ -44,7 +45,7 @@ test("MT-EDU-020 P1B "+width+"px "+(en?"EN":"PL"),async({page})=>{
  const inverseName=en?"Inverse of a linear-fractional function":"Funkcja odwrotna do ułamka liniowego";
  await page.locator("button.exercise-item").filter({hasText:inverseName}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","function-mobius-inverse-point");
- const txt=await page.locator(".question").innerText();
+ const txt=await notationSource(page.locator(".question"));
  const pattern=/f\(x\)=\(\(([^()]+)\)·x\+\(([^()]+)\)\)\/\(\(([^()]+)\)·x\+\(([^()]+)\)\)/;
  const m=txt.match(pattern),y=txt.match(/y=([^\n]+)/);
  if(!m||!y)throw Error("Cannot independently read inverse-function problem: "+txt);

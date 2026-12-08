@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import { shownFraction } from "./helpers/functions";
 import { fractionText } from "./helpers/systems";
@@ -23,7 +24,7 @@ for(const width of [375,1280])for(const en of [false,true]){
     await button(page,en?"Medium":"Średni").click();
     await page.getByRole("button",{name:en?/Derivatives of radicals and negative powers after simplification/:/Pochodne pierwiastków i ujemnych potęg po uproszczeniu/}).click();
     await expect(page.locator(".question")).toHaveAttribute("data-template-id","derivative-fractional-powers");
-    const raw=await page.locator(".question").innerText();
+    const raw=await notationSource(page.locator(".question"));
     const form=raw.split("\n")[1];
     const numbers=[...form.matchAll(/\(([-−]?\d+(?:\/\d+)?)\)/g)].map(x=>shownFraction(x[1]));
     expect(numbers).toHaveLength(3);

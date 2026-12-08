@@ -715,7 +715,7 @@ export default function App() {
                   <TaskVisuals task={active} locale={locale} />
                   {"startingHint" in active && (!eligibleReviewTask(active) || startingHintOpen) && (
                     <p className="starting-hint">
-                      <strong>{a.starting}</strong> {active.startingHint}
+                      <strong>{a.starting}</strong> <MathNotation text={active.startingHint} />
                     </p>
                   )}
                 </>
@@ -768,7 +768,7 @@ export default function App() {
                           {a.answer} {submittedAnswer}
                         </span>
                       )}
-                      <p>{result.message}</p>
+                      <p><MathNotation text={result.message} /></p>
                       {activeSpec?.kind==="multi-choice"&&checkedInput!==null&&typeof checkedInput!=="string"&&checkedInput.kind==="multi-choice"&&(
                         <ul className="graph-property-field-results" aria-label={locale==="pl"?"Wyniki poszczególnych pól":"Individual field results"}>
                           {activeSpec.fields.map(field=>{
@@ -794,7 +794,7 @@ export default function App() {
                                 {result.diagnosis.candidates.map(
                                   (candidate) => (
                                     <li key={candidate.errorCode}>
-                                      {candidate.explanation}
+                                      <MathNotation text={candidate.explanation} />
                                     </li>
                                   ),
                                 )}
@@ -802,11 +802,11 @@ export default function App() {
                             </div>
                           ) : (
                             <p className="diagnosis">
-                              {result.diagnosis.explanation}
+                              <MathNotation text={result.diagnosis.explanation} />
                             </p>
                           )}
                           <p className="learning-hint">
-                            <strong>{a.firstHint}</strong> {active.hint}
+                            <strong>{a.firstHint}</strong> <MathNotation text={active.hint} />
                           </p>
                           <div className="hint-actions">
                             <button
@@ -829,11 +829,11 @@ export default function App() {
                           {hintExpanded && (
                             <p className="learning-hint">
                               <strong>{a.nextHint}</strong>{" "}
-                              {result.diagnosis.kind === "known"
+                              <MathNotation text={result.diagnosis.kind === "known"
                                 ? result.diagnosis.hint
                                 : result.diagnosis.kind === "hypotheses" && !result.diagnosis.ambiguous
                                   ? result.diagnosis.candidates[0].hint
-                                  : displayedMatrixNextHint(active, locale)}
+                                  : displayedMatrixNextHint(active, locale)} />
                             </p>
                           )}
                           {stepVisible && active.step && (
@@ -863,7 +863,7 @@ export default function App() {
                                   className={`step-feedback ${stepResult.kind}`}
                                   aria-live="polite"
                                 >
-                                  {stepResult.message}
+                                  <MathNotation text={stepResult.message} />
                                 </p>
                               )}
                             </form>

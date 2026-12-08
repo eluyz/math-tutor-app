@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { shownPolynomial, shownFraction } from "./helpers/functions";
 import { fractionText } from "./helpers/systems";
@@ -19,7 +20,7 @@ for (const width of [375, 1280]) for (const en of [false, true])
 
     await page.getByRole("button",{name:en ? /Even and odd functions/ : /Parzystość funkcji z wzoru/}).click();
     await expect(page.locator(".question")).toHaveAttribute("data-template-id","function-parity");
-    const polynomial = shownPolynomial((await page.locator(".question").innerText()).split("\n").find(line=>line.startsWith("f(x) = "))!.slice(7));
+    const polynomial = shownPolynomial((await notationSource(page.locator(".question"))).split("\n").find(line=>line.startsWith("f(x) = "))!.slice(7));
     const even = polynomial.every((x,i)=>i%2===0 || x.numerator===0n);
     const odd = polynomial.every((x,i)=>i%2!==0 || x.numerator===0n);
     const choice = even ? "even" : odd ? "odd" : "neither";
@@ -33,11 +34,11 @@ for (const width of [375, 1280]) for (const en of [false, true])
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     await btn(page,en ? "Show solution" : "Pokaż rozwiązanie").click();
     await btn(page,en ? "Show all steps" : "Pokaż wszystkie kroki").click();
-    await expect(page.locator(".solution-panel")).toContainText("f(−x)");
+    await expectNotationReading(page.locator(".solution-panel"), "f(−x)");
 
     await page.getByRole("button",{name:en ? /Inverse of an affine function/ : /Funkcja odwrotna do liniowej/}).click();
     await expect(page.locator(".question")).toHaveAttribute("data-template-id","function-affine-inverse");
-    const question = await page.locator(".question").innerText();
+    const question = await notationSource(page.locator(".question"));
     const match = question.match(/f\(x\) = \(([^()]*)\)\(x − \(([^()]*)\)\) \+ \(([^()]*)\)/);
     if (!match) throw Error("Unrecognized displayed inverse function");
     const [coefficient,shift,offset] = match.slice(1).map(shownFraction);
@@ -56,7 +57,7 @@ for (const width of [375, 1280]) for (const en of [false, true])
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     await btn(page,en ? "Show solution" : "Pokaż rozwiązanie").click();
     await btn(page,en ? "Show all steps" : "Pokaż wszystkie kroki").click();
-    await expect(page.locator(".solution-panel")).toContainText("f⁻¹");
+    await expectNotationReading(page.locator(".solution-panel"), "f⁻¹");
 
     if (en) expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth)).toBe(false);

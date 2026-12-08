@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { readSystem, fillParametricSystem } from "./helpers/systems";
 
@@ -37,12 +38,12 @@ for (const width of [375, 1280]) for (const en of [false, true])
       await button(page, en ? "Show solution" : "Pokaż rozwiązanie").click();
       await button(page, en ? "Show all steps" : "Pokaż wszystkie kroki").click();
       const solution = page.locator(".solution-panel");
-      await expect(solution).toContainText("rank(A)");
+      await expectNotationReading(solution, "rank(A)");
       if (answer.classification === "system-many") {
         await expect(solution).toContainText("RREF");
         await expect(solution).toContainText(en ? "constant terms" : "wyrazy stałe");
       } else {
-        await expect(solution).toContainText("0 =");
+        await expectNotationReading(solution, "0 =");
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     });

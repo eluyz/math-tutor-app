@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import {test,expect} from "@playwright/test";
 import {runPinnedAcceptance} from "./helpers/acceptance";
 import {independentW01SourceShape} from "../src/qa/w01SourceShapes";
@@ -13,8 +14,8 @@ for(const width of [375,1280])for(const locale of ["pl","en"] as const)
    const p=task.university;
    if(p.kind!=="multivar-source-shape-partial")throw Error("Wrong pinned family");
    await expect(page.locator(".solution-panel")).toContainText("D(f)=");
-   if(p.mode==="root-linear")await expect(page.locator(".solution-panel")).toContainText("D(C²)={u>0}");
-   if(p.mode==="log-positive")await expect(page.locator(".solution-panel")).toContainText("D(C²)=ℝ²");
+   if(p.mode==="root-linear")await expectNotationReading(page.locator(".solution-panel"), "D(C²)={u>0}");
+   if(p.mode==="log-positive")await expectNotationReading(page.locator(".solution-panel"), "D(C²)=ℝ²");
    if(p.mode==="poly-cubic"||p.mode==="poly-mixed")
     await expect(page.locator(".solution-panel")).toContainText("f_xy=f_yx");
   }});

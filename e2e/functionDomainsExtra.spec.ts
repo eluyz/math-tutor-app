@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { shownFraction } from "./helpers/functions";
 import type { Rational } from "../src/rational";
@@ -61,7 +62,7 @@ for (const width of [375, 1280])
           ? /Tangent domain and periodic exclusions/
           : /Dziedzina tangensa i wykluczenia okresowe/ }).click();
         await expect(page.locator(".question")).toHaveAttribute("data-template-id", "function-tangent-domain");
-        const tangentQuestion = await page.locator(".question").innerText();
+        const tangentQuestion = await notationSource(page.locator(".question"));
         const tangentParts = tangentQuestion.match(/tan\(\((\d+)\)x \+ \(([^()]*)\)π\)/);
         if (!tangentParts) throw Error("Cannot parse the displayed tangent argument");
         const origin = f(canonical(s(q(1, 2), shownFraction(tangentParts[2]))));
@@ -89,7 +90,7 @@ for (const width of [375, 1280])
           ? /Domain: radicals and logarithms/
           : /Dziedzina: pierwiastek i logarytm/ }).click();
         await expect(page.locator(".question")).toHaveAttribute("data-template-id", "function-mixed-domain");
-        const domainQuestion = await page.locator(".question").innerText();
+        const domainQuestion = await notationSource(page.locator(".question"));
         const reference = domainFromPublicQuestion(domainQuestion, level);
         if (level === "hard") {
           expect(domainQuestion).toContain("√(log_");

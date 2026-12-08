@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { taskPool } from "../src/generators";
 
@@ -19,7 +20,7 @@ async function expectCleanAnswer(page: Page) {
 }
 
 async function revealFeedbackAndStep(page: Page) {
-  const question = await page.locator(".question").innerText();
+  const question = await notationSource(page.locator(".question"));
   const match = question.match(/^(\d+) \+ (\d+) × (\d+) = \?$/);
   expect(match).not.toBeNull();
   const [, a, b, c] = match!.map(Number);
@@ -60,19 +61,19 @@ for (const { name, viewport } of [
       await page.getByRole("button", { name: "Podstawy algebry", exact: true }).click();
       await page.getByRole("button", { name: /Mnożenie przez nawias/ }).click();
       await expectExercise(page, "algebra-distribute", "easy", "Mnożenie przez nawias");
-      const seen = new Set([await page.locator(".question").innerText()]);
+      const seen = new Set([await notationSource(page.locator(".question"))]);
       for (let index = 0; index < 3; index++) {
-        const previous = await page.locator(".question").innerText();
+        const previous = await notationSource(page.locator(".question"));
         await page.getByRole("button", { name: "Nowy przykład" }).click();
-        await expect(page.locator(".question")).not.toHaveText(previous);
+        await expect(page.locator(".question")).not.toHaveAttribute("data-statement", previous);
         await expectExercise(page, "algebra-distribute", "easy", "Mnożenie przez nawias");
-        const question = await page.locator(".question").innerText();
+        const question = await notationSource(page.locator(".question"));
         expect(seen.has(question)).toBe(false);
         seen.add(question);
         await expectCleanAnswer(page);
       }
 
-      const question = await page.locator(".question").innerText();
+      const question = await notationSource(page.locator(".question"));
       const match = question.match(/^Oblicz (\d+)\(x \+ (\d+)\) dla x = (\d+)\.$/);
       expect(match).not.toBeNull();
       const [, a, b, x] = match!.map(Number);
@@ -80,41 +81,41 @@ for (const { name, viewport } of [
       await page.getByRole("button", { name: "Sprawdź", exact: true }).click();
       await expect(page.locator(".feedback")).toContainText("Brawo!");
       await page.getByRole("button", { name: "Następny przykład" }).click();
-      await expect(page.locator(".question")).not.toHaveText(question);
+      await expect(page.locator(".question")).not.toHaveAttribute("data-statement", question);
       await expectExercise(page, "algebra-distribute", "easy", "Mnożenie przez nawias");
-      expect(seen.has(await page.locator(".question").innerText())).toBe(false);
+      expect(seen.has(await notationSource(page.locator(".question")))).toBe(false);
       await expectCleanAnswer(page);
 
       for (const level of [{ label: "Średni", id: "medium" }, { label: "Trudny", id: "hard" }]) {
-        const previous = await page.locator(".question").innerText();
+        const previous = await notationSource(page.locator(".question"));
         await page.getByLabel("Twoja odpowiedź").fill("9999");
         await page.getByRole("button", { name: "Sprawdź", exact: true }).click();
         await expect(page.locator(".feedback")).toBeVisible();
         await page.getByRole("button", { name: level.label, exact: true }).click();
         await expectExercise(page, "algebra-distribute", level.id, "Mnożenie przez nawias");
         await expect(page.getByRole("button", { name: level.label, exact: true })).toHaveAttribute("aria-pressed", "true");
-        await expect(page.locator(".question")).not.toHaveText(previous);
+        await expect(page.locator(".question")).not.toHaveAttribute("data-statement", previous);
         await expectCleanAnswer(page);
-        const changedLevelQuestion = await page.locator(".question").innerText();
+        const changedLevelQuestion = await notationSource(page.locator(".question"));
         await page.getByRole("button", { name: "Nowy przykład" }).click();
-        await expect(page.locator(".question")).not.toHaveText(changedLevelQuestion);
+        await expect(page.locator(".question")).not.toHaveAttribute("data-statement", changedLevelQuestion);
         await expectExercise(page, "algebra-distribute", level.id, "Mnożenie przez nawias");
         await expectCleanAnswer(page);
       }
 
       await page.getByRole("button", { name: /Jednomiany podobne/ }).click();
       await expectExercise(page, "algebra-like-terms", "hard", "Jednomiany podobne");
-      const otherFamilyQuestion = await page.locator(".question").innerText();
+      const otherFamilyQuestion = await notationSource(page.locator(".question"));
       await page.getByRole("button", { name: "Nowy przykład" }).click();
-      await expect(page.locator(".question")).not.toHaveText(otherFamilyQuestion);
+      await expect(page.locator(".question")).not.toHaveAttribute("data-statement", otherFamilyQuestion);
       await expectExercise(page, "algebra-like-terms", "hard", "Jednomiany podobne");
       await page.getByRole("button", { name: "Ułamki", exact: true }).click();
       await expect(page.locator(".question")).toHaveAttribute("data-template-id", /^fraction-/);
       await expect(page.locator(".question")).toHaveAttribute("data-difficulty", "hard");
       const categoryFamily = await page.locator(".question").getAttribute("data-template-id");
-      const categoryQuestion = await page.locator(".question").innerText();
+      const categoryQuestion = await notationSource(page.locator(".question"));
       await page.getByRole("button", { name: "Nowy przykład" }).click();
-      await expect(page.locator(".question")).not.toHaveText(categoryQuestion);
+      await expect(page.locator(".question")).not.toHaveAttribute("data-statement", categoryQuestion);
       await expect(page.locator(".question")).toHaveAttribute("data-template-id", categoryFamily!);
       await expect(page.locator(".question")).toHaveAttribute("data-difficulty", "hard");
       await expectCleanAnswer(page);
@@ -145,7 +146,7 @@ for (const { name, viewport } of [
       // Dziewięć historycznych sum oraz jawne uzupełnienie MT-EDU-003: −6 + 2.
       for (let index = 0; index < 10; index++) {
         await expectExercise(page, "signed-add", "medium", "Dodawanie różnych znaków");
-        const question = await page.locator(".question").innerText();
+        const question = await notationSource(page.locator(".question"));
         expect(seen.has(question)).toBe(false);
         seen.add(question);
         await expect(repeated).toHaveCount(0);
@@ -155,7 +156,7 @@ for (const { name, viewport } of [
       await page.getByRole("button", { name: "Nowy przykład" }).click();
       await expect(repeated).toBeVisible();
       await expectExercise(page, "signed-add", "medium", "Dodawanie różnych znaków");
-      expect(seen.has(await page.locator(".question").innerText())).toBe(true);
+      expect(seen.has(await notationSource(page.locator(".question")))).toBe(true);
     });
 
     test("sesja miesza rodziny, blokuje ręczne zmiany i kończy się po dziesięciu zadaniach", async ({ page }) => {
@@ -174,7 +175,7 @@ for (const { name, viewport } of [
         await expect(page.locator(".panel-top")).toContainText(`SESJA ${number} / 10`);
         expect(algebraFamilies.has((await page.locator(".question").getAttribute("data-template-id"))!)).toBe(true);
         await expect(page.locator(".question")).toHaveAttribute("data-difficulty", "easy");
-        const question = await page.locator(".question").innerText();
+        const question = await notationSource(page.locator(".question"));
         expect(seen.has(question)).toBe(false);
         seen.add(question);
         families.add((await page.locator(".question").getAttribute("data-template-id"))!);

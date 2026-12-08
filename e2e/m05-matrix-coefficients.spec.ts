@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { parseAnswer, rational as r, addRational as add, subtractRational as sub,
   multiplyRational as mul, divideRational as div, type Rational } from "../src/rational";
@@ -66,7 +67,7 @@ for(const width of [375,1280])for(const en of [false,true])
     await open(page,en,width);
     await expect(page.locator(".question")).toHaveAttribute(
       "data-template-id","matrix-coefficient-coupled-equations");
-    const expected=expectedFromVisible(await page.locator(".question").innerText());
+    const expected=expectedFromVisible(await notationSource(page.locator(".question")));
     const inputs=page.locator("form .coefficient-field input");
     await expect(inputs).toHaveCount(8);
     const check=page.getByRole("button",{name:en?"Check":"Sprawdź",exact:true});
@@ -81,7 +82,7 @@ for(const width of [375,1280])for(const en of [false,true])
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     await page.getByRole("button",{name:en?"Show solution":"Pokaż rozwiązanie",exact:true}).click();
     await page.getByRole("button",{name:en?"Show all steps":"Pokaż wszystkie kroki",exact:true}).click();
-    await expect(page.locator(".solution-panel")).toContainText("I−AB");
+    await expectNotationReading(page.locator(".solution-panel"), "I−AB");
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
     expect(errors).toEqual([]);
   });

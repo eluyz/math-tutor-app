@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 
 const button=(page:Page,name:string)=>page.getByRole("button",{name,exact:true});
@@ -16,7 +17,7 @@ test("SYLLABUS U05 Capelli: solution classification and independently derived fr
   await page.getByRole("button",{name:en?/Kronecker–Capelli: number of free parameters/:/Kronecker–Capelli: liczba parametrów/}).click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id","capelli-free-parameters");
 
-  const question=await page.locator(".question").innerText();
+  const question=await notationSource(page.locator(".question"));
   const n=Number(question.match(en?/(\d+) unknowns/:/(\d+) niewiadomych/)?.[1]);
   const ra=Number(question.match(/rank\(A\)\s*=\s*(\d+)/)?.[1]);
   const rab=Number(question.match(/rank\(\[A\|b\]\)\s*=\s*(\d+)/)?.[1]);

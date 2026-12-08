@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {laplace,a,m,d,q,eq} from "../src/university/audit";
 import {shownFraction} from "./helpers/functions";
@@ -17,7 +18,7 @@ const rank=(A:Matrix)=>{
 async function augmented(page:Page):Promise<Matrix>{
   const table=page.locator(".linear-algebra-matrices .given-matrix").first();
   return Promise.all((await table.locator("tbody tr").all()).map(async row=>
-    (await row.locator("td").allTextContents()).map(shownFraction)));
+    (await notationCells(row.locator("td"))).map(shownFraction)));
 }
 const families=[
   {id:"cramer-four-forced-pivot",pl:"Cramer 4×4: niezerowy wyznacznik mimo A₁₁=0",en:"Cramer 4×4: nonzero determinant despite A₁₁=0"},

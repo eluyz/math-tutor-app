@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
 import {fractionText} from "./helpers/systems";
@@ -15,7 +16,7 @@ test("MT-EDU-020 P1C "+width+"px "+(en?"EN":"PL"),async({page})=>{
  await button(page,en?"Hard":"Trudny").click();
  await page.locator("button.exercise-item").filter({hasText:en?"Radical function limits at ±∞":"Granice z pierwiastkiem przy ±∞"}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","limit-radical-infinity");
- const raw=await page.locator(".question").innerText();
+ const raw=await notationSource(page.locator(".question"));
  const parts=raw.match(/√\(\(([^()]+)\)²x²\+\(([^()]+)\)\)\+\(([^()]+)\)x\+\(([^()]+)\)/);
  if(!parts)throw Error("Cannot parse radical limit from UI: "+raw);
  const a=shownFraction(parts[1]),b=shownFraction(parts[2]),c=shownFraction(parts[3]),d=shownFraction(parts[4]);
@@ -37,7 +38,7 @@ test("MT-EDU-020 P1C "+width+"px "+(en?"EN":"PL"),async({page})=>{
  await expect(page.locator(".solution-panel")).toContainText(en?"Final answer":"Końcowa odpowiedź");
  await page.locator("button.exercise-item").filter({hasText:en?"Piecewise continuity and Heine criterion":"Ciągłość przedziałami i kryterium Heinego"}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","limit-piecewise-heine");
- const piecewise=await page.locator(".question").innerText();
+ const piecewise=await notationSource(page.locator(".question"));
  const limits=[...piecewise.matchAll(/\(([^()]+)\)\+\(([^()]+)\)·\(x−\(([^()]+)\)\)/g)];
  const atPoint=piecewise.match(/;\s*([^;\s]+) (?:dla|for) x=/);
  if(limits.length!==2||!atPoint)throw Error("Cannot parse Heine question: "+piecewise);

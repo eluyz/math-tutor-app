@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -31,7 +32,7 @@ for (const width of [375, 1280])
         await expect(page.locator(".question")).toContainText("f′");
         await expect(page.locator(".question")).toContainText("f″");
         await expect(page.locator(".question")).toContainText("f(x)=");
-        const question = (await page.locator(".question").innerText()).trim();
+        const question = (await notationSource(page.locator(".question"))).trim();
         const task = taskPool("derivatives", level)
           .filter(row => row.templateId === ID)
           .map(row => localizeTask(row, en ? "en" : "pl"))

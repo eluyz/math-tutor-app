@@ -1,3 +1,4 @@
+import { expectNotationReading, notationCells } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { parseAnswer, type Rational } from "../src/rational";
 import { laplace } from "../src/university/audit";
@@ -39,7 +40,7 @@ for (const width of [375, 1280])
         await expect(table.locator("tbody tr")).toHaveCount(Number(shape[0]));
         await expect(table.locator("tbody tr").first().locator("td")).toHaveCount(Number(shape[2]));
         const A = await Promise.all((await table.locator("tbody tr").all()).map(async row =>
-          (await row.locator("td").allTextContents()).map(parse)));
+          (await notationCells(row.locator("td"))).map(parse)));
         const answer = independentRank(A);
         await button(page, en ? "Check" : "Sprawdź").click();
         await expect(page.locator(".feedback")).toHaveClass("feedback invalid");
@@ -52,6 +53,6 @@ for (const width of [375, 1280])
         await button(page, en ? "Show solution" : "Pokaż rozwiązanie").click();
         await button(page, en ? "Show all steps" : "Pokaż wszystkie kroki").click();
         await expect(page.locator(".solution-panel")).toContainText("RREF(A)");
-        await expect(page.locator(".solution-panel")).toContainText("rank(A)");
+        await expectNotationReading(page.locator(".solution-panel"), "rank(A)");
         expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
       });

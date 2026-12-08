@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import { shownFraction, shownPolynomial } from "./helpers/functions";
 import { referencePointLimit } from "../src/university/functions-audit";
@@ -16,7 +17,7 @@ for(const width of [375,1280]) for(const en of [false,true]) {
     await page.getByRole("button",{name:en?/Cancel 0\/0 and compare one-sided pole limits/:/Skracanie 0\/0 i granice jednostronne przy biegunie/}).click();
     const question=page.locator(".question");
     await expect(question).toHaveAttribute("data-template-id","limit-cancelled-pole");
-    const text=await question.innerText();
+    const text=await notationSource(question);
     const at=shownFraction(text.match(/x→\(([^()]+)\)/)![1]);
     const formula=text.split("\n")[1].match(/^f\(x\) = \((.*)\)\/\((.*)\)$/)!;
     const n=shownPolynomial(formula[1]), d=shownPolynomial(formula[2]);

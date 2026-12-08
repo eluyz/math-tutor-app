@@ -1,3 +1,4 @@
+import { notationCells, notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { makeUniversityTask } from "../src/university/catalog";
 import { educationTemplates } from "../src/education/catalog";
@@ -24,7 +25,7 @@ async function renderedMatrices(page:Page):Promise<Rational[][][]> {
   for(const table of await page.locator(".linear-algebra-matrices .given-matrix").all()){
     const matrix:Rational[][]=[];
     for(const row of await table.locator("tbody tr").all())
-      matrix.push((await row.locator("td").allTextContents()).map(shownFraction));
+      matrix.push((await notationCells(row.locator("td"))).map(shownFraction));
     out.push(matrix);
   }
   return out;
@@ -58,7 +59,7 @@ test("#151 M01/M02 exact displayed matrix variant witnesses "+width+" "+(en?"EN"
   const observed=new Set<string>();
   for(let attempt=0;attempt<24&&observed.size<2;attempt++){
     await expect(page.locator(".question")).toHaveAttribute("data-template-id","matrix-worksheet-composites");
-    const question=await page.locator(".question").innerText();
+    const question=await notationSource(page.locator(".question"));
     const match=/^(?:Oblicz|Calculate) (3A−B|A\+Aᵀ)/.exec(question);
     expect(match).not.toBeNull();
     const operation=match![1];
@@ -101,7 +102,7 @@ test("#151 M07 exact displayed Sarrus source variant "+width+" "+(en?"EN":"PL"),
   const A:Rational[][]=[];
   const table=page.getByRole("table",{name:en?"Matrix A":"Macierz A",exact:true});
   for(const row of await table.locator("tbody tr").all())
-    A.push((await row.locator("td").allTextContents()).map(shownFraction));
+    A.push((await notationCells(row.locator("td"))).map(shownFraction));
   expect(A).toHaveLength(3);expect(A.every(row=>row.length===3)).toBe(true);
   const family=educationTemplates.find(x=>x.id==="determinant-sarrus");
   if(!family)throw Error("Legacy Sarrus generator missing");
@@ -135,7 +136,7 @@ test("#151 U05 four pinned rank signatures and both graded answers "+width+" "+(
   const seen=new Set<number>();
   for(let attempt=0;attempt<24&&seen.size<4;attempt++){
     await expect(page.locator(".question")).toHaveAttribute("data-template-id","capelli-free-parameters");
-    const question=await page.locator(".question").innerText();
+    const question=await notationSource(page.locator(".question"));
     const n=Number(question.match(en?/(\d+) unknowns/:/(\d+) niewiadomych/)?.[1]);
     const equations=Number(question.match(en?/(\d+) equations/:/(\d+) równań/)?.[1]);
     const ra=Number(question.match(/rank\(A\)\s*=\s*(\d+)/)?.[1]);

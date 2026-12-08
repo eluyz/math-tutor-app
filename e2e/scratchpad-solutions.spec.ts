@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { expect, test, type Page, type Locator } from "@playwright/test";
 import { expectOnlyProgressStorage } from "./helpers/progress";
 
@@ -224,7 +225,7 @@ for (const { name, viewport } of [
   });
 
   test("pełne rozwiązanie podstawowe i macierzowe: bez przecieku, kolejne kroki i poprawny wynik", async ({ page }) => {
-    const right = solve(await page.locator(".question").innerText());
+    const right = solve(await notationSource(page.locator(".question")));
     await expect(page.locator(".solution-panel li")).toHaveCount(0); await expect(page.locator(".solution-final")).toHaveCount(0);
     await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).focus(); await page.keyboard.press("Enter");
     await expect(page.locator(".solution-panel li")).toHaveCount(1); await expect(page.locator(".solution-panel h5")).toBeFocused();
@@ -243,7 +244,7 @@ for (const { name, viewport } of [
     await expect(page.getByRole("table", { name: "Macierz wynikowa", exact: true })).toHaveCount(0);
     await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).click();
     await expect(page.locator(".solution-panel li")).toHaveCount(1);
-    await page.getByRole("button", { name: "Następny krok", exact: true }).click(); await expect(page.locator(".solution-panel")).toContainText("wiersz 1 macierzy A × kolumna 1 macierzy B");
+    await page.getByRole("button", { name: "Następny krok", exact: true }).click(); await expectNotationReading(page.locator(".solution-panel"), "wiersz 1 macierzy A × kolumna 1 macierzy B");
     await page.getByRole("button", { name: "Pokaż wszystkie kroki", exact: true }).click();
     expect(await read("wynikowa")).toEqual(result);
     await expect(page.getByRole("button", { name: "Następny krok", exact: true })).toBeDisabled();
@@ -263,11 +264,11 @@ for (const { name, viewport } of [
       await notes.fill("nie przywracaj"); page.once("dialog", dialog => dialog.accept()); await target.click();
       await expect(notes).toHaveValue(""); await expect(page.getByRole("button", { name: "Cofnij", exact: true })).toBeDisabled();
     }
-    const question = await page.locator(".question").innerText();
+    const question = await notationSource(page.locator(".question"));
     await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).click();
     await notes.fill("poprzednie uruchomienie");
     await page.getByRole("link", { name: "Math Tutor — strona startowa", exact: true }).click();
-    await expect(page.locator(".question")).toHaveText(question);
+    await expect(page.locator(".question")).toHaveAttribute("data-statement", question);
     await expect(notes).toHaveValue("poprzednie uruchomienie");
     await expect(page.locator(".solution-panel li")).toHaveCount(1);
     page.once("dialog", dialog => { expect(dialog.type()).toBe("confirm"); return dialog.accept(); });
@@ -291,7 +292,7 @@ for (const { name, viewport } of [
     await page.getByRole("button", { name: /Rozwiązywanie równania kwadratowego/ }).click();
     const seen = new Set<string>();
     for (let i = 0; i < 24 && seen.size < 3; i++) {
-      const q = await page.locator(".question").innerText();
+      const q = await notationSource(page.locator(".question"));
       const m = q.match(/(\d+)x² ([+−]) (\d+)x ([+−]) (\d+) = 0/)!;
       const a = Number(m[1]), b = Number(m[3]) * (m[2] === "−" ? -1 : 1), c = Number(m[5]) * (m[4] === "−" ? -1 : 1);
       const delta = b * b - 4 * a * c;
@@ -299,7 +300,7 @@ for (const { name, viewport } of [
       await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).click();
       await page.getByRole("button", { name: "Pokaż wszystkie kroki", exact: true }).click();
       await expect(page.locator(".solution-final")).toContainText(classification);
-      await expect(page.locator(".solution-panel")).toContainText("Δ = b² − 4ac");
+      await expect(page.locator(".solution-panel").getByRole("math", { name: "Δ = b² − 4ac", exact: true }).locator("msup")).toBeVisible();
       seen.add(classification);
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
       await page.getByRole("button", { name: "Nowy przykład", exact: true }).click();
@@ -312,7 +313,7 @@ for (const { name, viewport } of [
     for (let i = 0; i < 10; i++) {
       const answer = page.getByLabel("Twoja odpowiedź", { exact: true });
       const submit = async (value: string) => { await answer.fill(value); await page.getByRole("button", { name: "Sprawdź", exact: true }).click(); };
-      const right = solve(await page.locator(".question").innerText());
+      const right = solve(await notationSource(page.locator(".question")));
       if (i === 0 || i === 1) {
         if (i === 0) await submit("abc");
         await expect(page.locator("#solution-warning")).toBeVisible();

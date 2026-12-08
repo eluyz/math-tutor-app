@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -22,7 +23,7 @@ test(`C02/C05 ${family.id} ${width}px ${locale}: answers, solutions, layout`,asy
  await expect(button).toHaveCount(1);await button.click();
  const question=page.locator(".question");
  await expect(question).toHaveAttribute("data-template-id",family.id);
- const displayed=await question.innerText();expect(displayed).toContain("n²");
+ const displayed=await notationSource(question);expect(displayed).toContain("n²");
  const found=taskPool("sequence-limits","medium").filter(x=>x.templateId===family.id)
   .map(x=>localizeTask(x,locale)).find(x=>x.question===displayed);
  expect(found).toBeDefined();

@@ -1,3 +1,4 @@
+import { expectNotationReading, notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {laplace} from "../src/university/audit";
 import {shownFraction} from "./helpers/functions";
@@ -34,7 +35,7 @@ for(const width of [375,1280])for(const en of [false,true])
       await expect(page.locator(".question")).toHaveAttribute("data-template-id",item.id);
       const shown=page.locator(".linear-algebra-matrices .given-matrix").first();
       const matrix=await Promise.all((await shown.locator("tbody tr").all())
-        .map(async row=>(await row.locator("td").allTextContents()).map(shownFraction)));
+        .map(async row=>(await notationCells(row.locator("td"))).map(shownFraction)));
       expect(matrix).toHaveLength(4);
       expect(matrix.every(row=>row.length===item.n)).toBe(true);
       const answer=rankByMinors(matrix);
@@ -48,7 +49,7 @@ for(const width of [375,1280])for(const en of [false,true])
       await expect(page.locator(".feedback")).toHaveClass("feedback correct");
       await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
       await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-      await expect(page.locator(".solution-panel")).toContainText("rank(A)");
+      await expectNotationReading(page.locator(".solution-panel"), "rank(A)");
     }
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
     expect(errors).toEqual([]);

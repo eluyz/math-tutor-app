@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {laplace,q,eq} from "../src/university/audit";
 import {shownFraction} from "./helpers/functions";
@@ -33,7 +34,7 @@ test("MT-EDU-019 P0B "+width+" "+level+" "+(en?"EN":"PL"),async({page})=>{
   await expect(table).toBeVisible();
   const augmented=[];
   for(const row of await table.locator("tbody tr").all())
-    augmented.push((await row.locator("td").allTextContents()).map(shownFraction));
+    augmented.push((await notationCells(row.locator("td"))).map(shownFraction));
   const n=augmented.length;
   expect(n).toBe(item.id==="cramer-four-singular-minors"?4:level==="easy"?2:level==="medium"?3:4);
   const A=augmented.map(row=>row.slice(0,n)),b=augmented.map(row=>row[n]);

@@ -1,4 +1,4 @@
-import { expectNotationSources, notationSources } from "./helpers/notation";
+import { expectNotationSources, notationCells, notationSource, notationSources } from "./helpers/notation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { HISTORY_KEY } from "../src/progress/model";
 import { numeric } from "./helpers/arithmetic";
@@ -80,7 +80,7 @@ async function visibleOracle(panel: Locator) {
   const prompt = await question(panel).innerText();
   const { unit, family, includes } = selectionFromPrompt(prompt);
   const values = (await table.getByRole("rowheader").allTextContents()).map(Number);
-  const frequencies = (await table.getByRole("cell").allTextContents()).map(Number);
+  const frequencies = (await notationCells(table.getByRole("cell"))).map(Number);
   expect(values.length).toBeGreaterThanOrEqual(3);
   expect(new Set(values).size).toBe(values.length);
   expect(values).toContain(0);
@@ -329,7 +329,7 @@ test("ST-106 preserves ST-101–105, Mathematics progress and exam lock", async 
   await button(page, "English").click();
   await page.locator(".exercise-list-items").getByRole("button", { name: /Multiplication first/ }).click();
   await button(page, "Start a session (10 exercises)").click();
-  const result = numeric(await page.locator(".practice .question").innerText());
+  const result = numeric(await notationSource(page.locator(".practice .question")));
   await page.locator("#answer").fill(`${result.numerator}/${result.denominator}`);
   await button(page, "Check").click();
   await expect(page.locator(".practice .feedback")).toHaveClass(/\bcorrect\b/);

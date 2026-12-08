@@ -1,4 +1,4 @@
-import { expectNotationSources } from "./helpers/notation";
+import { expectNotationSources, notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { learnerStorage } from "./helpers/progress";
 import { HISTORY_KEY } from "../src/progress/model";
@@ -112,14 +112,14 @@ for(const width of [375,1280]) for(const locale of ["pl","en"] as const) {
    await page.getByRole("button",{name:/Najpierw mnożenie|Multiplication first/}).click();
    await page.getByRole("button",{name:en?"Start a session (10 exercises)":"Rozpocznij sesję (10 zadań)",exact:true}).click();
    await page.locator("#answer").fill("17");
-   const question=await page.locator(".practice .question").innerText();
+   const question=await notationSource(page.locator(".practice .question"));
    const position=await page.locator(".session-progress").first().innerText();
    const snapshot = () => learnerStorage(page);
    const before=await snapshot();await enter(page);await submit(page,"2");
    await panel(page).getByRole("button",{name:copy.solution,exact:true}).click();
    expect(await snapshot()).toEqual(before);
    await page.locator(".subject-navigation").getByRole("button",{name:en?/Mathematics Available/:/Matematyka Dostępne/}).click();
-   await expect(page.locator(".practice .question")).toHaveText(question);
+   await expect(page.locator(".practice .question")).toHaveAttribute("data-statement", question);
    await expect(page.locator("#answer")).toHaveValue("17");
    await expect(page.locator(".session-progress").first()).toHaveText(position);
    for(let i=0;i<10;i++) {

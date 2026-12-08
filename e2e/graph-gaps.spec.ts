@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 const button=(page:Page,name:string)=>page.getByRole("button",{name,exact:true});
 const fmt=(n:number)=>String(n).replace("-","−");
@@ -53,7 +54,7 @@ test("MT-EDU-033 disconnected domain "+level+" "+width+"px "+(pl?"PL":"EN"),asyn
   await expect(page.locator(".feedback")).toHaveClass("feedback correct");
   await button(page,pl?"Pokaż rozwiązanie":"Show solution").click();
   await button(page,pl?"Pokaż wszystkie kroki":"Show all steps").click();
-  await expect(page.locator(".solution-panel")).toContainText(answer);
+  await expectNotationReading(page.locator(".solution-panel"), answer);
   await fig.locator("summary").click();
   await expect(fig.locator(".function-graph-text p")).toContainText(pl?"dziura":"hole");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);

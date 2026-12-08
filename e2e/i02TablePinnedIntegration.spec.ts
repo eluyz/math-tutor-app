@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {expect,test,type Page} from "@playwright/test";
 import type {AnswerInput} from "../src/answers";
 import {formatRational as fmt} from "../src/answers";
@@ -41,7 +42,7 @@ for(const width of [375,1280])for(const locale of ["pl","en"] as const){
     expect(task.answer.terms.map(t=>fmt(t.coefficient))).toEqual(expectInput.coefficients);
     const p=task.university;
     if(p.kind!=="integral-table-i02-stage")throw Error("Unexpected task");
-    const shown=await page.locator(".question").innerText();
+    const shown=await notationSource(page.locator(".question"));
     if(p.mode==="tan-square")expect(shown).toContain(locale==="pl"?"tg²":"tan²");
     else if(p.mode==="cot-square")expect(shown).toContain(locale==="pl"?"ctg²":"cot²");
     else if(p.mode==="arcsin")expect(shown).toContain("√(1−");

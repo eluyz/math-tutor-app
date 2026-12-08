@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -25,7 +26,7 @@ test("MT-EDU-029 P3C "+family.id+" "+width+"px "+(en?"EN":"PL")+" "+level,async(
  });
  await expect(entry).toHaveCount(1);await entry.click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id",family.id);
- const question=await page.locator(".question").innerText();
+ const question=await notationSource(page.locator(".question"));
  const task=taskPool(family.category,level).filter(x=>x.templateId===family.id)
   .map(x=>localizeTask(x,en?"en":"pl")).find(x=>x.question===question);
  expect(task,"Displayed task must match deterministic generated pool").toBeDefined();

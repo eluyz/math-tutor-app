@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test, type Page } from '@playwright/test';
 
 const protectedOnUnload = (page: Page) => page.evaluate(() => {
@@ -35,13 +36,13 @@ for (const width of [375,390,768,1280,1440]) for (const en of [false,true]) {
     await answer.fill('7/3');
     await panel.getByRole('button',{name:en?'Show hint':'Pokaż podpowiedź',exact:true}).click();
     await panel.getByRole('button',{name:en?'Show solution':'Pokaż rozwiązanie',exact:true}).click();
-    const original=await question.innerText();
+    const original=await notationSource(question);
     await subjects.getByRole('button').filter({has:page.getByText(en?'Mathematics':'Matematyka',{exact:true})}).click();
     await page.getByRole('button',{name:en?'Progress':'Postępy',exact:true}).click();
     await expect.poll(()=>protectedOnUnload(page)).toBe(true);
     await statsButton.click();
     await expect(answer).toHaveValue('7/3');
-    await expect(question).toHaveText(original);
+    await expect(question).toHaveAttribute("data-statement", original);
     await page.getByRole('button',{name:en?'Polski':'English',exact:true}).click();
     await expect(answer).toHaveValue('7/3');
     await expect(question).toHaveAttribute('data-lesson','median');
@@ -59,14 +60,14 @@ for (const width of [375,390,768,1280,1440]) for (const en of [false,true]) {
         await panel.getByRole('button',{name:en?'Show hint':'Pokaż podpowiedź',exact:true}).click();
         await panel.getByRole('button',{name:en?'Show solution':'Pokaż rozwiązanie',exact:true}).click();
       }
-      const before=await question.innerText();
+      const before=await notationSource(question);
       const seed=await question.getAttribute('data-seed');
       const action=()=> target==='next'
         ? panel.getByRole('button',{name:en?'Next exercise':'Następne zadanie',exact:true}).click()
         : panel.locator(target==='mean'?'[data-topic=mean]':target==='university'?'[data-track=university]':'[data-level=medium]').click();
       await replacement(page,action,false);
       await expect(answer).toHaveValue('7/3');
-      await expect(question).toHaveText(before);
+      await expect(question).toHaveAttribute("data-statement", before);
       await expect(question).toHaveAttribute('data-seed',seed!);
       await expect(question).toHaveAttribute('data-lesson','median');
       await expect(panel.locator('[data-track=fundamentals]')).toHaveAttribute('aria-pressed','true');
@@ -98,7 +99,7 @@ for(const en of [false,true]) test(`median native reload cancellation preserves 
   const panel=page.locator('.statistics-practice');
   await panel.locator('[data-topic=median]').click();
   await panel.locator('#statistics-answer').fill('7/3');
-  const question=await panel.locator('.question').innerText();
+  const question=await notationSource(panel.locator('.question'));
   await expect.poll(()=>protectedOnUnload(page)).toBe(true);
   const marker=await page.evaluate(()=>{const value=crypto.randomUUID();document.documentElement.dataset.medianDocument=value;return value;});
   await Promise.all([
@@ -106,6 +107,6 @@ for(const en of [false,true]) test(`median native reload cancellation preserves 
     page.evaluate(()=>window.location.reload()),
   ]);
   await expect(page.locator('html')).toHaveAttribute('data-median-document',marker);
-  await expect(panel.locator('.question')).toHaveText(question);
+  await expect(panel.locator('.question')).toHaveAttribute("data-statement", question);
   await expect(panel.locator('#statistics-answer')).toHaveValue('7/3');
 });

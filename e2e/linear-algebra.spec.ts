@@ -1,3 +1,4 @@
+import { expectNotationReading, notationCells, notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { confirmTaskReplacement } from "./helpers/navigation";
 import { a,m,d,eq,laplace,q } from "../src/university/audit";
@@ -9,7 +10,7 @@ const combinations=(n:number,k:number):number[][]=>k===0?[[]]:Array.from({length
 const rank=(A:Rational[][])=>{for(let k=Math.min(A.length,A[0].length);k>0;k--)for(const rows of combinations(A.length,k))for(const cols of combinations(A[0].length,k))if(laplace(rows.map(i=>cols.map(j=>A[i][j]))).numerator!==0n)return k;return 0;};
 async function shownMatrix(page:Page,index=0){
   const table=page.locator(".linear-algebra-matrices .given-matrix").nth(index);
-  return Promise.all((await table.locator("tbody tr").all()).map(async row=>(await row.locator("td").allTextContents()).map(shownFraction)));
+  return Promise.all((await table.locator("tbody tr").all()).map(async row=>(await notationCells(row.locator("td"))).map(shownFraction)));
 }
 const inverse=(A:Rational[][])=>{
   const D=laplace(A);if(D.numerator===0n)throw Error("Expected invertible matrix");
@@ -42,7 +43,7 @@ for(const width of [375,768,1280])for(const en of [false,true])test(`MT-EDU-006B
   await expect(page.locator(".feedback")).toHaveClass("feedback correct");
   await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
   await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-  await expect(page.locator(".solution-panel")).toContainText("A⁻¹");
+  await expectNotationReading(page.locator(".solution-panel"), "A⁻¹");
   await button(page,en?"Medium":"Średni").click();
   await page.getByRole("button",{name:en?/Matrix rank(?!:)/:/Rząd macierzy(?!\s+\d+×)/}).click();
   A=await shownMatrix(page);
@@ -67,7 +68,7 @@ for(const width of [375,768,1280])for(const en of [false,true])test(`MT-EDU-006B
   await button(page,en?"Check":"Sprawdź").click();await expect(page.locator(".feedback")).toHaveClass("feedback correct");
   await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
   await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-  await expect(page.locator(".solution-panel")).toContainText("rank(A)");
+  await expectNotationReading(page.locator(".solution-panel"), "rank(A)");
   if(en)expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
   expect(errors).toEqual([]);
@@ -104,7 +105,7 @@ for (const width of [375,1280]) for (const en of [false,true])
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
     await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-    await expect(page.locator(".solution-panel")).toContainText("A−4I");
+    await expectNotationReading(page.locator(".solution-panel"), "A−4I");
     await button(page,en?"Hard":"Trudny").click();
     await page.getByRole("button",{name:en?/Matrix equation AXB = C(?! \(3×3\))/:/Równanie macierzowe AXB = C/}).click();
     await expect(page.locator(".question")).toHaveAttribute("data-template-id","matrix-axb");
@@ -115,7 +116,7 @@ for (const width of [375,1280]) for (const en of [false,true])
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
     await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-    await expect(page.locator(".solution-panel")).toContainText("A⁻¹CB⁻¹");
+    await expectNotationReading(page.locator(".solution-panel"), "A⁻¹CB⁻¹");
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
     expect(errors).toEqual([]);
   });
@@ -138,7 +139,7 @@ for(const width of [375,768,1280])for(const en of [false,true])test(`MT-EDU-006B
   await expect(page.locator(".feedback")).toHaveClass("feedback correct");
   await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
   await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-  await expect(page.locator(".solution-panel")).toContainText("BA⁻¹");
+  await expectNotationReading(page.locator(".solution-panel"), "BA⁻¹");
   await button(page,en?"Systems of equations":"Układy równań").click();
   await page.getByRole("button",{name:/Cramer's rule: four unknowns|Reguła Cramera: cztery niewiadome/}).click();
   let augmented=await shownMatrix(page),coefficients=augmented.map(row=>row.slice(0,4)),D=laplace(coefficients);
@@ -242,7 +243,7 @@ for (const width of [375, 1280]) for (const en of [false, true])
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     await button(page, en ? "Show solution" : "Pokaż rozwiązanie").click();
     await button(page, en ? "Show all steps" : "Pokaż wszystkie kroki").click();
-    await expect(page.locator(".solution-panel")).toContainText("B⁻¹");
+    await expectNotationReading(page.locator(".solution-panel"), "B⁻¹");
 
     // 3X+A=BX  =>  X=(B−3I)⁻¹A
     await button(page, en ? "Medium" : "Średni").click();
@@ -262,7 +263,7 @@ for (const width of [375, 1280]) for (const en of [false, true])
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     await button(page, en ? "Show solution" : "Pokaż rozwiązanie").click();
     await button(page, en ? "Show all steps" : "Pokaż wszystkie kroki").click();
-    await expect(page.locator(".solution-panel")).toContainText("B−3I");
+    await expectNotationReading(page.locator(".solution-panel"), "B−3I");
     if (en) expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     expect(errors).toEqual([]);
@@ -325,7 +326,7 @@ for(const width of [375,1280])for(const en of [false,true])
     await button(page,en?"Medium":"Średni").click();
     await page.getByRole("button",{name:en?/Chain of five equalities/:/Łańcuch pięciu równości/}).click();
     await expect(page.locator(".question")).toHaveAttribute("data-template-id","system-chain-five");
-    const solved=readChain(await page.locator(".question").innerText());
+    const solved=readChain(await notationSource(page.locator(".question")));
     await button(page,en?"Check":"Sprawdź").click();
     await expect(page.locator(".feedback")).toHaveClass("feedback invalid");
     await page.locator("#answer").fill("999999");
@@ -359,7 +360,7 @@ for(const width of [375,1280])for(const en of [false,true])
       await expect(page.locator(".feedback")).toHaveClass("feedback correct");
       await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
       await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-      await expect(page.locator(".solution-panel")).toContainText("rank(A)");
+      await expectNotationReading(page.locator(".solution-panel"), "rank(A)");
     }
     if(en)expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);

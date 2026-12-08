@@ -1,3 +1,4 @@
+import { notationSource } from "./notation";
 import type { Page } from "@playwright/test";
 import { parseAnswer, type Rational } from "../../src/rational";
 import { q, a, m, s, d, neg, eq } from "../../src/university/audit";
@@ -107,7 +108,7 @@ async function fillList(page: Page, values: readonly Rational[]) {
 }
 /** Derive answers from the public exercise text, never hidden task/answer state. */
 export async function fillFunction(page: Page, family: string) {
-  const text = await page.locator(".question").innerText(),
+  const text = await notationSource(page.locator(".question")),
     lines = text.split("\n");
   if (family === "function-value" || family === "function-zeros") {
     const formula = lines

@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {laplace,m,d,q} from "../src/university/audit";
 import {shownFraction} from "./helpers/functions";
@@ -9,7 +10,7 @@ const button=(page:Page,name:string)=>page.getByRole("button",{name,exact:true})
 async function shownMatrix(page:Page,index=0):Promise<M>{
   const table=page.locator(".linear-algebra-matrices .given-matrix").nth(index);
   return Promise.all((await table.locator("tbody tr").all()).map(async row=>
-    (await row.locator("td").allTextContents()).map(shownFraction)));
+    (await notationCells(row.locator("td"))).map(shownFraction)));
 }
 const cofactor=(A:M):M=>{
   const determinant=laplace(A);

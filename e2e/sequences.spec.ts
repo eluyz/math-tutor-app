@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { shownPolynomial, shownFraction } from "./helpers/functions";
 import { fractionText } from "./helpers/systems";
@@ -65,7 +66,7 @@ for (const width of [375, 768, 1280])
         const seen = new Set<string>();
         for (let i = 0; i < 24 && seen.size < 4; i++) {
           const expected = displayedGeometric(
-            await page.locator(".question").innerText(),
+            await notationSource(page.locator(".question")),
           );
           seen.add(expected.kind);
           const check = page.getByRole("button", {
@@ -130,7 +131,7 @@ for (const width of [375, 768, 1280])
             name: en ? /Polynomial ratios/ : /Ilorazy wielomianów/,
           })
           .click();
-        const ratio = (await page.locator(".question").innerText())
+        const ratio = (await notationSource(page.locator(".question")))
             .split("\n")[1]
             .match(/^aₙ = \((.*)\)\/\((.*)\)$/)!,
           top = shownPolynomial(ratio[1]),
@@ -162,7 +163,7 @@ for (const width of [375, 768, 1280])
               : /Pierwiastki i wyrażenie sprzężone/,
           })
           .click();
-        const radicand = (await page.locator(".question").innerText()).match(
+        const radicand = (await notationSource(page.locator(".question"))).match(
             /√\(\(([^()]+)\)·n² \+ \(([^()]+)\)·n \+ \(([^()]+)\)\)/,
           )!,
           a = shownFraction(radicand[2]),

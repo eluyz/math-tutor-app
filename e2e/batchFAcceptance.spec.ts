@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {batchF,batchFOracle,batchFCertificate,wrongBatchF} from "../src/qa/batchF";
 import {runPinnedAcceptance} from "./helpers/acceptance";
@@ -11,8 +12,8 @@ async function inspect(page:Page,task:ReturnType<typeof makeUniversityTask>){
  const chart=page.locator(".sketch-sign-chart"),a=p.pole,s=p.radius,v=p.verticalShift,e=p.orientation;
  const first=cert.firstSigns!.map(x=>x>0?"+":"−"),second=cert.secondSigns!.map(x=>x>0?"+":"−");
  const table=chart.locator("table");
- expect(await table.locator("tbody tr").nth(0).locator("td").allTextContents()).toEqual(first);
- expect(await table.locator("tbody tr").nth(1).locator("td").allTextContents()).toEqual([second[0],second[0],second[1],second[1]]);
+ expect(await notationCells(table.locator("tbody tr").nth(0).locator("td"))).toEqual(first);
+ expect(await notationCells(table.locator("tbody tr").nth(1).locator("td"))).toEqual([second[0],second[0],second[1],second[1]]);
  const headers=await table.locator("thead th").allTextContents();
  expect(headers.map(clean)).toEqual(["x",`(−∞;${a-s})`,`(${a-s};${a})`,`(${a};${a+s})`,`(${a+s};+∞)`].map(clean));
  // A wide sign table may scroll within its container on mobile. Verify

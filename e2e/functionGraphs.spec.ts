@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { polishLearningText } from "./helpers/localization";
 
@@ -56,7 +57,7 @@ for(const width of [375,1280])for(const pl of [true,false])
       expect(middle[0]).toBeGreaterThan(first[0]);expect(last[0]).toBeGreaterThan(middle[0]);
       await expect(graph.locator("[data-testid=graph-left]")).toHaveAttribute("fill",data.leftClosed?"#087f70":"#ffffff");
       await expect(graph.locator("[data-testid=graph-right]")).toHaveAttribute("fill",data.rightClosed?"#087f70":"#ffffff");
-      const question=await page.locator(".question").innerText();
+      const question=await notationSource(page.locator(".question"));
       const domain=pl?/dziedzinę/:/domain/;
       const targetDomain=domain.test(question);
       const allY=data.points.map(p=>p[1]);

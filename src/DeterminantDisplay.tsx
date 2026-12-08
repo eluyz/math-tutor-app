@@ -1,5 +1,6 @@
 import type { SquareDeterminantMatrix } from "./university/schema";
 import { formatRational } from "./answers";
+import { MathNotation } from "./learning/MathNotation";
 
 /** Read-only determinant matrix; answer input remains one exact scalar. */
 export function DeterminantDisplay({
@@ -26,7 +27,9 @@ export function DeterminantDisplay({
           {matrix.map((row, i) => (
             <tr key={i}>
               {row.map((cell, j) => (
-                <td key={j}>{formatRational(cell)}</td>
+                <td key={j} data-math-value={formatRational(cell)}>
+                  {cell.denominator === 1n ? formatRational(cell) : <MathNotation text={formatRational(cell)} />}
+                </td>
               ))}
             </tr>
           ))}

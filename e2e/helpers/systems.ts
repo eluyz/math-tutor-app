@@ -1,3 +1,4 @@
+import { notationCells, notationSource } from "./notation";
 import { expect, type Page } from "@playwright/test";
 import { parseAnswer, rational, type Rational } from "../../src/rational";
 import { a, m, s, d, q, eq, laplace } from "../../src/university/audit";
@@ -24,7 +25,7 @@ export async function readSystem(page: Page) {
   const augmentedTable = page.locator(".linear-algebra-matrices .given-matrix");
   if (await augmentedTable.count()) {
     const matrix = await Promise.all((await augmentedTable.first().locator("tbody tr").all()).map(async row =>
-      (await row.locator("td").allTextContents()).map(parse)));
+      (await notationCells(row.locator("td"))).map(parse)));
     const n = matrix[0].length - 1;
     const coefficients = matrix.map(row => row.slice(0, n));
     const rhs = matrix.map(row => row[n]);
@@ -50,7 +51,7 @@ export async function readSystem(page: Page) {
           throw Error("Displayed system has inconsistent extra equation "+(i+1));
     return { classification, values };
   }
-  const text = await page.locator(".question").innerText();
+  const text = await notationSource(page.locator(".question"));
   const rows = text.split("\n").filter((line) => line.includes(" = "));
   const coefficients = rows.map((row) =>
     [...row.matchAll(/\(([^()]+)\)·/g)].map((match) => parse(match[1])),
@@ -149,7 +150,7 @@ export function parametricCoefficients(augmented: Rational[][]) {
 export async function fillParametricSystem(page:Page) {
   const table=page.locator(".linear-algebra-matrices .given-matrix").first();
   const rows=await Promise.all((await table.locator("tbody tr").all()).map(async row=>
-    (await row.locator("td").allTextContents()).map(parse)));
+    (await notationCells(row.locator("td"))).map(parse)));
   const expected=parametricCoefficients(rows).values.map(fractionText);
   for(let i=0;i<expected.length;i++){
     const field=page.locator(i===0?"#answer":`#answer-${i}`);

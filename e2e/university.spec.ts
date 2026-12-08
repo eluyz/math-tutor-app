@@ -1,3 +1,4 @@
+import { notationCells, notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { fillSystem, readSystem, fractionText, fillParametricSystem, readChain, readFiveUnknownChain } from "./helpers/systems";
 import { polishLearningText } from "./helpers/localization";
@@ -25,12 +26,12 @@ test("normalizes large exact fractions into accepted input strings", () => {
 async function fillAnySystem(page: Page) {
   const template = await page.locator(".question").getAttribute("data-template-id");
   if (template === "system-chain-five-unknowns") {
-    const solved = readFiveUnknownChain(await page.locator(".question").innerText());
+    const solved = readFiveUnknownChain(await notationSource(page.locator(".question")));
     await page.locator("#answer").fill(fractionText(solved.answer));
     return {classification:"system-one",values:solved.values};
   }
   if (template === "system-chain-five") {
-    const solved=readChain(await page.locator(".question").innerText());
+    const solved=readChain(await notationSource(page.locator(".question")));
     await page.locator("#answer").fill(fractionText(solved.answer));
     return {classification:"system-one",values:[]};
   }
@@ -41,7 +42,7 @@ async function fillAnySystem(page: Page) {
   const { values } = await readSystem(page);
   const rows = await page.locator(".linear-algebra-matrices .given-matrix").first().locator("tbody tr").all();
   const augmented = await Promise.all(rows.map(async row =>
-    Promise.all((await row.locator("td").allTextContents()).map(text => {
+    Promise.all((await notationCells(row.locator("td"))).map(text => {
       const parsed = parseAnswer(text.trim());
       if (parsed.kind !== "valid") throw Error("Invalid augmented matrix cell");
       return parsed.value;

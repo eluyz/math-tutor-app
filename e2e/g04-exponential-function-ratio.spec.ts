@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -31,7 +32,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
     await page.locator(".catalog-search-list button").filter({ hasText: title }).click();
     await expect(page.locator(".question")).toHaveAttribute("data-template-id", familyId);
     await expect(page.locator(".question")).toHaveAttribute("data-difficulty", "hard");
-    const question = await page.locator(".question").innerText();
+    const question = await notationSource(page.locator(".question"));
     expect(question).toContain("x→+∞");
     expect(question).toContain("^x");
 
@@ -72,7 +73,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
     await expect(page.locator(".solution-panel")).toContainText(
       locale === "pl" ? "Końcowa odpowiedź" : "Final answer",
     );
-    await expect(page.locator(".solution-panel")).toContainText("A^(x+k)");
+    await expectNotationReading(page.locator(".solution-panel"), "A^(x+k)");
     if (locale === "en")
       expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);

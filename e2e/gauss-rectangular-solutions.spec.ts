@@ -1,3 +1,4 @@
+import { notationCells, notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { createGenerator } from "../src/generators";
 import { HISTORY_KEY } from "../src/progress/model";
@@ -26,7 +27,7 @@ for (const width of [375, 1280]) for (const en of [false, true]) for (const shap
       await expect(page.locator(".question")).toHaveAttribute("data-template-id", id(shape));
       const table = page.locator(".linear-algebra-matrices .given-matrix");
       const augmented = await Promise.all((await table.locator("tbody tr").all()).map(async row =>
-        (await row.locator("td").allTextContents()).map(shownFraction)));
+        (await notationCells(row.locator("td"))).map(shownFraction)));
       expect(augmented.length).toBe(Number(shape[0]));
       expect(augmented[0].length - 1).toBe(Number(shape[2]));
       const expected = parametricCoefficients(augmented);
@@ -83,7 +84,7 @@ for (const width of [375, 1280]) for (const en of [false, true]) for (const shap
     const seen = new Set<string>();
     for (let i = 0; i < 10; i++) {
       await expect(page.locator(".session-progress")).toContainText(`${i + 1}`);
-      const question = await page.locator(".question").innerText();
+      const question = await notationSource(page.locator(".question"));
       expect(seen.has(question)).toBe(false); seen.add(question);
       await button(page, i === 9 ? en ? "Finish session" : "Zakończ sesję" : en ? "Next exercise" : "Następne zadanie").click();
     }

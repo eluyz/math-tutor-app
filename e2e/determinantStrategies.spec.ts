@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {laplace,a,q} from "../src/university/audit";
 import {shownFraction} from "./helpers/functions";
@@ -26,7 +27,7 @@ test("MT-EDU-019 P0A "+width+" "+level+" "+(en?"EN":"PL"),async({page})=>{
   expect(rows).toHaveLength(family.size);
   const matrix=[];
   for(const row of rows)matrix.push(
-    (await row.locator("td").allTextContents()).map(shownFraction));
+    (await notationCells(row.locator("td"))).map(shownFraction));
   expect(matrix.every(row=>row.length===family.size)).toBe(true);
   // Derive the answer from the displayed matrix, not from a random pool item.
   const actual=laplace(matrix);
