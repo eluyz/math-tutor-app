@@ -11,5 +11,5 @@
 .solution-final { background: #edf4e8; padding: .7rem; }
 .solution-answer { font-weight: bold; font-size: 1.15rem; }
 .solution-panel dl > div { display: flex; flex-wrap: wrap; gap: .5rem; }
-.solution-panel dd { margin: 0; font-weight: bold; }
+.solution-panel dd { margin: 0; min-width: 0; max-width: 100%; font-weight: bold; }
 .solution-reveal-options { display: flex; flex-wrap: wrap; gap: 6px; }

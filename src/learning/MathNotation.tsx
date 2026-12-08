@@ -14,7 +14,7 @@ const fencedOperator = (symbol: string, lines?: number) => createElement("mo", {
   fence: "true",
   stretchy: "true",
   symmetric: "true",
-  ...(lines ? { style: { fontSize: `${lines * 1.65}em` } } : {}),
+  ...(lines ? { style: { fontSize: `${lines * 1.4}em` } } : {}),
 }, symbol);
 const tokenize = (text: string) => normalizeMath(text).match(/RREF|lim|log|ln|sin|cos|tan|cot|det|rank|dist|(?<=\{)\p{L}{2,}(?=\})|(?<!\p{L})[a-ząćęłńóśźż]{3,}(?!\p{L})|\d+(?:\.\d+)?|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵀᵐ]+|[₀₁₂₃₄₅₆₇₈₉ₙᵥ₋₊ᵢⱼₖₓᵧ]+|[^\s]/gu) ?? [];
 

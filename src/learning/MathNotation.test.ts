@@ -42,7 +42,7 @@ test("renders both compact matrices in prose and a determinant without losing th
 test("stacks simultaneous equations and leaves successive transformations independent", () => {
   for (const text of ["x+y=5; x−y=1", "Wyznacz niewiadome.\nx+y=5\nx−y=1"]) {
     const markup = task(text);
-    expect(markup).toContain('<mo fence="true" stretchy="true" symmetric="true" style="font-size:3.3em">{</mo><mtable columnalign="right left">');
+    expect(markup).toContain('<mo fence="true" stretchy="true" symmetric="true" style="font-size:2.8em">{</mo><mtable columnalign="right left">');
     expect(markup.match(/<mtr>/g)).toHaveLength(2);
     expect(markup).not.toContain("<mo>;</mo>");
   }
@@ -83,7 +83,7 @@ test("renders two to five matrix rows and the branches of a piecewise function",
     expect(markup.match(/<mfrac>/g)).toHaveLength(size * size);
   }
   const piecewise = task("Oceń ciągłość.\nf(x) = {\nx² dla x≤1\n2x−1 dla x>1\n}");
-  expect(piecewise).toContain('<mo fence="true" stretchy="true" symmetric="true" style="font-size:3.3em">{</mo><mtable');
+  expect(piecewise).toContain('<mo fence="true" stretchy="true" symmetric="true" style="font-size:2.8em">{</mo><mtable');
   expect(piecewise.match(/<mtr>/g)).toHaveLength(2);
   expect(piecewise).not.toContain("data-math-fallback");
 });
