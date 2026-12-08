@@ -1,5 +1,6 @@
 import { useMemo,useState } from "react";
 import { formatRational } from "../../../answers";
+import { MathNotation } from "../../MathNotation";
 import { systemAt,systemInitial,asNumber,visiblePoint,type Entries,type Pair } from "./model";
 import { Controls,LabFrame,Readings,SquarePlot,pathFor,tr,type LabProps } from "./parts";
 
@@ -18,7 +19,7 @@ export function SystemsLab({locale}:LabProps) {
     :coincident?t("Nieoznaczony – nieskończenie wiele rozwiązań","Dependent – infinitely many solutions")
     :t("Sprzeczny – brak rozwiązań","Inconsistent – no solutions");
   return <LabFrame locale={locale} title={t("Układy równań","Systems of equations")}
-    formula="y = m₁x + b₁; y = m₂x + b₂, x ∈ ℝ"
+    formula={<><MathNotation text="{y = m₁x + b₁; y = m₂x + b₂}" />{" "}<MathNotation text="x ∈ ℝ" /></>}
     prediction={t("Zmień nachylenie lub wyraz wolny. Przewidź liczbę punktów wspólnych przed zmianą.","Change a slope or intercept. Predict the number of common points before the change.")}
     explanation={t("Rozwiązanie spełnia oba równania jednocześnie. Odejmując równania otrzymujemy (m₁−m₂)x = b₂−b₁. Jeśli m₁≠m₂, istnieje jeden punkt. Przy równych nachyleniach różne wyrazy wolne dają sprzeczność, a równe – tę samą prostą. Laboratorium nie obejmuje prostych pionowych.","A solution satisfies both equations simultaneously. Subtracting gives (m₁−m₂)x = b₂−b₁. If m₁≠m₂ there is one point. Equal slopes and different intercepts are inconsistent; equal slopes and intercepts give the same line. This lab excludes vertical lines.")}
     question={t("Ile rozwiązań mają y = 2x + 1 i y = 2x − 1? Co zmieni zastąpienie −1 przez +1?","How many solutions do y = 2x + 1 and y = 2x − 1 have? What changes if −1 is replaced by +1?")}

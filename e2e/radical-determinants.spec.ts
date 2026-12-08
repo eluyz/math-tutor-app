@@ -1,3 +1,4 @@
+import { notationReading } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -60,7 +61,7 @@ for (const width of [375, 1280])
         await check.click();await expect(page.locator(".feedback")).toHaveClass("feedback correct");
         await button(page,english?"Show solution":"Pokaż rozwiązanie").click();
         await button(page,english?"Show all steps":"Pokaż wszystkie kroki").click();
-        const solution=await page.locator(".solution-panel").innerText();
+        const solution=await notationReading(page.locator(".solution-panel"));
         expect(solution).toContain("√"+d);
         expect(solution).toContain("det(A)");
         expect(solution).toContain(String(expected).replace("-","−"));
@@ -119,7 +120,7 @@ for (const width of [375, 1280])
         await check.click(); await expect(page.locator(".feedback")).toHaveClass("feedback correct");
         await button(page, english ? "Show solution" : "Pokaż rozwiązanie").click();
         await button(page, english ? "Show all steps" : "Pokaż wszystkie kroki").click();
-        const solution = await page.locator(".solution-panel").innerText();
+        const solution = await notationReading(page.locator(".solution-panel"));
         for (const root of new Set(values.map(v => v.radicand)))
           expect(solution).toContain("√" + root);
         expect(solution).toContain("det(A)");

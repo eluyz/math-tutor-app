@@ -19,14 +19,19 @@ export function notationCells(locator: Locator) {
     element.getAttribute("data-math-value") ?? element.textContent ?? ""));
 }
 
-/** Text assertions for mixed prose and MathML use each formula's accessible label. */
-export async function expectNotationReading(locator: Locator, substring: string) {
-  const whitespace = (value: string) => value.replace(/\s+/gu, " ").trim();
-  await expect.poll(async () => whitespace(await locator.evaluate(element => {
+/** Recover the mathematical reading of prose, leaving rendering checks to structural assertions. */
+export function notationReading(locator: Locator) {
+  return locator.evaluate(element => {
     const copy = element.cloneNode(true) as Element;
-    for (const formula of copy.querySelectorAll("math[aria-label]")) {
-      formula.replaceWith(document.createTextNode(formula.getAttribute("aria-label")!));
+    for (const formula of copy.querySelectorAll("[data-math-reading], [data-notation], math[aria-label]")) {
+      const reading = formula.getAttribute("data-math-reading") ?? formula.getAttribute("data-notation") ?? formula.getAttribute("aria-label")!;
+      formula.replaceWith(document.createTextNode(reading));
     }
     return copy.textContent ?? "";
-  }))).toContain(whitespace(substring));
+  });
+}
+
+export async function expectNotationReading(locator: Locator, substring: string) {
+  const whitespace = (value: string) => value.replace(/\s+/gu, " ").trim();
+  await expect.poll(async () => whitespace(await notationReading(locator))).toContain(whitespace(substring));
 }

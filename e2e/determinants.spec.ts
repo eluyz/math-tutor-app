@@ -1,4 +1,4 @@
-import { notationCells } from "./helpers/notation";
+import { notationReading, notationCells } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import { q, a, s, m, d, eq } from "../src/university/audit";
 import { shownFraction } from "./helpers/functions";
@@ -117,7 +117,7 @@ for (const width of [375, 768, 1280])
         await button(
           english ? "Show all steps" : "Pokaż wszystkie kroki",
         ).click();
-        const solution = await page.locator(".solution-panel").innerText();
+        const solution = await notationReading(page.locator(".solution-panel"));
         expect(solution).toContain(shown(expected));
         if (title.includes("5×5")) {
           expect(solution).toContain("4×4");

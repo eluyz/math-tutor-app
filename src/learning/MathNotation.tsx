@@ -10,7 +10,7 @@ const powers = (text: string, alphabet: string) => [...text].map(char => (
 )).join("");
 const math = (tag: string, ...children: ReactNode[]) => createElement(tag, null, ...children);
 const row = (...children: ReactNode[]) => math("mrow", ...children);
-const tokenize = (text: string) => normalizeMath(text).match(/\[A\|b\]|RREF|lim|log|ln|sin|cos|tan|cot|det|rank|dist|(?<=\{)\p{L}{2,}(?=\})|(?<!\p{L})[a-ząćęłńóśźż]{3,}(?!\p{L})|\d+(?:\.\d+)?|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵀᵐ]+|[₀₁₂₃₄₅₆₇₈₉ₙᵥ₋₊ᵢⱼₖₓᵧ]+|[^\s]/gu) ?? [];
+const tokenize = (text: string) => normalizeMath(text).match(/RREF|lim|log|ln|sin|cos|tan|cot|det|rank|dist|(?<=\{)\p{L}{2,}(?=\})|(?<!\p{L})[a-ząćęłńóśźż]{3,}(?!\p{L})|\d+(?:\.\d+)?|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵀᵐ]+|[₀₁₂₃₄₅₆₇₈₉ₙᵥ₋₊ᵢⱼₖₓᵧ]+|[^\s]/gu) ?? [];
 
 /** Render the authored notation as MathML. This parser has no evaluation semantics. */
 function presentation(text: string): ReactNode {
@@ -42,7 +42,7 @@ function presentation(text: string): ReactNode {
     if (tokens[index] === "[" && tokens[index + 1] === "[") return matrix("brackets");
     const token = tokens[index++];
     if (!token) throw new Error("Missing math operand");
-    if (token === "[A|b]") return row(math("mo", "["), math("mi", "A"), math("mo", "|"), math("mi", "b"), math("mo", "]"));
+    if (token === "Σ") return math("mo", "∑");
     if (groups[token]) {
       const interval = token === "(" || token === "[";
       const start = index;
@@ -165,8 +165,9 @@ export function MathNotation({ text, display = false }: { text: string; display?
   if (system) return <Formula text={text} display={display} system={system} />;
   const spans = mathSpans(text);
   if (spans.length === 1 && spans[0].math) return <Formula text={text} display={display} />;
-  return <>{spans.map((span, index) => span.math
-    ? <Formula key={index} text={span.text} display={false} /> : span.text)}</>;
+  if (!spans.some(span => span.math)) return text;
+  return <span data-math-reading={text}>{spans.map((span, index) => span.math
+    ? <Formula key={index} text={span.text} display={false} /> : span.text)}</span>;
 }
 
 export function TaskNotation({ text }: { text: string }) {

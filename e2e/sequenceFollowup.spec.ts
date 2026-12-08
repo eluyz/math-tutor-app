@@ -1,4 +1,4 @@
-import { notationSource } from "./helpers/notation";
+import { notationReading, notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
 import {fractionText} from "./helpers/systems";
@@ -54,7 +54,7 @@ test("MT-EDU-020 P1A "+width+"px "+(en?"EN":"PL"),async({page})=>{
    const inputValue=inputClass==="finite"?await page.locator("#limit-value").inputValue():"";
    await btn(page,en?"Show solution":"Pokaż rozwiązanie").click();
    await btn(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-   const solution=await page.locator(".solution-panel").innerText();
+   const solution=await notationReading(page.locator(".solution-panel"));
    throw Error(JSON.stringify({actualQuestion,expected:answer,inputClass,inputValue,feedback,solution}));
  }
  await expect(page.locator(".feedback")).toHaveClass("feedback correct");

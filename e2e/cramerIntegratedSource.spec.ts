@@ -1,4 +1,4 @@
-import { notationCells } from "./helpers/notation";
+import { notationReading, notationCells } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { shownFraction } from "./helpers/functions";
 import { makeUniversityTask } from "../src/university/catalog";
@@ -70,7 +70,7 @@ test("#157 U02 integrated Cramer check+solve "+width+" "+(en?"EN":"PL"),async({p
  await expect(page.locator(".feedback")).toHaveClass("feedback correct");
  await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
  await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
- const result=await page.locator(".solution-panel").innerText();
+ const result=await notationReading(page.locator(".solution-panel"));
  expect(result).toContain("D =");
  if(kind==="system-one")expect(result).toContain("D3");
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);

@@ -1,3 +1,4 @@
+import { notationReading } from "./helpers/notation";
 import {test,expect} from "@playwright/test";
 import {batchG,batchGOracle,batchGCertificate,wrongBatchG} from "../src/qa/batchG";
 import {runPinnedAcceptance} from "./helpers/acceptance";
@@ -8,7 +9,7 @@ for(const width of [375,1280])for(const locale of ["pl","en"] as const)for(const
   await runPinnedAcceptance(page,info,row,locale,width,batchGOracle,wrongBatchG,{
    ...(basics?{group:"basics" as const,categoryLabels:["Podstawy algebry","Algebra basics"] as const}:{}),
    inspectPinned:async(page,task)=>{
-    const cert=batchGCertificate(task,locale),panel=clean(await page.locator(".solution-panel").innerText());
+    const cert=batchGCertificate(task,locale),panel=clean(await notationReading(page.locator(".solution-panel")));
     for(const anchors of cert.anchors)for(const anchor of anchors)expect(panel).toContain(clean(anchor));
     if(cert.choiceLabel)expect(clean(await page.locator("#answer option:checked").innerText())).toBe(clean(cert.choiceLabel));
     if(task.university.kind==="function-composition"){

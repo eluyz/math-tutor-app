@@ -1,11 +1,11 @@
-import { notationCells } from "./helpers/notation";
+import { notationReading, notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {batchF,batchFOracle,batchFCertificate,wrongBatchF} from "../src/qa/batchF";
 import {runPinnedAcceptance} from "./helpers/acceptance";
 import type {makeUniversityTask} from "../src/university/catalog";
 const clean=(s:string)=>s.replace(/\s/g,"").replaceAll("-","−");
 async function inspect(page:Page,task:ReturnType<typeof makeUniversityTask>){
- const cert=batchFCertificate(task),panel=clean(await page.locator(".solution-panel").innerText());
+ const cert=batchFCertificate(task),panel=clean(await notationReading(page.locator(".solution-panel")));
  for(const anchors of cert.anchors)for(const anchor of anchors)expect(panel).toContain(clean(anchor));
  const p=task.university;
  if(p.kind!=="derivative-sign-sketch")return;

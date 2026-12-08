@@ -1,4 +1,4 @@
-import { expectNotationReading, notationCells, notationSource } from "./helpers/notation";
+import { notationReading, expectNotationReading, notationCells, notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { confirmTaskReplacement } from "./helpers/navigation";
 import { a,m,d,eq,laplace,q } from "../src/university/audit";
@@ -199,7 +199,7 @@ for(const en of [false,true])test(`MT-EDU-006B ${en?"EN":"PL"}: all rank classif
     await button(page,en?"Check":"Sprawdź").click();await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
     await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-    const solution=await page.locator(".solution-panel").innerText();
+    const solution=await notationReading(page.locator(".solution-panel"));
     if(expected==="system-none")expect(solution).toContain("0 =");
     if(expected==="system-many")expect(solution).toContain("t1");
     if (i === 0) {

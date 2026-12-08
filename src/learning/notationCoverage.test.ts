@@ -5,7 +5,7 @@ import { allTemplates, taskPool } from "../generators";
 import { localizeTask } from "../locales/catalog";
 import { calculationText, solutionFor } from "../solutions/model";
 import { StatisticsPractice } from "../statistics/StatisticsPractice";
-import { statisticsCurriculum } from "../statistics/curriculum";
+import { statisticsCurriculum, type StatisticsTopic } from "../statistics/curriculum";
 import { course } from "./content/adapter";
 import { conceptGuide } from "./content/conceptGuides";
 import { labPresetIds } from "./contracts";
@@ -51,7 +51,10 @@ test("audits all learning routes and renders the nine labs and six Statistics to
   function visit(value: unknown, route: string) {
     if (typeof value === "string") {
       fragments++;
-      if (nested.test(normalizeMath(value)) && !renderToStaticMarkup(createElement(TaskNotation, { text: value })).includes("<mtable")) failures.push(route);
+      const rendered = renderToStaticMarkup(createElement(TaskNotation, { text: value }));
+      if (rendered.includes("data-math-fallback") || nested.test(normalizeMath(value)) && !rendered.includes("<mtable")) {
+        failures.push(`${route}: ${[...rendered.matchAll(/data-math-fallback="[^"]*">([^<]+)/g)].map(match => match[1]).join(" | ") || value}`);
+      }
     } else if (value && typeof value === "object") {
       for (const field of Object.values(value)) visit(field, route);
     }
@@ -63,11 +66,16 @@ test("audits all learning routes and renders the nine labs and six Statistics to
   expect(course).toHaveLength(112);
   expect([...new Set(failures)]).toEqual([]);
   expect(labPresetIds).toHaveLength(9);
-  const topics = statisticsCurriculum.flatMap(track => track.topics).filter(item => "lesson" in item);
+  const topics = statisticsCurriculum.flatMap<StatisticsTopic>(track => track.topics.filter(item => "lesson" in item).map(item => item.id));
   expect(topics).toHaveLength(6);
   for (const locale of locales) {
-    for (const preset of labPresetIds) expect(renderToStaticMarkup(createElement(MathematicsLab, { preset, locale }))).toContain("mt-lab");
-    for (const topic of topics) expect(renderToStaticMarkup(createElement(StatisticsPractice, { locale, topic: topic.id }))).toContain('id="statistics-question"');
+    for (const preset of labPresetIds) {
+      const rendered = renderToStaticMarkup(createElement(MathematicsLab, { preset, locale }));
+      expect(rendered).toContain("mt-lab");
+      expect(rendered, preset).not.toContain("data-math-fallback");
+      if (preset === "line-intersections") expect(rendered).toContain('<mo>{</mo><mtable columnalign="right left">');
+    }
+    for (const topic of topics) expect(renderToStaticMarkup(createElement(StatisticsPractice, { locale, topic }))).toContain('id="statistics-question"');
   }
   expect(mathSpans("Plain instruction.")).toEqual([{ text: "Plain instruction.", math: false }]);
   console.info(`Notation routes: ${course.length} lessons, ${fragments} stage and bridge fields, ${topics.length} Statistics topics, ${labPresetIds.length} labs`);

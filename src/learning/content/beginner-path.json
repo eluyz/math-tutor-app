@@ -840,8 +840,8 @@
         {
           "id": "foundations",
           "explanation": {
-            "pl": "Dodawanie i odejmowanie wymagają wspólnego mianownika, bo dodajemy części tej samej wielkości. a/b+c/d=(ad+bc)/(bd), przy b,d≠0. Mnożenie: (a/b)(c/d)=ac/bd. Dzielenie przez niezerowy ułamek: (a/b)÷(c/d)=(a/b)(d/c), przy b,c,d≠0. Odwrotność c/d to d/c, bo ich iloczyn wynosi 1. Porównuj ułamki po uzyskaniu dodatnich wspólnych mianowników.",
-            "en": "Addition and subtraction require a common denominator because the parts must be the same size. a/b+c/d=(ad+bc)/(bd), for b,d≠0. Multiplication: (a/b)(c/d)=ac/bd. Division by a nonzero fraction: (a/b)÷(c/d)=(a/b)(d/c), for b,c,d≠0. The reciprocal of c/d is d/c because their product is 1. Compare fractions after obtaining positive common denominators."
+            "pl": "Dodawanie i odejmowanie wymagają wspólnego mianownika, bo dodajemy części tej samej wielkości. a/b+c/d=(ad+bc)/(bd), przy b,d≠0. Mnożenie: (a/b)(c/d)=ac/(bd). Dzielenie przez niezerowy ułamek: (a/b)÷(c/d)=(a/b)(d/c), przy b,c,d≠0. Odwrotność c/d to d/c, bo ich iloczyn wynosi 1. Porównuj ułamki po uzyskaniu dodatnich wspólnych mianowników.",
+            "en": "Addition and subtraction require a common denominator because the parts must be the same size. a/b+c/d=(ad+bc)/(bd), for b,d≠0. Multiplication: (a/b)(c/d)=ac/(bd). Division by a nonzero fraction: (a/b)÷(c/d)=(a/b)(d/c), for b,c,d≠0. The reciprocal of c/d is d/c because their product is 1. Compare fractions after obtaining positive common denominators."
           },
           "typicalError": {
             "incorrect": "1/2+1/3=2/5",
@@ -2964,8 +2964,8 @@
         {
           "id": "foundations",
           "explanation": {
-            "pl": "Po redukcji niezerowych wielomianów P,Q o stopniach p,q i współczynnikach wiodących A,B≠0, P(n)/Q(n) można zapisać n^(p−q)·(A+małe składniki)/(B+małe składniki). Dla dodatniego n i k>0, 1/n^k→0 oraz n^k→+∞. Gdy p<q, granica 0; p=q, A/B; p>q, iloraz rośnie co do modułu bez ograniczeń ze znakiem A/B. Nie dziel przez najwyższą potęgę bez rozdzielenia na wszystkie składniki. Wielomian niezerowy stopnia dodatniego dąży do ±∞ według znaku współczynnika wiodącego; stała ma granicę równą sobie. Wielomian zerowy w liczniku daje 0, a zerowy w mianowniku jest niedozwolony.",
-            "en": "After combining terms of nonzero polynomials P,Q with degrees p,q and leading coefficients A,B≠0, P(n)/Q(n) can be written as n^(p−q)·(A+small terms)/(B+small terms). For positive n and k>0, 1/n^k→0 and n^k→+∞. If p<q, the limit is 0; if p=q, A/B; if p>q, magnitude grows without bound with sign A/B. Divide every term by the selected highest power. A nonzero polynomial of positive degree tends to ±∞ according to its leading coefficient; a constant tends to itself. A zero numerator polynomial gives 0, a zero denominator polynomial is invalid."
+            "pl": "Po redukcji niezerowych wielomianów P,Q o stopniach p,q i współczynnikach wiodących A,B≠0, P(n)/Q(n) można zapisać n^(p−q)·(A+uₙ)/(B+vₙ), gdzie uₙ i vₙ dążą do 0. Dla dodatniego n i k>0, 1/n^k→0 oraz n^k→+∞. Gdy p<q, granica 0; p=q, A/B; p>q, iloraz rośnie co do modułu bez ograniczeń ze znakiem A/B. Nie dziel przez najwyższą potęgę bez rozdzielenia na wszystkie składniki. Wielomian niezerowy stopnia dodatniego dąży do ±∞ według znaku współczynnika wiodącego; stała ma granicę równą sobie. Wielomian zerowy w liczniku daje 0, a zerowy w mianowniku jest niedozwolony.",
+            "en": "After combining terms of nonzero polynomials P,Q with degrees p,q and leading coefficients A,B≠0, P(n)/Q(n) can be written as n^(p−q)·(A+uₙ)/(B+vₙ), where uₙ and vₙ tend to 0. For positive n and k>0, 1/n^k→0 and n^k→+∞. If p<q, the limit is 0; if p=q, A/B; if p>q, magnitude grows without bound with sign A/B. Divide every term by the selected highest power. A nonzero polynomial of positive degree tends to ±∞ according to its leading coefficient; a constant tends to itself. A zero numerator polynomial gives 0, a zero denominator polynomial is invalid."
           },
           "typicalError": {
             "incorrect": "Każde ∞/∞ daje iloraz współczynników",

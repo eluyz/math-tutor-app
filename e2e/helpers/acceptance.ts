@@ -1,4 +1,4 @@
-import { notationCells, notationSource } from "./notation";
+import { expectNotationReading, notationCells, notationSource } from "./notation";
 import { test, expect, type Page, type TestInfo } from "@playwright/test";
 import { makeUniversityTask, localizeUniversity } from "../../src/university/catalog";
 import type { AnswerInput } from "../../src/answers";
@@ -139,10 +139,10 @@ export async function runPinnedAcceptance(
         await (adapter?.fillInput ?? fill)(page, wrong(expected, task));
         await checked("incorrect");
         await expect(page.locator(".learning-hint")).toHaveCount(1);
-        await expect(page.locator(".learning-hint").first()).toContainText(view.hint);
+        await expectNotationReading(page.locator(".learning-hint").first(), view.hint);
         await button(page, en ? "Show another hint" : "Pokaż kolejną podpowiedź").click();
         await expect(page.locator(".learning-hint")).toHaveCount(2);
-        await expect(page.locator(".learning-hint").nth(1)).toContainText(view.nextHint);
+        await expectNotationReading(page.locator(".learning-hint").nth(1), view.nextHint);
         expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
         await (adapter?.fillInput ?? fill)(page, expected);
         await checked("correct");
@@ -150,8 +150,8 @@ export async function runPinnedAcceptance(
         await button(page, en ? "Show all steps" : "Pokaż wszystkie kroki").click();
         await expect(page.locator(".solution-final")).toBeVisible();
         for (const step of view.solution ?? []) if (step.kind === "working") {
-          await expect(page.locator(".solution-panel")).toContainText(step.action);
-          await expect(page.locator(".solution-panel")).toContainText(step.reason);
+          await expectNotationReading(page.locator(".solution-panel"), step.action);
+          await expectNotationReading(page.locator(".solution-panel"), step.reason);
         }
         await adapter?.inspectPinned?.(page,task);
         if (en) expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);

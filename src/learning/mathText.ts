@@ -26,12 +26,13 @@ function proseWord(match: RegExpMatchArray, text: string) {
   if (previous === "{" && text[(match.index ?? 0) - 2] === "_") return false;
   const before = text.slice(0, match.index);
   if (before.endsWith("det(") && following === ")") return false;
+  if (word.length === 2 && previous === "(" && following === ")") return false;
   if (word.length >= 4) return true;
   return !/[0-9=≠≤≥<>→^_+−×·÷/]|[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/.test(previous + following) && word !== "XY";
 }
 
 function prosePositions(text: string) {
-  return [...text.matchAll(/\p{L}{2,}/gu)].filter(match => proseWord(match, text));
+  return [...text.matchAll(/\p{L}{2,}|(?<= )i(?= [\p{L}\d][\p{L}\d_²³])/gu)].filter(match => proseWord(match, text));
 }
 
 export function piecewiseRows(text: string) {
