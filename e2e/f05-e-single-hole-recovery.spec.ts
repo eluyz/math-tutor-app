@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 
 /**
@@ -117,10 +118,10 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
     await button(page, pl ? "Pokaż rozwiązanie" : "Show solution").click();
     await button(page, pl ? "Pokaż wszystkie kroki" : "Show all steps").click();
     const panel = page.locator(".solution-panel");
-    for (const id of fields.slice(0, 4)) await expect(panel).toContainText(expected[id]);
-    await expect(panel).toContainText(pl ? "Różnowartościowość: nie" : "Injectivity: no");
-    await expect(panel).toContainText(pl ? "Parzystość: żadna" : "Parity: neither");
-    await expect(panel).toContainText("f(");
+    for (const id of fields.slice(0, 4)) await expectNotationReading(panel, expected[id]);
+    await expectNotationReading(panel, pl ? "Różnowartościowość: nie" : "Injectivity: no");
+    await expectNotationReading(panel, pl ? "Parzystość: żadna" : "Parity: neither");
+    await expectNotationReading(panel, "f(");
     await expect(page.locator(".solution-final")).toBeVisible();
     await expect(figure.locator("figcaption")).toContainText(pl ? "puste" : "hollow");
     await figure.locator("summary").click();

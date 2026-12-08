@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import {test,expect} from '@playwright/test';
 import {runPinnedAcceptance} from './helpers/acceptance';
 import {independentNonlinear,nonlinearOracleInput} from '../src/qa/w02NonlinearOracle';
@@ -11,9 +12,9 @@ for(const width of [375,1280])for(const locale of ['pl','en'] as const)
     for(const [id,value]of Object.entries(input.values))await page.locator(id==='p1-x'?'#answer':'#answer-'+id).selectOption(value);
    },inspectPinned:async(page,task)=>{
     const z=independentNonlinear(task),panel=page.locator('.solution-panel');
-    await expect(panel).toContainText('y₁<y₂');await expect(panel).toContainText('f_xy=f_yx');
+    await expectNotationReading(panel, 'y₁<y₂');await expectNotationReading(panel, 'f_xy=f_yx');
     for(const [i,p]of z.points.entries()){
-     await expect(panel).toContainText(i===0?'H(P₁)':'H(P₂)');
+     await expectNotationReading(panel, i===0?'H(P₁)':'H(P₂)');
      await expect(page.locator('#answer-p'+(i+1)+'-kind option:checked')).toHaveAttribute('value',p.kind);
     }
    }});

@@ -81,7 +81,7 @@ for(const width of [375,1280])for(const en of [false,true])
   await expect(page.locator(".feedback")).toHaveClass("feedback correct");
   await btn(page,en?"Show solution":"Pokaż rozwiązanie").click();
   await btn(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-  await expect(page.locator(".solution-panel")).toContainText("ln L");
+  await expectNotationReading(page.locator(".solution-panel"), "ln L");
 
   if(en)expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);

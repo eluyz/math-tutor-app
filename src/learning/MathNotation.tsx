@@ -10,6 +10,12 @@ const powers = (text: string, alphabet: string) => [...text].map(char => (
 )).join("");
 const math = (tag: string, ...children: ReactNode[]) => createElement(tag, null, ...children);
 const row = (...children: ReactNode[]) => math("mrow", ...children);
+const fencedOperator = (symbol: string, lines?: number) => createElement("mo", {
+  fence: "true",
+  stretchy: "true",
+  symmetric: "true",
+  ...(lines ? { style: { fontSize: `${lines * 1.65}em` } } : {}),
+}, symbol);
 const tokenize = (text: string) => normalizeMath(text).match(/RREF|lim|log|ln|sin|cos|tan|cot|det|rank|dist|(?<=\{)\p{L}{2,}(?=\})|(?<!\p{L})[a-ząćęłńóśźż]{3,}(?!\p{L})|\d+(?:\.\d+)?|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺ᵀᵐ]+|[₀₁₂₃₄₅₆₇₈₉ₙᵥ₋₊ᵢⱼₖₓᵧ]+|[^\s]/gu) ?? [];
 
 /** Render the authored notation as MathML. This parser has no evaluation semantics. */
@@ -35,7 +41,7 @@ function presentation(text: string): ReactNode {
       index++;
     } while (true);
     index++;
-    return row(math("mo", fence === "determinant" ? "|" : "["), math("mtable", ...rows), math("mo", fence === "determinant" ? "|" : "]"));
+    return row(fencedOperator(fence === "determinant" ? "|" : "["), math("mtable", ...rows), fencedOperator(fence === "determinant" ? "|" : "]"));
   }
   function atom(): ReactNode {
     if (tokens[index] === "det" && tokens[index + 1] === "[" && tokens[index + 2] === "[") { index++; return matrix("determinant"); }
@@ -139,7 +145,7 @@ function Formula({ text, display, system, steps }: {
   try {
     let body;
     if (piecewise) {
-      body = row(presentation(piecewise.prefix), math("mo", "{"),
+      body = row(presentation(piecewise.prefix), fencedOperator("{", piecewise.rows.length),
         createElement("mtable", { columnalign: "left" }, ...piecewise.rows.map(item =>
           math("mtr", math("mtd", presentation(item.formula)), math("mtd", math("mtext", `${item.qualifier} `), presentation(item.condition))))));
     } else if (system || steps) {
@@ -148,7 +154,7 @@ function Formula({ text, display, system, steps }: {
         return math("mtr", math("mtd", presentation(equation.slice(0, equal))), math("mtd", presentation(equation.slice(equal))));
       });
       const aligned = createElement("mtable", { columnalign: "right left" }, ...equations);
-      body = system ? row(math("mo", "{"), aligned) : aligned;
+      body = system ? row(fencedOperator("{", system.length), aligned) : aligned;
     } else {
       body = presentation(text);
     }
@@ -163,6 +169,10 @@ export function MathNotation({ text, display = false }: { text: string; display?
   if (piecewiseRows(text)) return <Formula text={text} display={display} />;
   const system = equationRows(text);
   if (system) return <Formula text={text} display={display} system={system} />;
+  if (text.includes("\n")) {
+    return <span data-math-reading={text}>{text.split("\n").map((line, index) =>
+      <span className="task-notation-line" key={index}><MathNotation text={line} /></span>)}</span>;
+  }
   const spans = mathSpans(text);
   if (spans.length === 1 && spans[0].math) return <Formula text={text} display={display} />;
   if (!spans.some(span => span.math)) return text;

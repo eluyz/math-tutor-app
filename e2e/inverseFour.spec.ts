@@ -1,4 +1,4 @@
-import { notationCells } from "./helpers/notation";
+import { expectNotationReading, notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {laplace,m,d,q} from "../src/university/audit";
 import {shownFraction} from "./helpers/functions";
@@ -65,7 +65,7 @@ test("MT-EDU-019 P0F1 inverse 4×4 "+width+" "+(en?"EN":"PL"),async({page})=>{
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
     await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-    await expect(page.locator(".solution-panel")).toContainText(
+    await expectNotationReading(page.locator(".solution-panel"),
       family.id==="inverse-four-gauss-jordan"&&determinant.numerator===0n
         ? en?"No inverse":"Brak odwrotności"
         : "A⁻¹");

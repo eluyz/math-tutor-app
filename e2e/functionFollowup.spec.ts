@@ -1,4 +1,4 @@
-import { notationSource } from "./helpers/notation";
+import { expectNotationReading, notationSource } from "./helpers/notation";
 
 import {test,expect,type Page} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
@@ -40,7 +40,7 @@ test("MT-EDU-020 P1B "+width+"px "+(en?"EN":"PL"),async({page})=>{
  await expect(page.locator(".feedback")).toHaveClass("feedback correct");
  await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
  await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
- await expect(page.locator(".solution-panel")).toContainText(expectedLabel);
+ await expectNotationReading(page.locator(".solution-panel"), expectedLabel);
 
  const inverseName=en?"Inverse of a linear-fractional function":"Funkcja odwrotna do ułamka liniowego";
  await page.locator("button.exercise-item").filter({hasText:inverseName}).click();
@@ -60,7 +60,7 @@ test("MT-EDU-020 P1B "+width+"px "+(en?"EN":"PL"),async({page})=>{
  await expect(page.locator(".feedback")).toHaveClass("feedback correct");
  await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
  await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
- await expect(page.locator(".solution-panel")).toContainText(en?"Final answer":"Końcowa odpowiedź");
+ await expectNotationReading(page.locator(".solution-panel"), en?"Final answer":"Końcowa odpowiedź");
  if(en)expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
  expect(errors).toEqual([]);

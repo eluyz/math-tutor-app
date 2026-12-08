@@ -52,7 +52,7 @@ for(const width of [375,1280])
         await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
         await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
         await expectNotationReading(page.locator(".solution-panel"), "rank(A)");
-        await expect(page.locator(".solution-panel")).toContainText("rank([A|b])");
+        await expectNotationReading(page.locator(".solution-panel"), "rank([A|b])");
         if(en)expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
         expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
         expect(errors).toEqual([]);

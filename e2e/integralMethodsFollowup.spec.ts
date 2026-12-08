@@ -1,4 +1,4 @@
-import { notationSource } from "./helpers/notation";
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -45,8 +45,8 @@ test("MT-EDU-024 P2F-B "+width+"px "+(en?"EN":"PL")+" "+level,async({page})=>{
    await check.click();await expect(page.locator(".feedback")).toHaveClass("feedback correct");
    await button(page,en?"Show solution":"Pokaż rozwiązanie").click();
    await button(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-   await expect(page.locator(".solution-panel")).toContainText(en?"Final answer":"Końcowa odpowiedź");
-   await expect(page.locator(".solution-panel")).toContainText("+ C");
+   await expectNotationReading(page.locator(".solution-panel"), en?"Final answer":"Końcowa odpowiedź");
+   await expectNotationReading(page.locator(".solution-panel"), "+ C");
    if(en)expect(await page.locator(".solution-panel").innerText()).not.toMatch(polishLearningText);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
  }

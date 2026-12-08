@@ -1,4 +1,4 @@
-import { notationSource } from "./helpers/notation";
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { parse, numeric } from "./helpers/arithmetic";
 import { test, expect, type Page } from "@playwright/test";
 import {
@@ -263,7 +263,7 @@ for (const viewport of [
         await page
           .getByRole("button", { name: "Pokaż wszystkie kroki", exact: true })
           .click();
-        await expect(page.locator(".solution-panel")).toContainText(
+        await expectNotationReading(page.locator(".solution-panel"),
           "Δ = b² − 4ac",
         );
         await page

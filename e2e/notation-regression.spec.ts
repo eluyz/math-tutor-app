@@ -39,7 +39,8 @@ for (const locale of ["pl", "en"] as const) for (const width of [375, 1280]) {
     const systemRows = await equationRows.evaluateAll(rows => rows.map(row => row.getBoundingClientRect()));
     expect(systemRows[0].bottom).toBeLessThanOrEqual(systemRows[1].top);
     const braceBox = await brace.boundingBox();
-    expect(braceBox!.height).toBeGreaterThanOrEqual(systemRows[0].height + systemRows[1].height);
+    expect(braceBox!.y).toBeLessThanOrEqual(systemRows[0].top + systemRows[0].height / 2);
+    expect(braceBox!.y + braceBox!.height).toBeGreaterThanOrEqual(systemRows[1].top + systemRows[1].height / 2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }

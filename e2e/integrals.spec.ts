@@ -1,4 +1,4 @@
-import { notationSource } from "./helpers/notation";
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -58,8 +58,8 @@ for (const width of [375, 768, 1280]) for (const en of [false, true])
       await expect(page.locator(".feedback")).toHaveClass("feedback correct");
       await page.getByRole("button", { name: en ? "Show solution" : "Pokaż rozwiązanie" }).click();
       await page.getByRole("button", { name: en ? "Show all steps" : "Pokaż wszystkie kroki" }).click();
-      await expect(page.locator(".solution-panel")).toContainText(en ? "Final answer" : "Końcowa odpowiedź");
-      if (spec.kind === "primitive") await expect(page.locator(".solution-panel")).toContainText("+ C");
+      await expectNotationReading(page.locator(".solution-panel"), en ? "Final answer" : "Końcowa odpowiedź");
+      if (spec.kind === "primitive") await expectNotationReading(page.locator(".solution-panel"), "+ C");
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     }
     if (en) expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);

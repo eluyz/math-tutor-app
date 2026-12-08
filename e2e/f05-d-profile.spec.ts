@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import {test,expect,type Page} from '@playwright/test';
 const expectedGeometry=[[-3,-3],[-1,-1],[3,2],[5,4]];
 const fields=['domain','range','increasing','decreasing','injective','parity'] as const;
@@ -50,8 +51,8 @@ for(const width of [375,1280])for(const locale of ['pl','en'] as const)test(`F05
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
  await select('parity').selectOption({label:labels.parity});await check('correct');await expect(page.locator('[data-field-result="correct"]')).toHaveCount(6);
  await button(page,pl?'Pokaż rozwiązanie':'Show solution').click();await button(page,pl?'Pokaż wszystkie kroki':'Show all steps').click();
- const panel=page.locator('.solution-panel');for(const id of fields.slice(0,4))await expect(panel).toContainText(labels[id]);
- await expect(panel).toContainText(pl?'Różnowartościowość: nie':'Injectivity: no');await expect(panel).toContainText(pl?'Parzystość: żadna':'Parity: neither');await expect(page.locator('.solution-final')).toBeVisible();
+ const panel=page.locator('.solution-panel');for(const id of fields.slice(0,4))await expectNotationReading(panel, labels[id]);
+ await expectNotationReading(panel, pl?'Różnowartościowość: nie':'Injectivity: no');await expectNotationReading(panel, pl?'Parzystość: żadna':'Parity: neither');await expect(page.locator('.solution-final')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);expect(errors).toEqual([]);
  await info.attach('exact-six-field-witness',{body:JSON.stringify({id:'function-integrated-asymptotes:hard:2',locale,width,geometry:expectedGeometry,labels,errors}),contentType:'application/json'});
  await info.attach('solution',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});

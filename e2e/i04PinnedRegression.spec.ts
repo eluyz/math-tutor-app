@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import {expect,test,type Page} from "@playwright/test";
 import type {AnswerInput} from "../src/answers";
 import {formatRational as fmt} from "../src/answers";
@@ -65,7 +66,7 @@ for(const width of [375,1280])for(const locale of ["pl","en"] as const)for(const
         expect(task.answer.kind).toBe("primitive");
         if(task.answer.kind!=="primitive")throw Error("Unexpected answer kind");
         expect(task.answer.terms.map(term=>fmt(term.coefficient))).toEqual(independent.coefficients);
-        await expect(page.locator(".solution-panel")).toContainText("+ C");
+        await expectNotationReading(page.locator(".solution-panel"), "+ C");
         const box=page.getByRole("checkbox",{name:/(?:Dodaj stałą całkowania|Include integration constant)/});
         await box.uncheck();
         await page.getByRole("button",{name:locale==="en"?"Check":"Sprawdź",exact:true}).click();

@@ -36,18 +36,18 @@ test("renders both compact matrices in prose and a determinant without losing th
   expect(markup).toContain("<mo>·</mo>");
   expect(markup).not.toContain("data-math-fallback");
   const determinant = task("det [1,2;3,4]=−2");
-  expect(determinant).toMatch(/<mo>\|<\/mo><mtable>.*<\/mtable><mo>\|<\/mo>/);
+  expect(determinant).toMatch(/<mo[^>]*>\|<\/mo><mtable>.*<\/mtable><mo[^>]*>\|<\/mo>/);
 });
 
 test("stacks simultaneous equations and leaves successive transformations independent", () => {
   for (const text of ["x+y=5; x−y=1", "Wyznacz niewiadome.\nx+y=5\nx−y=1"]) {
     const markup = task(text);
-    expect(markup).toContain('<mo>{</mo><mtable columnalign="right left">');
+    expect(markup).toContain('<mo fence="true" stretchy="true" symmetric="true" style="font-size:3.3em">{</mo><mtable columnalign="right left">');
     expect(markup.match(/<mtr>/g)).toHaveLength(2);
     expect(markup).not.toContain("<mo>;</mo>");
   }
   const transformations = task("2x+1=5\n2x=4\nx=2");
-  expect(transformations).not.toContain("<mo>{</mo>");
+  expect(transformations).not.toContain("{</mo>");
   expect(transformations).toContain('<mtable columnalign="right left">');
   expect(transformations.match(/<mtr>/g)).toHaveLength(3);
 });
@@ -83,7 +83,7 @@ test("renders two to five matrix rows and the branches of a piecewise function",
     expect(markup.match(/<mfrac>/g)).toHaveLength(size * size);
   }
   const piecewise = task("Oceń ciągłość.\nf(x) = {\nx² dla x≤1\n2x−1 dla x>1\n}");
-  expect(piecewise).toContain("<mo>{</mo><mtable");
+  expect(piecewise).toContain('<mo fence="true" stretchy="true" symmetric="true" style="font-size:3.3em">{</mo><mtable');
   expect(piecewise.match(/<mtr>/g)).toHaveLength(2);
   expect(piecewise).not.toContain("data-math-fallback");
 });

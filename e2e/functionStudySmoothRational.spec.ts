@@ -1,4 +1,4 @@
-import { notationSource } from "./helpers/notation";
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -59,10 +59,10 @@ for (const width of [375, 1280])
         await button(page, en ? "Show solution" : "Pokaż rozwiązanie").click();
         await button(page, en ? "Show all steps" : "Pokaż wszystkie kroki").click();
         const panel = page.locator(".solution-panel");
-        await expect(panel).toContainText("f′(x)");
-        await expect(panel).toContainText("f″(x)");
-        await expect(panel).toContainText("√3");
-        await expect(panel).toContainText(en ? "horizontal asymptote" : "asymptot");
+        await expectNotationReading(panel, "f′(x)");
+        await expectNotationReading(panel, "f″(x)");
+        await expectNotationReading(panel, "√3");
+        await expectNotationReading(panel, en ? "horizontal asymptote" : "asymptot");
         if (en) expect(await panel.innerText()).not.toMatch(polishLearningText);
         expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
         expect(errors).toEqual([]);

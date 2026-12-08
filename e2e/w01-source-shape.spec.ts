@@ -13,10 +13,10 @@ for(const width of [375,1280])for(const locale of ["pl","en"] as const)
   },{inspectPinned:async(page,task)=>{
    const p=task.university;
    if(p.kind!=="multivar-source-shape-partial")throw Error("Wrong pinned family");
-   await expect(page.locator(".solution-panel")).toContainText("D(f)=");
+   await expectNotationReading(page.locator(".solution-panel"), "D(f)=");
    if(p.mode==="root-linear")await expectNotationReading(page.locator(".solution-panel"), "D(C²)={u>0}");
    if(p.mode==="log-positive")await expectNotationReading(page.locator(".solution-panel"), "D(C²)=ℝ²");
    if(p.mode==="poly-cubic"||p.mode==="poly-mixed")
-    await expect(page.locator(".solution-panel")).toContainText("f_xy=f_yx");
+    await expectNotationReading(page.locator(".solution-panel"), "f_xy=f_yx");
   }});
  });

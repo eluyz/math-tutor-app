@@ -1,4 +1,4 @@
-import { expectNotationReading, notationSource } from "./helpers/notation";
+import { notationReading, expectNotationReading, notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { expectOnlyProgressStorage } from "./helpers/progress";
 import { parseAnswer, rational as r, addRational as add, subtractRational as sub, multiplyRational as mul, type Rational } from "../src/rational";
@@ -204,7 +204,7 @@ for (const { name, viewport } of [
     const expected = laplace(await readMatrix(page, "A"));
     await fill(page, { kind: "scalar", value: expected }, true); await check(page, "incorrect");
     await fill(page, { kind: "scalar", value: expected }); await check(page, "correct");
-    const explanation = await page.locator(".feedback").innerText();
+    const explanation = await notationReading(page.locator(".feedback"));
     expect(explanation.match(/^↘/gm)).toHaveLength(3); expect(explanation.match(/^↗/gm)).toHaveLength(3);
     await page.getByRole("button", { name: /Wyznacznik — zerowy wiersz/ }).click();
     await fill(page, { kind: "scalar", value: r(0) }); await check(page, "correct");
