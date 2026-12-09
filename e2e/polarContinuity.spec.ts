@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -24,7 +25,7 @@ test("MT-EDU-025 P2G-C "+width+"px "+(en?"EN":"PL")+" "+level,async({page})=>{
  for(const family of families){
   await page.locator("button.exercise-item").filter({has:page.locator("strong").getByText(en?family.en:family.pl,{exact:true})}).click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id",family.id);
-  const shown=await page.locator(".question").innerText();
+  const shown=await notationSource(page.locator(".question"));
   const task=taskPool("function-limits",level).filter(z=>z.templateId===family.id)
     .map(z=>localizeTask(z,en?"en":"pl")).find(z=>z.question===shown);
   expect(task,"Rendered problem must belong to the generated pool").toBeDefined();

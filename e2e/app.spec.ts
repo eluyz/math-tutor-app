@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test } from "@playwright/test";
 
 test("MT-002: poprawa odpowiedzi, hipoteza i pytanie pomocnicze w nowym wariancie", async ({ page }) => {
@@ -5,7 +6,7 @@ test("MT-002: poprawa odpowiedzi, hipoteza i pytanie pomocnicze w nowym warianci
   await expect(page.getByRole("heading", { name: /Wybierz temat/ })).toBeVisible();
   await expect(page.locator(".hero")).toHaveCount(0);
   await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();
-  const question = await page.locator(".question").innerText();
+  const question = await notationSource(page.locator(".question"));
   const match = question.match(/^(\d+) \+ (\d+) × (\d+) = \?$/);
   expect(match).not.toBeNull();
   const [, a, b, c] = match!.map(Number);
@@ -13,7 +14,7 @@ test("MT-002: poprawa odpowiedzi, hipoteza i pytanie pomocnicze w nowym warianci
   await answer.fill(String((a + b) * c));
   await page.getByRole("button", { name: "Sprawdź", exact: true }).click();
   await expect(page.locator(".feedback")).toContainText("Możliwe, że");
-  await expect(page.locator(".feedback")).not.toContainText(`potem ${a} + ${b * c}`);
+  await expect(page.locator(".feedback").getByRole("math", { name: `${a} + ${b * c} = ${a + b * c}` })).toHaveCount(0);
   await page.getByRole("button", { name: "Pokaż kolejną podpowiedź" }).click();
   await expect(page.locator(".feedback")).toContainText("Najpierw wykonaj mnożenie");
   await page.getByRole("button", { name: "Sprawdź pierwszy krok" }).click();
@@ -24,13 +25,14 @@ test("MT-002: poprawa odpowiedzi, hipoteza i pytanie pomocnicze w nowym warianci
   await page.getByRole("button", { name: "Sprawdź krok" }).click();
   await expect(page.locator(".step-feedback")).toContainText("Ten krok jest poprawny");
   await answer.fill(String(a + b * c));
-  await expect(page.locator(".question")).toHaveText(question);
+  await expect(page.locator(".question")).toHaveAttribute("data-statement", question);
   await expect(page.locator(".feedback")).toHaveCount(0);
   await expect(page.locator(".step-feedback")).toHaveCount(0);
   await page.getByRole("button", { name: "Sprawdź", exact: true }).click();
-  await expect(page.locator(".feedback")).toContainText(`Najpierw ${b} × ${c} = ${b * c}`);
+  await expect(page.locator(".feedback")).toContainText("Najpierw");
+  await expect(page.locator(".feedback").getByRole("math", { name: `${b} × ${c} = ${b * c}` })).toBeVisible();
   await page.getByRole("button", { name: "Następny przykład" }).click();
-  await expect(page.locator(".question")).not.toHaveText(question);
+  await expect(page.locator(".question")).not.toHaveAttribute("data-statement", question);
 });
 
 test("niejednoznaczny wynik algebry pozostaje hipotezą po obu odpowiedziach pomocniczych", async ({ page }) => {
@@ -40,7 +42,7 @@ test("niejednoznaczny wynik algebry pozostaje hipotezą po obu odpowiedziach pom
   let selected: { x: number; k: number } | undefined;
   for (let attempt = 0; attempt < 10; attempt++) {
     await family.click();
-    const question = await page.locator(".question").innerText();
+    const question = await notationSource(page.locator(".question"));
     const match = question.match(/^Oblicz x² \+ (\d+)x dla x = (\d+)\.$/);
     expect(match).not.toBeNull();
     const [, k, x] = match!.map(Number);
@@ -67,9 +69,10 @@ test("ułamki: dokładna odpowiedź, walidacja i brak starej oceny", async ({ pa
   await page.goto("/");
   await page.getByRole("button", { name: "Ułamki", exact: true }).click();
   await page.getByRole("button", { name: /Dodawanie ułamków/ }).click();
-  const question = await page.locator(".question").innerText();
-  const match = question.match(/^(\d+)\/(\d+) \+ (\d+)\/(\d+) = \?$/);
-  expect(match).not.toBeNull();
+  const source = await page.locator(".question").getAttribute("data-statement");
+  const match = source?.match(/^(\d+)\/(\d+) \+ (\d+)\/(\d+) = \?$/);
+  await expect(page.locator(".question math mfrac")).toHaveCount(2);
+  expect(match).toBeTruthy();
   const [, p, a, q, b] = match!.map(Number);
   const answer = page.getByLabel("Twoja odpowiedź");
   await answer.fill("1/0");
@@ -93,7 +96,7 @@ test("poziom trudności i kategoria tworzą nowe zadanie bez starej informacji z
   await expect(page.locator(".panel-top")).toContainText("TRUDNY");
   await page.getByRole("button", { name: "Równania liniowe", exact: true }).click();
   await page.getByRole("button", { name: /Równanie z ułamkiem/ }).click();
-  await expect(page.locator(".question")).toContainText("x/");
+  await expect(page.locator(".question")).toHaveAttribute("data-statement", /x\//);
   await expect(page.getByLabel("Twoja odpowiedź")).toHaveValue("");
 });
 
@@ -111,7 +114,7 @@ test("telefon: kategorie, poziom i formularz działają z klawiatury", async ({ 
   await page.getByRole("button", { name: "Równania liniowe", exact: true }).click();
   await page.getByRole("button", { name: "Trudny", exact: true }).click();
   await page.getByRole("button", { name: /Równanie z ułamkiem/ }).click();
-  await expect(page.locator(".question")).toContainText("x/");
+  await expect(page.locator(".question").locator("mfrac").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
 });
 

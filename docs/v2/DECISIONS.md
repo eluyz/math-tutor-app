@@ -43,3 +43,7 @@ Read learning evidence from the existing database. Count assisted and independen
 ## Assisted study and worked variants
 
 Anchor the foundation, intuition and example stages of a reference lesson to one existing task ID. Reserve its exposure and exclude that content key from independent practice. A learner can open help before a valid response by explicitly switching to guided study. Ordinary retention and mixed practice are recorded as practice. Verified review keeps its own policy and due clock. Share native task visuals, localized matrix hints and diagnoses with the practice app.
+
+## Shared mathematical presentation (MT-V2-012-FIX-01)
+
+Use existing typed task visuals and the shared MathML renderer for written formulas. Format notation at the presentation boundary and keep generated task data, answer syntax, identifiers and grading intact. Split mixed-language strings into prose and formula spans. Preserve grouping and the distinction between simultaneous equations and successive transformations. Test semantic structure and rendered geometry in Chromium, then confirm the iPhone view during owner acceptance. [Mathematical notation](UX_UI_SPEC.md#mathematical-notation)

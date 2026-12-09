@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -36,7 +37,7 @@ for (const width of [375, 768, 1280]) for (const en of [false, true])
       await page.getByRole("group", { name: en ? "Difficulty level" : "Poziom trudności" })
         .getByRole("button", { name: levelNames[item.level][en ? 1 : 0], exact: true }).click();
       await page.locator(".exercise-item").filter({ has: page.getByText(item[en ? "en" : "pl"], { exact: true }) }).click();
-      const question = await page.locator(".question").innerText();
+      const question = await notationSource(page.locator(".question"));
       const task = taskPool("integrals", item.level).filter((candidate) => candidate.templateId === item.id)
         .map((candidate) => localizeTask(candidate, en ? "en" : "pl")).find((candidate) => candidate.question === question);
       expect(task, `${item.id} must be in its declared pool`).toBeDefined();
@@ -57,15 +58,15 @@ for (const width of [375, 768, 1280]) for (const en of [false, true])
       await expect(page.locator(".feedback")).toHaveClass("feedback correct");
       await page.getByRole("button", { name: en ? "Show solution" : "Pokaż rozwiązanie" }).click();
       await page.getByRole("button", { name: en ? "Show all steps" : "Pokaż wszystkie kroki" }).click();
-      await expect(page.locator(".solution-panel")).toContainText(en ? "Final answer" : "Końcowa odpowiedź");
-      if (spec.kind === "primitive") await expect(page.locator(".solution-panel")).toContainText("+ C");
+      await expectNotationReading(page.locator(".solution-panel"), en ? "Final answer" : "Końcowa odpowiedź");
+      if (spec.kind === "primitive") await expectNotationReading(page.locator(".solution-panel"), "+ C");
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     }
     if (en) expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
     expect(errors).toEqual([]);
   });
 
-test("MT-EDU-008: active integral session locks category/level and preserves notes and answer on language switch", async ({ page }) => {
+test("MT-EDU-008: active integral session locks category/level and preserves notes and answer on language switch", { tag: "@legacy-pad" }, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await page.getByRole("button", { name: "Matematyka na studia", exact: true }).click();
@@ -85,7 +86,7 @@ test("MT-EDU-008: active integral session locks category/level and preserves not
   await expect(page.locator(".session-progress")).toHaveText("Session: exercise 1 of 10");
   const sessionQuestions = new Set<string>();
   for (let i = 0; i < 10; i++) {
-    sessionQuestions.add(await page.locator(".question").innerText());
+    sessionQuestions.add(await notationSource(page.locator(".question")));
     if (i === 0) page.once("dialog", dialog => { expect(dialog.type()).toBe("confirm"); return dialog.accept(); });
     await page.getByRole("button", { name: i === 9 ? "Finish session" : "Next exercise" }).click();
   }

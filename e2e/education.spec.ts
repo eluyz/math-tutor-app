@@ -1,3 +1,4 @@
+import { notationReading, expectNotationReading, notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { expectOnlyProgressStorage } from "./helpers/progress";
 import { parseAnswer, rational as r, addRational as add, subtractRational as sub, multiplyRational as mul, type Rational } from "../src/rational";
@@ -9,7 +10,7 @@ async function readMatrix(page: Page, label: string): Promise<Rational[][]> {
   for (const row of await page.getByRole("table", { name: `Macierz ${label}`, exact: true }).locator("tbody tr").all()) {
     const values: Rational[] = [];
     for (const cell of await row.getByRole("cell").all()) {
-      const parsed = parseAnswer(await cell.innerText()); expect(parsed.kind).toBe("valid");
+      const parsed = parseAnswer(await notationSource(cell)); expect(parsed.kind).toBe("valid");
       if (parsed.kind === "valid") values.push(parsed.value);
     }
     result.push(values);
@@ -40,11 +41,11 @@ async function matrixAnswer(page: Page): Promise<Expected> {
   const id = await page.locator(".question").getAttribute("data-template-id"), a = await readMatrix(page, "A");
   if (id === "matrix-dimensions") return { kind: "list", values: [r(a.length), r(a[0].length)] };
   if (id === "matrix-entry") {
-    const question = await page.locator(".question").innerText(), match = question.match(/a([₁₂₃])([₁₂₃])/)!;
+    const question = await notationSource(page.locator(".question")), match = question.match(/a([₁₂₃])([₁₂₃])/)!;
     return { kind: "scalar", value: a["₁₂₃".indexOf(match[1])]["₁₂₃".indexOf(match[2])] };
   }
   if (id === "matrix-scale") {
-    const raw = (await page.locator(".question").innerText()).match(/\(([^)]+)\)·A/)![1], k = parseAnswer(raw);
+    const raw = (await notationSource(page.locator(".question"))).match(/\(([^)]+)\)·A/)![1], k = parseAnswer(raw);
     if (k.kind !== "valid") throw new Error("Invalid scalar");
     return { kind: "matrix", values: a.map((row) => row.map((value) => mul(value, k.value))) };
   }
@@ -58,7 +59,7 @@ async function matrixAnswer(page: Page): Promise<Expected> {
   const b = await readMatrix(page, "B");
   if (id === "matrix-rectangular-evaluation") {
     const c=await readMatrix(page,"C");
-    const expr=publicMatrixExpression(await page.locator(".question").innerText());
+    const expr=publicMatrixExpression(await notationSource(page.locator(".question")));
     let result:Rational[][];
     switch(expr){
       case "AB+C":result=matAdd(product(a,b),c);break;
@@ -71,7 +72,7 @@ async function matrixAnswer(page: Page): Promise<Expected> {
     return {kind:"matrix",values:result};
   }
   if (id === "matrix-transpose-dimensions") {
-    const expr=publicMatrixExpression(await page.locator(".question").innerText());
+    const expr=publicMatrixExpression(await notationSource(page.locator(".question")));
     const x=dims(a),y=dims(b);
     const z=expr==="AᵀB"?null:dims(await readMatrix(page,"C"));
     let shape:Shape|null;
@@ -148,7 +149,7 @@ for (const { name, viewport } of [
     await page.getByRole("button", { name: "Pokaż kolejną podpowiedź" }).click();
     await expect(page.locator(".learning-hint")).toHaveCount(2);
     await fill(page, expected); await check(page, "correct");
-    await expect(page.locator(".feedback")).toContainText("c₁₁");
+    await expectNotationReading(page.locator(".feedback"), "c₁₁");
     const previous = await page.getByRole("table", { name: "Macierz A", exact: true }).innerText();
     await page.getByRole("button", { name: "Następny przykład" }).click();
     await expect(page.getByRole("table", { name: "Macierz A", exact: true })).not.toHaveText(previous);
@@ -167,7 +168,7 @@ for (const { name, viewport } of [
 
   test("wzory i kwadratowe: poprawne znaki, trzy przypadki delty, odwrotna kolejność pierwiastków", async ({ page }) => {
     await page.getByRole("button", { name: /Kwadrat różnicy/ }).click();
-    const m = (await page.locator(".question").innerText()).match(/\((\d+)x − (\d+)\)²/)!;
+    const m = (await notationSource(page.locator(".question"))).match(/\((\d+)x − (\d+)\)²/)!;
     const a = Number(m[1]), b = Number(m[2]);
     const expected: Expected = { kind: "list", values: [r(a * a), r(-2 * a * b), r(b * b)] };
     await fill(page, expected, true); await check(page, "incorrect");
@@ -178,7 +179,7 @@ for (const { name, viewport } of [
     for (let attempt = 0; attempt < 24 && cases.size < 3; attempt++) {
       await expect(page.getByLabel("Liczba pierwiastków rzeczywistych")).toHaveValue("");
       await expect(page.locator('[id^="root-"]')).toHaveCount(0);
-      const result = rootsOf(await page.locator(".question").innerText());
+      const result = rootsOf(await notationSource(page.locator(".question")));
       if (!cases.has(result.classification)) {
         const select = page.getByLabel("Liczba pierwiastków rzeczywistych");
         await select.selectOption(result.classification === "none" ? "double" : "none");
@@ -187,7 +188,7 @@ for (const { name, viewport } of [
         await page.getByRole("button", { name: "Pokaż kolejną podpowiedź" }).click();
         await select.selectOption(result.classification);
         for (const [i, value] of result.values.entries()) await page.getByLabel(`Pierwiastek ${i + 1}`, { exact: true }).fill(format(value));
-        await check(page, "correct"); await expect(page.locator(".feedback")).toContainText("Δ =");
+        await check(page, "correct"); await expectNotationReading(page.locator(".feedback"), "Δ =");
         cases.add(result.classification);
       }
       await page.getByRole("button", { name: "Nowy przykład" }).click();
@@ -203,7 +204,7 @@ for (const { name, viewport } of [
     const expected = laplace(await readMatrix(page, "A"));
     await fill(page, { kind: "scalar", value: expected }, true); await check(page, "incorrect");
     await fill(page, { kind: "scalar", value: expected }); await check(page, "correct");
-    const explanation = await page.locator(".feedback").innerText();
+    const explanation = await notationReading(page.locator(".feedback"));
     expect(explanation.match(/^↘/gm)).toHaveLength(3); expect(explanation.match(/^↗/gm)).toHaveLength(3);
     await page.getByRole("button", { name: /Wyznacznik — zerowy wiersz/ }).click();
     await fill(page, { kind: "scalar", value: r(0) }); await check(page, "correct");

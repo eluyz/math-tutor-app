@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
 import {fractionText} from "./helpers/systems";
@@ -17,7 +18,7 @@ test("MT-EDU-021 P2A "+width+"px "+(en?"EN":"PL"),async({page})=>{
  const check=button(page,en?"Check":"Sprawdź");
  await page.locator("button.exercise-item").filter({hasText:en?"Derivative of a quadratic-over-linear quotient":"Pochodna ilorazu wielomianu kwadratowego i liniowego"}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","derivative-quadratic-quotient");
- const qtext=await page.locator(".question").innerText();
+ const qtext=await notationSource(page.locator(".question"));
  const hMatch=qtext.match(/x=([^\s.]+)/),parts=qtext.match(/f\(x\)=\(\(([^()]+)\)x²\+\(([^()]+)\)x\+\(([^()]+)\)\)\/\(\(([^()]+)\)x\+\(([^()]+)\)\)/);
  if(!hMatch||!parts)throw Error("Cannot parse displayed quadratic quotient: "+qtext);
  const [a,b,c,d,e,h]=[...parts.slice(1),hMatch[1]].map(shownFraction);
@@ -33,7 +34,7 @@ test("MT-EDU-021 P2A "+width+"px "+(en?"EN":"PL"),async({page})=>{
  await expect(page.locator(".solution-panel")).toContainText(en?"Final answer":"Końcowa odpowiedź");
  await page.locator("button.exercise-item").filter({hasText:en?"Derivative of a logarithm of a quadratic":"Pochodna logarytmu funkcji kwadratowej"}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","derivative-log-quadratic");
- const log=await page.locator(".question").innerText();
+ const log=await notationSource(page.locator(".question"));
  const hm=log.match(/x=([^\s.]+)/),lm=log.match(/f\(x\)=ln\(\(([^()]+)\)x²\+\(([^()]+)\)x\+\(([^()]+)\)\)/);
  if(!hm||!lm)throw Error("Cannot parse displayed logarithmic quadratic: "+log);
  const [aa,bb,cc,hh]=[...lm.slice(1),hm[1]].map(shownFraction);

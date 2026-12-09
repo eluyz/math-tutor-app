@@ -1,3 +1,4 @@
+import { expectNotationReading, notationCells, notationSource } from "./notation";
 import { test, expect, type Page, type TestInfo } from "@playwright/test";
 import { makeUniversityTask, localizeUniversity } from "../../src/university/catalog";
 import type { AnswerInput } from "../../src/answers";
@@ -78,7 +79,7 @@ export async function runPinnedAcceptance(
     for (let attempt = 0; attempt < 24 && pending.size; attempt++) {
       await expect(page.locator(".question")).toHaveAttribute("data-template-id", row.family);
       await expect(page.locator(".question")).toHaveAttribute("data-difficulty", row.level);
-      const displayed = await page.locator(".question").innerText();
+      const displayed = await notationSource(page.locator(".question"));
       // innerText collapses whitespace at line breaks; retain exact mathematical
       // text while normalizing that browser-only rendering difference.
       const normalized = (text:string) => text.replace(/\s+/g," ").trim();
@@ -97,7 +98,7 @@ export async function runPinnedAcceptance(
         // Read all operands in one browser call: some families put their data
         // entirely outside .question. Match both shapes and every exact entry.
         const tables = await page.locator(".linear-algebra-matrices .given-matrix, .determinant-display:not(.determinant-radical)").evaluateAll(nodes => nodes.map(table =>
-          Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.textContent ?? ""))));
+          Array.from(table.querySelectorAll("tbody tr"), row => Array.from(row.querySelectorAll("td"), cell => cell.getAttribute("data-math-value") ?? cell.textContent ?? ""))));
         matches = matches.filter(task => {
           const expected = rationalMatrices(task);
           return expected.length === tables.length && expected.every((matrix, i) => matrix.length === tables[i].length && matrix.every((row, j) => row.length === tables[i][j].length && row.every((value, k) => {
@@ -107,7 +108,7 @@ export async function runPinnedAcceptance(
         });
       }
       if (matches.some(task => task.university.kind === "determinant-radical-two")) {
-        const shown = await page.locator(".determinant-radical td").allTextContents();
+        const shown = await notationCells(page.locator(".determinant-radical td"));
         // Parse visible a+b√d independently of the production radical formatter.
         const read = (text: string) => {
           const clean = text.replaceAll("−", "-").replaceAll(/\s/g, "");
@@ -138,10 +139,10 @@ export async function runPinnedAcceptance(
         await (adapter?.fillInput ?? fill)(page, wrong(expected, task));
         await checked("incorrect");
         await expect(page.locator(".learning-hint")).toHaveCount(1);
-        await expect(page.locator(".learning-hint").first()).toContainText(view.hint);
+        await expectNotationReading(page.locator(".learning-hint").first(), view.hint);
         await button(page, en ? "Show another hint" : "Pokaż kolejną podpowiedź").click();
         await expect(page.locator(".learning-hint")).toHaveCount(2);
-        await expect(page.locator(".learning-hint").nth(1)).toContainText(view.nextHint);
+        await expectNotationReading(page.locator(".learning-hint").nth(1), view.nextHint);
         expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
         await (adapter?.fillInput ?? fill)(page, expected);
         await checked("correct");
@@ -149,8 +150,8 @@ export async function runPinnedAcceptance(
         await button(page, en ? "Show all steps" : "Pokaż wszystkie kroki").click();
         await expect(page.locator(".solution-final")).toBeVisible();
         for (const step of view.solution ?? []) if (step.kind === "working") {
-          await expect(page.locator(".solution-panel")).toContainText(step.action);
-          await expect(page.locator(".solution-panel")).toContainText(step.reason);
+          await expectNotationReading(page.locator(".solution-panel"), step.action);
+          await expectNotationReading(page.locator(".solution-panel"), step.reason);
         }
         await adapter?.inspectPinned?.(page,task);
         if (en) expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);

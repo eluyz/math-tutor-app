@@ -1,3 +1,4 @@
+import { notationSources } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 
 // ST-103 acceptance: population variance only; sample variance is intentionally excluded.
@@ -61,7 +62,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
       await p.getByRole("button", { name: c.hint2, exact: true }).click();
       await expect(p.locator(".learning-hint")).toHaveCount(2);
       await p.getByRole("button", { name: c.solution, exact: true }).click();
-      const steps = await p.locator(".solution-calculation").allTextContents();
+      const steps = await notationSources(p.locator(".solution-calculation"));
       expect(steps).toHaveLength(4);
       expect(steps[0]).toContain("μ = ");
       expect(steps[1]).toContain("² = ");
@@ -72,7 +73,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
       await expect(p.locator(".question")).toHaveAttribute("data-lesson", "variance");
       await expect(p.getByRole("textbox")).toHaveValue("2/5");
       await expect(p.locator(".learning-hint")).toHaveCount(2);
-      await expect(p.locator(".solution-calculation").last()).toHaveText("σ² = (2)/5 = 2/5");
+      await expect(p.locator(".solution-calculation").last()).toHaveAttribute("data-notation", "σ² = (2)/5 = 2/5");
       const after = await page.evaluate(() => ({ local: { ...localStorage }, session: { ...sessionStorage } }));
       expect(after).toEqual(before);
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);

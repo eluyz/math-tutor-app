@@ -3,7 +3,7 @@ import type { Attempt, Command, Snapshot } from "./model";
 import { reviewSkill } from "./reviewPolicy";
 
 export function canApplyReview(state: Snapshot, command: Command, at: number) {
-  if (command.kind === "viewed" || command.kind === "paper") return true;
+  if (command.kind === "viewed" || command.kind === "paper" || command.kind === "exposed") return true;
   const attempt = command.kind === "start" ? command : state.attempts[command.attemptId];
   if (!attempt || attempt.context !== "review") return true;
   if (command.kind === "help" && "credited" in attempt && attempt.credited) return true;

@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {laplace} from "../src/university/audit";
 import {rational,addRational} from "../src/rational";
@@ -28,7 +29,7 @@ test("MT-EDU-019 P0E1 "+width+" "+(en?"EN":"PL"),async({page})=>{
     const rows=await page.locator(".determinant-display tbody tr").all();
     expect(rows).toHaveLength(family.n);
     const matrix=[];
-    for(const row of rows)matrix.push((await row.locator("td").allTextContents()).map(shownFraction));
+    for(const row of rows)matrix.push((await notationCells(row.locator("td"))).map(shownFraction));
     expect(matrix.every(row=>row.length===family.n)).toBe(true);
     const full=laplace(matrix);
     const result=rational(full.numerator,full.denominator);

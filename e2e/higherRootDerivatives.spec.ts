@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
 import {fractionText} from "./helpers/systems";
@@ -14,7 +15,7 @@ test("#151 D01 higher-index radicals UI witness "+width+"px "+(en?"EN":"PL"),asy
  await button(page,en?"Hard":"Trudny").click();
  await page.getByRole("button",{name:en?/Derivatives of higher-index radicals/:/Pochodne pierwiastków wyższych stopni/}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","derivative-higher-root-powers");
- const shown=(await page.locator(".question").innerText()).split("\n")[1];
+ const shown=(await notationSource(page.locator(".question"))).split("\n")[1];
  const numbers=[...shown.matchAll(/\(([-−]?\d+(?:\/\d+)?)\)/g)].map(x=>shownFraction(x[1]));
  const quotient=shown.includes("⁶√");
  const powers=quotient?[q(-1,2),q(-2,3)]:[q(2),q(1,3),q(8,5),q(-1,4)];

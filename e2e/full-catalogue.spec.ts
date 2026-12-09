@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import { expect, test } from "@playwright/test";
 
 const fraction = "./?view=learn&lesson=mathematics.beginner-fraction-operations&stage=independent";
@@ -105,7 +106,8 @@ for (const width of [320, 375, 390, 430, 768, 1280, 1920]) {
     await page.getByRole("button", { name: /Statistics & Probability/ }).click();
     await expect(page.locator(".mt-lab h2")).toHaveText("Outliers and statistics");
     await lab.getByRole("button", { name: "Outlier z=14", exact: true }).click();
-    await expect(lab.locator("dl")).toContainText("23.44 (586/25) units²");
+    await expectNotationReading(lab.locator("dl"), "23.44 (586/25) units²");
+    await expect(lab.locator("dl").getByRole("math", { name: "(586/25)", exact: true }).locator("mfrac")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }

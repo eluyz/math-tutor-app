@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import {test,expect} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
 import {fractionText} from "./helpers/systems";
@@ -22,7 +23,7 @@ for(const width of [375,1280])for(const en of [false,true])
   await familyButton.click();
   const question=page.locator(".question");
   await expect(question).toHaveAttribute("data-template-id","sequence-root-quartic");
-  const rendered=await question.innerText();
+  const rendered=await notationSource(question);
   const parts=/aₙ\s*=\s*\(\(([^()]+)\)·n² \+ \(([^()]+)\)·n \+ \(([^()]+)\)\)\/√\(\(([^()]+)\)²·n⁴/.exec(rendered);
   if(!parts)throw Error("Cannot independently parse displayed numerator and root-leading coefficient: "+rendered);
   const expected=div(shownFraction(parts[1]),shownFraction(parts[4]));
@@ -37,7 +38,7 @@ for(const width of [375,1280])for(const en of [false,true])
   await expect(page.locator(".feedback")).toHaveClass("feedback correct");
   await page.getByRole("button",{name:en?"Show solution":"Pokaż rozwiązanie",exact:true}).click();
   await page.getByRole("button",{name:en?"Show all steps":"Pokaż wszystkie kroki",exact:true}).click();
-  await expect(page.locator(".solution-panel")).toContainText("n⁴");
+  await expectNotationReading(page.locator(".solution-panel"), "n⁴");
   if(en)expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
   expect(errors).toEqual([]);

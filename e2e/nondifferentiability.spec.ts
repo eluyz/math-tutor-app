@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { shownFraction } from "./helpers/functions";
 import { addRational as add, subtractRational as sub, equalRational as eq, rational as r } from "../src/rational";
@@ -42,7 +43,7 @@ for(const [level,plLevel,enLevel] of [["easy","Łatwy","Easy"],["medium","Średn
 
     await page.getByRole("button",{name:en?/One-sided derivatives at an absolute-value corner/:/Pochodne jednostronne i ostry wierzchołek/}).click();
     await expect(page.locator(".question")).toHaveAttribute("data-template-id","derivative-absolute-one-sided");
-    const text=await page.locator(".question").innerText();
+    const text=await notationSource(page.locator(".question"));
     const match=text.match(/f\(x\) = \(([^()]*)\)\|\(x−\(([^()]*)\)\)\| \+ \(([^()]*)\)\(x−\(([^()]*)\)\)/);
     expect(match,"public absolute-value formula must be parseable").not.toBeNull();
     const coefficient=shownFraction(match![1]),at=shownFraction(match![2]),linear=shownFraction(match![3]);
@@ -54,7 +55,7 @@ for(const [level,plLevel,enLevel] of [["easy","Łatwy","Easy"],["medium","Średn
 
     await page.getByRole("button",{name:en?/Differentiability of a piecewise function/:/Różniczkowalność funkcji przedziałami/}).click();
     await expect(page.locator(".question")).toHaveAttribute("data-template-id","derivative-piecewise-point");
-    const piece=await page.locator(".question").innerText();
+    const piece=await notationSource(page.locator(".question"));
     const parts=piece.match(/f\(x\) = \{\s*\(([^()]*)\)\(x−\(([^()]*)\)\) \+ \(([^()]*)\)[\s\S]*?\n\s*\(([^()]*)\)\(x−\(([^()]*)\)\) \+ \(([^()]*)\) \+ \(([^()]*)\)/);
     expect(parts,"public piecewise formula must be parseable").not.toBeNull();
     const slopeLeft=shownFraction(parts![1]),slopeRight=shownFraction(parts![4]),jump=shownFraction(parts![7]);

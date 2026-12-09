@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnswerFields } from "../AnswerFields";
 import { MistakeHelp } from "../diagnostics/MistakeHelp";
-import { DeterminantDisplay } from "../DeterminantDisplay";
-import { LinearAlgebraDisplay } from "../LinearAlgebraDisplay";
-import { MatrixDisplay } from "../MatrixDisplay";
+import { TaskVisuals } from "../TaskVisuals";
+import { MathNotation, TaskNotation } from "../learning/MathNotation";
+import { legacyScratchpad, paperCopy } from "../learning/paperFirst";
+import { reserveNativeTasks } from "../learning/evidence/nativePractice";
 import { describeInput } from "../answers";
 import { getAnswerSpec, type CategoryId } from "../exercises";
 import { difficultyConfig } from "../difficulty";
@@ -14,8 +15,6 @@ import { localizeTask } from "../locales/catalog";
 import { useLocale } from "../locales/LocaleProvider";
 import { Scratchpad } from "../scratchpad/Scratchpad";
 import { FinalAnswer, SolutionPanel } from "../solutions/SolutionPanel";
-import { isUniversityTask } from "../university/catalog";
-import { isLinearAlgebraProblem } from "../university/schema";
 import { examCopy } from "./copy";
 import { ExamQuestionNavigation } from "./ExamQuestionNavigation";
 import { clearExamHistory, loadExamHistory, reportForExam,
@@ -36,23 +35,18 @@ function ExamQuestion({ task }: { task: GeneratedTask }) {
   const a = copy.app;
   return <>
     <div className={`question${"university" in task ? " university-question" : ""}`}
-      data-template-id={task.templateId} data-difficulty={task.difficulty}
+      data-template-id={task.templateId} data-difficulty={task.difficulty} data-statement={task.question}
       aria-label={`${a.problem}: ${task.question}`}>
-      {task.question}
+      <TaskNotation text={task.question} />
     </div>
-    {isUniversityTask(task) && task.university.kind === "determinant" &&
-      <DeterminantDisplay matrix={task.university.matrix} locale={locale} />}
-    {isUniversityTask(task) && isLinearAlgebraProblem(task.university) &&
-      <LinearAlgebraDisplay problem={task.university} />}
-    {"matrices" in task && task.matrices && <div className="given-matrices">
-      {task.matrices.map((matrix) => <MatrixDisplay key={matrix.label} {...matrix} />)}
-    </div>}
+    <TaskVisuals task={task} locale={locale} />
   </>;
 }
 
 export function ExamMode({ onLockedChange }: { onLockedChange: (locked: boolean) => void }) {
   const { locale, copy, difficultyLabels } = useLocale();
   const c = examCopy[locale];
+  const paper = paperCopy[locale];
   const categoryOptions = [...copy.categories, ...copy.studyCategories]
     .filter((category) => taskPool(category.id, "easy").length ||
       difficultyConfig.some(({ id }) => taskPool(category.id, id).length));
@@ -60,6 +54,8 @@ export function ExamMode({ onLockedChange }: { onLockedChange: (locked: boolean)
   const [familyQuery, setFamilyQuery] = useState("");
   const [exam, setExam] = useState<ExamState | null>(null);
   const examRef = useRef<ExamState | null>(null);
+  const startingRef = useRef(false);
+  const [reservation, setReservation] = useState<"starting" | "offline" | "blocked">();
   const [now, setNow] = useState(Date.now());
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -113,13 +109,22 @@ export function ExamMode({ onLockedChange }: { onLockedChange: (locked: boolean)
     else if (exam) document.getElementById("exam-question-title")?.focus();
   }, [exam?.id, exam?.index, exam?.submittedAt]);
 
-  function begin() {
-    if (error) return;
+  async function begin() {
+    if (error || startingRef.current) return;
+    startingRef.current = true;
+    setReservation("starting");
+    onLockedChange(true);
     const clock = Date.now();
-    const next = startExam(config, clock ^ Math.floor(Math.random() * 0x7fffffff), clock, crypto.randomUUID());
+    const planned = startExam(config, clock ^ Math.floor(Math.random() * 0x7fffffff), clock, crypto.randomUUID());
+    const reserved = await reserveNativeTasks("exam", planned.tasks);
+    startingRef.current = false;
+    setReservation(reserved.kind === "ready" ? undefined : reserved.kind);
+    if (reserved.kind === "blocked") { onLockedChange(false); return; }
+    const startedAt = Date.now();
+    const next = { ...planned, startedAt, deadline: config.minutes ? startedAt + config.minutes * 60_000 : null };
     examRef.current = next;
     setExam(next);
-    setNow(clock);
+    setNow(startedAt);
     setConfirmSubmit(false);
     onLockedChange(true);
   }
@@ -209,7 +214,9 @@ export function ExamMode({ onLockedChange }: { onLockedChange: (locked: boolean)
           : error === "unavailable" ? c.errorUnavailable : c.errorCapacity}</p>}
         <p className="input-help">{c.refreshWarning}</p>
         <p className="input-help">{c.unofficial}</p>
-        <button type="button" className="primary-button" disabled={!!error} onClick={begin}>{c.start}</button>
+        {reservation === "starting" && <p role="status">{paper.loading}</p>}
+        {reservation === "blocked" && <p role="status">{paper.blocked}</p>}
+        <button type="button" className="primary-button" disabled={!!error || reservation === "starting"} onClick={() => void begin()}>{c.start}</button>
       </div>
       <div className="exam-history"><h3>{c.history}</h3>
         {history.issue && <p className="storage-notice" role="status">
@@ -242,11 +249,13 @@ export function ExamMode({ onLockedChange }: { onLockedChange: (locked: boolean)
       <div className="exercise-panel">
         <h3 id="exam-question-title" tabIndex={-1}>{task.title}</h3>
         <ExamQuestion task={task} />
-        <Scratchpad key={exam.id} run={1} active idPrefix="exam-" />
+        {legacyScratchpad && <Scratchpad key={exam.id} run={1} active idPrefix="exam-" />}
         <div className="exam-answer"><AnswerFields spec={getAnswerSpec(task)} value={exam.answers[exam.index]}
           showSubmit={false} idPrefix="exam-" fractionInput={task.category === "fractions" || "startingHint" in task}
           onChange={(answer) => commit(editExamAnswer(examRef.current!, answer, Date.now()))} />
           <p id="exam-answer-help" className="input-help">{c.saved}</p></div>
+        {!legacyScratchpad && <p className="input-help paper-work">{paper.work}</p>}
+        {reservation === "offline" && <p role="status" className="input-help">{paper.offline}</p>}
         <p className="input-help">{c.noHints}</p>
         <div className="exam-actions">
           <button type="button" disabled={exam.index === 0}
@@ -284,9 +293,9 @@ export function ExamMode({ onLockedChange }: { onLockedChange: (locked: boolean)
           <ExamQuestion task={item} />
           <p><strong>{c.ownAnswer}:</strong> {own}</p>
           <p><strong>{outcomeText[entry.outcome]}</strong></p>
-          <div><strong>{c.correctAnswer}:</strong> <FinalAnswer answer={answer} /></div>
+          <div><strong>{c.correctAnswer}:</strong> <FinalAnswer answer={answer} notation={text => <MathNotation text={text} />} /></div>
           {entry.outcome === "incorrect" && <MistakeHelp task={item} answer={entry.answer} />}
-          <SolutionPanel task={item} inSession={false} onReveal={() => {}} />
+          <SolutionPanel task={item} inSession={false} notation={text => <MathNotation text={text} />} onReveal={() => {}} />
         </li>;
       })}</ol>
       <button type="button" className="primary-button" onClick={() => {

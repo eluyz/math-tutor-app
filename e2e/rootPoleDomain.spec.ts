@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { shownFraction } from "./helpers/functions";
 import { compare } from "../src/university/realSets";
@@ -26,7 +27,7 @@ for (const width of [375, 1280]) for (const en of [false, true]) {
       : /Dziedzina pierwiastka podzielonego przez funkcję liniową/ }).click();
     const question = page.locator(".question");
     await expect(question).toHaveAttribute("data-template-id", "function-radical-over-linear-domain");
-    const displayed = await question.innerText();
+    const displayed = await notationSource(question);
     expect(displayed).toContain("√");
     const terms = [...displayed.matchAll(/x\s*−\s*\(([^()]*)\)/g)].map(m => shownFraction(m[1]));
     expect(terms, "One radical boundary and exactly one denominator pole in the rendered formula").toHaveLength(2);

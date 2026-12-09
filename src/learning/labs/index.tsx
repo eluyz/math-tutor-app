@@ -1,3 +1,4 @@
+import { MathNotation } from "../MathNotation";
 import { useId, useState, type ReactNode } from "react";
 import type { Locale } from "../../locales/types";
 import type { LabPresetId } from "../contracts";
@@ -53,7 +54,7 @@ export function SequenceLab({ locale }: Props) {
         <circle className="mt-lab-halo" cx={X(n)} cy={Y(s.term)} r="6" /><circle className="mt-lab-point" cx={X(n)} cy={Y(s.term)} r="3" /></>}
     </Plot>
     <p className="mt-lab-legend">{t("Punkty: wyrazy. Okrąg: wybrany wyraz. Linia przerywana: granica y = 2.", "Dots: terms. Ring: selected term. Dashed line: limit y = 2.")}</p>
-    <Readings items={[["n", f(n)], ["aₙ", "≈ " + f(s.term)], [t("Granica", "Limit"), "2"], [t("Odległość", "Distance"), "1/" + n + " ≈ " + f(s.distance)]]} />
+    <Readings items={[["n", f(n)], ["aₙ", "≈ " + f(s.term)], [t("Granica", "Limit"), "2"], [t("Odległość", "Distance"), <><MathNotation text={`1/${n}`} />{" ≈ " + f(s.distance)}</>]]} />
   </Frame>;
 }
 

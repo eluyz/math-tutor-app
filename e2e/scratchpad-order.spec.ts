@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 for (const width of [375, 768, 1280])
-  test(`P0 ${width}px: rzeczywista kolejność Expand → Hide, PL/EN, fokus i historia`, async ({ page }) => {
+  test(`P0 ${width}px: rzeczywista kolejność Expand → Hide, PL/EN, fokus i historia`, { tag: "@legacy-pad" }, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();

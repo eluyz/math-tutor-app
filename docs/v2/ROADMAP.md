@@ -21,4 +21,4 @@ The first engineering dependency is 002. Educational copy and the lab design can
 
 ## Current integration
 
-MT-V2-INT-03 connects the existing mathematical catalog and native Statistics routes, adds the two linear-algebra labs and four function, calculus and statistics labs and integrates MT-V2-009. The new reference routes share the existing runner and answer engine. Continue with 010 for explicit practice/exam adapters and the separate decisions governing assessment scope.
+MT-V2-INT-03 connected the mathematical catalogue and native Statistics routes, integrated nine labs and added the MT-V2-009 dashboard. MT-V2-010 joins native mathematics practice and exams to the same exposure ledger. It records result evidence for the existing linear sequence pilot only, and exam exposure does not affect scores or review schedules. MT-V2-011 uses paper for any new practice or exam at the default build and keeps a separate rollback build. MT-V2-012 owns the [private owner walkthrough and decision](PILOT_ACCEPTANCE.md).

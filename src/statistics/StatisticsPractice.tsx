@@ -21,6 +21,8 @@ import { createFrequencyPracticeTask, assessFrequencyResponse } from "./frequenc
 import { frequencyCopy } from "./st106Copy";
 import { FrequencyTable } from "./FrequencyTable";
 import { StatisticsChoices } from "./StatisticsChoices";
+import { MathNotation, TaskNotation } from "../learning/MathNotation";
+import { paperCopy } from "../learning/paperFirst";
 
 type Assessment = "correct" | "incorrect" | "empty" | "invalid";
 const questionTableId = "statistics-question-table";
@@ -137,7 +139,7 @@ export function StatisticsPractice({locale, onDraftChange, topic}: {locale: Loca
         {task && teaching ? <div className="exercise-panel statistics-task-panel">
           <div className="panel-top"><span>{locale==="pl"?"ĆWICZENIE":"EXERCISE"} · {difficultyConfig.find(level=>level.id===difficulty)?.labels[locale].toUpperCase()}</span><span aria-hidden="true">∑</span></div>
           <h3 id="statistics-exercise-title">{titles[task.lesson]}</h3>
-          <p id="statistics-question" className="question university-question" data-lesson={task.lesson} data-seed={seed} data-difficulty={difficulty} data-exercise-id={"id" in task?task.id:undefined}>{teaching.prompt}</p>
+          <p id="statistics-question" className="question university-question" data-statement={teaching.prompt} data-lesson={task.lesson} data-seed={seed} data-difficulty={difficulty} data-exercise-id={"id" in task?task.id:undefined}><TaskNotation text={teaching.prompt} /></p>
           {questionTable && <FrequencyTable table={questionTable} id={questionTableId} describedBy="statistics-question" />}
           <form onSubmit={submit} noValidate>
             {choices ? <>
@@ -158,10 +160,11 @@ export function StatisticsPractice({locale, onDraftChange, topic}: {locale: Loca
             </div>
             </>}
           </form>
+          <p className="input-help paper-work">{paperCopy[locale].work}</p>
           <div id="statistics-feedback" role="status" aria-live="polite" aria-atomic="true">
             {assessment && <div className={`feedback ${assessment==="empty"?"invalid":assessment}`}>
-              <p>{teaching.feedback[assessment]}</p>
-              {assessment==="correct" && "answer" in task && <strong>{formatRational(task.answer)}</strong>}
+              <p><MathNotation text={teaching.feedback[assessment]} /></p>
+              {assessment==="correct" && "answer" in task && <strong><MathNotation text={formatRational(task.answer)} /></strong>}
             </div>}
           </div>
           <div className="hint-actions">
@@ -169,17 +172,17 @@ export function StatisticsPractice({locale, onDraftChange, topic}: {locale: Loca
               onClick={()=>setHints(current=>Math.min(2,current+1))}>{hints===0?c.hint1:hints===1?c.hint2:c.hintsDone}</button>
             <button type="button" aria-controls="statistics-solution" aria-expanded={solution} onClick={()=>setSolution(current=>!current)}>{solution?c.hide:c.show}</button>
           </div>
-          <div id="statistics-hints">{teaching.hints.slice(0,hints).map((hint,index)=><p className="learning-hint" key={index}>{hint}</p>)}</div>
+          <div id="statistics-hints">{teaching.hints.slice(0,hints).map((hint,index)=><p className="learning-hint" key={index}><MathNotation text={hint} /></p>)}</div>
           <div id="statistics-solution" hidden={!solution}>
             {solution && <section className="solution-panel" aria-label={c.solution}>
               <h3>{c.solution}</h3>
               {solutionTable && <FrequencyTable table={solutionTable} />}
               <ol>{teaching.steps.map((step,index)=><li key={index}>
                 <h4>{step.title}</h4>
-                <p className="solution-calculation">{step.calculation}</p>
-                <p className="solution-step-explanation">{step.explanation}</p>
+                <p className="solution-calculation" data-notation={step.calculation}><MathNotation text={step.calculation} /></p>
+                <p className="solution-step-explanation"><MathNotation text={step.explanation} /></p>
               </li>)}</ol>
-              <p className="solution-answer">{teaching.conclusion}</p>
+              <p className="solution-answer"><MathNotation text={teaching.conclusion} /></p>
             </section>}
           </div>
           <button className="next-button" type="button" onClick={()=>{if(!canReplaceTask()) return; setSeed(current=>nextStatisticsSeed(current));reset();}}>{c.next}</button>

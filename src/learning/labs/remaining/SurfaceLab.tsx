@@ -1,3 +1,4 @@
+import { MathNotation } from "../../MathNotation";
 import { useState } from "react";
 import { formatRational } from "../../../answers";
 import { surfaceAt,contours,num,type Surface } from "./model";
@@ -45,7 +46,7 @@ export function SurfaceLab({locale}:LabProps){
         <p className="mt-lab-legend">{t("Zielona linia: warstwica. Linie przerywane: przekroje przez wybrany punkt. Kwadrat: początek. Okno warstwic: [−2; 2]².","Green line: contour. Dashed lines: slices through the selected point. Square: origin. Contour window: [−2; 2]².")}</p>
         {!curves.length&&<p role="status">{t("Brak punktów na tym poziomie w oknie warstwic.","No points at this level in the contour window.")}</p>}
       </div>
-      <Readings items={[["f(x₀,y₀)",formatRational(m.value)],["∇f(x₀,y₀)",`(${m.gradient.map(formatRational).join("; ")})`],[t("Punkt stacjonarny?","Stationary point?"),m.stationary?t("Tak","Yes"):t("Nie","No")],["H",`[[${2*m.a}, 0], [0, ${2*m.c}]]`],["det H",formatRational(m.det)],[t("Klasyfikacja (0; 0)","Classification of (0; 0)"),name]]}/>
+      <Readings items={[["f(x₀,y₀)",<MathNotation text={formatRational(m.value)} />],["∇f(x₀,y₀)",<MathNotation text={`(${m.gradient.map(formatRational).join("; ")})`} />],[t("Punkt stacjonarny?","Stationary point?"),m.stationary?t("Tak","Yes"):t("Nie","No")],["H",<MathNotation text={`[[${2*m.a}, 0], [0, ${2*m.c}]]`} />],["det H",formatRational(m.det)],[t("Klasyfikacja (0; 0)","Classification of (0; 0)"),name]]}/>
     </div>
     <div className="mt-remaining-slices">{slice("x")}{slice("y")}</div>
     <p className="mt-lab-legend">{t("Przekroje mają tę samą skalę pionową. Wyróżnione punkty przedstawiają tę samą wartość f(x₀,y₀).","Both slices share the same vertical scale. Highlighted points represent the same value f(x₀,y₀).")}</p>

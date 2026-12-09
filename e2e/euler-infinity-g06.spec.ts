@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -40,7 +41,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
     await expect(page.locator(".question")).toHaveAttribute("data-template-id", familyId);
     await expect(page.locator(".question")).toHaveAttribute("data-difficulty", "hard");
 
-    const question = await page.locator(".question").innerText();
+    const question = await notationSource(page.locator(".question"));
     expect(question).toContain("x→+∞");
     const match = taskPool("function-limits", "hard")
       .filter(item => item.templateId === familyId)

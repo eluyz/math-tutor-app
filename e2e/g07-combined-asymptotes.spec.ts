@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -18,7 +19,7 @@ for(const width of [375,1280])for(const locale of ["pl","en"] as const){
   await results.filter({hasText:locale==="pl"?"Wszystkie asymptoty funkcji wymiernej":"All asymptotes of a rational function"}).click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id",id);
   await expect(page.locator(".question")).toHaveAttribute("data-difficulty","hard");
-  const question=await page.locator(".question").innerText();
+  const question=await notationSource(page.locator(".question"));
   const task=taskPool("function-limits","hard").filter(t=>t.templateId===id).map(t=>localizeTask(t,locale)).find(t=>t.question===question);
   expect(task).toBeDefined();
   const spec=getAnswerSpec(task!);

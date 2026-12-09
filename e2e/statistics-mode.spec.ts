@@ -1,3 +1,4 @@
+import { expectNotationSources, notationSource, notationSources } from "./helpers/notation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { HISTORY_KEY } from "../src/progress/model";
 import { numeric } from "./helpers/arithmetic";
@@ -148,7 +149,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
           await expect(table.getByRole("columnheader")).toHaveText([...c.columns]);
           await expect(table.getByRole("rowheader")).toHaveText(expected.order.map(String));
           await expect(table.getByRole("cell")).toHaveText(expected.frequencies.map(String));
-          await expect(panel.locator(".solution-calculation")).toHaveText([
+          await expectNotationSources(panel.locator(".solution-calculation"), [
             `n = ${expected.values.length}`,
             `fₘₐₓ = ${expected.maximum}`,
             expected.modes.length ? answer : "∅",
@@ -206,7 +207,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
       await button(panel, c.secondHint).click();
       await expect(panel.locator(".learning-hint")).toHaveCount(2);
       await button(panel, c.show).click();
-      const steps = await panel.locator(".solution-calculation").allTextContents();
+      const steps = await notationSources(panel.locator(".solution-calculation"));
       const noMode = panel.getByRole("radio", { name: c.noMode, exact: true });
       await expect(noMode).toHaveValue("no-mode");
       await button(page, c.switchLocale).click();
@@ -221,7 +222,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
       await expect(panel.getByRole("radio", { name: other.noMode, exact: true })).toHaveValue("no-mode");
       await expect(panel.locator(".learning-hint")).toHaveCount(2);
       await expect(panel.getByRole("table", { name: other.caption })).toBeVisible();
-      await expect(panel.locator(".solution-calculation")).toHaveText(steps);
+      await expectNotationSources(panel.locator(".solution-calculation"), steps);
 
       for (const target of [
         button(panel, other.next), panel.locator("[data-level=medium]"),
@@ -290,7 +291,7 @@ for (const width of [375, 1280]) for (const locale of ["pl", "en"] as const) {
     test("keeps existing Statistics lessons, Mathematics history and exam navigation working", async ({ page }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie|Multiplication first/ }).click();
       await button(page, c.session).click();
-      const answer = numeric(await page.locator(".practice .question").innerText());
+      const answer = numeric(await notationSource(page.locator(".practice .question")));
       await page.locator("#answer").fill(`${answer.numerator}/${answer.denominator}`);
       await button(page, c.check).click();
       await expect(page.locator(".practice .feedback")).toHaveClass(/\bcorrect\b/);

@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -26,7 +27,7 @@ test("MT-EDU-017 "+width+" "+level+" "+(en?"EN":"PL"),async({page})=>{
   await expect(choice).toHaveCount(1);
   await choice.click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id",family.id);
-  const rendered=await page.locator(".question").innerText();
+  const rendered=await notationSource(page.locator(".question"));
   const task=taskPool("integrals",level).filter(t=>t.templateId===family.id).map(t=>localizeTask(t,en?"en":"pl")).find(t=>t.question===rendered);
   expect(task).toBeDefined();
   const spec=getAnswerSpec(task!);

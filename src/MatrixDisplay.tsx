@@ -1,6 +1,7 @@
 import { useLocale } from "./locales/LocaleProvider";
 import { formatRational } from "./answers";
 import type { Matrix } from "./matrices";
+import { MathNotation } from "./learning/MathNotation";
 
 export function MatrixDisplay({
   label,
@@ -33,7 +34,9 @@ export function MatrixDisplay({
               {c.row} {i + 1}
             </th>
             {row.map((value, j) => (
-              <td key={j}>{formatRational(value)}</td>
+              <td key={j} data-math-value={formatRational(value)}>
+                {value.denominator === 1n ? formatRational(value) : <MathNotation text={formatRational(value)} />}
+              </td>
             ))}
           </tr>
         ))}

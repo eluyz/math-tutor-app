@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
 import {fractionText} from "./helpers/systems";
@@ -62,25 +63,25 @@ for(const width of [375,1280])for(const en of [false,true])
   await btn(page,en?"Medium":"Średni").click();
   await page.getByRole("button",{name:en?/Radical ratios and dominant powers/:/Ilorazy pierwiastków i najwyższe potęgi/}).click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id","sequence-radical-ratio");
-  await checkLimit(page,rootExpected(await page.locator(".question").innerText()));
+  await checkLimit(page,rootExpected(await notationSource(page.locator(".question"))));
   await btn(page,en?"Show solution":"Pokaż rozwiązanie").click();
   await btn(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-  await expect(page.locator(".solution-panel")).toContainText("√");
+  await expectNotationReading(page.locator(".solution-panel"), "√");
 
   await page.getByRole("button",{name:en?/Exponential ratios and growth comparison/:/Ilorazy potęg i porównanie wzrostu/}).click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id","sequence-exponential-ratio");
-  await checkLimit(page,exponentialExpected(await page.locator(".question").innerText()));
+  await checkLimit(page,exponentialExpected(await notationSource(page.locator(".question"))));
 
   await page.getByRole("button",{name:en?/Euler limits — shifts and products/:/Granica Eulera — przesunięcia i iloczyny/}).click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id","sequence-euler-product");
-  const exponent=eulerExponent(await page.locator(".question").innerText());
+  const exponent=eulerExponent(await notationSource(page.locator(".question")));
   if(exponent.numerator===0n)await page.locator("#answer").fill("1");
   else await page.locator("#answer").selectOption(`exp:${fractionText(exponent).includes("/")?fractionText(exponent):fractionText(exponent)+"/1"}`);
   await btn(page,en?"Check":"Sprawdź").click();
   await expect(page.locator(".feedback")).toHaveClass("feedback correct");
   await btn(page,en?"Show solution":"Pokaż rozwiązanie").click();
   await btn(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-  await expect(page.locator(".solution-panel")).toContainText("ln L");
+  await expectNotationReading(page.locator(".solution-panel"), "ln L");
 
   if(en)expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);

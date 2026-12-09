@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { expectOnlyProgressStorage } from "./helpers/progress";
 
@@ -24,7 +25,7 @@ async function completeSession(page: Page, outcomes: Outcome[], stressRetries = 
   expect(outcomes).toHaveLength(10);
   for (const [index, outcome] of outcomes.entries()) {
     await expect(page.locator(".session-progress")).toHaveText(`Sesja: zadanie ${index + 1} z 10`);
-    const right = solveOrder(await page.locator(".question").innerText());
+    const right = solveOrder(await notationSource(page.locator(".question")));
     if (stressRetries && index === 0) {
       for (const invalid of ["", "abc", "1/0"]) {
         await submit(page, invalid);
@@ -156,9 +157,9 @@ for (const { name, viewport } of [
       await expect(page.getByRole("region", { name: "Sesja zakończona!" })).toHaveCount(0);
       await expect(page.locator(".session-progress")).toHaveCount(0);
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();
-      const question = await page.locator(".question").innerText();
+      const question = await notationSource(page.locator(".question"));
       await page.getByRole("button", { name: "Nowy przykład" }).click();
-      await expect(page.locator(".question")).not.toHaveText(question);
+      await expect(page.locator(".question")).not.toHaveAttribute("data-statement", question);
       await expect(page.locator(".question")).toHaveAttribute("data-template-id", "order-add-product");
       await expect(page.locator(".question")).toHaveAttribute("data-difficulty", "hard");
     });

@@ -1,3 +1,4 @@
+import { notationReading, notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
 import {fractionText} from "./helpers/systems";
@@ -36,7 +37,7 @@ test("MT-EDU-020 P1A "+width+"px "+(en?"EN":"PL"),async({page})=>{
  const powerName=en?"Limit: polynomial times exponential":"Granica: wielomian razy potęga wykładnicza";
  await page.locator("button.exercise-item").filter({hasText:powerName}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","sequence-power-exponential");
- const answer=limitFromDisplay(await page.locator(".question").innerText());
+ const answer=limitFromDisplay(await notationSource(page.locator(".question")));
  await btn(page,en?"Check":"Sprawdź").click();
  await expect(page.locator(".feedback")).toHaveClass("feedback invalid");
  await page.locator("#answer").selectOption(answer.kind==="finite"?"positive-infinity":"finite");
@@ -47,13 +48,13 @@ test("MT-EDU-020 P1A "+width+"px "+(en?"EN":"PL"),async({page})=>{
  if(answer.kind==="finite")await page.locator("#limit-value").fill(fractionText(answer.value));
  await btn(page,en?"Check":"Sprawdź").click();
  if(await page.locator(".feedback").getAttribute("class")!=="feedback correct"){
-   const actualQuestion=await page.locator(".question").innerText();
+   const actualQuestion=await notationSource(page.locator(".question"));
    const feedback=await page.locator(".feedback").innerText();
    const inputClass=await page.locator("#answer").inputValue();
    const inputValue=inputClass==="finite"?await page.locator("#limit-value").inputValue():"";
    await btn(page,en?"Show solution":"Pokaż rozwiązanie").click();
    await btn(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
-   const solution=await page.locator(".solution-panel").innerText();
+   const solution=await notationReading(page.locator(".solution-panel"));
    throw Error(JSON.stringify({actualQuestion,expected:answer,inputClass,inputValue,feedback,solution}));
  }
  await expect(page.locator(".feedback")).toHaveClass("feedback correct");
@@ -64,7 +65,7 @@ test("MT-EDU-020 P1A "+width+"px "+(en?"EN":"PL"),async({page})=>{
  const monoName=en?"Sequence monotonicity and boundedness":"Monotoniczność i ograniczoność ciągu";
  await page.locator("button.exercise-item").filter({hasText:monoName}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","sequence-monotonic-bounded");
- const kind=behaviourFromDisplay(await page.locator(".question").innerText());
+ const kind=behaviourFromDisplay(await notationSource(page.locator(".question")));
  await btn(page,en?"Check":"Sprawdź").click();
  await expect(page.locator(".feedback")).toHaveClass("feedback invalid");
  await page.locator("#answer").selectOption(kind==="neither-bounded"?"increasing-bounded":"neither-bounded");

@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import {
   shownFraction,
@@ -113,7 +114,7 @@ for (const width of [375, 768, 1280])
           await expect(page.locator(".feedback")).toHaveClass(
             "feedback invalid",
           );
-          const text = await page.locator(".question").innerText(),
+          const text = await notationSource(page.locator(".question")),
             lines = text.split("\n");
           let scalar: ReturnType<typeof q> | null = null,
             values: ReturnType<typeof q>[] | null = null,

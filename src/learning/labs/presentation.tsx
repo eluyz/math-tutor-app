@@ -1,3 +1,4 @@
+import { MathNotation } from "../MathNotation";
 import { useId, type ReactNode } from "react";
 import type { Locale } from "../../locales/types";
 import "./labs.css";
@@ -11,13 +12,13 @@ export type FrameProps = {
 export function Frame({ locale, title, formula, prediction, explanation, question, answer, children, className }: FrameProps) {
   const titleId = useId();
   return <section className={className ? `mt-lab ${className}` : "mt-lab"} lang={locale} aria-labelledby={titleId}>
-    <h2 id={titleId}>{title}</h2><p className="mt-lab-formula">{formula}</p>
-    <p>{prediction}</p>{children}
-    <p>{explanation}</p>
+    <h2 id={titleId}>{title}</h2><p className="mt-lab-formula">{typeof formula === "string" ? <MathNotation text={formula} /> : formula}</p>
+    <p><MathNotation text={prediction} /></p>{children}
+    <p><MathNotation text={explanation} /></p>
     <div className="mt-lab-check">
       <h3>{pick(locale, "Sprawdź zrozumienie", "Check your understanding")}</h3>
-      <p>{question}</p>
-      <details><summary>{pick(locale, "Pokaż wyjaśnienie", "Show explanation")}</summary><p>{answer}</p></details>
+      <p><MathNotation text={question} /></p>
+      <details><summary>{pick(locale, "Pokaż wyjaśnienie", "Show explanation")}</summary><p><MathNotation text={answer} /></p></details>
     </div>
   </section>;
 }

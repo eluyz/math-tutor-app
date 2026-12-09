@@ -1,3 +1,4 @@
+import { MathNotation } from "../../MathNotation";
 import { useState } from "react";
 import { formatRational } from "../../../answers";
 import { functionAt,num } from "./model";
@@ -36,7 +37,7 @@ export function FunctionLab({locale}:LabProps){
         </Plot>
         <p className="mt-lab-legend">{t("Puste kółko: wykluczony koniec. Kwadrat: osiągany wierzchołek. Wyróżniony punkt: f(x).","Open circle: excluded endpoint. Square: attained vertex. Highlighted point: f(x).")}</p>
       </div>
-      <Readings items={[[t("Dziedzina","Domain"),open?"(−2; 2]":"[−2; 2]"],[t("Zbiór wartości","Range"),(m.minIncluded?"[":"(")+m.min+"; "+m.max+(m.maxIncluded?"]":")")],["f(x)",formatRational(m.value)],[t("Wierzchołek paraboli","Parabola vertex"),`(${h}; ${k})`],[t("Kres dolny / górny","Infimum / supremum"),`${m.min} / ${m.max}`]]}/>
+      <Readings items={[[t("Dziedzina","Domain"),open?"(−2; 2]":"[−2; 2]"],[t("Zbiór wartości","Range"),(m.minIncluded?"[":"(")+m.min+"; "+m.max+(m.maxIncluded?"]":")")],["f(x)",<MathNotation text={formatRational(m.value)} />],[t("Wierzchołek paraboli","Parabola vertex"),`(${h}; ${k})`],[t("Kres dolny / górny","Infimum / supremum"),`${m.min} / ${m.max}`]]}/>
     </div>
   </Frame>;
 }

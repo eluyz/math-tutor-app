@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
 import {fractionText} from "./helpers/systems";
@@ -16,7 +17,7 @@ test("#151 G05 double-radical infinity UI witness "+width+"px "+(en?"EN":"PL"),a
  await button(page,en?"Advanced":"Zaawansowany").click();
  await page.getByRole("button",{name:en?/Conjugating radical limits at/:/Sprzężenie pierwiastków przy/}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","limit-root-infinity-conjugates");
- const text=await page.locator(".question").innerText();
+ const text=await notationSource(page.locator(".question"));
  const expression=text.split("\n")[1];
  const n=[...expression.matchAll(/\(([-−]?\d+(?:\/\d+)?)\)/g)].map(x=>shownFraction(x[1]));
  const direction=text.includes("x→−∞")?-1:1;

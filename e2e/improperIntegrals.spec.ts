@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -21,7 +22,7 @@ test("MT-EDU-021 P2B "+width+"px "+(en?"EN":"PL")+": improper integrals",async({
  for(const item of cases){
   await page.locator("button.exercise-item").filter({hasText:item[en?"en":"pl"]}).click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id",item.id);
-  const question=await page.locator(".question").innerText();
+  const question=await notationSource(page.locator(".question"));
   const task=taskPool("integrals","hard")
     .filter(x=>x.templateId===item.id)
     .map(x=>localizeTask(x,en?"en":"pl"))

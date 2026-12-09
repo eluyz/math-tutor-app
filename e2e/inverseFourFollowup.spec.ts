@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {a,m,d,q,s,laplace} from "../src/university/audit";
 import {shownFraction} from "./helpers/functions";
@@ -17,7 +18,7 @@ const cofactorInverse=(A:M):M=>{
 async function given(page:Page,index:number):Promise<M>{
   const table=page.locator(".linear-algebra-matrices .given-matrix").nth(index);
   return Promise.all((await table.locator("tbody tr").all()).map(async row=>
-    (await row.locator("td").allTextContents()).map(shownFraction)));
+    (await notationCells(row.locator("td"))).map(shownFraction)));
 }
 async function fill(page:Page,X:M){
   for(let i=0;i<X.length;i++)for(let j=0;j<X[i].length;j++)

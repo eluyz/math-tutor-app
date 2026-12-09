@@ -24,9 +24,10 @@ try{
     assert.equal(await reading(lim,"Granica obustronna").innerText(),"Nie istnieje");
     await lim.getByRole("combobox").nth(1).selectOption("right");
     await lim.getByRole("combobox").nth(2).selectOption("0.0625");
-    assert.equal(await reading(lim,"f(x)").innerText(),"49/16");
+    assert.equal(await reading(lim,"f(x)").getByRole("math", { name: "49/16", exact: true }).locator("mfrac").count(), 1);
     await surface.getByRole("combobox").selectOption("saddle");
     assert.equal(await reading(surface,"det H").innerText(),"−4");
+    assert.equal(await reading(surface,"H").locator("mtable mtr").count(), 2);
     const level=surface.getByRole("slider").nth(2);await level.focus();await page.keyboard.press("Home");
     assert.equal(await level.inputValue(),"-4");
     await surface.getByRole("combobox").selectOption("bowl");

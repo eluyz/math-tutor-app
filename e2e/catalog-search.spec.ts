@@ -156,7 +156,7 @@ test("MT-UX-001: search cannot change an active session and does not overwrite c
   expect(await page.evaluate((key) => localStorage.getItem(key), HISTORY_KEY)).toBe(before);
 });
 
-test("MT-UX-001: searching preserves scratchpad notes and native Undo/Redo with auto-clear off", async ({ page }) => {
+test("MT-UX-001: searching preserves scratchpad notes and native Undo/Redo with auto-clear off", { tag: "@legacy-pad" }, async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();

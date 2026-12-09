@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { numeric } from "./helpers/arithmetic";
 import { confirmTaskReplacement } from "./helpers/navigation";
@@ -17,7 +18,7 @@ async function chooseReplacement(page: Page, accept: boolean) {
 }
 
 for (const {width, en} of [{width:375,en:false},{width:1280,en:true}]) {
-  test(`Next preserves an unchecked session answer until explicit consent ${width}px ${en?'EN':'PL'}`, async ({page}) => {
+  test(`Next preserves an unchecked session answer until explicit consent ${width}px ${en?'EN':'PL'}`, { tag: "@legacy-pad" }, async ({page}) => {
     await page.setViewportSize({width,height:900});
     await page.goto("/");
     const button = (name:string) => page.getByRole("button",{name,exact:true});
@@ -30,7 +31,7 @@ for (const {width, en} of [{width:375,en:false},{width:1280,en:true}]) {
     const notes = page.locator("#scratchpad-text");
     await notes.fill("Keep my calculation");
     const run = await question.getAttribute("data-exercise-run");
-    const text = await question.innerText();
+    const text = await notationSource(question);
     const storage = () => page.evaluate(() => ({local:{...localStorage},session:{...sessionStorage}}));
     const before = await storage();
     await chooseReplacement(page,false);
@@ -53,14 +54,14 @@ for (const {width, en} of [{width:375,en:false},{width:1280,en:true}]) {
     expect(history.sessions[0].entries.every((entry:{outcome:string})=>entry.outcome==='skipped')).toBe(true);
   });
 
-  test(`Next protects auto-clear notes after a correct free-practice answer ${width}px ${en?'EN':'PL'}`, async ({page}) => {
+  test(`Next protects auto-clear notes after a correct free-practice answer ${width}px ${en?'EN':'PL'}`, { tag: "@legacy-pad" }, async ({page}) => {
     await page.setViewportSize({width,height:900});
     await page.goto("/");
     const button = (name:string) => page.getByRole("button",{name,exact:true});
     if (en) await button("English").click();
     await button(en?"Start practice":"Rozpocznij ćwiczenie").click();
     const question=page.locator(".question"), answer=page.locator("#answer");
-    const expected=numeric(await question.innerText());
+    const expected=numeric(await notationSource(question));
     await answer.fill(`${expected.numerator}/${expected.denominator}`);
     await button(en?"Check":"Sprawdź").click();
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
@@ -96,7 +97,7 @@ for (const width of [1280, 375]) {
     test.use({ viewport: { width, height: 900 } });
     test.beforeEach(async ({ page }) => { await page.goto("/"); });
 
-    test("logo, progress, subjects and locale preserve an active session", async ({ page }) => {
+    test("logo, progress, subjects and locale preserve an active session", { tag: "@legacy-pad" }, async ({ page }) => {
       const workspace = page.locator(".learning-workspace:not(.statistics-practice)");
       await page.getByRole("button", { name: "Rozpocznij sesję (10 zadań)", exact: true }).click();
       await page.getByLabel("Twoja odpowiedź", { exact: true }).fill("123");
@@ -104,7 +105,7 @@ for (const width of [1280, 375]) {
       await page.getByRole("button", { name: "Pisz", exact: true }).click();
       await page.getByLabel("Notatki tekstowe").fill("Własny tok obliczeń");
       await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).click();
-      const question = await workspace.locator(".question").textContent();
+      const question = await notationSource(workspace.locator(".question"));
       const run = await workspace.locator(".question").getAttribute("data-exercise-run");
       await page.locator(".brand").click();
       await expect(page.getByLabel("Twoja odpowiedź", { exact: true })).toHaveValue("123");
@@ -117,7 +118,7 @@ for (const width of [1280, 375]) {
       await expect(workspace.locator("#answer")).toHaveValue("123");
       await expect(workspace.locator(".scratchpad textarea")).toHaveValue("Własny tok obliczeń");
       await expect(workspace.locator(".solution-panel ol > li")).toHaveCount(1);
-      await expect(workspace.locator(".question")).toHaveText(question!);
+      await expect(workspace.locator(".question")).toHaveAttribute("data-statement", question!);
       await expect(workspace.locator(".question")).toHaveAttribute("data-exercise-run", run!);
       await expect(workspace.locator(".session-progress")).toContainText("exercise 1 of 10");
       await expect(workspace.locator(".category-picker button").first()).toBeDisabled();
@@ -139,12 +140,12 @@ for (const width of [1280, 375]) {
       const stats = page.locator(".statistics-practice");
       await stats.getByLabel("Twoja odpowiedź", { exact: true }).fill("7/3");
       await stats.getByRole("button", { name: "Pokaż podpowiedź", exact: true }).click();
-      const question = await stats.locator(".question").textContent();
+      const question = await notationSource(stats.locator(".question"));
       await page.getByRole("button", { name: /Ekonometria/ }).click();
       expect(await unloadIsProtected(page)).toBe(true);
       await page.getByRole("button", { name: /Statystyka i prawdopodobieństwo/ }).click();
       await expect(stats.getByLabel("Twoja odpowiedź", { exact: true })).toHaveValue("7/3");
-      await expect(stats.locator(".question")).toHaveText(question!);
+      await expect(stats.locator(".question")).toHaveAttribute("data-statement", question!);
       await expect(stats.locator(".learning-hint")).toHaveCount(1);
       await page.getByRole("button", { name: "English", exact: true }).click();
       await expect(stats.getByLabel("Your answer", { exact: true })).toHaveValue("7/3");
@@ -177,10 +178,10 @@ test('cancel replacing a free draft and deliberately accept a new task', async (
   await page.goto('/');
   await page.getByRole('button',{name:'Rozpocznij ćwiczenie',exact:true}).click();
   const answer=page.locator('.learning-workspace #answer'); await answer.fill('123');
-  const question=await page.locator('.learning-workspace .question').textContent();
+  const question=await notationSource(page.locator('.learning-workspace .question'));
   page.once('dialog',dialog=>dialog.dismiss());
   await page.locator('.learning-workspace .difficulty-picker').getByRole('button',{name:'Średni',exact:true}).click();
-  await expect(answer).toHaveValue('123'); await expect(page.locator('.learning-workspace .question')).toHaveText(question!);
+  await expect(answer).toHaveValue('123'); await expect(page.locator('.learning-workspace .question')).toHaveAttribute("data-statement", question!);
   page.once('dialog',dialog=>dialog.accept());
   await page.locator('.learning-workspace .difficulty-picker').getByRole('button',{name:'Średni',exact:true}).click();
   await expect(answer).toHaveValue('');
@@ -200,7 +201,7 @@ test('native reload warning can be cancelled without losing the draft',async({pa
   const answer = page.locator('.learning-workspace #answer');
   await answer.fill('123');
   const run = await page.locator('.question').getAttribute('data-exercise-run');
-  const question = await page.locator('.question').innerText();
+  const question = await notationSource(page.locator('.question'));
   const marker = await page.evaluate(() => {
     const value = crypto.randomUUID();
     document.documentElement.dataset.reloadMarker = value;
@@ -217,7 +218,7 @@ test('native reload warning can be cancelled without losing the draft',async({pa
   ]);
   await expect(page.locator('html')).toHaveAttribute('data-reload-marker', marker);
   await expect(page.locator('.question')).toHaveAttribute('data-exercise-run', run!);
-  await expect(page.locator('.question')).toHaveText(question);
+  await expect(page.locator('.question')).toHaveAttribute("data-statement", question);
   await expect(answer).toHaveValue('123');
   await answer.fill('456');
   await expect(answer).toHaveValue('456');
@@ -243,7 +244,7 @@ test('explicitly accepting reload leaves the old document and clears its in-memo
   await expect(page.locator('.feedback')).toHaveClass('feedback invalid');
 });
 
-test('unsupported difficulty retains scratchpad with auto-clear disabled',async({page})=>{
+test('unsupported difficulty retains scratchpad with auto-clear disabled', { tag: "@legacy-pad" },async({page})=>{
   await page.goto('/');
   await page.getByRole('button',{name:'Matematyka na studia',exact:true}).click();
   await page.getByRole('button',{name:'Macierze',exact:true}).click();
@@ -262,14 +263,14 @@ test('unsupported difficulty retains scratchpad with auto-clear disabled',async(
 });
 
 for (const en of [false, true]) {
-  test(`cancel preserves the submitted answer; confirmed replacement validates a blank answer ${en ? "EN" : "PL"}`, async ({ page }) => {
+  test(`cancel preserves the submitted answer; confirmed replacement validates a blank answer ${en ? "EN" : "PL"}`, { tag: "@legacy-pad" }, async ({ page }) => {
     await page.goto("/");
     const button = (name: string) => page.getByRole("button", { name, exact: true });
     if (en) await button("English").click();
     await button(en ? "Start practice" : "Rozpocznij ćwiczenie").click();
     const answer = page.locator("#answer");
     const question = page.locator(".question");
-    const expected = numeric(await question.innerText());
+    const expected = numeric(await notationSource(question));
     expect(expected.denominator).toBe(1n);
     const entered = String(expected.numerator);
     await answer.fill(entered);

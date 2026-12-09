@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { parseAnswer, rational as r, addRational as add,
   subtractRational as sub, multiplyRational as mul, type Rational } from "../src/rational";
@@ -44,7 +45,7 @@ for(const width of [375,1280])for(const en of [false,true])
     await navigate(page,en,width);
     const question=page.locator(".question");
     await expect(question).toHaveAttribute("data-template-id","matrix-commutator-three");
-    const answer=expected(await question.innerText());
+    const answer=expected(await notationSource(question));
     const inputs=page.locator("form .matrix-grid input");
     await expect(inputs).toHaveCount(9);
     const check=page.getByRole("button",{name:en?"Check":"Sprawdź",exact:true});
@@ -55,7 +56,7 @@ for(const width of [375,1280])for(const en of [false,true])
     await check.click();
     await expect(page.locator(".feedback")).toHaveClass("feedback incorrect");
     await page.getByRole("button",{name:en?"Show another hint":"Pokaż kolejną podpowiedź",exact:true}).click();
-    await expect(page.locator(".learning-hint").last()).toContainText("AB−BA");
+    await expectNotationReading(page.locator(".learning-hint").last(), "AB−BA");
     await inputs.first().fill(fmt(answer[0]));
     await check.click();
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");

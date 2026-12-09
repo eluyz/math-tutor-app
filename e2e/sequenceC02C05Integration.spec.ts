@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import {test,expect} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -22,7 +23,7 @@ test(`C02/C05 ${family.id} ${width}px ${locale}: answers, solutions, layout`,asy
  await expect(button).toHaveCount(1);await button.click();
  const question=page.locator(".question");
  await expect(question).toHaveAttribute("data-template-id",family.id);
- const displayed=await question.innerText();expect(displayed).toContain("n²");
+ const displayed=await notationSource(question);expect(displayed).toContain("n²");
  const found=taskPool("sequence-limits","medium").filter(x=>x.templateId===family.id)
   .map(x=>localizeTask(x,locale)).find(x=>x.question===displayed);
  expect(found).toBeDefined();
@@ -41,7 +42,7 @@ test(`C02/C05 ${family.id} ${width}px ${locale}: answers, solutions, layout`,asy
  await checkButton.click();await expect(page.locator(".feedback")).toHaveClass("feedback correct");
  await page.getByRole("button",{name:locale==="pl"?"Pokaż rozwiązanie":"Show solution",exact:true}).click();
  await page.getByRole("button",{name:locale==="pl"?"Pokaż wszystkie kroki":"Show all steps",exact:true}).click();
- await expect(page.locator(".solution-panel")).toContainText(family.id==="sequence-euler-quadratic"?"ln(1+tₙ)/tₙ":"√(n²)");
+ await expectNotationReading(page.locator(".solution-panel"), family.id==="sequence-euler-quadratic"?"ln(1+tₙ)/tₙ":"√(n²)");
  if(locale==="en")expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
  expect(errors).toEqual([]);

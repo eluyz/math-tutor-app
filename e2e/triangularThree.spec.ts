@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -22,7 +23,7 @@ test("MT-EDU-026 P2H-B "+width+"px "+(en?"EN":"PL")+" "+level,async({page})=>{
   const item=page.locator("button.exercise-item").filter({hasText:en?fam.en:fam.pl});
   await expect(item).toHaveCount(1);await item.click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id",fam.id);
-  const q=await page.locator(".question").innerText();
+  const q=await notationSource(page.locator(".question"));
   const task=taskPool("matrices",level).filter(x=>x.templateId===fam.id)
     .map(x=>localizeTask(x,en?"en":"pl")).find(x=>x.question===q);
   expect(task).toBeDefined();

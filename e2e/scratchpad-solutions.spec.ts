@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { expect, test, type Page, type Locator } from "@playwright/test";
 import { expectOnlyProgressStorage } from "./helpers/progress";
 
@@ -20,13 +21,15 @@ for (const { name, viewport } of [
 ]) test.describe(`MT-EDU-002A — ${name}`, () => {
   test.use({ viewport, hasTouch: name !== "desktop" }); test.setTimeout(60_000);
   const external = new WeakMap<Page, string[]>();
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async ({ page }, info) => {
     const requests: string[] = []; external.set(page, requests);
     page.on("request", (request) => { if (!["127.0.0.1", "localhost"].includes(new URL(request.url()).hostname)) requests.push(request.url()); });
     await page.addInitScript(() => { Date.now = () => 42; });
     await page.goto("/");
     await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();
-    await page.getByRole("button", { name: "Pokaż brudnopis", exact: true }).click();
+    if (info.tags.includes("@legacy-pad")) {
+      await page.getByRole("button", { name: "Pokaż brudnopis", exact: true }).click();
+    }
   });
   test.afterEach(async ({ page }) => {
     expect(external.get(page)).toEqual([]);
@@ -34,7 +37,7 @@ for (const { name, viewport } of [
     await expectOnlyProgressStorage(page);
   });
 
-  test("natywna historia: auto-clear ON odcina Undo i Redo po usunięciu tekstu Backspace", async ({ page }) => {
+  test("natywna historia: auto-clear ON odcina Undo i Redo po usunięciu tekstu Backspace", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     const text = page.getByLabel("Notatki tekstowe");
     await text.pressSequentially("notatka poprzedniego zadania");
@@ -52,7 +55,7 @@ for (const { name, viewport } of [
     await expect(page.getByRole("button", { name: "Ponów", exact: true })).toBeDisabled();
   });
 
-  test("natywna historia: nowa notatka ma Undo i Redo bez dostępu do poprzedniego zadania", async ({ page }) => {
+  test("natywna historia: nowa notatka ma Undo i Redo bez dostępu do poprzedniego zadania", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     const text = page.getByLabel("Notatki tekstowe");
     await text.pressSequentially("stare obliczenia");
@@ -73,7 +76,7 @@ for (const { name, viewport } of [
     await expect(text).toHaveValue("nowe obliczenia");
   });
 
-  test("natywna historia: auto-clear OFF zachowuje Undo i Redo między zadaniami, trybami i powiększeniem", async ({ page }) => {
+  test("natywna historia: auto-clear OFF zachowuje Undo i Redo między zadaniami, trybami i powiększeniem", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     await page.getByLabel("Czyść brudnopis przy nowym zadaniu").uncheck();
     const text = page.getByLabel("Notatki tekstowe");
@@ -95,7 +98,7 @@ for (const { name, viewport } of [
     await text.press("ControlOrMeta+z"); await expect(text).toHaveValue("zachowaj historie");
   });
 
-  test("natywna historia: bieżące zadanie zachowuje Undo/Redo i odwracalne ręczne czyszczenie", async ({ page }) => {
+  test("natywna historia: bieżące zadanie zachowuje Undo/Redo i odwracalne ręczne czyszczenie", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     const text = page.getByLabel("Notatki tekstowe");
     await text.pressSequentially("biezace obliczenia");
@@ -115,7 +118,7 @@ for (const { name, viewport } of [
     await expect(text).toHaveValue("biezace obliczenia");
   });
 
-  test("notatki, symbole w zaznaczeniu, natywne undo/redo, tryby, rysunki i clear z undo", async ({ page }) => {
+  test("notatki, symbole w zaznaczeniu, natywne undo/redo, tryby, rysunki i clear z undo", { tag: "@legacy-pad" }, async ({ page }) => {
     const notes = page.getByRole("region", { name: "Brudnopis", exact: true });
     const text = page.getByLabel("Notatki tekstowe"), svg = page.getByRole("img", { name: "Pole rysowania" });
     await notes.getByRole("button", { name: "Pisz", exact: true }).click();
@@ -142,7 +145,7 @@ for (const { name, viewport } of [
     await notes.getByRole("button", { name: "Pisz", exact: true }).click(); await expect(text).toHaveValue("");
   });
 
-  test("powiększenie, focus trap, resize i anulowany/dotykowy wskaźnik nie tracą pracy", async ({ page }) => {
+  test("powiększenie, focus trap, resize i anulowany/dotykowy wskaźnik nie tracą pracy", { tag: "@legacy-pad" }, async ({ page }) => {
     const svg = page.getByRole("img", { name: "Pole rysowania" });
     await draw(page, svg);
     const points = await svg.locator("[data-stroke]").getAttribute("points");
@@ -178,7 +181,7 @@ for (const { name, viewport } of [
     await cdp.detach();
   });
 
-  test("auto-clear ON/OFF, przejścia między zadaniami i sesjami, niezależny reset rozwiązania", async ({ page }) => {
+  test("auto-clear ON/OFF, przejścia między zadaniami i sesjami, niezależny reset rozwiązania", { tag: "@legacy-pad" }, async ({ page }) => {
     const notes = page.getByLabel("Notatki tekstowe");
     const auto = page.getByLabel("Czyść brudnopis przy nowym zadaniu");
     await expect(auto).toBeChecked();
@@ -222,11 +225,15 @@ for (const { name, viewport } of [
   });
 
   test("pełne rozwiązanie podstawowe i macierzowe: bez przecieku, kolejne kroki i poprawny wynik", async ({ page }) => {
-    const right = solve(await page.locator(".question").innerText());
+    const right = solve(await notationSource(page.locator(".question")));
     await expect(page.locator(".solution-panel li")).toHaveCount(0); await expect(page.locator(".solution-final")).toHaveCount(0);
     await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).focus(); await page.keyboard.press("Enter");
     await expect(page.locator(".solution-panel li")).toHaveCount(1); await expect(page.locator(".solution-panel h5")).toBeFocused();
-    await page.keyboard.press("Tab"); await page.keyboard.press("Enter"); await expect(page.locator(".solution-panel li")).toHaveCount(2);
+    const nextStep = page.getByRole("button", { name: "Następny krok", exact: true });
+    await page.keyboard.press("Tab");
+    if (await page.locator(".solution-panel math:focus").count()) await page.keyboard.press("Tab");
+    await expect(nextStep).toBeFocused();
+    await page.keyboard.press("Enter"); await expect(page.locator(".solution-panel li")).toHaveCount(2);
     await page.getByRole("button", { name: "Pokaż wszystkie kroki", exact: true }).click();
     await expect(page.locator(".solution-final .solution-answer")).toHaveText(right.replace(/-/g, "−"));
     await page.getByRole("button", { name: "Matematyka na studia", exact: true }).click();
@@ -237,7 +244,7 @@ for (const { name, viewport } of [
     await expect(page.getByRole("table", { name: "Macierz wynikowa", exact: true })).toHaveCount(0);
     await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).click();
     await expect(page.locator(".solution-panel li")).toHaveCount(1);
-    await page.getByRole("button", { name: "Następny krok", exact: true }).click(); await expect(page.locator(".solution-panel")).toContainText("wiersz 1 macierzy A × kolumna 1 macierzy B");
+    await page.getByRole("button", { name: "Następny krok", exact: true }).click(); await expectNotationReading(page.locator(".solution-panel"), "wiersz 1 macierzy A × kolumna 1 macierzy B");
     await page.getByRole("button", { name: "Pokaż wszystkie kroki", exact: true }).click();
     expect(await read("wynikowa")).toEqual(result);
     await expect(page.getByRole("button", { name: "Następny krok", exact: true })).toBeDisabled();
@@ -245,7 +252,7 @@ for (const { name, viewport } of [
     await expect(page.locator(".solution-panel li")).toHaveCount(0);
   });
 
-  test("auto-clear ON tworzy granicę historii także przy ponownym uruchomieniu identycznego zadania", async ({ page }) => {
+  test("auto-clear ON tworzy granicę historii także przy ponownym uruchomieniu identycznego zadania", { tag: "@legacy-pad" }, async ({ page }) => {
     await page.getByRole("button", { name: "Pisz", exact: true }).click();
     const notes = page.getByLabel("Notatki tekstowe");
     for (const target of [
@@ -257,11 +264,11 @@ for (const { name, viewport } of [
       await notes.fill("nie przywracaj"); page.once("dialog", dialog => dialog.accept()); await target.click();
       await expect(notes).toHaveValue(""); await expect(page.getByRole("button", { name: "Cofnij", exact: true })).toBeDisabled();
     }
-    const question = await page.locator(".question").innerText();
+    const question = await notationSource(page.locator(".question"));
     await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).click();
     await notes.fill("poprzednie uruchomienie");
     await page.getByRole("link", { name: "Math Tutor — strona startowa", exact: true }).click();
-    await expect(page.locator(".question")).toHaveText(question);
+    await expect(page.locator(".question")).toHaveAttribute("data-statement", question);
     await expect(notes).toHaveValue("poprzednie uruchomienie");
     await expect(page.locator(".solution-panel li")).toHaveCount(1);
     page.once("dialog", dialog => { expect(dialog.type()).toBe("confirm"); return dialog.accept(); });
@@ -285,7 +292,7 @@ for (const { name, viewport } of [
     await page.getByRole("button", { name: /Rozwiązywanie równania kwadratowego/ }).click();
     const seen = new Set<string>();
     for (let i = 0; i < 24 && seen.size < 3; i++) {
-      const q = await page.locator(".question").innerText();
+      const q = await notationSource(page.locator(".question"));
       const m = q.match(/(\d+)x² ([+−]) (\d+)x ([+−]) (\d+) = 0/)!;
       const a = Number(m[1]), b = Number(m[3]) * (m[2] === "−" ? -1 : 1), c = Number(m[5]) * (m[4] === "−" ? -1 : 1);
       const delta = b * b - 4 * a * c;
@@ -293,7 +300,7 @@ for (const { name, viewport } of [
       await page.getByRole("button", { name: "Pokaż rozwiązanie", exact: true }).click();
       await page.getByRole("button", { name: "Pokaż wszystkie kroki", exact: true }).click();
       await expect(page.locator(".solution-final")).toContainText(classification);
-      await expect(page.locator(".solution-panel")).toContainText("Δ = b² − 4ac");
+      await expect(page.locator(".solution-panel").getByRole("math", { name: "Δ = b² − 4ac", exact: true }).locator("msup")).toBeVisible();
       seen.add(classification);
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
       await page.getByRole("button", { name: "Nowy przykład", exact: true }).click();
@@ -306,7 +313,7 @@ for (const { name, viewport } of [
     for (let i = 0; i < 10; i++) {
       const answer = page.getByLabel("Twoja odpowiedź", { exact: true });
       const submit = async (value: string) => { await answer.fill(value); await page.getByRole("button", { name: "Sprawdź", exact: true }).click(); };
-      const right = solve(await page.locator(".question").innerText());
+      const right = solve(await notationSource(page.locator(".question")));
       if (i === 0 || i === 1) {
         if (i === 0) await submit("abc");
         await expect(page.locator("#solution-warning")).toBeVisible();

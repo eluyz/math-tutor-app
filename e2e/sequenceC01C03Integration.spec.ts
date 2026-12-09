@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -23,7 +24,7 @@ test("C01/C03 "+family.id+" "+width+"px "+locale+": catalog, feedback, mobile so
  await expect(button).toHaveCount(1);await button.click();
  const question=page.locator(".question");
  await expect(question).toHaveAttribute("data-template-id",family.id);
- const display=await question.innerText();
+ const display=await notationSource(question);
  const item=taskPool("sequence-limits","medium").filter(x=>x.templateId===family.id)
   .map(x=>localizeTask(x,locale)).find(x=>x.question===display);
  expect(item).toBeDefined();

@@ -1,3 +1,4 @@
+import { notationReading, notationCells } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import { q, a, s, m, d, eq } from "../src/university/audit";
 import { shownFraction } from "./helpers/functions";
@@ -44,7 +45,7 @@ function independentGaussian(matrix: Fraction[][]): Fraction {
 }
 for (const width of [375, 768, 1280])
   for (const english of [false, true]) {
-    test(`MT-EDU-006A ${width}px ${english ? "EN" : "PL"}: determinants, answers, solutions, scratchpad and session`, async ({
+    test(`MT-EDU-006A ${width}px ${english ? "EN" : "PL"}: determinants, answers, solutions, scratchpad and session`, { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       test.setTimeout(120_000);
@@ -92,7 +93,7 @@ for (const width of [375, 768, 1280])
         const matrix: Fraction[][] = [];
         for (const row of rows)
           matrix.push(
-            (await row.locator("td").allTextContents()).map(shownFraction),
+            (await notationCells(row.locator("td"))).map(shownFraction),
           );
         expect(matrix.every((row) => row.length === size)).toBe(true);
         const expected = independentGaussian(matrix);
@@ -116,7 +117,7 @@ for (const width of [375, 768, 1280])
         await button(
           english ? "Show all steps" : "Pokaż wszystkie kroki",
         ).click();
-        const solution = await page.locator(".solution-panel").innerText();
+        const solution = await notationReading(page.locator(".solution-panel"));
         expect(solution).toContain(shown(expected));
         if (title.includes("5×5")) {
           expect(solution).toContain("4×4");

@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -35,7 +36,7 @@ for (const width of [375, 768, 1280]) for (const en of [false, true]) test(`MT-E
     await button(page, item.category === "functions" ? en ? "Functions" : "Funkcje" : en ? "Algebra basics" : "Podstawy algebry").click();
     await button(page, ({ easy: en ? "Easy" : "Łatwy", advanced: en ? "Advanced" : "Zaawansowany", hard: en ? "Hard" : "Trudny" } as const)[item.level]).click();
     await page.locator("button.exercise-item:not([disabled])").filter({ hasText: item[en ? "en" : "pl"] }).click();
-    const question = await page.locator(".question").innerText();
+    const question = await notationSource(page.locator(".question"));
     const task = taskPool(item.category, item.level).filter(candidate => candidate.templateId === item.id).map(candidate => localizeTask(candidate, en ? "en" : "pl")).find(candidate => candidate.question === question);
     expect(task, `${item.id}: rendered question must belong to the declared pool`).toBeDefined();
     const spec = getAnswerSpec(task!);

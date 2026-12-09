@@ -16,7 +16,7 @@ import { familyTitle, localizeTask } from "../locales/catalog";
 import { hasUnsubmittedAnswer } from "../navigation/unsavedWork";
 import { SolutionPanel } from "../solutions/SolutionPanel";
 
-import { MathNotation } from "./MathNotation";
+import { MathNotation, TaskNotation } from "./MathNotation";
 import { type AuthoredStage, type PaperQuestion } from "./content/beginner";
 import { stageIds, type ResumePoint, type StageId } from "./contracts";
 import { learningRegistry } from "./registry";
@@ -41,9 +41,9 @@ function PaperReview({ question, onReview, independent = false }: { question: Pa
   const toggle = () => { if (!revealed) onReview(); setRevealed(!revealed); };
   return <section className="lesson-question">
     <h3>{c.paper}</h3>
-    <p>{question.prompt[locale]}</p>
+    <p><MathNotation text={question.prompt[locale]} /></p>
     <p className="lesson-muted">{c.paperHelp}</p>
-    {question.hints?.slice(0, hint).map((text, index) => <p role="status" key={index}>{text[locale]}</p>)}
+    {question.hints?.slice(0, hint).map((text, index) => <p role="status" key={index}><MathNotation text={text[locale]} /></p>)}
     <div className="studio-actions">
       {guided && !revealed && hint < (question.hints?.length ?? 0) &&
         <button type="button" onClick={() => setHint(hint + 1)}>{c.showHint} {hint + 1}</button>}
@@ -57,7 +57,7 @@ function PaperReview({ question, onReview, independent = false }: { question: Pa
         </>}
     </div>
     {revealed && <div className="lesson-disclosure">
-      <strong><MathNotation text={question.answer[locale]} /></strong><p>{question.solution[locale]}</p>
+      <strong><MathNotation text={question.answer[locale]} /></strong><p><MathNotation text={question.solution[locale]} /></p>
     </div>}
   </section>;
 }
@@ -69,7 +69,7 @@ function WorkedExample({ stage }: { stage: Extract<AuthoredStage, { id: "example
   return <>
     {shown > 0 && <ol className="lesson-working">
       {stage.steps.slice(0, shown).map((step, index) => <li key={index}>
-        <MathNotation text={step.calculation} /><p>{step.reason[locale]}</p>
+        <MathNotation text={step.calculation} /><p><MathNotation text={step.reason[locale]} /></p>
       </li>)}
     </ol>}
     {shown < stage.steps.length && <div className="studio-actions">
@@ -82,8 +82,7 @@ function WorkedExample({ stage }: { stage: Extract<AuthoredStage, { id: "example
 function TaskPrompt({ task }: { task: GeneratedTask }) {
   const { locale } = useLocale();
   return <>
-    <div className="lesson-prompt">{task.question.split("\n").map((line, index) =>
-      <div key={index}><MathNotation text={line} display /></div>)}</div>
+    <div className="lesson-prompt"><TaskNotation text={task.question} /></div>
     <TaskVisuals task={task} locale={locale} />
   </>;
 }
@@ -147,16 +146,16 @@ function ReferenceStage({ lesson, stageId, onDraftChange, worked, workedKey }: {
   const example = worked.task && localizeTask(worked.task, locale);
   const opening = stageId === "foundations" && example ? solutionFor(example).find(step => step.kind === "working") : undefined;
   return <>
-    {!record.catalogBacked && <p>{lesson.objective[locale]}</p>}
-    {record.boundary && <p>{record.boundary[locale]}</p>}
+    {!record.catalogBacked && <p><MathNotation text={lesson.objective[locale]} /></p>}
+    {record.boundary && <p><MathNotation text={record.boundary[locale]} /></p>}
     {stageId === "foundations" && <>
-      <p>{(stage.explanation ?? concept.foundation)[locale]}</p>
-      {opening && <p>{opening.reason}</p>}
+      <p><MathNotation text={(stage.explanation ?? concept.foundation)[locale]} /></p>
+      {opening && <p><MathNotation text={opening.reason} /></p>}
       {example && <details><summary>{lessonCopy[locale].commonError}</summary>
-        <p>{example.hint}</p><p>{displayedMatrixNextHint(example, locale)}</p>
+        <p><MathNotation text={example.hint} /></p><p><MathNotation text={displayedMatrixNextHint(example, locale)} /></p>
       </details>}
     </>}
-    {stageId === "intuition" && <p>{(stage.prompt ?? concept.intuition)[locale]}</p>}
+    {stageId === "intuition" && <p><MathNotation text={(stage.prompt ?? concept.intuition)[locale]} /></p>}
     {stageId === "retention" && <p>{en ? "Practice now. Scheduled reviews are separate." : "Utrwalenie bieżące. Zaplanowane powtórki są osobno."}</p>}
     {mixed && <p>{en ? "Mixed practice is recorded separately from skill evidence." : "Ćwiczenia mieszane są zapisywane oddzielnie od samodzielnych wyników."}</p>}
     <p>{related
@@ -297,10 +296,10 @@ function GeneratedPractice({ task, attempt, epoch, onDraftChange }: { task: Gene
       ? locale === "en" ? "Independent result saved." : "Zapisano samodzielny wynik."
       : locale === "en" ? "Practice result saved." : "Zapisano wynik ćwiczenia."}</p>}
     {storageFailed && <p role="status">{locale === "en" ? "Progress not saved." : "Nie zapisano postępu."}</p>}
-    {hints > 0 && <p>{localized.hint}</p>}
+    {hints > 0 && <p><MathNotation text={localized.hint} /></p>}
     {hints > 1 && <p>{displayedMatrixNextHint(localized, locale)}</p>}
     {diagnosis && <details><summary>{locale === "pl" ? "Sprawdź, gdzie mógł powstać błąd" : "Check where an error may have occurred"}</summary>
-      {diagnosis.kind === "possible" ? <ul>{diagnosis.candidates.map(item => <li key={item.errorCode}>{item.explanation}</li>)}</ul> : <p>{diagnosis.explanation}</p>}
+      {diagnosis.kind === "possible" ? <ul>{diagnosis.candidates.map(item => <li key={item.errorCode}><MathNotation text={item.explanation} /></li>)}</ul> : <p><MathNotation text={diagnosis.explanation} /></p>}
     </details>}
     {!helpAvailable && <div className="studio-actions"><button type="button" disabled={saving} onClick={() => {
       markHelp(); setWaived(true);
@@ -358,12 +357,12 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
       <ReferenceStage lesson={lesson} stageId={point.stageId} onDraftChange={onDraftChange} worked={worked} workedKey={workedCandidates[0]?.contentKey} />
     </>}
     {stage?.id === "foundations" && <>
-      <p>{lesson.objective[locale]}</p>
-      <p>{stage.explanation[locale]}</p>
+      <p><MathNotation text={lesson.objective[locale]} /></p>
+      <p><MathNotation text={stage.explanation[locale]} /></p>
       <details>
         <summary>{c.commonError}</summary>
         <p><MathNotation text={stage.typicalError.incorrect} /></p>
-        <p>{stage.typicalError.correction[locale]}</p>
+        <p><MathNotation text={stage.typicalError.correction[locale]} /></p>
       </details>
     </>}
     {point.stageId === "foundations" && lesson.prerequisites.length > 0 && <details>
@@ -376,11 +375,11 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
         })}</ul>
       </details>}
     {stage?.id === "intuition" && <>
-      <details open><summary>{c.observation}</summary><p>{stage.prompt[locale]}</p></details>
+      <details open><summary>{c.observation}</summary><p><MathNotation text={stage.prompt[locale]} /></p></details>
       {stageDefinition.labPresetId && <Suspense fallback={null}><MathematicsLab preset={stageDefinition.labPresetId} locale={locale} /></Suspense>}
     </>}
     {study && authoredExample && <p className="lesson-prompt" data-worked-case>
-      <strong>{c.workedCase}</strong>{" · "}{authoredExample.prompt[locale]}
+      <strong>{c.workedCase}</strong>{" · "}<MathNotation text={authoredExample.prompt[locale]} />
     </p>}
     {stage?.id === "example" && <WorkedExample stage={stage} />}
     {(stage?.id === "guided" || stage?.id === "retention") && <PaperReview question={stage.question} onReview={paperReview} />}
@@ -389,7 +388,7 @@ export function LessonRunner({ point, onNavigate, onDraftChange }: {
         available={practiceFor(record.familyRefs)}
         skillId={lesson.skillId} context={record.assessment === "mixed-no-mastery" ? "practice" : "independent"}
         onDraftChange={onDraftChange} lessonId={lesson.registryLessonId} />
-      <p>{stage.methodPrompt[locale]}</p>
+      <p><MathNotation text={stage.methodPrompt[locale]} /></p>
       {stage.questions.map(question => <PaperReview key={question.id} question={question} onReview={paperReview} independent />)}
     </>}
     </Fragment>

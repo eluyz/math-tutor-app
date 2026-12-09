@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -18,7 +19,7 @@ test("MT-EDU-023 P2E-B1 two parabolas "+width+"px "+(en?"EN":"PL")+" "+level,asy
  const name=en?"Area between two parabolas":"Pole między dwiema parabolami";
  await page.locator("button.exercise-item").filter({has:page.locator("strong").getByText(name,{exact:true})}).click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id","integral-area-parabolas");
- const shown=await page.locator(".question").innerText();
+ const shown=await notationSource(page.locator(".question"));
  const task=taskPool("integrals",level).filter(x=>x.templateId==="integral-area-parabolas")
   .map(x=>localizeTask(x,en?"en":"pl")).find(x=>x.question===shown);
  expect(task).toBeDefined();

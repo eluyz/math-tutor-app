@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import { test, expect, type Page } from "@playwright/test";
 const button=(page:Page,name:string)=>page.getByRole("button",{name,exact:true});
 
@@ -30,8 +31,8 @@ test("MT-SYLLABUS-D09 sign-chart paper sketch "+level+" "+width+"px "+(english?"
   expect(Number.isInteger(a)).toBe(true);
   expect([1,2,3]).toContain(s);
   expect([1,-1]).toContain(e);
-  const first=await sheet.locator("tbody tr").first().locator("td").allTextContents();
-  const second=await sheet.locator("tbody tr").nth(1).locator("td").allTextContents();
+  const first=await notationCells(sheet.locator("tbody tr").first().locator("td"));
+  const second=await notationCells(sheet.locator("tbody tr").nth(1).locator("td"));
   const outer=e===1?"+":"−",inner=e===1?"−":"+";
   expect(first.map(x=>x.trim())).toEqual([outer,inner,inner,outer]);
   expect(second.map(x=>x.trim())).toEqual([inner,inner,outer,outer]);

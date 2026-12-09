@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -23,7 +24,7 @@ test("MT-EDU-027 P3A "+fam.id+" "+width+"px "+(en?"EN":"PL")+" "+level,async({pa
  const entry=page.locator("button.exercise-item").filter({has:page.locator("strong").getByText(en?fam.en:fam.pl,{exact:true})});
  await expect(entry).toHaveCount(1);await entry.click();
  await expect(page.locator(".question")).toHaveAttribute("data-template-id",fam.id);
- const question=await page.locator(".question").innerText();
+ const question=await notationSource(page.locator(".question"));
  const task=taskPool(fam.category,level).filter(t=>t.templateId===fam.id)
    .map(t=>localizeTask(t,en?"en":"pl")).find(t=>t.question===question);
  expect(task,"Must match displayed generated task").toBeDefined();

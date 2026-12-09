@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { HISTORY_KEY, type History } from "../src/progress/model";
@@ -91,7 +92,7 @@ for (const viewport of [
       ).toBe(false);
     });
 
-    test("zapisuje raz uczciwy wynik 10 zadań, zachowuje po reload, tłumaczy, eksportuje i usuwa z potwierdzeniem", async ({
+    test("zapisuje raz uczciwy wynik 10 zadań, zachowuje po reload, tłumaczy, eksportuje i usuwa z potwierdzeniem", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await openProgress(page);
@@ -112,7 +113,7 @@ for (const viewport of [
         .pressSequentially("PRIVATE NOTE");
       await button(page, "Rozpocznij sesję (10 zadań)").click();
       for (let i = 0; i < 10; i++) {
-        const value = numeric(await page.locator(".question").innerText());
+        const value = numeric(await notationSource(page.locator(".question")));
         const correct = `${value.numerator}/${value.denominator}`;
         const input = page.getByLabel("Twoja odpowiedź", { exact: true });
         if ([2, 7].includes(i)) await button(page, "Pokaż rozwiązanie").click();
@@ -222,7 +223,7 @@ for (const viewport of [
       await expect(stat(page, "sessions")).toHaveText("0");
     });
 
-    test("zwinięty brudnopis ma właściwą kolejność, zachowuje DOM, zaznaczenie, rysunek, natywne Undo i stan nauki", async ({
+    test("zwinięty brudnopis ma właściwą kolejność, zachowuje DOM, zaznaczenie, rysunek, natywne Undo i stan nauki", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();
@@ -295,7 +296,7 @@ for (const viewport of [
         .locator("[data-stroke]")
         .getAttribute("points");
       await button(page, "Write").click();
-      const value = numeric(await page.locator(".question").innerText());
+      const value = numeric(await notationSource(page.locator(".question")));
       await page
         .getByLabel("Your answer", { exact: true })
         .fill(`${value.numerator}/${value.denominator}`);
@@ -352,7 +353,7 @@ for (const viewport of [
       expect(await stored(page)).toBeNull();
     });
 
-    test("auto-clear ON/OFF działa także po zwinięciu, a schowanie modala oddaje fokus i scroll", async ({
+    test("auto-clear ON/OFF działa także po zwinięciu, a schowanie modala oddaje fokus i scroll", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();

@@ -5,7 +5,7 @@ import { polishLearningText } from "./helpers/localization";
 import { confirmTaskReplacement } from "./helpers/navigation";
 for (const width of [375, 768, 1280])
   for (const limits of [true, false]) {
-    test(`MT-EDU-005 ${limits ? "limits" : "derivatives"} ${width}px: PL/EN, notes, native Undo/Redo, session and history`, async ({
+    test(`MT-EDU-005 ${limits ? "limits" : "derivatives"} ${width}px: PL/EN, notes, native Undo/Redo, session and history`, { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 });

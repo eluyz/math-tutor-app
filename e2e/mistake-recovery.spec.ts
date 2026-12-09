@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import { taskPool } from "../src/generators";
 import { localizeTask } from "../src/locales/catalog";
@@ -45,7 +46,7 @@ for (const width of [375, 768, 1280]) for (const en of [false, true])
     await page.goto("/");
     if (en) await page.getByRole("button", { name: "English", exact: true }).click();
     await page.locator(".exercise-list-items .exercise-item").first().click();
-    const question = await page.locator(".exercise-panel .question").innerText();
+    const question = await notationSource(page.locator(".exercise-panel .question"));
     const task = taskPool("order", "easy").map((source) => localizeTask(source, en ? "en" : "pl"))
       .find((source) => source.question === question);
     expect(task?.templateId).toBe("order-add-product");

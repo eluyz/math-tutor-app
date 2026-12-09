@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -23,7 +24,7 @@ test("MT-EDU-022 P2D "+width+"px "+(en?"EN":"PL")+" "+level,async({page})=>{
  for(const family of families){
   await page.locator("button.exercise-item").filter({hasText:family[en?"en":"pl"]}).click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id",family.id);
-  const rendered=await page.locator(".question").innerText();
+  const rendered=await notationSource(page.locator(".question"));
   const task=taskPool("derivatives",level).filter(x=>x.templateId===family.id)
    .map(x=>localizeTask(x,en?"en":"pl")).find(x=>x.question===rendered);
   expect(task).toBeDefined();

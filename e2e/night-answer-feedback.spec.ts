@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { expect, test } from "@playwright/test";
 
 // Never disable Chromium sandbox for sprint evidence.
@@ -33,7 +34,7 @@ for (const width of [375, 1280]) {
       await expect(answer).toHaveAttribute("aria-invalid", "true");
       await expect(feedback).toContainText(locale === "pl" ? "Sprawdź odpowiedź" : "Check your answer");
 
-      const expected = numeric(await page.locator(".question").innerText());
+      const expected = numeric(await notationSource(page.locator(".question")));
       // Initial practice is integer arithmetic; derive the result from the displayed problem.
       expect(expected.denominator).toBe(1n);
       await answer.fill(String(expected.numerator + 1n));

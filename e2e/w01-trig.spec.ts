@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import { runPinnedAcceptance } from "./helpers/acceptance";
 import { independentTrig } from "../src/qa/w01Trig";
@@ -11,7 +12,7 @@ for(const width of [375,1280])for(const locale of ["pl","en"] as const)
       return {...answer,values:["999999",...answer.values.slice(1)]};
     },{inspectPinned:async(page,task)=>{
       if(task.university.kind!=="multivar-trig-partial")throw Error("Incorrect pinned family");
-      await expect(page.locator(".solution-panel")).toContainText("D(f)=ℝ²");
-      await expect(page.locator(".solution-panel")).toContainText("f_ij=");
+      await expectNotationReading(page.locator(".solution-panel"), "D(f)=ℝ²");
+      await expectNotationReading(page.locator(".solution-panel"), "f_ij=");
     }});
   });

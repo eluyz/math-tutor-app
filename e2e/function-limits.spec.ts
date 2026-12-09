@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import { test, expect } from "@playwright/test";
 import { shownFraction, shownPolynomial } from "./helpers/functions";
 import { fractionText } from "./helpers/systems";
@@ -48,7 +49,7 @@ for (const width of [375, 768, 1280])
             })
             .click();
           for (let i = 0; i < 4; i++) {
-            const text = await page.locator(".question").innerText(),
+            const text = await notationSource(page.locator(".question")),
               approach = text.match(/x→\(([^()]+)\)([⁻⁺]?)/)!,
               formula = text
                 .split("\n")[1]
@@ -112,7 +113,7 @@ for (const width of [375, 768, 1280])
           .click();
         const directions = new Set<string>();
         for (let i = 0; i < 24 && directions.size < 2; i++) {
-          const text = await page.locator(".question").innerText(),
+          const text = await notationSource(page.locator(".question")),
             negative = text.includes("x→−∞");
           directions.add(negative ? "negative" : "positive");
           const formula = text
@@ -156,7 +157,7 @@ for (const width of [375, 768, 1280])
               name: en ? /Limits with square roots/ : /Granice z pierwiastkami/,
             })
             .click();
-          const text = await page.locator(".question").innerText();
+          const text = await notationSource(page.locator(".question"));
           const radicands = [
             ...text.matchAll(
               /√\(\(([^()]+)\) \+ \(([^()]+)\)·h \+ \(([^()]+)\)·h²\)/g,

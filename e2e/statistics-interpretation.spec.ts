@@ -1,3 +1,4 @@
+import { notationSources } from "./helpers/notation";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 
@@ -60,7 +61,7 @@ for(const width of [375,768,1280]) for(const locale of ["pl","en"] as const) {
           if(seed===3) {
             await p.getByRole("button",{name:c.solution,exact:true}).click();
             await expect(p.locator(".solution-calculation")).toHaveCount(8);
-            await expect(p.locator(".solution-calculation").nth(6)).toContainText("|Δμ|");
+            await expect(p.locator(".solution-calculation").nth(6)).toHaveAttribute("data-notation", /\|Δμ\|/);
           }
           await noOverflow(page);
           if(seed<5) await p.getByRole("button",{name:c.next,exact:true}).click();
@@ -81,7 +82,7 @@ for(const width of [375,768,1280]) for(const locale of ["pl","en"] as const) {
       await p.getByRole("button",{name:c.solution,exact:true}).click();
       await expect(p.locator(".learning-hint")).toHaveCount(2);
       await expect(p.locator(".solution-calculation")).toHaveCount(4);
-      const steps=await p.locator(".solution-calculation").allTextContents();
+      const steps=await notationSources(p.locator(".solution-calculation"));
       await page.getByRole("button",{name:en?"Polski":"English",exact:true}).click();
       await expect(p.locator(".question")).toHaveAttribute("data-exercise-id","st104-easy-0");
       await expect(selected(p,answers[0])).toBeChecked();
@@ -94,7 +95,7 @@ for(const width of [375,768,1280]) for(const locale of ["pl","en"] as const) {
         ? "Oblicz średnią ze wszystkich obserwacji, a medianę wyznacz po ich uporządkowaniu."
         : "Calculate the mean from every observation, then obtain the median from the ordered data.");
       await expect(p.locator(".solution-panel h4").first()).toHaveText(en?"Liczba i suma obserwacji":"Observation count and sum");
-      expect(await p.locator(".solution-calculation").allTextContents()).toEqual(steps);
+      expect(await notationSources(p.locator(".solution-calculation"))).toEqual(steps);
       await p.getByRole("button",{name:en?"Sprawdź":"Check",exact:true}).click();
       await expect(p.locator(".feedback")).toContainText(en?"Poprawna odpowiedź.":"Correct answer.");
       await page.getByRole("button",{name:en?"English":"Polski",exact:true}).click();

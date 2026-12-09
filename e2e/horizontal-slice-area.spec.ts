@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {taskPool} from "../src/generators";
 import {localizeTask} from "../src/locales/catalog";
@@ -25,7 +26,7 @@ test("MT-EDU-034 horizontal area dy "+level+" "+width+"px "+(en?"EN":"PL"),async
   await expect(selection).toHaveCount(1);await selection.click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id","integral-area-horizontal-slices");
   // textContent preserves the exact newlines in the generated mathematical prompt; innerText is CSS-normalized.
-  const rendered=await page.locator(".question").textContent();
+  const rendered=await notationSource(page.locator(".question"));
   expect(rendered).not.toBeNull();
   expect(rendered).toContain("√");
   expect(rendered).toContain("x_left(y)");
@@ -46,7 +47,7 @@ test("MT-EDU-034 horizontal area dy "+level+" "+width+"px "+(en?"EN":"PL"),async
   await b(page,en?"Show solution":"Pokaż rozwiązanie").click();
   await b(page,en?"Show all steps":"Pokaż wszystkie kroki").click();
   await expect(page.locator(".solution-panel")).toContainText("dy");
-  await expect(page.locator(".solution-panel")).toContainText("u^(3/2)");
+  await expectNotationReading(page.locator(".solution-panel"), "u^(3/2)");
   await expect(page.locator(".solution-panel")).toContainText(en?"Final answer":"Końcowa odpowiedź");
   if(en)expect(await page.locator(".solution-panel").innerText()).not.toMatch(polishLearningText);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);

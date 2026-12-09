@@ -1,3 +1,4 @@
+import { expectNotationReading } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {polishLearningText} from "./helpers/localization";
 const btn=(page:Page,text:string)=>page.getByRole("button",{name:text,exact:true});
@@ -58,7 +59,7 @@ test("F05 P0D interval monotonicity "+level+" "+width+"px "+(pl?"PL":"EN"),async
  await expect(page.locator(".feedback")).toHaveClass("feedback correct");
  await btn(page,pl?"Pokaż rozwiązanie":"Show solution").click();
  await btn(page,pl?"Pokaż wszystkie kroki":"Show all steps").click();
- await expect(page.locator(".solution-panel")).toContainText(answer);
+ await expectNotationReading(page.locator(".solution-panel"), answer);
  await fig.locator("summary").click();
  await expect(fig.locator(".function-graph-text p")).toContainText(pl?"Lewa gałąź":"Left branch");
  if(!pl)expect(await page.locator("main").innerText()).not.toMatch(polishLearningText);

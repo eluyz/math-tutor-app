@@ -1,3 +1,4 @@
+import { MathNotation, TaskNotation } from "../learning/MathNotation";
 import { useState, type FormEvent } from "react";
 import { AnswerFields } from "../AnswerFields";
 import { DeterminantDisplay } from "../DeterminantDisplay";
@@ -19,7 +20,7 @@ import "./mistake.css";
 function RecoveryQuestion({ task }: { task: GeneratedTask }) {
   const { locale } = useLocale();
   return <>
-    <p className="question" data-template-id={task.templateId}>{task.question}</p>
+    <p className="question" data-template-id={task.templateId} data-statement={task.question}><TaskNotation text={task.question} /></p>
     {isUniversityTask(task) && task.university.kind === "determinant" &&
       <DeterminantDisplay matrix={task.university.matrix} locale={locale} />}
     {isUniversityTask(task) && isLinearAlgebraProblem(task.university) &&
@@ -106,18 +107,18 @@ export function MistakeHelp({ task, answer }: { task: GeneratedTask; answer: Ans
       <h4>{c.title}</h4>
       {insight.kind === "confirmed" ? <>
         <strong>{c.confirmed}</strong>
-        <p>{insight.explanation}</p>
-        <p>{insight.hint}</p>
+        <p><MathNotation text={insight.explanation} /></p>
+        <p><MathNotation text={insight.hint} /></p>
       </> : insight.kind === "possible" ? <>
         <strong>{insight.candidates.length > 1 ? c.multiple : c.possible}</strong>
         <ul>{insight.candidates.map((candidate) =>
-          <li key={candidate.errorCode}>{candidate.explanation}
-            <p><strong>{c.rule}:</strong> {candidate.hint}</p>
+          <li key={candidate.errorCode}><MathNotation text={candidate.explanation} />
+            <p><strong>{c.rule}:</strong> <MathNotation text={candidate.hint} /></p>
           </li>)}</ul>
       </> : <>
         <strong>{c.unknown}</strong>
-        <p>{insight.explanation}</p>
-        <p><strong>{c.rule}:</strong> {task.hint}</p>
+        <p><MathNotation text={insight.explanation} /></p>
+        <p><strong>{c.rule}:</strong> <MathNotation text={task.hint} /></p>
       </>}
       {(task.step || probe) && <div className="mistake-step">
         <h5>{c.optionalStep}</h5>
@@ -132,8 +133,8 @@ export function MistakeHelp({ task, answer }: { task: GeneratedTask; answer: Ans
         </form>
         {step && <div role="status">
           <strong>{step.kind === "incorrect" ? c.stepIncorrect : step.kind === "correct" ? c.stepCorrect : c.stepInvalid}</strong>
-          <p>{step.message}</p>
-          {step.kind === "incorrect" && <p>{c.stepAnswer}: {formatRational(task.step?.answer ?? probe!.answer)}</p>}
+          <p><MathNotation text={step.message} /></p>
+          {step.kind === "incorrect" && <p>{c.stepAnswer}: <MathNotation text={formatRational(task.step?.answer ?? probe!.answer)} /></p>}
         </div>}
       </div>}
       <div className="mistake-recovery">
@@ -157,8 +158,8 @@ export function MistakeHelp({ task, answer }: { task: GeneratedTask; answer: Ans
             <strong>{repairOutcome === "correct" ? c.correct : repairOutcome === "incorrect" ? c.incorrect : c.invalid}</strong>
           </div>}
           {firstValidOutcome !== null && <>
-            <div><strong>{c.stepAnswer}:</strong> <FinalAnswer answer={getAnswerSpec(current)} /></div>
-            <SolutionPanel key={current.id} task={current} inSession={false} onReveal={() => {}} />
+            <div><strong>{c.stepAnswer}:</strong> <FinalAnswer answer={getAnswerSpec(current)} notation={text => <MathNotation text={text} />} /></div>
+            <SolutionPanel key={current.id} task={current} inSession={false} notation={text => <MathNotation text={text} />} onReveal={() => {}} />
             <button type="button" onClick={nextRepair}>{c.next}</button>
           </>}
           <button type="button" onClick={stopRepair}>{c.stop}</button>

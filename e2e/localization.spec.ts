@@ -1,3 +1,4 @@
+import { expectNotationReading, notationSource } from "./helpers/notation";
 import { numeric } from "./helpers/arithmetic";
 import { expectOnlyProgressStorage } from "./helpers/progress";
 import { polishLearningText as polish } from "./helpers/localization";
@@ -74,7 +75,7 @@ for (const viewport of [
       await expect(heading).toHaveText("Wybierz temat.");
       await expect(page.getByRole("button", { name: "Rozpocznij ćwiczenie", exact: true })).toBeVisible();
     });
-    test("zmiana języka zachowuje odpowiedź, diagnozę, częściowe kroki i natywne Undo brudnopisu", async ({
+    test("zmiana języka zachowuje odpowiedź, diagnozę, częściowe kroki i natywne Undo brudnopisu", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();
@@ -90,7 +91,7 @@ for (const viewport of [
       await page.mouse.move(box.x + 80, box.y + 50);
       await page.mouse.up();
       const points = await page.locator("[data-stroke]").getAttribute("points");
-      const q = await page.locator(".question").innerText(),
+      const q = await notationSource(page.locator(".question")),
         [a, b, c] = q.match(/\d+/g)!.map(Number);
       await page
         .getByLabel("Twoja odpowiedź", { exact: true })
@@ -192,7 +193,7 @@ for (const viewport of [
         await page
           .getByRole("button", { name: "Show all steps", exact: true })
           .click();
-        await expect(page.locator(".solution-panel")).toContainText("b² − 4ac");
+        await expectNotationReading(page.locator(".solution-panel"), "b² − 4ac");
         await noPolish(page);
       }
       await page
@@ -243,7 +244,7 @@ for (const viewport of [
         .click();
       for (let i = 0; i < 10; i++) {
         if (i < 8) {
-          const answer = numeric(await page.locator(".question").innerText());
+          const answer = numeric(await notationSource(page.locator(".question")));
           await page
             .getByLabel("Your answer", { exact: true })
             .fill(`${answer.numerator}/${answer.denominator}`);
@@ -284,7 +285,7 @@ for (const viewport of [
         "expert",
       );
     });
-    test("język w trakcie sesji zachowuje pierwszą ocenę, podgląd i podsumowanie", async ({
+    test("język w trakcie sesji zachowuje pierwszą ocenę, podgląd i podsumowanie", { tag: "@legacy-pad" }, async ({
       page,
     }) => {
       await page.getByRole("button", { name: /Najpierw mnożenie/ }).click();

@@ -1,3 +1,4 @@
+import { notationCells, notationSource } from "./helpers/notation";
 import { expect, test, type Page } from "@playwright/test";
 import { createGenerator } from "../src/generators";
 import { a, d, eq, laplace, m, q } from "../src/university/audit";
@@ -57,7 +58,7 @@ function oracle(augmented: Matrix) {
 async function readVisible(page: Page): Promise<Matrix> {
   const table = page.locator(".linear-algebra-matrices .given-matrix").first();
   return Promise.all((await table.locator("tbody tr").all()).map(async row =>
-    (await row.locator("td").allTextContents()).map(shownFraction)));
+    (await notationCells(row.locator("td"))).map(shownFraction)));
 }
 async function complete(page: Page, values: readonly Rational[]) {
   const fields = page.locator("form .coefficient-field input");
@@ -143,7 +144,7 @@ for (const en of [false, true]) for (const item of cases)
     await expect(page.locator(".feedback")).toHaveClass("feedback correct");
     const seen = new Set<string>();
     for (let i = 0; i < 10; i++) {
-      const question = await page.locator(".question").innerText();
+      const question = await notationSource(page.locator(".question"));
       expect(seen.has(question)).toBe(false);
       seen.add(question);
       await page.getByRole("button", { name: i === 9 ? en ? "Finish session" : "Zakończ sesję" : en ? "Next exercise" : "Następne zadanie", exact: true }).click();

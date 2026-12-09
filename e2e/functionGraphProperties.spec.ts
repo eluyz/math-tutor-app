@@ -1,3 +1,4 @@
+import { notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {polishLearningText} from "./helpers/localization";
 
@@ -64,7 +65,7 @@ for(const width of [375,1280])for(const pl of [true,false])
 
    const extreme=await open(page,pl,/Ekstrema z wykresu/,/Extrema from a graph/,"function-graph-extrema");
    const extMiddle=extreme.data.nodes[1];
-   const caption=await page.locator(".question").innerText();
+   const caption=await notationSource(page.locator(".question"));
    const maximum=pl?caption.includes("maksimum"):caption.includes("maximum");
    const ys=extreme.data.nodes.map(n=>n.y);
    expect(extMiddle.y).toBe(maximum?Math.max(...ys):Math.min(...ys));

@@ -51,7 +51,7 @@ for (const width of [375, 390, 768, 1280, 1440]) for (const en of [false, true])
     await stats.getByRole('button', {name: en ? 'Show hint' : 'Pokaż podpowiedź', exact: true}).click();
     await stats.getByRole('button', {name: en ? 'Show second hint' : 'Pokaż drugą podpowiedź', exact: true}).click();
     await stats.getByRole('button', {name: en ? 'Show solution' : 'Pokaż rozwiązanie', exact: true}).click();
-    await expect(stats.locator('.solution-calculation').last()).toHaveText('Me = (x[3] + x[4])/2 = ((2) + (3))/2 = 5/2');
+    await expect(stats.locator('.solution-calculation').last()).toHaveAttribute("data-notation", 'Me = (x[3] + x[4])/2 = ((2) + (3))/2 = 5/2');
     await capture('statistics-median', (width === 375 && !en) || (width === 1440 && en));
 
     await subjects.getByRole("button").filter({ has: page.getByText(en ? "Mathematics" : "Matematyka", { exact: true }) }).click();

@@ -1,3 +1,4 @@
+import { notationCells } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {a,m,d,q,laplace} from "../src/university/audit";
 import {shownFraction} from "./helpers/functions";
@@ -18,7 +19,7 @@ async function displayed(page:Page):Promise<M[]>{
   for(const table of await page.locator(".linear-algebra-matrices .given-matrix").all()){
     const matrix:M=[];
     for(const row of await table.locator("tbody tr").all())
-      matrix.push((await row.locator("td").allTextContents()).map(shownFraction));
+      matrix.push((await notationCells(row.locator("td"))).map(shownFraction));
     matrices.push(matrix);
   }
   return matrices;

@@ -1,3 +1,4 @@
+import { notationCells, notationSource } from "./helpers/notation";
 import {test,expect,type Page} from "@playwright/test";
 import {shownFraction} from "./helpers/functions";
 import {a,s,m,q} from "../src/university/audit";
@@ -18,7 +19,7 @@ async function displayed(page:Page):Promise<M[]>{
  for(const table of await page.locator(".linear-algebra-matrices .given-matrix").all()){
   const matrix:M=[];
   for(const row of await table.locator("tbody tr").all())
-   matrix.push((await row.locator("td").allTextContents()).map(shownFraction));
+   matrix.push((await notationCells(row.locator("td"))).map(shownFraction));
   out.push(matrix);
  }
  return out;
@@ -66,7 +67,7 @@ test("MT-EDU-019 P0C "+width+" "+level+" "+(en?"EN":"PL"),async({page})=>{
  ]){
   await page.getByRole("button",{name:family.title}).click();
   await expect(page.locator(".question")).toHaveAttribute("data-template-id",family.id);
-  const question=await page.locator(".question").innerText();
+  const question=await notationSource(page.locator(".question"));
   const match=question.match(/^(?:Oblicz|Calculate|Określ, czy można wykonać|Decide whether) ([^ ]+)/);
   expect(match).not.toBeNull();
   const name=match![1].replace(/[.,:;!?]+$/, "");
@@ -115,7 +116,7 @@ test("SYLLABUS M01/M02 complete worksheet expression forms "+width+" "+(en?"EN":
  await page.getByRole("button",{name:en?/Worksheet-style composite matrix calculations/:/Złożone rachunki macierzowe z arkusza/}).click();
  const seen=new Set<string>();
  for(let step=0;step<24&&seen.size<2;step++){
-   const question=await page.locator(".question").innerText();
+   const question=await notationSource(page.locator(".question"));
    const match=question.match(/^(?:Oblicz|Calculate) ([^ ]+)/);
    expect(match).not.toBeNull();
    const name=match![1].replace(/[.,:;!?]+$/, "");
