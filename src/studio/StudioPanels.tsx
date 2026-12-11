@@ -60,6 +60,31 @@ type PanelProps = {
   onNavigate: (subject: SubjectId, view: StudioView, point?: ResumePoint, topic?: StatisticsTopic) => void;
 };
 
+function AppliedMathematicsPreview({ locale }: { locale: Locale }) {
+  const pl = locale === "pl";
+  return <section aria-labelledby="applied-math-title">
+    <h2 id="applied-math-title">{pl ? "Matematyka w praktyce – ekonomia i finanse" : "Mathematics in Practice – Economics and Finance"}</h2>
+    <p>{pl ? "Podgląd: zobacz, jaki problem rozwiązują poznawane wzory. Przykłady są uproszczone i nie wpływają na postępy ani wyniki egzaminów." : "Preview: see which problems the formulas solve. These simplified examples do not affect progress or exam results."}</p>
+    <details>
+      <summary>{pl ? "Układy równań: równowaga rynkowa" : "Linear systems: market equilibrium"}</summary>
+      <p>{pl ? "Przy jakiej cenie p (zł za sztukę) popyt i podaż będą równe? Ilości są wyrażone w sztukach." : "At what price p (PLN per unit) will demand and supply be equal? Quantities are measured in units."}</p>
+      <p>{pl ? "Popyt: Q = 100 − 2p. Podaż: Q = 20 + 2p." : "Demand: Q = 100 − 2p. Supply: Q = 20 + 2p."}</p>
+      <p>{pl ? "Porównaj równania: 100 − 2p = 20 + 2p, więc 4p = 80, p = 20 i Q = 60." : "Equate the expressions: 100 − 2p = 20 + 2p, so 4p = 80, p = 20 and Q = 60."}</p>
+      <p>{pl ? "Interpretacja: przy cenie 20 zł obie strony rynku planują 60 sztuk. To wynik uproszczonego modelu, a nie rzeczywista prognoza." : "Interpretation: at PLN 20 both sides plan 60 units. This is a simplified model result, not a real forecast."}</p>
+    </details>
+    <details>
+      <summary>{pl ? "Pochodne: maksymalizacja zysku" : "Derivatives: profit maximization"}</summary>
+      <p>{pl ? "Ile sztuk x wyprodukować, aby osiągnąć największy zysk? Przyjmij model zysku w zł, dla x od 0 do 200." : "How many units x should be produced to maximize profit? Assume a profit model in PLN, for x from 0 to 200."}</p>
+      <p>Π(x) = −2x² + 400x − 5000</p>
+      <p>Π′(x) = −4x + 400 = 0 ⇒ x = 100</p>
+      <p>Π″(x) = −4; Π(100) = 15 000</p>
+      <p>{pl ? "Ujemna druga pochodna oznacza, że funkcja jest ściśle wklęsła. W tym modelu optimum to 100 sztuk i 15 000 zł zysku." : "The negative second derivative means the function is strictly concave. In this model, the optimum is 100 units and PLN 15,000 profit."}</p>
+    </details>
+    <p>{pl ? "Planowane: macierze w analizie danych, procent składany, elastyczność cenowa, nadwyżka konsumenta i producenta, wrażliwość cen i kursów walut, regresja oraz ryzyko portfela. Laboratoria i samodzielne zadania nie są jeszcze dostępne w tej sekcji." : "Planned: matrices in data analysis, compound interest, price elasticity, consumer and producer surplus, price and FX sensitivity, regression, and portfolio risk. Interactive labs and independent exercises are not yet available in this section."}</p>
+    <a href="https://github.com/eluyz/math-tutor-app/issues/363" target="_blank" rel="noopener noreferrer">{pl ? "Pełny plan rozwoju na GitHubie" : "Full development roadmap on GitHub"}</a>
+  </section>;
+}
+
 export function StudioPanels({ route, locale, bookmark, lastLesson, onNavigate, onDraftChange }: PanelProps) {
   const { subject, view } = route;
   const c = studioCopy[locale];
@@ -102,6 +127,7 @@ export function StudioPanels({ route, locale, bookmark, lastLesson, onNavigate, 
       {plannedSubject && <ul className="studio-topics">{subjectDetails.topics.map(topic => <li key={topic}>{topic}<small>{c.planned}</small></li>)}</ul>}
       {!plannedSubject && <button className="studio-primary" onClick={practice}>{c.practice}</button>}
     </>}
+    {(view === "learn" || view === "catalog") && subject === "mathematics" && <AppliedMathematicsPreview locale={locale} />}
     {(view === "learn" || view === "catalog") && subject === "mathematics" && <div className="studio-lessons">
       {[...courseGroups].map(([group, entries]) => <section key={group}>
         <h2>{group === "foundations" ? locale === "pl" ? "Podstawy" : "Foundations"
