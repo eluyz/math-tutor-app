@@ -1,8 +1,6 @@
 name: MT-REPAIR-01 — bounded Copilot repair loop
 
 on:
-  schedule:
-    - cron: '12,27,42,57 * * * *'
   workflow_dispatch:
   pull_request:
     paths:
