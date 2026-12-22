@@ -2,8 +2,6 @@ name: MT-NIGHT-02 — safe Copilot queue dispatcher
 
 # Trusted-main only for live operation. PR execution is OFFLINE verification only.
 on:
-  schedule:
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   pull_request:
     paths:
